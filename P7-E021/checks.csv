@@ -1,0 +1,7 @@
+check,n,pass,ok
+H1 K0 log sha256 = P7-E015 direct same key,120,120,1
+"H3 wrapper on, no restart (K0) = wrapper off (unchanged E015 harness)",120,120,1
+H3b wrapper off = P7-E015 direct same key,120,120,1
+H2 replay bodies pass signature verification,2402,2402,1
+H4 k_r (ceil(tau/L)) = first certificate / CRL that carries the target,3120,3120,1
+"H4b k_r artifact P_fix = (e) per (cell, seed)",60,60,1

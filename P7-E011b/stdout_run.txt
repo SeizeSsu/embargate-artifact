@@ -1,0 +1,296 @@
+P7-E011b start 2026-11-16T17:20:56 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 4aad16527147c52938f088cc287a9234ae6259f6487a352b2516927dac5cdd7f
+config.yaml sha256 e5b5d6ff494078f616d333dc990f1daae22230020a6a582b8bb1570492fcec8a
+README.md sha256 1bba606b24eabc88b2c3521aa20bd54d3dba269753e6d00028c9967fd3df6436
+== stage sims start 2026-11-16T17:20:56, python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+P7-E011 sim ../P7-E011/sims/sim_e003.py sha256 426c22994edac4c18f6ef503343a4c2971cf3377cb4c9391260ebfb79d048061 (expected 426c22994edac4c18f6ef503343a4c2971cf3377cb4c9391260ebfb79d048061)
+P7-E011 sim ../P7-E011/sims/sim_e004b.py sha256 e3d2bcdb0357519127577d86d36bb57dbb92ca17b0bad92453aef0d1cf06cdff (expected e3d2bcdb0357519127577d86d36bb57dbb92ca17b0bad92453aef0d1cf06cdff)
+P7-E011 sim ../P7-E011/sims/sim_e006.py sha256 4ea5fcab8f102d82472e3cd5d84f87d2d85036c1e1a21e7329c7975c89240fdc (expected 4ea5fcab8f102d82472e3cd5d84f87d2d85036c1e1a21e7329c7975c89240fdc)
+P7-E008e sim ../P7-E008e/sims/sim_e004b.py sha256 53ee4ab9d9b254451f7e3e18477094fa627af16618ee80babda6e495c37d9d34 (expected 53ee4ab9d9b254451f7e3e18477094fa627af16618ee80babda6e495c37d9d34)
+source E003 config ../P7-E003/config.yaml sha256 403810bae7a216843e41ff87c1ee59e9cdd9f1e0abd5d05ca23aef719a9f9aec (expected 403810bae7a216843e41ff87c1ee59e9cdd9f1e0abd5d05ca23aef719a9f9aec)
+source E004b config ../P7-E004b/config.yaml sha256 be221b5185ef85e830a0bd1dea8d1447e175f619c60a0daf14eb0e069cb5bdad (expected be221b5185ef85e830a0bd1dea8d1447e175f619c60a0daf14eb0e069cb5bdad)
+source E006 config ../P7-E006/config.yaml sha256 c2786eebc3213a9ff050b13bf891db694818417bf49b3fc75d2e59fbfa1c0e4b (expected c2786eebc3213a9ff050b13bf891db694818417bf49b3fc75d2e59fbfa1c0e4b)
+sims/sim_e003.py sha256 426c22994edac4c18f6ef503343a4c2971cf3377cb4c9391260ebfb79d048061
+sims/sim_e004b.py sha256 53ee4ab9d9b254451f7e3e18477094fa627af16618ee80babda6e495c37d9d34
+sims/sim_e006.py sha256 c4960c449d6f9b12ab7bbfa888ada76111a5b092a2aafc89a00a6bc91cb75890
+plan E003: (b+) tasks 3200 x variants 2 x TS_EXPIRY {on, off} via sim_e004b; regression runs 0; E006 cross-check 0
+P7-E011 work ../P7-E011/work/E003.pkl sha256 ee001df9aeb6a31b5da228ee88700637f7b20e3fb869ac35f27f2abd3f76dc16 (expected ee001df9aeb6a31b5da228ee88700637f7b20e3fb869ac35f27f2abd3f76dc16)
+plan E004b: (b+) tasks 4000 x variants 2 x TS_EXPIRY {on, off} via sim_e004b; regression runs 3000; E006 cross-check 0
+P7-E011 work ../P7-E011/work/E004b.pkl sha256 4a1f08c09cd34f7135ffeaada9d13385e0fe26100214aeb3d3aa5102c049174a (expected 4a1f08c09cd34f7135ffeaada9d13385e0fe26100214aeb3d3aa5102c049174a)
+plan E006: (b+) tasks 600 x variants 2 x TS_EXPIRY {on, off} via sim_e006; regression runs 1000; E006 cross-check 1200
+P7-E011 work ../P7-E011/work/E006.pkl sha256 55fd9167d4af02ee7d92874da8d844690e25790af6b2d1d8c35d57f9602c9d2a (expected 55fd9167d4af02ee7d92874da8d844690e25790af6b2d1d8c35d57f9602c9d2a)
+plan total runs 36400, workers 4
+sims progress 2000/36400 (2026-11-16T17:21:16, wall-clock bookkeeping only)
+sims progress 4000/36400 (2026-11-16T17:21:29, wall-clock bookkeeping only)
+sims progress 6000/36400 (2026-11-16T17:21:33, wall-clock bookkeeping only)
+sims progress 8000/36400 (2026-11-16T17:21:47, wall-clock bookkeeping only)
+sims progress 10000/36400 (2026-11-16T17:22:04, wall-clock bookkeeping only)
+sims progress 12000/36400 (2026-11-16T17:22:09, wall-clock bookkeeping only)
+sims progress 14000/36400 (2026-11-16T17:22:23, wall-clock bookkeeping only)
+sims progress 16000/36400 (2026-11-16T17:22:31, wall-clock bookkeeping only)
+sims progress 18000/36400 (2026-11-16T17:23:59, wall-clock bookkeeping only)
+sims progress 20000/36400 (2026-11-16T17:24:22, wall-clock bookkeeping only)
+sims progress 22000/36400 (2026-11-16T17:24:28, wall-clock bookkeeping only)
+sims progress 24000/36400 (2026-11-16T17:24:31, wall-clock bookkeeping only)
+sims progress 26000/36400 (2026-11-16T17:24:33, wall-clock bookkeeping only)
+sims progress 28000/36400 (2026-11-16T17:24:34, wall-clock bookkeeping only)
+sims progress 30000/36400 (2026-11-16T17:24:55, wall-clock bookkeeping only)
+sims progress 32000/36400 (2026-11-16T17:25:36, wall-clock bookkeeping only)
+sims progress 34000/36400 (2026-11-16T17:25:42, wall-clock bookkeeping only)
+sims progress 36000/36400 (2026-11-16T17:25:47, wall-clock bookkeeping only)
+sims progress 36400/36400 (2026-11-16T17:25:48, wall-clock bookkeeping only)
+sims attempt failures 0
+equivalence E003 rtuf G01: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G02: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G03: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G04: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G05: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G06: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G07: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G08: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G09: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G10: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G11: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G12: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G13: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G14: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G15: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 rtuf G16: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G01: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G02: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G03: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G04: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G05: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G06: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G07: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G08: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G09: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G10: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G11: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G12: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G13: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G14: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G15: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E003 spec G16: TS_EXPIRY off = P7-E011 run, 200/200
+sims E003: corrected (b+) runs spec 3200 rtuf 3200; expired timestamps spec 19 rtuf 24; runs != P7-E011 spec 4 rtuf 3
+equivalence E004b rtuf S01: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S02: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S03: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S04: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S05: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S06: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S07: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S08: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S09: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S10: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S11: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S12: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S13: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S14: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S15: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S16: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S17: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S18: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S19: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b rtuf S20: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S01: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S02: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S03: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S04: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S05: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S06: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S07: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S08: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S09: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S10: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S11: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S12: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S13: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S14: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S15: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S16: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S17: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S18: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S19: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E004b spec S20: TS_EXPIRY off = P7-E011 run, 200/200
+sims E004b: corrected (b+) runs spec 4000 rtuf 4000; expired timestamps spec 0 rtuf 0; runs != P7-E011 spec 0 rtuf 0
+equivalence E006 rtuf E-r0: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E006 rtuf E-r300: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E006 rtuf E-r60: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E006 spec E-r0: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E006 spec E-r300: TS_EXPIRY off = P7-E011 run, 200/200
+equivalence E006 spec E-r60: TS_EXPIRY off = P7-E011 run, 200/200
+sims E006: corrected (b+) runs spec 600 rtuf 600; expired timestamps spec 0 rtuf 0; runs != P7-E011 spec 0 rtuf 0
+checks written: 5278 rows
+== stage sims end 2026-11-16T17:25:49
+== stage analyse start 2026-11-16T17:25:49, python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (<home>\AppData\Local\Programs\Python\Python310\python.exe)
+numpy 2.2.6 (bootstrap inside the source analyse() code only)
+P7-E011 sim ../P7-E011/sims/sim_e003.py sha256 426c22994edac4c18f6ef503343a4c2971cf3377cb4c9391260ebfb79d048061 (expected 426c22994edac4c18f6ef503343a4c2971cf3377cb4c9391260ebfb79d048061)
+P7-E011 sim ../P7-E011/sims/sim_e004b.py sha256 e3d2bcdb0357519127577d86d36bb57dbb92ca17b0bad92453aef0d1cf06cdff (expected e3d2bcdb0357519127577d86d36bb57dbb92ca17b0bad92453aef0d1cf06cdff)
+P7-E011 sim ../P7-E011/sims/sim_e006.py sha256 4ea5fcab8f102d82472e3cd5d84f87d2d85036c1e1a21e7329c7975c89240fdc (expected 4ea5fcab8f102d82472e3cd5d84f87d2d85036c1e1a21e7329c7975c89240fdc)
+P7-E008e sim ../P7-E008e/sims/sim_e004b.py sha256 53ee4ab9d9b254451f7e3e18477094fa627af16618ee80babda6e495c37d9d34 (expected 53ee4ab9d9b254451f7e3e18477094fa627af16618ee80babda6e495c37d9d34)
+source E003 config ../P7-E003/config.yaml sha256 403810bae7a216843e41ff87c1ee59e9cdd9f1e0abd5d05ca23aef719a9f9aec (expected 403810bae7a216843e41ff87c1ee59e9cdd9f1e0abd5d05ca23aef719a9f9aec)
+source E004b config ../P7-E004b/config.yaml sha256 be221b5185ef85e830a0bd1dea8d1447e175f619c60a0daf14eb0e069cb5bdad (expected be221b5185ef85e830a0bd1dea8d1447e175f619c60a0daf14eb0e069cb5bdad)
+source E006 config ../P7-E006/config.yaml sha256 c2786eebc3213a9ff050b13bf891db694818417bf49b3fc75d2e59fbfa1c0e4b (expected c2786eebc3213a9ff050b13bf891db694818417bf49b3fc75d2e59fbfa1c0e4b)
+sims/sim_e003.py sha256 426c22994edac4c18f6ef503343a4c2971cf3377cb4c9391260ebfb79d048061
+sims/sim_e004b.py sha256 53ee4ab9d9b254451f7e3e18477094fa627af16618ee80babda6e495c37d9d34
+sims/sim_e006.py sha256 c4960c449d6f9b12ab7bbfa888ada76111a5b092a2aafc89a00a6bc91cb75890
+P7-E011 work ../P7-E011/work/E003.pkl sha256 ee001df9aeb6a31b5da228ee88700637f7b20e3fb869ac35f27f2abd3f76dc16 (expected ee001df9aeb6a31b5da228ee88700637f7b20e3fb869ac35f27f2abd3f76dc16)
+analyse E003 spec: 28800 runs -> reanalysis/E003/spec
+[E003 spec] numpy 2.2.6 (bootstrap only)
+[E003 spec] invariants: 137 checks, 0 fail
+[E003 spec] plan-row verdict (8절 P7-E003): 성공(a·a_cache·b·b_plus) + 약화 신호(c·d 칸 — 아래 목록)
+[E003 spec] success (N3-core: a, a_cache, b, b_plus notS in all 16 cells): True
+[E003 spec] weakening (S under N3-core): {'a': [], 'a_cache': [], 'b': [], 'b_plus': [], 'c': ['G02', 'G05', 'G06'], 'd': []}
+[E003 spec] S under N3-full: {'a': [], 'a_cache': [], 'b': [], 'b_plus': [], 'c': [], 'd': []}
+[E003 spec] stop baselines (S in all cells under both accountings): []
+[E003 spec] notS cells full {'a': 16, 'a_cache': 16, 'b': 16, 'b_plus': 16, 'c': 16, 'd': 16, 'c1': 16, 'c2': 16} | core {'a': 16, 'a_cache': 16, 'b': 16, 'b_plus': 16, 'c': 13, 'd': 16, 'c1': 13, 'c2': 13} | both {'a': 16, 'a_cache': 16, 'b': 16, 'b_plus': 16, 'c': 13, 'd': 16, 'c1': 13, 'c2': 13}
+[E003 spec] H1 violations [] | P N1>Delta cells [] | H2 P wrongful (sync) 0
+[E003 spec] H2 N2 claim cells (CI lo > eps2) {'a': [], 'a_cache': [], 'b': ['G11', 'G12', 'G15', 'G16'], 'b_plus': ['G11', 'G12', 'G15', 'G16'], 'c1': ['G07', 'G08'], 'c2': [], 'd': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16']}
+[E003 spec] H3 N3 claim cells, both accountings (CI) {'a': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'a_cache': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'b': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'b_plus': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'c1': ['G01', 'G03', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'c2': ['G01', 'G03', 'G04', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'd': ['G01', 'G03', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16']}
+[E003 spec] attempt failures 0, missing runs 0
+analyse E003 rtuf: 28800 runs -> reanalysis/E003/rtuf
+[E003 rtuf] numpy 2.2.6 (bootstrap only)
+[E003 rtuf] invariants: 137 checks, 0 fail
+[E003 rtuf] plan-row verdict (8절 P7-E003): 성공(a·a_cache·b·b_plus) + 약화 신호(c·d 칸 — 아래 목록)
+[E003 rtuf] success (N3-core: a, a_cache, b, b_plus notS in all 16 cells): True
+[E003 rtuf] weakening (S under N3-core): {'a': [], 'a_cache': [], 'b': [], 'b_plus': [], 'c': ['G02', 'G05', 'G06'], 'd': []}
+[E003 rtuf] S under N3-full: {'a': [], 'a_cache': [], 'b': [], 'b_plus': [], 'c': [], 'd': []}
+[E003 rtuf] stop baselines (S in all cells under both accountings): []
+[E003 rtuf] notS cells full {'a': 16, 'a_cache': 16, 'b': 16, 'b_plus': 16, 'c': 16, 'd': 16, 'c1': 16, 'c2': 16} | core {'a': 16, 'a_cache': 16, 'b': 16, 'b_plus': 16, 'c': 13, 'd': 16, 'c1': 13, 'c2': 13} | both {'a': 16, 'a_cache': 16, 'b': 16, 'b_plus': 16, 'c': 13, 'd': 16, 'c1': 13, 'c2': 13}
+[E003 rtuf] H1 violations [] | P N1>Delta cells [] | H2 P wrongful (sync) 0
+[E003 rtuf] H2 N2 claim cells (CI lo > eps2) {'a': [], 'a_cache': [], 'b': ['G11', 'G12', 'G15', 'G16'], 'b_plus': ['G11', 'G12', 'G15', 'G16'], 'c1': ['G07', 'G08'], 'c2': [], 'd': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16']}
+[E003 rtuf] H3 N3 claim cells, both accountings (CI) {'a': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'a_cache': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'b': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'b_plus': ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'c1': ['G01', 'G03', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'c2': ['G01', 'G03', 'G04', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16'], 'd': ['G01', 'G03', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16']}
+[E003 rtuf] attempt failures 0, missing runs 0
+P7-E011 work ../P7-E011/work/E004b.pkl sha256 4a1f08c09cd34f7135ffeaada9d13385e0fe26100214aeb3d3aa5102c049174a (expected 4a1f08c09cd34f7135ffeaada9d13385e0fe26100214aeb3d3aa5102c049174a)
+analyse E004b spec: 24000 runs -> reanalysis/E004b/spec
+[E004b spec]   refs e003_results, e003_results_extra, e004_results, e004_results_extra, e004_summary, e004_h4, e004_probe_catchup loaded (sha256 as in the source config)
+[E004b spec] regression check (7절, vs P7-E003): rows 4000 (E003 cells ['G09', 'G11', 'G13', 'G15'] x methods ['P', 'a', 'a_cache', 'b_plus', 'c2'] x seeds 200); results.csv identical 4000, results_extra.csv identical 4000; block sha256 results E003 8a4ac110090396be0d16db2ab109b55e03113b75ff5415dc23c899b0b575c972 / E004b 8a4ac110090396be0d16db2ab109b55e03113b75ff5415dc23c899b0b575c972; extra E003 7b49c05a3cde41e759127ebde6b80950efdc97cc00e441311078095bc9cc6976 / E004b 7b49c05a3cde41e759127ebde6b80950efdc97cc00e441311078095bc9cc6976 -> PASS
+[E004b spec] regression check (step 3, vs P7-E004, methods other than P_od, 20 cells x seeds 200): rows 20000; results.csv (E003-format columns) identical 20000, results_extra.csv identical 20000 -> PASS; by method {"P": [4000, 4000, 4000], "a": [4000, 4000, 4000], "a_cache": [4000, 4000, 4000], "b_plus": [4000, 4000, 4000], "c2": [4000, 4000, 4000]}
+[E004b spec] P_od rows identical to P7-E004 (information only, change expected): results 1582/4000, extra 1582/4000
+[E004b spec] numpy 2.2.6 (bootstrap only)
+[E004b spec] invariants: 182 checks, 0 fail
+[E004b spec] compare_E004: 1560 rows, 176 differ; methods/blocks with any difference: ['H4_core', 'H4_full', 'P_od']
+[E004b spec] catch-up vs E004 probe (reference only, r 0, seeds summed): [{"g": 1, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 1, "r": 0, "method": "P_od", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 5, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 5, "r": 0, "method": "P_od", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 10, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 10, "r": 0, "method": "P_od", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 30, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 30, "r": 0, "method": "P_od", "probe_miss_certs": 16, "probe_range_reqs": 16, "E004b_catchup_certs": 16, "E004b_catchup_queries": 16}, {"g": 60, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 60, "r": 0, "method": "P_od", "probe_miss_certs": 654, "probe_range_reqs": 648, "E004b_catchup_certs": 654, "E004b_catchup_queries": 648}, {"g": 120, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 120, "r": 0, "method": "P_od", "probe_miss_certs": 4799, "probe_range_reqs": 4425, "E004b_catchup_certs": 4799, "E004b_catchup_queries": 4425}, {"g": 300, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 300, "r": 0, "method": "P_od", "probe_miss_certs": 15266, "probe_range_reqs": 9917, "E004b_catchup_certs": 15266, "E004b_catchup_queries": 9917}, {"g": 600, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 600, "r": 0, "method": "P_od", "probe_miss_certs": 21912, "probe_range_reqs": 9376, "E004b_catchup_certs": 21912, "E004b_catchup_queries": 9376}, {"g": 1200, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 1200, "r": 0, "method": "P_od", "probe_miss_certs": 24668, "probe_range_reqs": 6604, "E004b_catchup_certs": 24668, "E004b_catchup_queries": 6604}, {"g": 3000, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 3000, "r": 0, "method": "P_od", "probe_miss_certs": 19734, "probe_range_reqs": 3279, "E004b_catchup_certs": 19734, "E004b_catchup_queries": 3279}]
+[E004b spec] H4: H4 기각 (rule result ignoring validity: H4 기각); failing cells (N3-full) [{"cell": "S15", "g": 600, "r": 0, "fail_N3": true, "fail_N1": false}, {"cell": "S16", "g": 600, "r": 300, "fail_N3": true, "fail_N1": false}, {"cell": "S17", "g": 1200, "r": 0, "fail_N3": true, "fail_N1": false}, {"cell": "S18", "g": 1200, "r": 300, "fail_N3": true, "fail_N1": false}, {"cell": "S19", "g": 3000, "r": 0, "fail_N3": true, "fail_N1": false}, {"cell": "S20", "g": 3000, "r": 300, "fail_N3": true, "fail_N1": false}]; core differs False
+[E004b spec] H4 cell S01 g 1 r 0 ratio N3_P_od/min 1.000000 N1_P_od 358 pass 1 catch-up q 0 certs 0
+[E004b spec] H4 cell S02 g 1 r 300 ratio N3_P_od/min 1.000000 N1_P_od 358 pass 1 catch-up q 0 certs 0
+[E004b spec] H4 cell S03 g 5 r 0 ratio N3_P_od/min 1.000000 N1_P_od 350 pass 1 catch-up q 0 certs 0
+[E004b spec] H4 cell S04 g 5 r 300 ratio N3_P_od/min 1.000000 N1_P_od 350 pass 1 catch-up q 0 certs 0
+[E004b spec] H4 cell S05 g 10 r 0 ratio N3_P_od/min 1.000000 N1_P_od 349 pass 1 catch-up q 0 certs 0
+[E004b spec] H4 cell S06 g 10 r 300 ratio N3_P_od/min 1.000000 N1_P_od 349 pass 1 catch-up q 0 certs 0
+[E004b spec] H4 cell S07 g 30 r 0 ratio N3_P_od/min 1.000013 N1_P_od 348 pass 1 catch-up q 16 certs 16
+[E004b spec] H4 cell S08 g 30 r 300 ratio N3_P_od/min 1.000013 N1_P_od 348 pass 1 catch-up q 16 certs 16
+[E004b spec] H4 cell S09 g 60 r 0 ratio N3_P_od/min 0.999368 N1_P_od 331 pass 1 catch-up q 648 certs 654
+[E004b spec] H4 cell S10 g 60 r 300 ratio N3_P_od/min 0.999368 N1_P_od 331 pass 1 catch-up q 648 certs 654
+[E004b spec] H4 cell S11 g 120 r 0 ratio N3_P_od/min 0.993684 N1_P_od 339 pass 1 catch-up q 4425 certs 4799
+[E004b spec] H4 cell S12 g 120 r 300 ratio N3_P_od/min 0.993684 N1_P_od 339 pass 1 catch-up q 4425 certs 4799
+[E004b spec] H4 cell S13 g 300 r 0 ratio N3_P_od/min 0.915276 N1_P_od 324 pass 1 catch-up q 9917 certs 15266
+[E004b spec] H4 cell S14 g 300 r 300 ratio N3_P_od/min 0.915276 N1_P_od 324 pass 1 catch-up q 9917 certs 15266
+[E004b spec] H4 cell S15 g 600 r 0 ratio N3_P_od/min 1.551573 N1_P_od 313 pass 0 catch-up q 9376 certs 21912
+[E004b spec] H4 cell S16 g 600 r 300 ratio N3_P_od/min 1.551573 N1_P_od 313 pass 0 catch-up q 9376 certs 21912
+[E004b spec] H4 cell S17 g 1200 r 0 ratio N3_P_od/min 2.479012 N1_P_od 253 pass 0 catch-up q 6604 certs 24668
+[E004b spec] H4 cell S18 g 1200 r 300 ratio N3_P_od/min 2.479012 N1_P_od 253 pass 0 catch-up q 6604 certs 24668
+[E004b spec] H4 cell S19 g 3000 r 0 ratio N3_P_od/min 3.976250 N1_P_od 247 pass 0 catch-up q 3279 certs 19734
+[E004b spec] H4 cell S20 g 3000 r 300 ratio N3_P_od/min 3.976250 N1_P_od 247 pass 0 catch-up q 3279 certs 19734
+[E004b spec] scope rule (P_od N3 > 1.1 x (a)): {"0": {"g_where_Pod_N3_gt_1.1x_a": [600, 1200, 3000], "out_of_scope_from_g": 600}, "300": {"g_where_Pod_N3_gt_1.1x_a": [600, 1200, 3000], "out_of_scope_from_g": 600}}; overall out-of-scope from g = 600
+[E004b spec] H3 failing cells (point rule, 14 cells g<=L): {"a": [{"cell": "S13", "g": 300, "r": 0}, {"cell": "S14", "g": 300, "r": 300}], "a_cache": [{"cell": "S13", "g": 300, "r": 0}, {"cell": "S14", "g": 300, "r": 300}], "b_plus": [], "c2": [{"cell": "S11", "g": 120, "r": 0}, {"cell": "S13", "g": 300, "r": 0}]}
+[E004b spec] H3 not claimable by CI rule: {"a": ["S13", "S14"], "a_cache": ["S13", "S14"], "b_plus": [], "c2": ["S11", "S13"]}
+[E004b spec] crossover ['full', 0, 'P', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P<a', 'P>a']
+[E004b spec] crossover ['full', 0, 'P_od', 'a', 300, 600, 1828.6758326980205, 2005.2840505796682, 3111.2503917267313, 2005.223023085762, 'P_od<a', 'P_od>a']
+[E004b spec] crossover ['full', 0, 'P_od', 'P', 10, 30, 70.11581102312807, 70.11581102312807, 203.5448475710188, 203.54216938457955, 'equal', 'P_od>P']
+[E004b spec] crossover ['full', 0, 'P_od', 'P', 30, 60, 203.5448475710188, 203.54216938457955, 403.2407063295709, 403.4955456215424, 'P_od>P', 'P_od<P']
+[E004b spec] crossover ['full', 300, 'P', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P<a', 'P>a']
+[E004b spec] crossover ['full', 300, 'P_od', 'a', 300, 600, 1828.6758326980205, 2005.2840505796682, 3111.2503917267313, 2005.223023085762, 'P_od<a', 'P_od>a']
+[E004b spec] crossover ['full', 300, 'P_od', 'P', 10, 30, 70.11581102312807, 70.11581102312807, 203.5448475710188, 203.54216938457955, 'equal', 'P_od>P']
+[E004b spec] crossover ['full', 300, 'P_od', 'P', 30, 60, 203.5448475710188, 203.54216938457955, 403.2407063295709, 403.4955456215424, 'P_od>P', 'P_od<P']
+[E004b spec] crossover ['core', 0, 'P', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P<a', 'P>a']
+[E004b spec] crossover ['core', 0, 'P_od', 'a', 300, 600, 1828.6758326980205, 2005.2840505796682, 3111.2503917267313, 2005.223023085762, 'P_od<a', 'P_od>a']
+[E004b spec] crossover ['core', 0, 'P_od', 'P', 10, 30, 70.11581102312807, 70.11581102312807, 203.5448475710188, 203.54216938457955, 'equal', 'P_od>P']
+[E004b spec] crossover ['core', 0, 'P_od', 'P', 30, 60, 203.5448475710188, 203.54216938457955, 403.2407063295709, 403.4955456215424, 'P_od>P', 'P_od<P']
+[E004b spec] crossover ['core', 300, 'P', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P<a', 'P>a']
+[E004b spec] crossover ['core', 300, 'P_od', 'a', 300, 600, 1828.6758326980205, 2005.2840505796682, 3111.2503917267313, 2005.223023085762, 'P_od<a', 'P_od>a']
+[E004b spec] crossover ['core', 300, 'P_od', 'P', 10, 30, 70.11581102312807, 70.11581102312807, 203.5448475710188, 203.54216938457955, 'equal', 'P_od>P']
+[E004b spec] crossover ['core', 300, 'P_od', 'P', 30, 60, 203.5448475710188, 203.54216938457955, 403.2407063295709, 403.4955456215424, 'P_od>P', 'P_od<P']
+[E004b spec] attempt failures 0, missing runs 0
+analyse E004b rtuf: 24000 runs -> reanalysis/E004b/rtuf
+[E004b rtuf]   refs e003_results, e003_results_extra, e004_results, e004_results_extra, e004_summary, e004_h4, e004_probe_catchup loaded (sha256 as in the source config)
+[E004b rtuf] regression check (7절, vs P7-E003): rows 4000 (E003 cells ['G09', 'G11', 'G13', 'G15'] x methods ['P', 'a', 'a_cache', 'b_plus', 'c2'] x seeds 200); results.csv identical 4000, results_extra.csv identical 4000; block sha256 results E003 8a4ac110090396be0d16db2ab109b55e03113b75ff5415dc23c899b0b575c972 / E004b 8a4ac110090396be0d16db2ab109b55e03113b75ff5415dc23c899b0b575c972; extra E003 7b49c05a3cde41e759127ebde6b80950efdc97cc00e441311078095bc9cc6976 / E004b 7b49c05a3cde41e759127ebde6b80950efdc97cc00e441311078095bc9cc6976 -> PASS
+[E004b rtuf] regression check (step 3, vs P7-E004, methods other than P_od, 20 cells x seeds 200): rows 20000; results.csv (E003-format columns) identical 20000, results_extra.csv identical 20000 -> PASS; by method {"P": [4000, 4000, 4000], "a": [4000, 4000, 4000], "a_cache": [4000, 4000, 4000], "b_plus": [4000, 4000, 4000], "c2": [4000, 4000, 4000]}
+[E004b rtuf] P_od rows identical to P7-E004 (information only, change expected): results 1582/4000, extra 1582/4000
+[E004b rtuf] numpy 2.2.6 (bootstrap only)
+[E004b rtuf] invariants: 182 checks, 0 fail
+[E004b rtuf] compare_E004: 1560 rows, 349 differ; methods/blocks with any difference: ['H4_core', 'H4_full', 'P_od', 'b_plus']
+[E004b rtuf] catch-up vs E004 probe (reference only, r 0, seeds summed): [{"g": 1, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 1, "r": 0, "method": "P_od", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 5, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 5, "r": 0, "method": "P_od", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 10, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 10, "r": 0, "method": "P_od", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 30, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 30, "r": 0, "method": "P_od", "probe_miss_certs": 16, "probe_range_reqs": 16, "E004b_catchup_certs": 16, "E004b_catchup_queries": 16}, {"g": 60, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 60, "r": 0, "method": "P_od", "probe_miss_certs": 654, "probe_range_reqs": 648, "E004b_catchup_certs": 654, "E004b_catchup_queries": 648}, {"g": 120, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 120, "r": 0, "method": "P_od", "probe_miss_certs": 4799, "probe_range_reqs": 4425, "E004b_catchup_certs": 4799, "E004b_catchup_queries": 4425}, {"g": 300, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 300, "r": 0, "method": "P_od", "probe_miss_certs": 15266, "probe_range_reqs": 9917, "E004b_catchup_certs": 15266, "E004b_catchup_queries": 9917}, {"g": 600, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 600, "r": 0, "method": "P_od", "probe_miss_certs": 21912, "probe_range_reqs": 9376, "E004b_catchup_certs": 21912, "E004b_catchup_queries": 9376}, {"g": 1200, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 1200, "r": 0, "method": "P_od", "probe_miss_certs": 24668, "probe_range_reqs": 6604, "E004b_catchup_certs": 24668, "E004b_catchup_queries": 6604}, {"g": 3000, "r": 0, "method": "P", "probe_miss_certs": 0, "probe_range_reqs": 0, "E004b_catchup_certs": 0, "E004b_catchup_queries": 0}, {"g": 3000, "r": 0, "method": "P_od", "probe_miss_certs": 19734, "probe_range_reqs": 3279, "E004b_catchup_certs": 19734, "E004b_catchup_queries": 3279}]
+[E004b rtuf] H4: H4 기각 (rule result ignoring validity: H4 기각); failing cells (N3-full) [{"cell": "S15", "g": 600, "r": 0, "fail_N3": true, "fail_N1": false}, {"cell": "S16", "g": 600, "r": 300, "fail_N3": true, "fail_N1": false}, {"cell": "S17", "g": 1200, "r": 0, "fail_N3": true, "fail_N1": false}, {"cell": "S18", "g": 1200, "r": 300, "fail_N3": true, "fail_N1": false}, {"cell": "S19", "g": 3000, "r": 0, "fail_N3": true, "fail_N1": false}, {"cell": "S20", "g": 3000, "r": 300, "fail_N3": true, "fail_N1": false}]; core differs False
+[E004b rtuf] H4 cell S01 g 1 r 0 ratio N3_P_od/min 1.000000 N1_P_od 358 pass 1 catch-up q 0 certs 0
+[E004b rtuf] H4 cell S02 g 1 r 300 ratio N3_P_od/min 1.000000 N1_P_od 358 pass 1 catch-up q 0 certs 0
+[E004b rtuf] H4 cell S03 g 5 r 0 ratio N3_P_od/min 1.000000 N1_P_od 350 pass 1 catch-up q 0 certs 0
+[E004b rtuf] H4 cell S04 g 5 r 300 ratio N3_P_od/min 1.000000 N1_P_od 350 pass 1 catch-up q 0 certs 0
+[E004b rtuf] H4 cell S05 g 10 r 0 ratio N3_P_od/min 1.000000 N1_P_od 349 pass 1 catch-up q 0 certs 0
+[E004b rtuf] H4 cell S06 g 10 r 300 ratio N3_P_od/min 1.000000 N1_P_od 349 pass 1 catch-up q 0 certs 0
+[E004b rtuf] H4 cell S07 g 30 r 0 ratio N3_P_od/min 1.000013 N1_P_od 348 pass 1 catch-up q 16 certs 16
+[E004b rtuf] H4 cell S08 g 30 r 300 ratio N3_P_od/min 1.000013 N1_P_od 348 pass 1 catch-up q 16 certs 16
+[E004b rtuf] H4 cell S09 g 60 r 0 ratio N3_P_od/min 0.999368 N1_P_od 331 pass 1 catch-up q 648 certs 654
+[E004b rtuf] H4 cell S10 g 60 r 300 ratio N3_P_od/min 0.999368 N1_P_od 331 pass 1 catch-up q 648 certs 654
+[E004b rtuf] H4 cell S11 g 120 r 0 ratio N3_P_od/min 0.993684 N1_P_od 339 pass 1 catch-up q 4425 certs 4799
+[E004b rtuf] H4 cell S12 g 120 r 300 ratio N3_P_od/min 0.993684 N1_P_od 339 pass 1 catch-up q 4425 certs 4799
+[E004b rtuf] H4 cell S13 g 300 r 0 ratio N3_P_od/min 0.915276 N1_P_od 324 pass 1 catch-up q 9917 certs 15266
+[E004b rtuf] H4 cell S14 g 300 r 300 ratio N3_P_od/min 0.915276 N1_P_od 324 pass 1 catch-up q 9917 certs 15266
+[E004b rtuf] H4 cell S15 g 600 r 0 ratio N3_P_od/min 1.551573 N1_P_od 313 pass 0 catch-up q 9376 certs 21912
+[E004b rtuf] H4 cell S16 g 600 r 300 ratio N3_P_od/min 1.551573 N1_P_od 313 pass 0 catch-up q 9376 certs 21912
+[E004b rtuf] H4 cell S17 g 1200 r 0 ratio N3_P_od/min 2.479012 N1_P_od 253 pass 0 catch-up q 6604 certs 24668
+[E004b rtuf] H4 cell S18 g 1200 r 300 ratio N3_P_od/min 2.479012 N1_P_od 253 pass 0 catch-up q 6604 certs 24668
+[E004b rtuf] H4 cell S19 g 3000 r 0 ratio N3_P_od/min 3.976250 N1_P_od 247 pass 0 catch-up q 3279 certs 19734
+[E004b rtuf] H4 cell S20 g 3000 r 300 ratio N3_P_od/min 3.976250 N1_P_od 247 pass 0 catch-up q 3279 certs 19734
+[E004b rtuf] scope rule (P_od N3 > 1.1 x (a)): {"0": {"g_where_Pod_N3_gt_1.1x_a": [600, 1200, 3000], "out_of_scope_from_g": 600}, "300": {"g_where_Pod_N3_gt_1.1x_a": [600, 1200, 3000], "out_of_scope_from_g": 600}}; overall out-of-scope from g = 600
+[E004b rtuf] H3 failing cells (point rule, 14 cells g<=L): {"a": [{"cell": "S13", "g": 300, "r": 0}, {"cell": "S14", "g": 300, "r": 300}], "a_cache": [{"cell": "S13", "g": 300, "r": 0}, {"cell": "S14", "g": 300, "r": 300}], "b_plus": [], "c2": [{"cell": "S11", "g": 120, "r": 0}, {"cell": "S13", "g": 300, "r": 0}]}
+[E004b rtuf] H3 not claimable by CI rule: {"a": ["S13", "S14"], "a_cache": ["S13", "S14"], "b_plus": [], "c2": ["S11", "S13"]}
+[E004b rtuf] crossover ['full', 0, 'P', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P<a', 'P>a']
+[E004b rtuf] crossover ['full', 0, 'P_od', 'a', 300, 600, 1828.6758326980205, 2005.2840505796682, 3111.2503917267313, 2005.223023085762, 'P_od<a', 'P_od>a']
+[E004b rtuf] crossover ['full', 0, 'P_od', 'P', 10, 30, 70.11581102312807, 70.11581102312807, 203.5448475710188, 203.54216938457955, 'equal', 'P_od>P']
+[E004b rtuf] crossover ['full', 0, 'P_od', 'P', 30, 60, 203.5448475710188, 203.54216938457955, 403.2407063295709, 403.4955456215424, 'P_od>P', 'P_od<P']
+[E004b rtuf] crossover ['full', 300, 'P', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P<a', 'P>a']
+[E004b rtuf] crossover ['full', 300, 'P_od', 'a', 300, 600, 1828.6758326980205, 2005.2840505796682, 3111.2503917267313, 2005.223023085762, 'P_od<a', 'P_od>a']
+[E004b rtuf] crossover ['full', 300, 'P_od', 'P', 10, 30, 70.11581102312807, 70.11581102312807, 203.5448475710188, 203.54216938457955, 'equal', 'P_od>P']
+[E004b rtuf] crossover ['full', 300, 'P_od', 'P', 30, 60, 203.5448475710188, 203.54216938457955, 403.2407063295709, 403.4955456215424, 'P_od>P', 'P_od<P']
+[E004b rtuf] crossover ['core', 0, 'P', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P<a', 'P>a']
+[E004b rtuf] crossover ['core', 0, 'P_od', 'a', 300, 600, 1828.6758326980205, 2005.2840505796682, 3111.2503917267313, 2005.223023085762, 'P_od<a', 'P_od>a']
+[E004b rtuf] crossover ['core', 0, 'P_od', 'P', 10, 30, 70.11581102312807, 70.11581102312807, 203.5448475710188, 203.54216938457955, 'equal', 'P_od>P']
+[E004b rtuf] crossover ['core', 0, 'P_od', 'P', 30, 60, 203.5448475710188, 203.54216938457955, 403.2407063295709, 403.4955456215424, 'P_od>P', 'P_od<P']
+[E004b rtuf] crossover ['core', 300, 'P', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P<a', 'P>a']
+[E004b rtuf] crossover ['core', 300, 'P_od', 'a', 300, 600, 1828.6758326980205, 2005.2840505796682, 3111.2503917267313, 2005.223023085762, 'P_od<a', 'P_od>a']
+[E004b rtuf] crossover ['core', 300, 'P_od', 'P', 10, 30, 70.11581102312807, 70.11581102312807, 203.5448475710188, 203.54216938457955, 'equal', 'P_od>P']
+[E004b rtuf] crossover ['core', 300, 'P_od', 'P', 30, 60, 203.5448475710188, 203.54216938457955, 403.2407063295709, 403.4955456215424, 'P_od>P', 'P_od<P']
+[E004b rtuf] attempt failures 0, missing runs 0
+P7-E011 work ../P7-E011/work/E006.pkl sha256 55fd9167d4af02ee7d92874da8d844690e25790af6b2d1d8c35d57f9602c9d2a (expected 55fd9167d4af02ee7d92874da8d844690e25790af6b2d1d8c35d57f9602c9d2a)
+analyse E006 spec: 3600 runs -> reanalysis/E006/spec
+[E006 spec]   refs e002_results, e003_results, e003_results_extra, e004b_results, e004b_results_extra loaded (sha256 as in the source config)
+[E006 spec] regression headers identical to references: True
+[E006 spec] regression P7-E002: rows 120, results identical 120, extra identical n/a; block sha256 ref 5a142fd516af / E006 5a142fd516af -> PASS
+[E006 spec] regression P7-E003: rows 2000, results identical 2000, extra identical 2000; block sha256 ref 68f3aedc036f / E006 68f3aedc036f -> PASS
+[E006 spec] regression P7-E004b: rows 1200, results identical 1200, extra identical 1200; block sha256 ref ad3cf851b16f / E006 ad3cf851b16f -> PASS
+[E006 spec] regression overall -> PASS
+[E006 spec] numpy 2.2.6 (bootstrap only)
+[E006 spec] runs 3600, missing 0, failed attempts 0, invariants 19 checked / 0 violated, regression PASS
+[E006 spec] H5 E-r0 (r 0): P_q h'' window max 315 vs L+d 360 -> True; h'' allowed 848/1919; N2_nq P_q 0.000000 P 0.000000 diff +0.000000 [CI 0.0, 0.0] -> True; cell True
+[E006 spec] H5 E-r60 (r 60): P_q h'' window max 315 vs L+d 360 -> True; h'' allowed 849/1919; N2_nq P_q 0.000000 P 0.000000 diff +0.000000 [CI 0.0, 0.0] -> True; cell True
+[E006 spec] H5 E-r300 (r 300): P_q h'' window max 315 vs L+d 360 -> True; h'' allowed 843/1919; N2_nq P_q 0.000000 P 0.000000 diff +0.000000 [CI 0.0, 0.0] -> True; cell True
+[E006 spec] H5 verdict: H5 성립
+analyse E006 rtuf: 3600 runs -> reanalysis/E006/rtuf
+[E006 rtuf]   refs e002_results, e003_results, e003_results_extra, e004b_results, e004b_results_extra loaded (sha256 as in the source config)
+[E006 rtuf] regression headers identical to references: True
+[E006 rtuf] regression P7-E002: rows 120, results identical 120, extra identical n/a; block sha256 ref 5a142fd516af / E006 5a142fd516af -> PASS
+[E006 rtuf] regression P7-E003: rows 2000, results identical 2000, extra identical 2000; block sha256 ref 68f3aedc036f / E006 68f3aedc036f -> PASS
+[E006 rtuf] regression P7-E004b: rows 1200, results identical 1200, extra identical 1200; block sha256 ref ad3cf851b16f / E006 ad3cf851b16f -> PASS
+[E006 rtuf] regression overall -> PASS
+[E006 rtuf] numpy 2.2.6 (bootstrap only)
+[E006 rtuf] runs 3600, missing 0, failed attempts 0, invariants 19 checked / 0 violated, regression PASS
+[E006 rtuf] H5 E-r0 (r 0): P_q h'' window max 315 vs L+d 360 -> True; h'' allowed 848/1919; N2_nq P_q 0.000000 P 0.000000 diff +0.000000 [CI 0.0, 0.0] -> True; cell True
+[E006 rtuf] H5 E-r60 (r 60): P_q h'' window max 315 vs L+d 360 -> True; h'' allowed 849/1919; N2_nq P_q 0.000000 P 0.000000 diff +0.000000 [CI 0.0, 0.0] -> True; cell True
+[E006 rtuf] H5 E-r300 (r 300): P_q h'' window max 315 vs L+d 360 -> True; h'' allowed 843/1919; N2_nq P_q 0.000000 P 0.000000 diff +0.000000 [CI 0.0, 0.0] -> True; cell True
+[E006 rtuf] H5 verdict: H5 성립
+regression rows 244, failing 0
+verdict.md written: **만료 사건 있음 · 판정 변화 없음** (바뀐 값은 ②·③)
+== stage analyse end 2026-11-16T17:26:31
+P7-E011b end 2026-11-16T17:26:31, exit 0 (wall-clock bookkeeping only)

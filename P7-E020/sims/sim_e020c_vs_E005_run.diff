@@ -1,0 +1,93 @@
+diff --git a/sims/orig_E005_run.py b/sims/sim_e020c.py
+index d0b08e66..443b170b 100644
+--- a/sims/orig_E005_run.py
++++ b/sims/sim_e020c.py
+@@ -1,3 +1,6 @@
++# P7-E020 (B06 4-C): copy of P7-E005/run.py (sha256 436997a13c8692cd4fbbf1bc6493b70c1385c281fcc55bb67d148665ec66017f)
++# + method P_fix (same lines as P7-E017 run_py_vs_E004b.diff) + per-cell normal-update count n_updates.
++# Built by make_sims.py; lines tagged "P7-E020".
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+ """P7-E005: scale, multiple-revocation and clock-skew sweep (report only, no verdict).
+@@ -30,7 +33,7 @@ import sys
+ import traceback
+ from datetime import datetime
+ 
+-METHODS = ["P", "a_cache", "b_plus", "c1", "c2", "d"]
++METHODS = ["P", "a_cache", "b_plus", "c1", "c2", "d", "P_fix"]   # P7-E020: + P_fix (last: E005 order kept)
+ 
+ # same-tick event priority (B02 README I-03)
+ PRI_REVOKE, PRI_REG, PRI_SIGN, PRI_ARRIVE, PRI_SEND, PRI_CALL, PRI_TIMEOUT = 0, 1, 2, 3, 4, 5, 6
+@@ -60,7 +63,7 @@ def gen_workload(seed, W, cp):
+     g, L = cp["g"], cp["L"]
+     nrev = cp["n_revocations"]
+     updates = [(rng.randint(W["upd_lo"], W["upd_hi"]), rng.randrange(NT))
+-               for _ in range(W["n_updates"])]
++               for _ in range(cp["n_updates"])]                               # P7-E020 (B06 4-C): per-cell normal updates (was W["n_updates"])
+     if cp["burst"] == "none":
+         rev_times = [rng.randint(W["rev_lo"], W["rev_hi"]) for _ in range(nrev)]
+         rev_server = None
+@@ -208,7 +211,8 @@ class Sim:
+                         "d": {"fresh": "crl"},
+                         "P_sig": {"fresh": "cert"}, "a_cache": {},
+                         "b_plus": {"fresh": "tuf", "ny": "tuf"},
+-                        "P_od": {"fresh": "cert"}}[method]
++                        "P_od": {"fresh": "cert"},
++                        "P_fix": {"fresh": "cert"}}[method]                       # P7-E020 (= P7-E017)
+         for h in self.H:
+             for c in set(self.chan_of.values()):
+                 h.chan[c] = [False, False]   # inflight, scheduled requery
+@@ -272,12 +276,12 @@ class Sim:
+             for v, vi in enumerate(self.vers):
+                 if vi["kind"] in ("update", "fix"):
+                     self.push(vi["pub"] + self.r, PRI_REG, "register", v)
+-        if m in ("P", "b", "P_sig", "b_plus", "P_od"):
++        if m in ("P", "b", "P_sig", "b_plus", "P_od", "P_fix"):              # P7-E020 (= P7-E017): + P_fix
+             k = 0
+             while k * L < T:
+                 self.push(k * L, PRI_SIGN, "sign", k)
+                 k += 1
+-        if m in ("P", "P_sig"):
++        if m in ("P", "P_sig", "P_fix"):                                     # P7-E020 (= P7-E017): + P_fix (kL, phase 0)
+             # E005 C-E06: host h fetches when its own clock reads kL, i.e. at true time kL - theta_h.
+             # Sends before true time 0 or at/after T are dropped. theta = 0: same events, same push order.
+             tmax = max(self.theta) if self.theta else 0
+@@ -340,7 +344,7 @@ class Sim:
+             self.pp_issued.add(v)
+ 
+     def ev_sign(self, now, k):
+-        if self.m in ("P", "P_sig", "P_od"):
++        if self.m in ("P", "P_sig", "P_od", "P_fix"):                        # P7-E020 (= P7-E017): + P_fix
+             cur = frozenset(self.R_revoked.keys())
+             delta = cur - self.signed_set
+             self.certs[k] = (delta, k - 1)
+@@ -514,8 +518,8 @@ class Sim:
+         host = self.H[h]
+         c = self.calls[h][ci]
+         v = c["v"]; m = self.m
+-        if m in ("P", "P_sig", "P_od"):
+-            t = c["t"] + self.theta[h]       # E005 C-E06: host clock reading of the call time
++        if m in ("P", "P_sig", "P_od", "P_fix"):                               # P7-E020 (= P7-E017): + P_fix
++            t = (now if m == "P_fix" else c["t"]) + self.theta[h]   # P7-E020 (E13-01 = P7-E017 line; E005 C-E06 theta kept)
+             kreq = (t - self.d) // self.L if t >= self.d else 0
+             if host.k < kreq:
+                 return "hold", None, {"fresh"}
+@@ -711,7 +715,8 @@ class Sim:
+ 
+     def ev_periodic(self, now, h):
+         chan = {"P": "cert", "b": "tuf", "c1": "crl", "c2": "crl", "d": "crl",
+-                "P_sig": "cert", "b_plus": "tuf"}[self.m]
++                "P_sig": "cert", "b_plus": "tuf",
++                "P_fix": "cert"}[self.m]                                          # P7-E020 (= P7-E017)
+         self.send(h, chan, now, False)
+ 
+     def ev_requery(self, now, h, chan):
+@@ -765,7 +770,7 @@ class Sim:
+         """N3-min (7절 auxiliary, kept only for the results_extra.csv regression format; not summarised).
+         E005: periodic sends are counted at their true send time (C-E06); theta = 0 gives the E003 value."""
+         m, L, T, warm = self.m, self.L, self.T, self.warm
+-        if m in ("P", "P_sig"):
++        if m in ("P", "P_sig", "P_fix"):                                     # P7-E020 (= P7-E017): + P_fix
+             n = 0
+             tmax = max(self.theta) if self.theta else 0
+             k = 0

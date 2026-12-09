@@ -1,0 +1,37 @@
+A source sims/orig_E013_run.py sha256 1e617a22bbb9956b16a9af91f4df8bd2832ac9b1992e2d0ee0fee81bdcffbf4c (expected 1e617a22bbb9956b16a9af91f4df8bd2832ac9b1992e2d0ee0fee81bdcffbf4c)
+  applied: gen_workload signature: + load variant, epoch length
+  applied: variant name check
+  applied: W3 simultaneous revocations (draw order kept)
+  applied: call loop: W1 Pareto, W2 on-off (W0 / W3 unchanged)
+  applied: [E011 PATCH 1] module switch
+  applied: [E011 PATCH 2] per-run counters (class defaults; instance attributes are created on first use)
+  applied: [E011 PATCH 3] R-TUF clause 1 in arr_ts, (b+) branch
+  applied: [E011 PATCH 4] R-TUF clause 2 in arr_snap + commit helper
+  applied: [E011 PATCH 5] R-TUF counters in the run() output (anchor: E013 has the E012 extras after _x_n1_list)
+  applied: [E008e 1] module switch TS_EXPIRY
+  applied: [E008e 2] class counter _ts_expired_all
+  applied: [E008e 3] send(): arr_ts event + send tick
+  applied: [E008e 4] arr_ts signature
+  applied: [E008e 5] (b+) expiry check before R-TUF clause 1
+A wrote sims/sim_e020a.py
+A sims/sim_e020a.py sha256 c147a828e00683ffd41a8676101900236383d13460bdf556369b5eef5ae3bab6
+B source sims/sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 (expected ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660)
+  applied: gen_workload signature: + load variant, epoch length
+  applied: variant name check
+  applied: W3 simultaneous revocations (draw order kept)
+  applied: call loop: W1 Pareto, W2 on-off (W0 / W3 unchanged)
+B wrote sims/sim_e020b.py
+B sims/sim_e020b.py sha256 1cf696b5a625a281f0cea8d626a7249583e5ba9b78054daba2712efedea5d093
+C source sims/orig_E005_run.py sha256 436997a13c8692cd4fbbf1bc6493b70c1385c281fcc55bb67d148665ec66017f (expected 436997a13c8692cd4fbbf1bc6493b70c1385c281fcc55bb67d148665ec66017f)
+  applied: METHODS + P_fix
+  applied: n_updates per cell (B06 4-C normal-update axis)
+  applied: chan_of + P_fix (E017)
+  applied: setup signing set + P_fix (E017)
+  applied: setup periodic fetch set + P_fix (E017; E005 schedule kL - theta_h, theta = 0 here)
+  applied: ev_sign + P_fix (E017)
+  applied: evaluate: P_fix judges maturity at the evaluation time (E13-01, E017 line; E005 theta term kept)
+  applied: ev_periodic channel + P_fix (E017)
+  applied: n3min_count + P_fix (E017)
+C wrote sims/sim_e020c.py
+C sims/sim_e020c.py sha256 dcf7ad2a84eb1a8d13c5c3b5c044a9d5a30990720a5d3d43c4e2df17f50ba90a
+gen_workload function text identical in sim_e020a and sim_e020b: True (sha256 f52940e3724a66800da6905989ed57161ee4f17c7855a5307d0e6fa4c853d6c2 / f52940e3724a66800da6905989ed57161ee4f17c7855a5307d0e6fa4c853d6c2)

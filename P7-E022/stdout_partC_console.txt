@@ -1,0 +1,21 @@
+P7-E022 part C start 2026-11-21T09:05:36 (wall-clock bookkeeping only)
+run_partC.py sha256 b3fcddee488b67218296336fee2f3653c944a8648d42cffb2cb7d672feb2f22c
+run.py sha256 15a027490aeea3b1dd9b86d66cb9903b700b7316af1e79ac585300ee91238512
+make_sim_e022c.py sha256 fc8a247a318133e40ebfd91743cff8c97e7a75d306acd31c51c3828607f79c58
+sims/sim_e018.py (copy) sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660
+P7-E018/sims/sim_e018.py (source, now) sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660
+sims/sim_e022c.py sha256 3bce41ca6f0b83575e77b4a152c53960bf1917a31294dbc28460de1993111f95
+config.yaml sha256 a865af9eec56354d3bd20d410f4226c6e1bb2c0f030cb72ae629871c73464990
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]; numpy 2.2.6
+part C cells 18; methods P_fix,e; seeds 200; planned runs 7200; C-R1 plain sim_e018 runs 800; processes 8
+progress 2000/8000
+progress 4000/8000
+progress 6000/8000
+progress 8000/8000
+C-R1 (W=0 cells, part C sim = unmodified sim_e018, RES_COLS_B row bytes): 800 / 800 -> PASS
+C-R2 (part C (e) = cumulative part A/I (e), RES_COLS fields 2..50): 3600 / 3600 -> PASS
+compare_partC.csv rows 312 (individual CIs, exploratory -- 0Àý)
+expected properties (registered, W=0 cells): 4 / 4 hold
+part C P_fix N1 > Delta cells: none
+ACCOUNTING part C: planned 7200, first-attempt ok 7200, first-attempt failed 0, retry ok 0, not run 0
+P7-E022 part C end 2026-11-21T09:06:04 (wall-clock bookkeeping only)

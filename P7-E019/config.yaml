@@ -1,0 +1,97 @@
+# P7-E019 configuration -- final CallGate (P_fix) proxy in front of three frameworks (4 settings), late-response cells.
+# Registration: 연구/P7_MCP도구신선도/01_B06_사전등록.md v1.4 (commit aedaedde) 0절 + 3절. Harness = P7-E009b copy with
+#   code/freshgate = P7-E015 version (+ P7-E009b assign_call_idx in proxy.py only), reference simulator = P7-E018 sim_e018
+#   copied to sims/sim_e019.py with option h_override (allowed change 7).
+# Format: JSON subset of YAML ('#' lines are comments), as P7-E009b / P7-E015. Logical integer ticks only.
+# No wall-clock value enters any metric or verdict; resource limits below are run management only.
+{
+  "run_id": "P7-E019",
+  "prereg": "연구/P7_MCP도구신선도/01_B06_사전등록.md",
+  "prereg_version": "v1.4 (2026-11-21, commit aedaedde), 0절 + 3절",
+  "seeds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],
+  "repeat2_seeds": [1,2,3,4,5],
+  "order": "rep 1: for seed in 1..30: for cell in cell_order: for config in config_order; then rep 2 the same over seeds 1..5",
+  "method": "P_fix",
+  "cell_order": ["G15", "G16", "D06m2", "D16m2"],
+  "cells": {
+    "G15":   {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0,    "dist": "uniform", "late_max_mult": 1},
+    "G16":   {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0.05, "dist": "uniform", "late_max_mult": 1},
+    "D06m2": {"L": 300, "d": 10, "g": 60, "r": 0,   "p_late": 0.2,  "dist": "uniform", "late_max_mult": 2},
+    "D16m2": {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0.2,  "dist": "uniform", "late_max_mult": 2}
+  },
+  "cell_sources": {
+    "G15": "P7-E015/config.yaml cells.G15 (= P7-E014 sync_cells G15 [d 60, g 60, r 300, p_late 0], mult 1)",
+    "G16": "P7-E014 G16m1: P7-E014/config.yaml late_cells G16 [60, 60, 300, 0.05] x late_max_mult 1 (run.py build_cells_E14 name '%sm%s')",
+    "D06m2": "P7-E015/config.yaml cells.D06m2",
+    "D16m2": "P7-E015/config.yaml cells.D16m2"
+  },
+  "consts": {"T": 6000, "Delta": 360, "rho": 30, "warm": 300},
+  "workload": {
+    "T": 6000,
+    "n_revocations": 4, "rev_lo": 300, "rev_hi": 5100,
+    "n_updates": 20, "upd_lo": 300, "upd_hi": 5700,
+    "f_lo": 0, "f_hi": 600
+  },
+  "configs": {
+    "openai_agents_cache_on": {"target": "openai_agents", "cache_tools_list": 1, "venv": "venv",
+                               "package": "openai-agents 0.24.0", "setting": "MCPServerStdio(cache_tools_list=True)"},
+    "openai_agents_default":  {"target": "openai_agents", "cache_tools_list": 0, "venv": "venv",
+                               "package": "openai-agents 0.24.0", "setting": "MCPServerStdio() default cache_tools_list=False"},
+    "langchain":              {"target": "langchain", "cache_tools_list": 0, "venv": "venv_lc",
+                               "package": "langchain-mcp-adapters 0.3.1 (+ mcp 1.30.0)", "setting": "load_mcp_tools(session) once"},
+    "pydantic_ai":            {"target": "pydantic_ai", "cache_tools_list": 0, "venv": "venv",
+                               "package": "pydantic-ai-slim[mcp] 2.54.0 (fastmcp 4.1.8)", "setting": "MCPToolset default cache_tools=True"}
+  },
+  "config_order": ["openai_agents_cache_on", "openai_agents_default", "langchain", "pydantic_ai"],
+  "v3_config": "openai_agents_default",
+  "v3_cell": "G15",
+  "relay": {"expect_descendants_proxy": 18, "ready_margin_s": 0.5, "ready_limit_s": 60, "shim_inject_seq": 0},
+  "resource": {
+    "design_estimate": "3-6 h for 560 framework runs [추정] (B06 3절 자원 · 12절)",
+    "stop_after_minutes": 360,
+    "per_run_subprocess_timeout_s": 900,
+    "liveness_timeout_s": 120,
+    "retry_on_error": 1
+  },
+  "parallelism": 1,
+  "env_dir": "../P7-E008/_env",
+  "env_record": {
+    "venv_freeze": "../P7-E008/env/pip_freeze_venv.txt",
+    "venv_lc_freeze": "../P7-E008/env/pip_freeze_venv_lc.txt"
+  },
+  "framework_distributions": {
+    "venv": ["openai-agents", "pydantic-ai-slim", "fastmcp-slim", "mcp", "mcp-types"],
+    "venv_lc": ["langchain-mcp-adapters", "langchain-core", "mcp"]
+  },
+  "implementation": {
+    "freshgate_source": "../P7-E015/code/freshgate",
+    "freshgate_changed": {
+      "proxy.py": {"sha256": "13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95",
+                   "e015_sha256": "7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4",
+                   "why": "P7-E009b assign_call_idx (F-1 fix) merged, B06 3절 P0 ③"}
+    },
+    "e009_source": "../P7-E009b/code/e009",
+    "e009_sha256": {
+      "connector.py": "c1858ad6af0dac18595221f4af7400b9b58fd3066de70d599b09c872cfacbc28",
+      "shim.py": "b6d43114abc6c906c2208c3321dc86d65f3689d791165d6aab22cf93850035f8",
+      "drive_one.py": "cb6da217aea7cc980da159e86ee286aad5cc607eb7df062c8e97799b461db630"
+    },
+    "drive_one_e009b_sha256": "f2180a10e00bd89a3d5ad81bfa96b46f1679f82423c32d256cb597650539a5ee",
+    "core_sha256": "87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b",
+    "link_sha256": "65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c"
+  },
+  "simulator": {
+    "file": "sims/sim_e019.py",
+    "sha256": "40cf8e0c97346752f92e6465baa8a21aa8ef1b845dc218714b9409ed7ef9e2d5",
+    "source": "../P7-E018/sims/sim_e018.py",
+    "source_sha256": "ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660"
+  },
+  "inputs": {
+    "e015_g15_pfix_log": "../P7-E015/parts/proxy__G15__P_fix/logs/G15_P_fix.jsonl.gz",
+    "e015_g15_pfix_log_sha256": "97c78a18e21588dc42cb3be0c7e9f42678d57ac372c52ec17f0dd4ed30f1cad6",
+    "e014_config": "../P7-E014/config.yaml",
+    "e014_config_sha256": "dd930ad4e67679d9b2ee26c27d84cc55f26ee379b1c03a35b376237866a9c356"
+  },
+  "event_bound": {"tested": 5, "weakly_tested_min": 1},
+  "data": "none (synthetic script from seeds)"
+}

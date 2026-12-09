@@ -1,0 +1,11 @@
+P7-E008d precheck start 2026-11-16T15:33:46 (wall-clock bookkeeping only)
+precheck.py sha256 78e937bf9dc441229067a2d28df21d733a6e2f51afad85c4558fce25b04a5d24
+config.yaml sha256 beba6a19a4711b9d711d13257c3a7869bf802778e17feee3f9186b0e080e4c4a
+code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+simulators loaded (P7-E008d patched copies, late delay d + U[1, late_max_mult * L]; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked); RTUF True, RTUF_CLAUSE2 True
+rule: sim catch-up range requests (catchup_queries, t >= warm, the only catch-up counter the simulator keeps) >= 1 AND sim REJECT_TIMEOUT calls (final REJECT, reason timeout, all ticks) >= 1, summed over both cells and 30 seeds; else stop, no implementation run
+D06 P: seeds 30, catch-up queries (t>=warm) 66, REJECT_TIMEOUT 36, N1max 285
+D16 P: seeds 30, catch-up queries (t>=warm) 92, REJECT_TIMEOUT 70, N1max 319
+precheck total (method P): catch-up queries 158, REJECT_TIMEOUT 106 -> ESTABLISHED (implementation run may proceed)
+P7-E008d precheck end 2026-11-16T15:33:47

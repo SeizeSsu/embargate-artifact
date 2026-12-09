@@ -1,0 +1,45 @@
+diff --git a/P7-E015/code/freshgate/link.py b/P7-E018/impl/code/freshgate/link.py
+index 7babedc8..e32d1a5b 100644
+--- a/P7-E015/code/freshgate/link.py
++++ b/P7-E018/impl/code/freshgate/link.py
+@@ -17,12 +17,31 @@ import random
+ from . import sched as S
+ 
+ 
++def _kind(path, cb):
++    """P7-E018 observer only (B06 0절 request kinds): 1 periodic cert, 2 hold (latest) cert, 3 range, 4 periodic CRL,
++    5 hold CRL, 0 other. The hold flag is read from the gate's response callback default argument
++    (core.py EpochGate._send_latest / e015.py EcrlGate._send_ecrl: lambda b, hold=hold: ...); nothing is changed."""
++    d = getattr(cb, "__defaults__", None)
++    hold = bool(d[0]) if d else None
++    if path == "/epoch/latest":
++        return 2 if hold else 1
++    if path == "/epoch/range":
++        return 3
++    if path == "/ecrl/latest":
++        return 5 if hold else 4
++    return 0
++
++
+ class HostLink:
+     def __init__(self, host, seed, cell, scheduler, registry, log):
+         self.host = host
+         self.rng = random.Random(seed * 1000 + host)
+         self.d = cell["d"]; self.L = cell["L"]; self.p_late = cell["p_late"]
+-        self.late_hi = cell["late_max_mult"] * cell["L"]    # P7-E008d (E8d-01): late delay d + U[1, late_max_mult * L]
++        _lh = cell["late_max_mult"] * cell["L"]             # P7-E018 (B06 2절): late_hi = int(late_max_mult * L)
++        if _lh != int(_lh):                                  # P7-E018: stop if not an integer
++            raise ValueError("late_max_mult * L is not an integer: %r" % (_lh,))   # P7-E018
++        self.late_hi = int(_lh)                              # P7-E018 (was late_max_mult * L, P7-E008d E8d-01)
++        self.obs = []                                        # P7-E018 observer only: (send tick, kind c, arrival tick, body bytes)
+         self.sched = scheduler
+         self.registry = registry
+         self.log = log
+@@ -40,6 +59,7 @@ class HostLink:
+         t_arr = self.sched.now + delta
+         if self.pending is None:
+             body = self.registry.handle(path, params)
++            self.obs.append((self.sched.now, _kind(path, cb), t_arr, len(body)))   # P7-E018 observer only
+             self.sched.at(t_arr, S.ARRIVE, cb, body)
+         else:
+             self.pending.append((path, params, t_arr, cb))

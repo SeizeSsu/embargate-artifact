@@ -1,0 +1,34 @@
+16a17,19
+>             Call index (P7-E009b, defect F-1 fix; merged here by P7-E019, B06 3절 P0 ③): the proxy numbers
+>             tools/call requests itself in arrival order (assign_call_idx). A test-driver key
+>             _meta["io.freshgate/call"], if present, is only compared (counts seq_key_present / seq_key_mismatch).
+42a46,63
+> def assign_call_idx(counts, meta):    # P7-E019: copied unchanged from P7-E009b proxy.py 45-62 (F-1 fix)
+>     """P7-E009b F-1 fix: the call index is the proxy's own arrival counter (0, 1, 2, ... since the
+>     last freshgate/reset; the same origin as the P7-E009 relay counter). counts["calls"] is the
+>     counter. A present _meta[CALL_META] is never used as the index; it is compared only, and
+>     counts["seq_key_present"] / counts["seq_key_mismatch"] record the comparison."""
+>     idx = counts["calls"]
+>     counts["calls"] = idx + 1
+>     if meta and CALL_META in meta:
+>         counts["seq_key_present"] = counts.get("seq_key_present", 0) + 1
+>         try:
+>             other = int(meta[CALL_META])
+>         except (TypeError, ValueError):
+>             other = None
+>         if other != idx:
+>             counts["seq_key_mismatch"] = counts.get("seq_key_mismatch", 0) + 1
+>     return idx
+> 
+> 
+87c108,109
+<         self.counts = {"lists": 0, "calls": 0, "forwarded": 0, "registry_requests": 0}
+---
+>         self.counts = {"lists": 0, "calls": 0, "forwarded": 0, "registry_requests": 0,
+>                        "seq_key_present": 0, "seq_key_mismatch": 0}    # P7-E019: as P7-E009b 104-105
+177c199
+<                 st.counts["calls"] += 1
+---
+>                 idx = assign_call_idx(st.counts, params.meta)    # P7-E019: P7-E009b F-1 fix (was counts += 1 and _meta key)
+179d200
+<                 idx = int((params.meta or {})[CALL_META])

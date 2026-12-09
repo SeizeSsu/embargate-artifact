@@ -1,0 +1,59 @@
+{
+ "run_id": "P7-E020",
+ "smoke": false,
+ "parts": [
+  "A",
+  "B",
+  "C"
+ ],
+ "R1": {
+  "e013_rows": 7200,
+  "e013_identical": 7200,
+  "e013_block_same": true,
+  "e003_rows": 16000,
+  "e003_identical": 16000,
+  "e003_block_same": true,
+  "pass": true
+ },
+ "R2": {
+  "runs": 3200,
+  "equal": 3200,
+  "pass": true
+ },
+ "A_bplus_variant": "rtuf",
+ "A_bplus_label": "(b+) R-TUF 이식판",
+ "A_wl_same_across_methods": true,
+ "R3": {
+  "runs": 7200,
+  "equal": 7200,
+  "pass": true
+ },
+ "B_wl_sha_equals_A": {
+  "runs": 28800,
+  "equal": 28800,
+  "pass": true
+ },
+ "B_e_equals_A": {
+  "runs": 14400,
+  "equal": 14400,
+  "pass": true
+ },
+ "C_regression": {
+  "rows": 5400,
+  "equal": 5400,
+  "block_same": true,
+  "pass": true
+ },
+ "runs": {
+  "A": 115200,
+  "B": 28800,
+  "C": 7700
+ },
+ "first_attempt_failures": 0,
+ "retry_ok": 0,
+ "retry_fail": 0,
+ "excluded": 0,
+ "expected_rows": 706,
+ "expected_not_holding": 0,
+ "alarm_Pfix_N1_gt_Delta": []
+}

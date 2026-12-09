@@ -1,0 +1,14 @@
+# P7-E008 pinned packages (copy of env/requirements.txt, installed in _env/venv before this run; nothing installed by this run)
+mcp==2.3.0
+cryptography==50.0.2
+starlette==1.7.0
+uvicorn==0.54.0
+httpx==0.28.1
+anyio==4.16.0
+pydantic==2.14.3
+tuf==7.0.1
+mcp-server-git==2026.10.28
+mcp-server-time==2026.10.28
+openai-agents==0.24.0
+pydantic-ai-slim[mcp]==2.54.0
+# node (_env/node, env/package.json + env/package-lock.json): @modelcontextprotocol/server-filesystem 2.1.0, server-memory 2.0.1, server-everything 2.1.0

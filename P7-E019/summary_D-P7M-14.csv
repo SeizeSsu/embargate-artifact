@@ -1,0 +1,17 @@
+config,cell,runs_planned,runs_first_ok,runs_first_failed,runs_not_run,runs_liveness_guard,retry_ok,calls,match_main,match_rate_main,abs_d_N1_run,abs_d_held,abs_d_range,abs_d_timeout,h_missing,h_duplicate,h_unknown,cat_A,cat_B,cat_C,cat_D,framework_code_changed_lines,N1_run_max_gate,N1_run_max_ref,held,held_in_range_wait,range_requests,range_max_concurrent,late_responses,timeout_rejects,forward_err,shim_seq_injected,seq_key_mismatch,first_mismatch,verdict_line,not_met_items,events_tested
+openai_agents_cache_on,G15,35,35,0,0,0,0,3512,3512,1.000000,0,0,0,0,0,0,0,3254,258,0,0,0,235,235,15,0,0,0,0,0,0,0,0,,MET,,held
+openai_agents_cache_on,G16,35,35,0,0,0,0,3512,3512,1.000000,0,0,0,0,0,0,0,3254,258,0,0,0,235,235,48,0,0,0,31,0,0,0,0,,MET,,held;late_response
+openai_agents_cache_on,D06m2,35,34,1,0,0,0,3335,3335,1.000000,0,0,0,0,0,0,0,3047,288,0,0,0,226,226,361,203,37,1,213,27,0,0,0,,NOT MET,first_attempt_failed=1,held;range_request;late_response;timeout
+openai_agents_cache_on,D16m2,35,35,0,0,0,0,3401,3401,1.000000,0,0,0,0,0,0,0,3127,274,0,0,0,301,301,455,259,47,1,221,42,0,0,0,,MET,,held;range_request;late_response;timeout
+openai_agents_default,G15,35,35,0,0,0,0,3512,3512,1.000000,0,0,0,0,0,0,0,3499,13,0,0,0,235,235,15,0,0,0,0,0,0,0,0,,MET,,held
+openai_agents_default,G16,35,35,0,0,0,0,3512,3512,1.000000,0,0,0,0,0,0,0,3499,13,0,0,0,235,235,48,0,0,0,31,0,0,0,0,,MET,,held;late_response
+openai_agents_default,D06m2,35,34,1,0,0,1,3335,3335,1.000000,0,0,0,0,0,0,0,3284,51,0,0,0,269,269,361,203,37,1,213,27,0,0,0,,NOT MET,first_attempt_failed=1,held;range_request;late_response;timeout
+openai_agents_default,D16m2,35,35,0,0,0,0,3401,3401,1.000000,0,0,0,0,0,0,0,3334,67,0,0,0,301,301,455,259,47,1,221,42,0,0,0,,MET,,held;range_request;late_response;timeout
+langchain,G15,35,35,0,0,0,0,3512,3512,1.000000,0,0,0,0,0,0,0,3254,258,0,0,0,235,235,15,0,0,0,0,0,0,0,0,,MET,,held
+langchain,G16,35,35,0,0,0,0,3512,3512,1.000000,0,0,0,0,0,0,0,3254,258,0,0,0,235,235,48,0,0,0,31,0,0,0,0,,MET,,held;late_response
+langchain,D06m2,35,35,0,0,0,0,3437,3437,1.000000,0,0,0,0,0,0,0,3145,292,0,0,0,226,226,370,207,38,1,220,27,0,0,0,,MET,,held;range_request;late_response;timeout
+langchain,D16m2,35,35,0,0,0,0,3401,3401,1.000000,0,0,0,0,0,0,0,3127,274,0,0,0,301,301,455,259,47,1,221,42,0,0,0,,MET,,held;range_request;late_response;timeout
+pydantic_ai,G15,35,35,0,0,0,0,3512,3512,1.000000,0,0,0,0,0,0,0,3254,258,0,0,0,235,235,15,0,0,0,0,0,0,0,0,,MET,,held
+pydantic_ai,G16,35,35,0,0,0,0,3512,3512,1.000000,0,0,0,0,0,0,0,3254,258,0,0,0,235,235,48,0,0,0,31,0,0,0,0,,MET,,held;late_response
+pydantic_ai,D06m2,35,35,0,0,0,0,3437,3437,1.000000,0,0,0,0,0,0,0,3145,292,0,0,0,226,226,370,207,38,1,220,27,0,0,0,,MET,,held;range_request;late_response;timeout
+pydantic_ai,D16m2,35,35,0,0,0,0,3401,3401,1.000000,0,0,0,0,0,0,0,3127,274,0,0,0,301,301,455,259,47,1,221,42,0,0,0,,MET,,held;range_request;late_response;timeout

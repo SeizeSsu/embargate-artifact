@@ -1,0 +1,820 @@
+cell,method,metric,diff_kind,point_method_minus_EF,ci_lo,ci_hi,eps,claim
+E-r0-c,P,ND_allow,absolute,0,0.0,0.0,,report only
+E-r0-c,P,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,P,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,P,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,P,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,P,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,P,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M1,ND_allow,absolute,-1013,-1108.0,-921.0,,report only
+E-r0-c,EF_M1,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,EF_M1,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,EF_M1,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,EF_M1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,EF_M1,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M1,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M2r,ND_allow,absolute,-1068,-1167.0,-973.0,,report only
+E-r0-c,EF_M2r,N2,absolute,0.00569702246952385,0.00519509486810555,0.006224565839896529,0.01,not distinguished
+E-r0-c,EF_M2r,N2_q,absolute,0.05038268300699629,0.045686109305114554,0.05529222737357147,0.01,larger than EF
+E-r0-c,EF_M2r,N2_q_normal,absolute,0.0002580245639384869,0.0,0.000662802872959469,0.01,not distinguished
+E-r0-c,EF_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,EF_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M2a,ND_allow,absolute,0,0.0,0.0,,report only
+E-r0-c,EF_M2a,N2,absolute,2.6547169009896785e-05,0.0,6.889500494032884e-05,0.01,not distinguished
+E-r0-c,EF_M2a,N2_q,absolute,0.00023477485091796967,0.0,0.0006031538182206722,0.01,not distinguished
+E-r0-c,EF_M2a,N2_q_normal,absolute,0.0002580245639384869,0.0,0.000662802872959469,0.01,not distinguished
+E-r0-c,EF_M2a,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,EF_M2a,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M2a,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M2mr,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r0-c,EF_M2mr,N2,absolute,0.018747610754789108,0.017947369591851912,0.019557093006674013,0.01,larger than EF
+E-r0-c,EF_M2mr,N2_q,absolute,0.09038831760341832,0.08494732926902931,0.09625281815029274,0.01,larger than EF
+E-r0-c,EF_M2mr,N2_q_normal,absolute,0.0003096294767261843,5.013021324114377e-05,0.0007280726633800316,0.01,not distinguished
+E-r0-c,EF_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r0-c,EF_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M2ma,ND_allow,absolute,0,0.0,0.0,,report only
+E-r0-c,EF_M2ma,N2,absolute,0.008548188421186764,0.008014731621516922,0.009074487347683416,0.01,not distinguished
+E-r0-c,EF_M2ma,N2_q,absolute,0.0002817298211015636,4.5693136377882936e-05,0.0006612655571609393,0.01,not distinguished
+E-r0-c,EF_M2ma,N2_q_normal,absolute,0.0003096294767261843,5.013021324114377e-05,0.0007280726633800316,0.01,not distinguished
+E-r0-c,EF_M2ma,N2_nq,absolute,0.009602088035103894,0.008994721409826182,0.010209759618391882,0.01,not distinguished
+E-r0-c,EF_M2ma,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M2ma,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M1_M2r,ND_allow,absolute,-1022,-1118.0,-929.9750000000004,,report only
+E-r0-c,EF_M1_M2r,N2,absolute,2.682043717312592e-05,0.0,6.961146361757979e-05,0.01,not distinguished
+E-r0-c,EF_M1_M2r,N2_q,absolute,0.0002580245639384869,0.0,0.000662802872959469,0.01,not distinguished
+E-r0-c,EF_M1_M2r,N2_q_normal,absolute,0.0002580245639384869,0.0,0.000662802872959469,0.01,not distinguished
+E-r0-c,EF_M1_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,EF_M1_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M1_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M1_M2mr,ND_allow,absolute,-1318,-1418.0,-1220.9750000000004,,report only
+E-r0-c,EF_M1_M2mr,N2,absolute,0.008646908944615797,0.008109663779886282,0.009180441884640839,0.01,not distinguished
+E-r0-c,EF_M1_M2mr,N2_q,absolute,0.0003096294767261843,5.013021324114377e-05,0.0007280726633800316,0.01,not distinguished
+E-r0-c,EF_M1_M2mr,N2_q_normal,absolute,0.0003096294767261843,5.013021324114377e-05,0.0007280726633800316,0.01,not distinguished
+E-r0-c,EF_M1_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r0-c,EF_M1_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,EF_M1_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,b_plus,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r0-c,b_plus,N2,absolute,0.01023127893641422,0.009647827626713436,0.010825478404509582,0.01,not distinguished
+E-r0-c,b_plus,N2_q,absolute,0.09010658778231675,0.08478128978141425,0.09591384228240579,0.01,larger than EF
+E-r0-c,b_plus,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,b_plus,N2_nq,absolute,4.789071339203937e-05,1.7874788891852182e-05,8.944258491926029e-05,0.01,not distinguished
+E-r0-c,b_plus,N3_full,relative,3.0784473684210525,3.052802631578947,3.104224013157895,0.1,larger than EF
+E-r0-c,b_plus,N3_core,relative,3.0784473684210525,3.052802631578947,3.104224013157895,0.1,larger than EF
+E-r0-c,c1,ND_allow,absolute,-1067,-1160.0,-978.0,,report only
+E-r0-c,c1,N2,absolute,0.005973113027226777,0.005496862925367502,0.006472947230206251,0.01,not distinguished
+E-r0-c,c1,N2_q,absolute,0.052824341456543175,0.048668984558504935,0.05726350889222882,0.01,larger than EF
+E-r0-c,c1,N2_q_normal,absolute,0.0029930849416864485,0.0017840549810901056,0.004420556325525323,0.01,not distinguished
+E-r0-c,c1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,c1,N3_full,relative,0.9090526315789473,0.9035789473684213,0.91475,0.1,larger than EF
+E-r0-c,c1,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r0-c,c2,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r0-c,c2,N2,absolute,0.010188803465998385,0.009605953994543203,0.01078222999047402,0.01,not distinguished
+E-r0-c,c2,N2_q,absolute,0.09010658778231675,0.08478128978141425,0.09591384228240579,0.01,larger than EF
+E-r0-c,c2,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,c2,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,c2,N3_full,relative,1.1883684210526315,1.171552302631579,1.205881907894737,0.1,larger than EF
+E-r0-c,c2,N3_core,relative,0.431934210526316,0.4157759868421054,0.44877631578947375,0.1,larger than EF
+E-r0-c,d,ND_allow,absolute,-1077,-1171.0,-985.0,,report only
+E-r0-c,d,N2,absolute,0.02353141061037251,0.022073329568638497,0.02503958931700184,0.01,larger than EF
+E-r0-c,d,N2_q,absolute,0.06212142555289477,0.05732983024814315,0.06705815079393522,0.01,larger than EF
+E-r0-c,d,N2_q_normal,absolute,0.012694808545773558,0.010283453855627305,0.015202812310408804,0.01,larger than EF
+E-r0-c,d,N2_nq,absolute,0.018611528491981298,0.017369476743714016,0.019867989423372444,0.01,larger than EF
+E-r0-c,d,N3_full,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r0-c,d,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r0-c,e,ND_allow,absolute,0,0.0,0.0,,report only
+E-r0-c,e,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,e,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,e,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,e,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-c,e,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-c,e,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,P,ND_allow,absolute,0,0.0,0.0,,report only
+E-r0-x,P,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,P,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,P,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,P,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,P,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,P,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M1,ND_allow,absolute,0,0.0,0.0,,report only
+E-r0-x,EF_M1,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,EF_M1,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,EF_M1,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,EF_M1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,EF_M1,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M1,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M2r,ND_allow,absolute,-1068,-1167.0,-973.0,,report only
+E-r0-x,EF_M2r,N2,absolute,0.00569702246952385,0.00519509486810555,0.006224565839896529,0.01,not distinguished
+E-r0-x,EF_M2r,N2_q,absolute,0.05038268300699629,0.045686109305114554,0.05529222737357147,0.01,larger than EF
+E-r0-x,EF_M2r,N2_q_normal,absolute,0.0002580245639384869,0.0,0.000662802872959469,0.01,not distinguished
+E-r0-x,EF_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,EF_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M2a,ND_allow,absolute,0,0.0,0.0,,report only
+E-r0-x,EF_M2a,N2,absolute,2.6547169009896785e-05,0.0,6.889500494032884e-05,0.01,not distinguished
+E-r0-x,EF_M2a,N2_q,absolute,0.00023477485091796967,0.0,0.0006031538182206722,0.01,not distinguished
+E-r0-x,EF_M2a,N2_q_normal,absolute,0.0002580245639384869,0.0,0.000662802872959469,0.01,not distinguished
+E-r0-x,EF_M2a,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,EF_M2a,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M2a,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M2mr,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r0-x,EF_M2mr,N2,absolute,0.018747610754789108,0.017947369591851912,0.019557093006674013,0.01,larger than EF
+E-r0-x,EF_M2mr,N2_q,absolute,0.09038831760341832,0.08494732926902931,0.09625281815029274,0.01,larger than EF
+E-r0-x,EF_M2mr,N2_q_normal,absolute,0.0003096294767261843,5.013021324114377e-05,0.0007280726633800316,0.01,not distinguished
+E-r0-x,EF_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r0-x,EF_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M2ma,ND_allow,absolute,0,0.0,0.0,,report only
+E-r0-x,EF_M2ma,N2,absolute,0.008548188421186764,0.008014731621516922,0.009074487347683416,0.01,not distinguished
+E-r0-x,EF_M2ma,N2_q,absolute,0.0002817298211015636,4.5693136377882936e-05,0.0006612655571609393,0.01,not distinguished
+E-r0-x,EF_M2ma,N2_q_normal,absolute,0.0003096294767261843,5.013021324114377e-05,0.0007280726633800316,0.01,not distinguished
+E-r0-x,EF_M2ma,N2_nq,absolute,0.009602088035103894,0.008994721409826182,0.010209759618391882,0.01,not distinguished
+E-r0-x,EF_M2ma,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M2ma,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M1_M2r,ND_allow,absolute,-1068,-1167.0,-973.0,,report only
+E-r0-x,EF_M1_M2r,N2,absolute,0.00569702246952385,0.00519509486810555,0.006224565839896529,0.01,not distinguished
+E-r0-x,EF_M1_M2r,N2_q,absolute,0.05038268300699629,0.045686109305114554,0.05529222737357147,0.01,larger than EF
+E-r0-x,EF_M1_M2r,N2_q_normal,absolute,0.0002580245639384869,0.0,0.000662802872959469,0.01,not distinguished
+E-r0-x,EF_M1_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,EF_M1_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M1_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M1_M2mr,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r0-x,EF_M1_M2mr,N2,absolute,0.018747610754789108,0.017947369591851912,0.019557093006674013,0.01,larger than EF
+E-r0-x,EF_M1_M2mr,N2_q,absolute,0.09038831760341832,0.08494732926902931,0.09625281815029274,0.01,larger than EF
+E-r0-x,EF_M1_M2mr,N2_q_normal,absolute,0.0003096294767261843,5.013021324114377e-05,0.0007280726633800316,0.01,not distinguished
+E-r0-x,EF_M1_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r0-x,EF_M1_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,EF_M1_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,b_plus,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r0-x,b_plus,N2,absolute,0.01023127893641422,0.009647827626713436,0.010825478404509582,0.01,not distinguished
+E-r0-x,b_plus,N2_q,absolute,0.09010658778231675,0.08478128978141425,0.09591384228240579,0.01,larger than EF
+E-r0-x,b_plus,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,b_plus,N2_nq,absolute,4.789071339203937e-05,1.7874788891852182e-05,8.944258491926029e-05,0.01,not distinguished
+E-r0-x,b_plus,N3_full,relative,3.0784473684210525,3.052802631578947,3.104224013157895,0.1,larger than EF
+E-r0-x,b_plus,N3_core,relative,3.0784473684210525,3.052802631578947,3.104224013157895,0.1,larger than EF
+E-r0-x,c1,ND_allow,absolute,-1067,-1160.0,-978.0,,report only
+E-r0-x,c1,N2,absolute,0.005973113027226777,0.005496862925367502,0.006472947230206251,0.01,not distinguished
+E-r0-x,c1,N2_q,absolute,0.052824341456543175,0.048668984558504935,0.05726350889222882,0.01,larger than EF
+E-r0-x,c1,N2_q_normal,absolute,0.0029930849416864485,0.0017840549810901056,0.004420556325525323,0.01,not distinguished
+E-r0-x,c1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,c1,N3_full,relative,0.9090526315789473,0.9035789473684213,0.91475,0.1,larger than EF
+E-r0-x,c1,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r0-x,c2,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r0-x,c2,N2,absolute,0.010188803465998385,0.009605953994543203,0.01078222999047402,0.01,not distinguished
+E-r0-x,c2,N2_q,absolute,0.09010658778231675,0.08478128978141425,0.09591384228240579,0.01,larger than EF
+E-r0-x,c2,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,c2,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,c2,N3_full,relative,1.1883684210526315,1.171552302631579,1.205881907894737,0.1,larger than EF
+E-r0-x,c2,N3_core,relative,0.431934210526316,0.4157759868421054,0.44877631578947375,0.1,larger than EF
+E-r0-x,d,ND_allow,absolute,-1077,-1171.0,-985.0,,report only
+E-r0-x,d,N2,absolute,0.02353141061037251,0.022073329568638497,0.02503958931700184,0.01,larger than EF
+E-r0-x,d,N2_q,absolute,0.06212142555289477,0.05732983024814315,0.06705815079393522,0.01,larger than EF
+E-r0-x,d,N2_q_normal,absolute,0.012694808545773558,0.010283453855627305,0.015202812310408804,0.01,larger than EF
+E-r0-x,d,N2_nq,absolute,0.018611528491981298,0.017369476743714016,0.019867989423372444,0.01,larger than EF
+E-r0-x,d,N3_full,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r0-x,d,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r0-x,e,ND_allow,absolute,0,0.0,0.0,,report only
+E-r0-x,e,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,e,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,e,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,e,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r0-x,e,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r0-x,e,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,P,ND_allow,absolute,0,0.0,0.0,,report only
+E-r60-c,P,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,P,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,P,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,P,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,P,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,P,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M1,ND_allow,absolute,-1013,-1108.0,-921.0,,report only
+E-r60-c,EF_M1,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,EF_M1,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,EF_M1,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,EF_M1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,EF_M1,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M1,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M2r,ND_allow,absolute,-1068,-1167.0,-973.0,,report only
+E-r60-c,EF_M2r,N2,absolute,0.005888162086395107,0.005368739114510462,0.006424985726004932,0.01,not distinguished
+E-r60-c,EF_M2r,N2_q,absolute,0.05207306193360567,0.04727650456457804,0.057130579750366714,0.01,larger than EF
+E-r60-c,EF_M2r,N2_q_normal,absolute,0.002115801424295593,0.0010743858736347626,0.0033725381717763076,0.01,not distinguished
+E-r60-c,EF_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,EF_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M2a,ND_allow,absolute,0,0.0,0.0,,report only
+E-r60-c,EF_M2a,N2,absolute,0.00013273584504948393,4.2510183847790024e-05,0.00024443514823348,0.01,not distinguished
+E-r60-c,EF_M2a,N2_q,absolute,0.0011738742545898484,0.00037766088650863363,0.0021780218242761894,0.01,not distinguished
+E-r60-c,EF_M2a,N2_q_normal,absolute,0.0012901228196924347,0.0004151310062918321,0.0023936267314736592,0.01,not distinguished
+E-r60-c,EF_M2a,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,EF_M2a,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M2a,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M2mr,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r60-c,EF_M2mr,N2,absolute,0.018970606974472243,0.018164340185621883,0.019793283256028603,0.01,larger than EF
+E-r60-c,EF_M2mr,N2_q,absolute,0.09236042635112927,0.0868230942751242,0.09826085547088761,0.01,larger than EF
+E-r60-c,EF_M2mr,N2_q_normal,absolute,0.0024770358138094745,0.0013741087391925515,0.003840105865156174,0.01,not distinguished
+E-r60-c,EF_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r60-c,EF_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M2ma,ND_allow,absolute,0,0.0,0.0,,report only
+E-r60-c,EF_M2ma,N2,absolute,0.008654377097226352,0.00810947370308385,0.009190114020508091,0.01,not distinguished
+E-r60-c,EF_M2ma,N2_q,absolute,0.0012208292247734424,0.00042486699339665967,0.0022241161157510164,0.01,not distinguished
+E-r60-c,EF_M2ma,N2_q_normal,absolute,0.0013417277324801321,0.0004666785089495327,0.0024490360940462343,0.01,not distinguished
+E-r60-c,EF_M2ma,N2_nq,absolute,0.009602088035103894,0.008994721409826182,0.010209759618391882,0.01,not distinguished
+E-r60-c,EF_M2ma,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M2ma,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M1_M2r,ND_allow,absolute,-1022,-1118.0,-929.9750000000004,,report only
+E-r60-c,EF_M1_M2r,N2,absolute,0.00021992758481963255,0.00011253464459919832,0.00034905677505629837,0.01,not distinguished
+E-r60-c,EF_M1_M2r,N2_q,absolute,0.002115801424295593,0.0010743858736347626,0.0033725381717763076,0.01,not distinguished
+E-r60-c,EF_M1_M2r,N2_q_normal,absolute,0.002115801424295593,0.0010743858736347626,0.0033725381717763076,0.01,not distinguished
+E-r60-c,EF_M1_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,EF_M1_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M1_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M1_M2mr,ND_allow,absolute,-1318,-1418.0,-1220.9750000000004,,report only
+E-r60-c,EF_M1_M2mr,N2,absolute,0.008872200616870055,0.008325413584937961,0.009413600275090991,0.01,not distinguished
+E-r60-c,EF_M1_M2mr,N2_q,absolute,0.0024770358138094745,0.0013741087391925515,0.003840105865156174,0.01,not distinguished
+E-r60-c,EF_M1_M2mr,N2_q_normal,absolute,0.0024770358138094745,0.0013741087391925515,0.003840105865156174,0.01,not distinguished
+E-r60-c,EF_M1_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r60-c,EF_M1_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,EF_M1_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,b_plus,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r60-c,b_plus,N2,absolute,0.010289682708235994,0.009707959354665672,0.010878967246074624,0.01,not distinguished
+E-r60-c,b_plus,N2_q,absolute,0.09029440766305113,0.08494387566505855,0.09609171725505829,0.01,larger than EF
+E-r60-c,b_plus,N2_q_normal,absolute,0.00020641965115078957,5.023604662716496e-05,0.00042406854080410033,0.01,not distinguished
+E-r60-c,b_plus,N2_nq,absolute,8.979508761007381e-05,3.581157918324082e-05,0.00016795456830400861,0.01,not distinguished
+E-r60-c,b_plus,N3_full,relative,3.2140263157894733,3.187039144736842,3.2411450657894734,0.1,larger than EF
+E-r60-c,b_plus,N3_core,relative,3.2140263157894733,3.187039144736842,3.2411450657894734,0.1,larger than EF
+E-r60-c,c1,ND_allow,absolute,-1067,-1160.0,-978.0,,report only
+E-r60-c,c1,N2,absolute,0.007831414857919551,0.007303928297114415,0.008375165614793845,0.01,not distinguished
+E-r60-c,c1,N2_q,absolute,0.06925858102080105,0.06470036406842487,0.07417269368550415,0.01,larger than EF
+E-r60-c,c1,N2_q_normal,absolute,0.021054804417380536,0.018577895864753884,0.0237441109794127,0.01,larger than EF
+E-r60-c,c1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,c1,N3_full,relative,0.913,0.9074210526315789,0.9187108552631582,0.1,larger than EF
+E-r60-c,c1,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r60-c,c2,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r60-c,c2,N2,absolute,0.010215350635008284,0.009632284388964709,0.010809466458061683,0.01,not distinguished
+E-r60-c,c2,N2_q,absolute,0.09015354275250036,0.08480116002733912,0.09595382072490902,0.01,larger than EF
+E-r60-c,c2,N2_q_normal,absolute,5.160491278769739e-05,0.0,0.00015898356534611036,0.01,not distinguished
+E-r60-c,c2,N2_nq,absolute,2.3945356696019684e-05,5.965692792304774e-06,4.8033061156162503e-05,0.01,not distinguished
+E-r60-c,c2,N3_full,relative,1.3071315789473683,1.2896046052631576,1.3254213815789475,0.1,larger than EF
+E-r60-c,c2,N3_core,relative,0.5506973684210525,0.534116447368421,0.5678684210526317,0.1,larger than EF
+E-r60-c,d,ND_allow,absolute,-1082,-1176.0,-990.0,,report only
+E-r60-c,d,N2,absolute,0.03021598776706452,0.028666734374299938,0.03178387324859203,0.01,larger than EF
+E-r60-c,d,N2_q,absolute,0.08203033291073861,0.07684416280401593,0.08748308824632688,0.01,larger than EF
+E-r60-c,d,N2_q_normal,absolute,0.03431726700381876,0.03089902664511476,0.03791270418710922,0.01,larger than EF
+E-r60-c,d,N2_nq,absolute,0.02361012170227541,0.02227628681510913,0.024950787275167495,0.01,larger than EF
+E-r60-c,d,N3_full,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r60-c,d,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r60-c,e,ND_allow,absolute,0,0.0,0.0,,report only
+E-r60-c,e,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,e,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,e,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,e,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-c,e,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-c,e,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,P,ND_allow,absolute,0,0.0,0.0,,report only
+E-r60-x,P,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,P,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,P,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,P,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,P,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,P,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M1,ND_allow,absolute,0,0.0,0.0,,report only
+E-r60-x,EF_M1,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,EF_M1,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,EF_M1,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,EF_M1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,EF_M1,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M1,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M2r,ND_allow,absolute,-1068,-1167.0,-973.0,,report only
+E-r60-x,EF_M2r,N2,absolute,0.005888162086395107,0.005368739114510462,0.006424985726004932,0.01,not distinguished
+E-r60-x,EF_M2r,N2_q,absolute,0.05207306193360567,0.04727650456457804,0.057130579750366714,0.01,larger than EF
+E-r60-x,EF_M2r,N2_q_normal,absolute,0.002115801424295593,0.0010743858736347626,0.0033725381717763076,0.01,not distinguished
+E-r60-x,EF_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,EF_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M2a,ND_allow,absolute,0,0.0,0.0,,report only
+E-r60-x,EF_M2a,N2,absolute,0.00013273584504948393,4.2510183847790024e-05,0.00024443514823348,0.01,not distinguished
+E-r60-x,EF_M2a,N2_q,absolute,0.0011738742545898484,0.00037766088650863363,0.0021780218242761894,0.01,not distinguished
+E-r60-x,EF_M2a,N2_q_normal,absolute,0.0012901228196924347,0.0004151310062918321,0.0023936267314736592,0.01,not distinguished
+E-r60-x,EF_M2a,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,EF_M2a,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M2a,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M2mr,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r60-x,EF_M2mr,N2,absolute,0.018970606974472243,0.018164340185621883,0.019793283256028603,0.01,larger than EF
+E-r60-x,EF_M2mr,N2_q,absolute,0.09236042635112927,0.0868230942751242,0.09826085547088761,0.01,larger than EF
+E-r60-x,EF_M2mr,N2_q_normal,absolute,0.0024770358138094745,0.0013741087391925515,0.003840105865156174,0.01,not distinguished
+E-r60-x,EF_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r60-x,EF_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M2ma,ND_allow,absolute,0,0.0,0.0,,report only
+E-r60-x,EF_M2ma,N2,absolute,0.008654377097226352,0.00810947370308385,0.009190114020508091,0.01,not distinguished
+E-r60-x,EF_M2ma,N2_q,absolute,0.0012208292247734424,0.00042486699339665967,0.0022241161157510164,0.01,not distinguished
+E-r60-x,EF_M2ma,N2_q_normal,absolute,0.0013417277324801321,0.0004666785089495327,0.0024490360940462343,0.01,not distinguished
+E-r60-x,EF_M2ma,N2_nq,absolute,0.009602088035103894,0.008994721409826182,0.010209759618391882,0.01,not distinguished
+E-r60-x,EF_M2ma,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M2ma,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M1_M2r,ND_allow,absolute,-1068,-1167.0,-973.0,,report only
+E-r60-x,EF_M1_M2r,N2,absolute,0.005888162086395107,0.005368739114510462,0.006424985726004932,0.01,not distinguished
+E-r60-x,EF_M1_M2r,N2_q,absolute,0.05207306193360567,0.04727650456457804,0.057130579750366714,0.01,larger than EF
+E-r60-x,EF_M1_M2r,N2_q_normal,absolute,0.002115801424295593,0.0010743858736347626,0.0033725381717763076,0.01,not distinguished
+E-r60-x,EF_M1_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,EF_M1_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M1_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M1_M2mr,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r60-x,EF_M1_M2mr,N2,absolute,0.018970606974472243,0.018164340185621883,0.019793283256028603,0.01,larger than EF
+E-r60-x,EF_M1_M2mr,N2_q,absolute,0.09236042635112927,0.0868230942751242,0.09826085547088761,0.01,larger than EF
+E-r60-x,EF_M1_M2mr,N2_q_normal,absolute,0.0024770358138094745,0.0013741087391925515,0.003840105865156174,0.01,not distinguished
+E-r60-x,EF_M1_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r60-x,EF_M1_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,EF_M1_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,b_plus,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r60-x,b_plus,N2,absolute,0.010289682708235994,0.009707959354665672,0.010878967246074624,0.01,not distinguished
+E-r60-x,b_plus,N2_q,absolute,0.09029440766305113,0.08494387566505855,0.09609171725505829,0.01,larger than EF
+E-r60-x,b_plus,N2_q_normal,absolute,0.00020641965115078957,5.023604662716496e-05,0.00042406854080410033,0.01,not distinguished
+E-r60-x,b_plus,N2_nq,absolute,8.979508761007381e-05,3.581157918324082e-05,0.00016795456830400861,0.01,not distinguished
+E-r60-x,b_plus,N3_full,relative,3.2140263157894733,3.187039144736842,3.2411450657894734,0.1,larger than EF
+E-r60-x,b_plus,N3_core,relative,3.2140263157894733,3.187039144736842,3.2411450657894734,0.1,larger than EF
+E-r60-x,c1,ND_allow,absolute,-1067,-1160.0,-978.0,,report only
+E-r60-x,c1,N2,absolute,0.007831414857919551,0.007303928297114415,0.008375165614793845,0.01,not distinguished
+E-r60-x,c1,N2_q,absolute,0.06925858102080105,0.06470036406842487,0.07417269368550415,0.01,larger than EF
+E-r60-x,c1,N2_q_normal,absolute,0.021054804417380536,0.018577895864753884,0.0237441109794127,0.01,larger than EF
+E-r60-x,c1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,c1,N3_full,relative,0.913,0.9074210526315789,0.9187108552631582,0.1,larger than EF
+E-r60-x,c1,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r60-x,c2,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r60-x,c2,N2,absolute,0.010215350635008284,0.009632284388964709,0.010809466458061683,0.01,not distinguished
+E-r60-x,c2,N2_q,absolute,0.09015354275250036,0.08480116002733912,0.09595382072490902,0.01,larger than EF
+E-r60-x,c2,N2_q_normal,absolute,5.160491278769739e-05,0.0,0.00015898356534611036,0.01,not distinguished
+E-r60-x,c2,N2_nq,absolute,2.3945356696019684e-05,5.965692792304774e-06,4.8033061156162503e-05,0.01,not distinguished
+E-r60-x,c2,N3_full,relative,1.3071315789473683,1.2896046052631576,1.3254213815789475,0.1,larger than EF
+E-r60-x,c2,N3_core,relative,0.5506973684210525,0.534116447368421,0.5678684210526317,0.1,larger than EF
+E-r60-x,d,ND_allow,absolute,-1082,-1176.0,-990.0,,report only
+E-r60-x,d,N2,absolute,0.03021598776706452,0.028666734374299938,0.03178387324859203,0.01,larger than EF
+E-r60-x,d,N2_q,absolute,0.08203033291073861,0.07684416280401593,0.08748308824632688,0.01,larger than EF
+E-r60-x,d,N2_q_normal,absolute,0.03431726700381876,0.03089902664511476,0.03791270418710922,0.01,larger than EF
+E-r60-x,d,N2_nq,absolute,0.02361012170227541,0.02227628681510913,0.024950787275167495,0.01,larger than EF
+E-r60-x,d,N3_full,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r60-x,d,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r60-x,e,ND_allow,absolute,0,0.0,0.0,,report only
+E-r60-x,e,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,e,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,e,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,e,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r60-x,e,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r60-x,e,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,P,ND_allow,absolute,0,0.0,0.0,,report only
+E-r300-c,P,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,P,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,P,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,P,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,P,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,P,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M1,ND_allow,absolute,-1013,-1108.0,-921.0,,report only
+E-r300-c,EF_M1,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,EF_M1,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,EF_M1,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,EF_M1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,EF_M1,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M1,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M2r,ND_allow,absolute,-1068,-1167.0,-973.0,,report only
+E-r300-c,EF_M2r,N2,absolute,0.012094890200908976,0.011351893988233809,0.012850030810617561,0.01,larger than EF
+E-r300-c,EF_M2r,N2_q,absolute,0.10696342207822698,0.10004538944767291,0.11437834044949596,0.01,larger than EF
+E-r300-c,EF_M2r,N2_q_normal,absolute,0.06244194447311384,0.05736761421851991,0.06776801377251004,0.01,larger than EF
+E-r300-c,EF_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,EF_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M2a,ND_allow,absolute,0,0.0,0.0,,report only
+E-r300-c,EF_M2a,N2,absolute,0.0006424414900395021,0.0004451903792592442,0.0008589251268097673,0.01,not distinguished
+E-r300-c,EF_M2a,N2_q,absolute,0.005681551392214866,0.003915010529753048,0.007658592332103143,0.01,not distinguished
+E-r300-c,EF_M2a,N2_q_normal,absolute,0.006244194447311384,0.00429628911191415,0.008417604117555913,0.01,not distinguished
+E-r300-c,EF_M2a,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,EF_M2a,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M2a,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M2mr,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r300-c,EF_M2mr,N2,absolute,0.025862252049441446,0.024913344767820065,0.02683277972029572,0.01,larger than EF
+E-r300-c,EF_M2mr,N2_q,absolute,0.15330797764943419,0.1457895992628839,0.16124866154403641,0.01,larger than EF
+E-r300-c,EF_M2mr,N2_q_normal,absolute,0.06946021261224068,0.0642156415846092,0.07498004974902066,0.01,larger than EF
+E-r300-c,EF_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r300-c,EF_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M2ma,ND_allow,absolute,0,0.0,0.0,,report only
+E-r300-c,EF_M2ma,N2,absolute,0.00916408274221637,0.008572272072051476,0.009750061665794634,0.01,not distinguished
+E-r300-c,EF_M2ma,N2_q,absolute,0.00572850636239846,0.0039481494143963035,0.007695229809324012,0.01,not distinguished
+E-r300-c,EF_M2ma,N2_q_normal,absolute,0.006295799360099081,0.004338996639379647,0.008470775807120308,0.01,not distinguished
+E-r300-c,EF_M2ma,N2_nq,absolute,0.009602088035103894,0.008994721409826182,0.010209759618391882,0.01,not distinguished
+E-r300-c,EF_M2ma,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M2ma,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M1_M2r,ND_allow,absolute,-1031,-1128.0,-938.0,,report only
+E-r300-c,EF_M1_M2r,N2,absolute,0.006490545795896473,0.00596967697308937,0.007011616409410922,0.01,not distinguished
+E-r300-c,EF_M1_M2r,N2_q,absolute,0.06244194447311384,0.05736761421851991,0.06776801377251004,0.01,larger than EF
+E-r300-c,EF_M1_M2r,N2_q_normal,absolute,0.06244194447311384,0.05736761421851991,0.06776801377251004,0.01,larger than EF
+E-r300-c,EF_M1_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,EF_M1_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M1_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M1_M2mr,ND_allow,absolute,-1327,-1428.0,-1229.0,,report only
+E-r300-c,EF_M1_M2mr,N2,absolute,0.015834786107013544,0.015091160283957628,0.016565751716028976,0.01,larger than EF
+E-r300-c,EF_M1_M2mr,N2_q,absolute,0.06946021261224068,0.0642156415846092,0.07498004974902066,0.01,larger than EF
+E-r300-c,EF_M1_M2mr,N2_q_normal,absolute,0.06946021261224068,0.0642156415846092,0.07498004974902066,0.01,larger than EF
+E-r300-c,EF_M1_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r300-c,EF_M1_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,EF_M1_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,b_plus,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r300-c,b_plus,N2,absolute,0.02485876906086735,0.024100731116649707,0.025613325666986837,0.01,larger than EF
+E-r300-c,b_plus,N2_q,absolute,0.1238202563741372,0.11779806458114,0.13035027843548228,0.01,larger than EF
+E-r300-c,b_plus,N2_q_normal,absolute,0.037052327381566726,0.03394292835015386,0.04030785364523899,0.01,larger than EF
+E-r300-c,b_plus,N2_nq,absolute,0.012242063610840064,0.01171903599099496,0.012755231192330099,0.01,larger than EF
+E-r300-c,b_plus,N3_full,relative,3.9156578947368423,3.883328618421053,3.9479875,0.1,larger than EF
+E-r300-c,b_plus,N3_core,relative,3.9156578947368423,3.883328618421053,3.9479875,0.1,larger than EF
+E-r300-c,c1,ND_allow,absolute,-1081,-1175.0,-991.0,,report only
+E-r300-c,c1,N2,absolute,0.015986705177759845,0.015312895231160662,0.01667988181960097,0.01,larger than EF
+E-r300-c,c1,N2_q,absolute,0.14138141522280134,0.13483982935809008,0.14847769038783717,0.01,larger than EF
+E-r300-c,c1,N2_q_normal,absolute,0.09959748168025596,0.09443218895571186,0.10517235109781978,0.01,larger than EF
+E-r300-c,c1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,c1,N3_full,relative,0.9246842105263158,0.9190128289473682,0.9305263157894736,0.1,larger than EF
+E-r300-c,c1,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r300-c,c2,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r300-c,c2,N2,absolute,0.013108992057087033,0.012499932051184045,0.013729393536583673,0.01,larger than EF
+E-r300-c,c2,N2_q,absolute,0.09714983330985585,0.0917115163403212,0.10300268826767957,0.01,larger than EF
+E-r300-c,c2,N2_q_normal,absolute,0.0077407369181546086,0.006447103050744155,0.009071291167249257,0.01,not distinguished
+E-r300-c,c2,N2_nq,absolute,0.002394535669601968,0.0021647858413454514,0.0026277667561014906,0.01,not distinguished
+E-r300-c,c2,N3_full,relative,2.144605263157895,2.1196312499999994,2.169578947368421,0.1,larger than EF
+E-r300-c,c2,N3_core,relative,1.3903815789473684,1.3670131578947369,1.4139088815789471,0.1,larger than EF
+E-r300-c,d,ND_allow,absolute,-1108,-1207.0,-1015.0,,report only
+E-r300-c,d,N2,absolute,0.06123370003822792,0.05939453948957376,0.06314003218587233,0.01,larger than EF
+E-r300-c,d,N2_q,absolute,0.16786401840634832,0.16057596521486506,0.17557655011060339,0.01,larger than EF
+E-r300-c,d,N2_q_normal,absolute,0.12730931984724947,0.12094458965137317,0.1339812746059304,0.01,larger than EF
+E-r300-c,d,N2_nq,absolute,0.04763928714673116,0.04591130603550149,0.04935658684288976,0.01,larger than EF
+E-r300-c,d,N3_full,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r300-c,d,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r300-c,e,ND_allow,absolute,0,0.0,0.0,,report only
+E-r300-c,e,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,e,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,e,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,e,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-c,e,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-c,e,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,P,ND_allow,absolute,0,0.0,0.0,,report only
+E-r300-x,P,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,P,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,P,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,P,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,P,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,P,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M1,ND_allow,absolute,0,0.0,0.0,,report only
+E-r300-x,EF_M1,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,EF_M1,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,EF_M1,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,EF_M1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,EF_M1,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M1,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M2r,ND_allow,absolute,-1068,-1167.0,-973.0,,report only
+E-r300-x,EF_M2r,N2,absolute,0.012094890200908976,0.011351893988233809,0.012850030810617561,0.01,larger than EF
+E-r300-x,EF_M2r,N2_q,absolute,0.10696342207822698,0.10004538944767291,0.11437834044949596,0.01,larger than EF
+E-r300-x,EF_M2r,N2_q_normal,absolute,0.06244194447311384,0.05736761421851991,0.06776801377251004,0.01,larger than EF
+E-r300-x,EF_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,EF_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M2a,ND_allow,absolute,0,0.0,0.0,,report only
+E-r300-x,EF_M2a,N2,absolute,0.0006424414900395021,0.0004451903792592442,0.0008589251268097673,0.01,not distinguished
+E-r300-x,EF_M2a,N2_q,absolute,0.005681551392214866,0.003915010529753048,0.007658592332103143,0.01,not distinguished
+E-r300-x,EF_M2a,N2_q_normal,absolute,0.006244194447311384,0.00429628911191415,0.008417604117555913,0.01,not distinguished
+E-r300-x,EF_M2a,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,EF_M2a,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M2a,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M2mr,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r300-x,EF_M2mr,N2,absolute,0.025862252049441446,0.024913344767820065,0.02683277972029572,0.01,larger than EF
+E-r300-x,EF_M2mr,N2_q,absolute,0.15330797764943419,0.1457895992628839,0.16124866154403641,0.01,larger than EF
+E-r300-x,EF_M2mr,N2_q_normal,absolute,0.06946021261224068,0.0642156415846092,0.07498004974902066,0.01,larger than EF
+E-r300-x,EF_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r300-x,EF_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M2ma,ND_allow,absolute,0,0.0,0.0,,report only
+E-r300-x,EF_M2ma,N2,absolute,0.00916408274221637,0.008572272072051476,0.009750061665794634,0.01,not distinguished
+E-r300-x,EF_M2ma,N2_q,absolute,0.00572850636239846,0.0039481494143963035,0.007695229809324012,0.01,not distinguished
+E-r300-x,EF_M2ma,N2_q_normal,absolute,0.006295799360099081,0.004338996639379647,0.008470775807120308,0.01,not distinguished
+E-r300-x,EF_M2ma,N2_nq,absolute,0.009602088035103894,0.008994721409826182,0.010209759618391882,0.01,not distinguished
+E-r300-x,EF_M2ma,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M2ma,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M1_M2r,ND_allow,absolute,-1068,-1167.0,-973.0,,report only
+E-r300-x,EF_M1_M2r,N2,absolute,0.012094890200908976,0.011351893988233809,0.012850030810617561,0.01,larger than EF
+E-r300-x,EF_M1_M2r,N2_q,absolute,0.10696342207822698,0.10004538944767291,0.11437834044949596,0.01,larger than EF
+E-r300-x,EF_M1_M2r,N2_q_normal,absolute,0.06244194447311384,0.05736761421851991,0.06776801377251004,0.01,larger than EF
+E-r300-x,EF_M1_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,EF_M1_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M1_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M1_M2mr,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r300-x,EF_M1_M2mr,N2,absolute,0.025862252049441446,0.024913344767820065,0.02683277972029572,0.01,larger than EF
+E-r300-x,EF_M1_M2mr,N2_q,absolute,0.15330797764943419,0.1457895992628839,0.16124866154403641,0.01,larger than EF
+E-r300-x,EF_M1_M2mr,N2_q_normal,absolute,0.06946021261224068,0.0642156415846092,0.07498004974902066,0.01,larger than EF
+E-r300-x,EF_M1_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+E-r300-x,EF_M1_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,EF_M1_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,b_plus,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r300-x,b_plus,N2,absolute,0.02485876906086735,0.024100731116649707,0.025613325666986837,0.01,larger than EF
+E-r300-x,b_plus,N2_q,absolute,0.1238202563741372,0.11779806458114,0.13035027843548228,0.01,larger than EF
+E-r300-x,b_plus,N2_q_normal,absolute,0.037052327381566726,0.03394292835015386,0.04030785364523899,0.01,larger than EF
+E-r300-x,b_plus,N2_nq,absolute,0.012242063610840064,0.01171903599099496,0.012755231192330099,0.01,larger than EF
+E-r300-x,b_plus,N3_full,relative,3.9156578947368423,3.883328618421053,3.9479875,0.1,larger than EF
+E-r300-x,b_plus,N3_core,relative,3.9156578947368423,3.883328618421053,3.9479875,0.1,larger than EF
+E-r300-x,c1,ND_allow,absolute,-1081,-1175.0,-991.0,,report only
+E-r300-x,c1,N2,absolute,0.015986705177759845,0.015312895231160662,0.01667988181960097,0.01,larger than EF
+E-r300-x,c1,N2_q,absolute,0.14138141522280134,0.13483982935809008,0.14847769038783717,0.01,larger than EF
+E-r300-x,c1,N2_q_normal,absolute,0.09959748168025596,0.09443218895571186,0.10517235109781978,0.01,larger than EF
+E-r300-x,c1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,c1,N3_full,relative,0.9246842105263158,0.9190128289473682,0.9305263157894736,0.1,larger than EF
+E-r300-x,c1,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r300-x,c2,ND_allow,absolute,-1919,-2033.0,-1807.0,,report only
+E-r300-x,c2,N2,absolute,0.013108992057087033,0.012499932051184045,0.013729393536583673,0.01,larger than EF
+E-r300-x,c2,N2_q,absolute,0.09714983330985585,0.0917115163403212,0.10300268826767957,0.01,larger than EF
+E-r300-x,c2,N2_q_normal,absolute,0.0077407369181546086,0.006447103050744155,0.009071291167249257,0.01,not distinguished
+E-r300-x,c2,N2_nq,absolute,0.002394535669601968,0.0021647858413454514,0.0026277667561014906,0.01,not distinguished
+E-r300-x,c2,N3_full,relative,2.144605263157895,2.1196312499999994,2.169578947368421,0.1,larger than EF
+E-r300-x,c2,N3_core,relative,1.3903815789473684,1.3670131578947369,1.4139088815789471,0.1,larger than EF
+E-r300-x,d,ND_allow,absolute,-1108,-1207.0,-1015.0,,report only
+E-r300-x,d,N2,absolute,0.06123370003822792,0.05939453948957376,0.06314003218587233,0.01,larger than EF
+E-r300-x,d,N2_q,absolute,0.16786401840634832,0.16057596521486506,0.17557655011060339,0.01,larger than EF
+E-r300-x,d,N2_q_normal,absolute,0.12730931984724947,0.12094458965137317,0.1339812746059304,0.01,larger than EF
+E-r300-x,d,N2_nq,absolute,0.04763928714673116,0.04591130603550149,0.04935658684288976,0.01,larger than EF
+E-r300-x,d,N3_full,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r300-x,d,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+E-r300-x,e,ND_allow,absolute,0,0.0,0.0,,report only
+E-r300-x,e,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,e,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,e,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,e,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+E-r300-x,e,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+E-r300-x,e,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,P,ND_allow,absolute,0,0.0,0.0,,report only
+L-r0-x,P,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,P,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,P,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,P,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,P,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,P,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M1,ND_allow,absolute,0,0.0,0.0,,report only
+L-r0-x,EF_M1,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,EF_M1,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,EF_M1,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,EF_M1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,EF_M1,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M1,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M2r,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r0-x,EF_M2r,N2,absolute,0.0017083672507604644,0.0014604979884917711,0.001974197295035626,0.01,not distinguished
+L-r0-x,EF_M2r,N2_q,absolute,0.01620852598953305,0.013867274673966158,0.018721245253181317,0.01,larger than EF
+L-r0-x,EF_M2r,N2_q_normal,absolute,0.00025817111581556256,0.0,0.0006630412009002624,0.01,not distinguished
+L-r0-x,EF_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,EF_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M2a,ND_allow,absolute,0,0.0,0.0,,report only
+L-r0-x,EF_M2a,N2,absolute,2.677691615612013e-05,0.0,6.949612105037286e-05,0.01,not distinguished
+L-r0-x,EF_M2a,N2_q,absolute,0.00025405213149738324,0.0,0.0006521300264409677,0.01,not distinguished
+L-r0-x,EF_M2a,N2_q_normal,absolute,0.00025817111581556256,0.0,0.0006630412009002624,0.01,not distinguished
+L-r0-x,EF_M2a,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,EF_M2a,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M2a,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M2mr,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r0-x,EF_M2mr,N2,absolute,0.010314468103337474,0.009721566464132915,0.010903529714251303,0.01,not distinguished
+L-r0-x,EF_M2mr,N2_q,absolute,0.016259336415832527,0.013911132815273711,0.01880263532968394,0.01,larger than EF
+L-r0-x,EF_M2mr,N2_q_normal,absolute,0.00030980533897867506,5.0160387852422766e-05,0.0007284505478651987,0.01,not distinguished
+L-r0-x,EF_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+L-r0-x,EF_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M2ma,ND_allow,absolute,0,0.0,0.0,,report only
+L-r0-x,EF_M2ma,N2,absolute,0.008622167002270682,0.00808364349822889,0.009154599493274311,0.01,not distinguished
+L-r0-x,EF_M2ma,N2_q,absolute,0.0003048625577968599,4.9370343014510496e-05,0.0007169982373229136,0.01,not distinguished
+L-r0-x,EF_M2ma,N2_q_normal,absolute,0.00030980533897867506,5.0160387852422766e-05,0.0007284505478651987,0.01,not distinguished
+L-r0-x,EF_M2ma,N2_nq,absolute,0.009602088035103894,0.008994721409826182,0.010209759618391882,0.01,not distinguished
+L-r0-x,EF_M2ma,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M2ma,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M1_M2r,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r0-x,EF_M1_M2r,N2,absolute,0.0017083672507604644,0.0014604979884917711,0.001974197295035626,0.01,not distinguished
+L-r0-x,EF_M1_M2r,N2_q,absolute,0.01620852598953305,0.013867274673966158,0.018721245253181317,0.01,larger than EF
+L-r0-x,EF_M1_M2r,N2_q_normal,absolute,0.00025817111581556256,0.0,0.0006630412009002624,0.01,not distinguished
+L-r0-x,EF_M1_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,EF_M1_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M1_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M1_M2mr,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r0-x,EF_M1_M2mr,N2,absolute,0.010314468103337474,0.009721566464132915,0.010903529714251303,0.01,not distinguished
+L-r0-x,EF_M1_M2mr,N2_q,absolute,0.016259336415832527,0.013911132815273711,0.01880263532968394,0.01,larger than EF
+L-r0-x,EF_M1_M2mr,N2_q_normal,absolute,0.00030980533897867506,5.0160387852422766e-05,0.0007284505478651987,0.01,not distinguished
+L-r0-x,EF_M1_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+L-r0-x,EF_M1_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,EF_M1_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,b_plus,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r0-x,b_plus,N2,absolute,0.0017137226339916883,0.0014706432853958107,0.0019702337633125218,0.01,not distinguished
+L-r0-x,b_plus,N2_q,absolute,0.01595447385803567,0.013676087762661175,0.01840101768133256,0.01,larger than EF
+L-r0-x,b_plus,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,b_plus,N2_nq,absolute,3.5918035044029525e-05,1.1942863549360756e-05,6.592959379811104e-05,0.01,not distinguished
+L-r0-x,b_plus,N3_full,relative,3.0022368421052628,2.9770249999999994,3.0275921052631576,0.1,larger than EF
+L-r0-x,b_plus,N3_core,relative,3.0022368421052628,2.9770249999999994,3.0275921052631576,0.1,larger than EF
+L-r0-x,c1,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r0-x,c1,N2,absolute,0.0019332933464718735,0.0016650501129233017,0.002217546365769599,0.01,not distinguished
+L-r0-x,c1,N2_q,absolute,0.018342563894111073,0.015841661767829404,0.02101836368535083,0.01,larger than EF
+L-r0-x,c1,N2_q_normal,absolute,0.002426808488666288,0.001411538741638066,0.00358865966162849,0.01,not distinguished
+L-r0-x,c1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,c1,N3_full,relative,0.8972763157894736,0.8919996710526314,0.9028157894736841,0.1,larger than EF
+L-r0-x,c1,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+L-r0-x,c2,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r0-x,c2,N2,absolute,0.0016815903346043442,0.0014393467432443298,0.0019384621274983465,0.01,not distinguished
+L-r0-x,c2,N2_q,absolute,0.01595447385803567,0.013676087762661175,0.01840101768133256,0.01,larger than EF
+L-r0-x,c2,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,c2,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,c2,N3_full,relative,0.9468026315789473,0.9375786184210524,0.9565003289473686,0.1,larger than EF
+L-r0-x,c2,N3_core,relative,0.18451315789473677,0.17653914473684187,0.19284276315789475,0.1,larger than EF
+L-r0-x,d,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r0-x,d,N2,absolute,0.01958999185981749,0.018301680904240024,0.02091956346486109,0.01,larger than EF
+L-r0-x,d,N2_q,absolute,0.02789492403841268,0.024527205429399672,0.031447851913540374,0.01,larger than EF
+L-r0-x,d,N2_q_normal,absolute,0.01213404244333144,0.009811468952091701,0.014584608877976782,0.01,not distinguished
+L-r0-x,d,N2_nq,absolute,0.018611528491981298,0.017369476743714016,0.019867989423372444,0.01,larger than EF
+L-r0-x,d,N3_full,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+L-r0-x,d,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+L-r0-x,e,ND_allow,absolute,0,0.0,0.0,,report only
+L-r0-x,e,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,e,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,e,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,e,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r0-x,e,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r0-x,e,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,P,ND_allow,absolute,0,0.0,0.0,,report only
+L-r60-x,P,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,P,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,P,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,P,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,P,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,P,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M1,ND_allow,absolute,0,0.0,0.0,,report only
+L-r60-x,EF_M1,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,EF_M1,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,EF_M1,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,EF_M1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,EF_M1,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M1,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M2r,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r60-x,EF_M2r,N2,absolute,0.0019011610470845294,0.0016327308776841816,0.00218269451086295,0.01,not distinguished
+L-r60-x,EF_M2r,N2_q,absolute,0.018037701336314212,0.015467335871569465,0.02075424097103673,0.01,larger than EF
+L-r60-x,EF_M2r,N2_q_normal,absolute,0.002117003149687613,0.001074937199422151,0.0033739853441211187,0.01,not distinguished
+L-r60-x,EF_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,EF_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M2a,ND_allow,absolute,0,0.0,0.0,,report only
+L-r60-x,EF_M2a,N2,absolute,0.00013388458078060066,4.2877572897355684e-05,0.0002465140039382338,0.01,not distinguished
+L-r60-x,EF_M2a,N2_q,absolute,0.0012702606574869163,0.00040927417898608143,0.0023561757621584183,0.01,not distinguished
+L-r60-x,EF_M2a,N2_q_normal,absolute,0.0012908555790778129,0.0004153034116150236,0.0023947503856329255,0.01,not distinguished
+L-r60-x,EF_M2a,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,EF_M2a,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M2a,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M2mr,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r60-x,EF_M2mr,N2,absolute,0.010539394199048884,0.009934429789355144,0.011135962745443978,0.01,not distinguished
+L-r60-x,EF_M2mr,N2_q,absolute,0.01839337432041055,0.015839036114592937,0.02114867903701001,0.01,larger than EF
+L-r60-x,EF_M2mr,N2_q_normal,absolute,0.0024784427118294005,0.0013749414432395936,0.00384251360060075,0.01,not distinguished
+L-r60-x,EF_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+L-r60-x,EF_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M2ma,ND_allow,absolute,0,0.0,0.0,,report only
+L-r60-x,EF_M2ma,N2,absolute,0.008729274666895163,0.008178106887789171,0.009270237935898103,0.01,not distinguished
+L-r60-x,EF_M2ma,N2_q,absolute,0.001321071083786393,0.00045969496872105164,0.0024105104282793432,0.01,not distinguished
+L-r60-x,EF_M2ma,N2_q_normal,absolute,0.0013424898022409253,0.00046680437398759255,0.0024500796302991956,0.01,not distinguished
+L-r60-x,EF_M2ma,N2_nq,absolute,0.009602088035103894,0.008994721409826182,0.010209759618391882,0.01,not distinguished
+L-r60-x,EF_M2ma,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M2ma,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M1_M2r,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r60-x,EF_M1_M2r,N2,absolute,0.0019011610470845294,0.0016327308776841816,0.00218269451086295,0.01,not distinguished
+L-r60-x,EF_M1_M2r,N2_q,absolute,0.018037701336314212,0.015467335871569465,0.02075424097103673,0.01,larger than EF
+L-r60-x,EF_M1_M2r,N2_q_normal,absolute,0.002117003149687613,0.001074937199422151,0.0033739853441211187,0.01,not distinguished
+L-r60-x,EF_M1_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,EF_M1_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M1_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M1_M2mr,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r60-x,EF_M1_M2mr,N2,absolute,0.010539394199048884,0.009934429789355144,0.011135962745443978,0.01,not distinguished
+L-r60-x,EF_M1_M2mr,N2_q,absolute,0.01839337432041055,0.015839036114592937,0.02114867903701001,0.01,larger than EF
+L-r60-x,EF_M1_M2mr,N2_q_normal,absolute,0.0024784427118294005,0.0013749414432395936,0.00384251360060075,0.01,not distinguished
+L-r60-x,EF_M1_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+L-r60-x,EF_M1_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,EF_M1_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,b_plus,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r60-x,b_plus,N2,absolute,0.0017940533824600488,0.0015406871178289326,0.002060996617614048,0.01,not distinguished
+L-r60-x,b_plus,N2_q,absolute,0.016157715563233574,0.013890890358356707,0.01863326208080664,0.01,larger than EF
+L-r60-x,b_plus,N2_q_normal,absolute,0.00020653689265245003,5.0276394491035905e-05,0.0004242298943672897,0.01,not distinguished
+L-r60-x,b_plus,N2_nq,absolute,0.00010176776595808365,4.182174943070048e-05,0.00018530850283230766,0.01,not distinguished
+L-r60-x,b_plus,N3_full,relative,3.1410263157894738,3.1145394736842107,3.1681453947368423,0.1,larger than EF
+L-r60-x,b_plus,N3_core,relative,3.1410263157894738,3.1145394736842107,3.1681453947368423,0.1,larger than EF
+L-r60-x,c1,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r60-x,c1,N2,absolute,0.0038076774774002827,0.0034656443697441437,0.004166158159064709,0.01,not distinguished
+L-r60-x,c1,N2_q,absolute,0.0361262130989279,0.03290570301686347,0.039581866487901775,0.01,larger than EF
+L-r60-x,c1,N2_q_normal,absolute,0.02049878659575567,0.01810309155327403,0.023116068390389103,0.01,larger than EF
+L-r60-x,c1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,c1,N3_full,relative,0.9012631578947368,0.8958947368421053,0.9068421052631579,0.1,larger than EF
+L-r60-x,c1,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+L-r60-x,c2,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r60-x,c2,N2,absolute,0.0017083672507604644,0.0014658383440948814,0.0019668246937489097,0.01,not distinguished
+L-r60-x,c2,N2_q,absolute,0.016005284284335147,0.013737196860441161,0.018466133824323692,0.01,larger than EF
+L-r60-x,c2,N2_q_normal,absolute,5.163422316311251e-05,0.0,0.00015903434385876284,0.01,not distinguished
+L-r60-x,c2,N2_nq,absolute,2.3945356696019684e-05,5.965692792304774e-06,4.8033061156162503e-05,0.01,not distinguished
+L-r60-x,c2,N3_full,relative,1.073407894736842,1.0630259868421055,1.0841190789473685,0.1,larger than EF
+L-r60-x,c2,N3_core,relative,0.31111842105263143,0.30234177631578923,0.32034243421052605,0.1,larger than EF
+L-r60-x,d,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r60-x,d,N2,absolute,0.026305642431772417,0.02493255796961456,0.02771164591733301,0.01,larger than EF
+L-r60-x,d,N2_q,absolute,0.0491844926578934,0.04505371836503526,0.0534214797853908,0.01,larger than EF
+L-r60-x,d,N2_q_normal,absolute,0.03376878194867558,0.030343619597135645,0.0373918120507514,0.01,larger than EF
+L-r60-x,d,N2_nq,absolute,0.02361012170227541,0.02227628681510913,0.024950787275167495,0.01,larger than EF
+L-r60-x,d,N3_full,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+L-r60-x,d,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+L-r60-x,e,ND_allow,absolute,0,0.0,0.0,,report only
+L-r60-x,e,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,e,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,e,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,e,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r60-x,e,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r60-x,e,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,P,ND_allow,absolute,0,0.0,0.0,,report only
+L-r300-x,P,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,P,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,P,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,P,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,P,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,P,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M1,ND_allow,absolute,0,0.0,0.0,,report only
+L-r300-x,EF_M1,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,EF_M1,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,EF_M1,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,EF_M1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,EF_M1,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M1,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M2r,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r300-x,EF_M2r,N2,absolute,0.008150893277922969,0.007555764875024552,0.008739287286126867,0.01,not distinguished
+L-r300-x,EF_M2r,N2_q,absolute,0.07733346882780347,0.07159670242032799,0.08326725452261315,0.01,larger than EF
+L-r300-x,EF_M2r,N2_q_normal,absolute,0.06237414158103991,0.057294790672168874,0.06771935358973681,0.01,larger than EF
+L-r300-x,EF_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,EF_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M2a,ND_allow,absolute,0,0.0,0.0,,report only
+L-r300-x,EF_M2a,N2,absolute,0.0006480013709781072,0.00044900187941532955,0.0008662074437053408,0.01,not distinguished
+L-r300-x,EF_M2a,N2_q,absolute,0.006148061582236675,0.0042291353002111,0.008289533004424974,0.01,not distinguished
+L-r300-x,EF_M2a,N2_q_normal,absolute,0.006247741002736614,0.004300322628925896,0.00841956736929961,0.01,not distinguished
+L-r300-x,EF_M2a,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,EF_M2a,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M2a,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M2mr,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r300-x,EF_M2mr,N2,absolute,0.01747997086671522,0.01669189761011549,0.018261795075126094,0.01,larger than EF
+L-r300-x,EF_M2mr,N2_q,absolute,0.08424368680453229,0.0784557405666927,0.09021523639025818,0.01,larger than EF
+L-r300-x,EF_M2mr,N2_q_normal,absolute,0.06939639593122321,0.06415521659428251,0.07492260971669167,0.01,larger than EF
+L-r300-x,EF_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+L-r300-x,EF_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M2ma,ND_allow,absolute,0,0.0,0.0,,report only
+L-r300-x,EF_M2ma,N2,absolute,0.00924339145709267,0.008646483885852306,0.009835454529448869,0.01,not distinguished
+L-r300-x,EF_M2ma,N2_q,absolute,0.006198872008536151,0.004271729703741628,0.008344252583927923,0.01,not distinguished
+L-r300-x,EF_M2ma,N2_q_normal,absolute,0.006299375225899726,0.004340989848238811,0.008474451773074895,0.01,not distinguished
+L-r300-x,EF_M2ma,N2_nq,absolute,0.009602088035103894,0.008994721409826182,0.010209759618391882,0.01,not distinguished
+L-r300-x,EF_M2ma,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M2ma,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M1_M2r,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r300-x,EF_M1_M2r,N2,absolute,0.008150893277922969,0.007555764875024552,0.008739287286126867,0.01,not distinguished
+L-r300-x,EF_M1_M2r,N2_q,absolute,0.07733346882780347,0.07159670242032799,0.08326725452261315,0.01,larger than EF
+L-r300-x,EF_M1_M2r,N2_q_normal,absolute,0.06237414158103991,0.057294790672168874,0.06771935358973681,0.01,larger than EF
+L-r300-x,EF_M1_M2r,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,EF_M1_M2r,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M1_M2r,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M1_M2mr,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r300-x,EF_M1_M2mr,N2,absolute,0.01747997086671522,0.01669189761011549,0.018261795075126094,0.01,larger than EF
+L-r300-x,EF_M1_M2mr,N2_q,absolute,0.08424368680453229,0.0784557405666927,0.09021523639025818,0.01,larger than EF
+L-r300-x,EF_M1_M2mr,N2_q_normal,absolute,0.06939639593122321,0.06415521659428251,0.07492260971669167,0.01,larger than EF
+L-r300-x,EF_M1_M2mr,N2_nq,absolute,0.009614060713451902,0.009009159846707396,0.010216524153531418,0.01,not distinguished
+L-r300-x,EF_M1_M2mr,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,EF_M1_M2mr,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,b_plus,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r300-x,b_plus,N2,absolute,0.01639818345400797,0.015823034327963857,0.01698797684914425,0.01,larger than EF
+L-r300-x,b_plus,N2_q,absolute,0.05177582439916671,0.04772597611059986,0.05597692339233829,0.01,larger than EF
+L-r300-x,b_plus,N2_q_normal,absolute,0.03640212732999432,0.03328273806753121,0.03970022365990573,0.01,larger than EF
+L-r300-x,b_plus,N2_nq,absolute,0.012230090932492053,0.011711093684825718,0.0127393499676677,0.01,larger than EF
+L-r300-x,b_plus,N3_full,relative,3.865236842105263,3.8337092105263144,3.896894736842105,0.1,larger than EF
+L-r300-x,b_plus,N3_core,relative,3.865236842105263,3.8337092105263144,3.896894736842105,0.1,larger than EF
+L-r300-x,c1,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r300-x,c1,N2,absolute,0.01195857075532325,0.011430589022721902,0.012508295700492889,0.01,larger than EF
+L-r300-x,c1,N2_q,absolute,0.11345968192673136,0.10769153516784899,0.11976510809550733,0.01,larger than EF
+L-r300-x,c1,N2_q_normal,absolute,0.09908607425001291,0.09391626639558644,0.10466370197261816,0.01,larger than EF
+L-r300-x,c1,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,c1,N3_full,relative,0.9130131578947367,0.9075131578947369,0.9186710526315789,0.1,larger than EF
+L-r300-x,c1,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+L-r300-x,c2,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r300-x,c2,N2,absolute,0.004627051111777559,0.004272651308340677,0.0049900799443967124,0.01,not distinguished
+L-r300-x,c2,N2_q,absolute,0.02352522737665769,0.020988111946068873,0.026298327350763293,0.01,larger than EF
+L-r300-x,c2,N2_q_normal,absolute,0.007693499251303764,0.006411174043496757,0.009053697987134023,0.01,not distinguished
+L-r300-x,c2,N2_nq,absolute,0.0024005220087759734,0.002155192020711608,0.0026487146141629973,0.01,not distinguished
+L-r300-x,c2,N3_full,relative,1.9668026315789473,1.9455391447368422,1.9882108552631585,0.1,larger than EF
+L-r300-x,c2,N3_core,relative,1.206644736842105,1.186920394736842,1.2266976973684214,0.1,larger than EF
+L-r300-x,d,ND_allow,absolute,-314,-362.0,-269.0,,report only
+L-r300-x,d,N2,absolute,0.05745255130457135,0.05573019874275639,0.05919889582642152,0.01,larger than EF
+L-r300-x,d,N2_q,absolute,0.14074488084955034,0.13394006466778494,0.14797074300509364,0.01,larger than EF
+L-r300-x,d,N2_q_normal,absolute,0.12681365208860432,0.12043482296361462,0.13349178570798592,0.01,larger than EF
+L-r300-x,d,N2_nq,absolute,0.04763928714673116,0.04591130603550149,0.04935658684288976,0.01,larger than EF
+L-r300-x,d,N3_full,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+L-r300-x,d,N3_core,relative,0.13109210526315795,0.12822368421052643,0.13405263157894742,0.1,larger than EF
+L-r300-x,e,ND_allow,absolute,0,0.0,0.0,,report only
+L-r300-x,e,N2,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,e,N2_q,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,e,N2_q_normal,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,e,N2_nq,absolute,0.0,0.0,0.0,0.01,not distinguished
+L-r300-x,e,N3_full,relative,0.0,0.0,0.0,0.1,not distinguished
+L-r300-x,e,N3_core,relative,0.0,0.0,0.0,0.1,not distinguished

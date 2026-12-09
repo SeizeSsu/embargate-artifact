@@ -1,0 +1,10 @@
+0a1
+> # P7-E019: copy of P7-E018/sims/sim_e018.py (sha256 ed655ae050f3...) + option h_override (B06 v1.4 3절 allowed change 7; off = original path); lines tagged "P7-E019".
+251a253,259
+>         ho = cp.get("h_override")                                         # P7-E019 (B06 v1.4 change 7): None = original path
+>         if ho is not None:                                                # P7-E019: {"host": h, "v": [v_ci for every call ci]}
+>             hh = ho["host"]                                               # P7-E019
+>             if len(ho["v"]) != len(self.calls[hh]):                       # P7-E019: one entry per call of the driven host
+>                 raise ValueError("h_override: %d entries for %d calls" % (len(ho["v"]), len(self.calls[hh])))   # P7-E019
+>             for ci, vv in enumerate(ho["v"]):                             # P7-E019: v = Catalog.by_hash[h_ci] (driver)
+>                 self.calls[hh][ci]["v"] = vv                              # P7-E019

@@ -1,0 +1,33 @@
+P7-E018 start 2026-11-21T14:16:20 (wall clock, bookkeeping only)
+config config.yaml sha256 d40969c341f5272438560337a35ff23717de082efae7dc78dfced99756bed314 · run.py sha256 6ee7e61e520ee13e80a5eac73d9a450719e5de68a98a5d4d1e4005dbaf8f29bb · python 3.10.11 · numpy 2.2.6
+file sim_e018 sims/sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 (config ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660)
+file cum_e018 sims/cum_e018.py sha256 d711445168760e7a98473410c68f50b38df99ed44b4adb26e999796946c722f5 (config d711445168760e7a98473410c68f50b38df99ed44b4adb26e999796946c722f5)
+file canon code/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 (config bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08)
+file evlog code/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 (config 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5)
+input e014_config ../P7-E014/config.yaml sha256 dd930ad4e67679d9b2ee26c27d84cc55f26ee379b1c03a35b376237866a9c356
+input e014_results ../P7-E014/results.csv sha256 1da88829bd6a73c413cd0e2bff71d03d3c71d22df0219aaea5d91cce2bab45f8
+input e013_results ../P7-E013/results.csv sha256 d984c9f825fe9bfff808605196d36d459a3831db57a2780ea7920ae11fb5d632
+input e016_results ../P7-E016/results.csv sha256 fcae2292a2e14e28000e46cd7e7df9485bbb094417231afd43b2eba54bd5a7ff
+input e015_results ../P7-E015/results.csv sha256 7da1905f6f404d99c55b9da25b379d16a3109fde99cdc9f89ea90bb3fef2f94e
+input e003_results ../P7-E003/results.csv sha256 c61134f3117d914ad0b8654a6ea595561f71381768054920156b7c781e058b30
+input e011b_results ../P7-E011b/results.csv sha256 93c7faeb13c1d3c5ae7b59be306ac5cdac3c588542112a48a4c49e615470f36c
+input sim_e016_source ../P7-E016/sims/sim_e016.py sha256 d8c18dc6abf1627b86bb9bd33c6b495052a065c7fe177920fd4e096d9402c0c5
+input e014_run_source ../P7-E014/run.py sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22
+part I implementation parts present: True (96 (cell, method) groups)
+tasks: 96 (cell, method) x 200 seeds x 4 runs · 18 P cells x 200 · 14 V2 jobs x 30 · workers 14
+progress (cell, method) 12/96 2026-11-21T14:21:11
+progress (cell, method) 24/96 2026-11-21T14:22:34
+progress (cell, method) 36/96 2026-11-21T14:24:15
+progress (cell, method) 48/96 2026-11-21T14:28:00
+progress (cell, method) 60/96 2026-11-21T14:29:40
+progress (cell, method) 72/96 2026-11-21T14:30:41
+progress (cell, method) 84/96 2026-11-21T14:31:56
+progress (cell, method) 96/96 2026-11-21T14:32:34
+simulation finished 2026-11-21T14:33:19
+results.csv 83280 rows · agreement.csv 2880 · agreement_detail.csv 0 · traces 13
+regression: V1 True · V2 True · V3 True · V4 True · V5 True
+summary.csv 516 rows
+compare_chain_vs_cum.csv 192 rows · decomposition.csv 384 rows
+baseline lines: chain Go / 중간 · cumulative Go / 중간 (N3 full / core)
+report.md written
+P7-E018 end 2026-11-21T14:33:43

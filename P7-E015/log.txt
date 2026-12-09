@@ -1,0 +1,1142 @@
+# P7-E015 log.txt = parts/log_jobs.txt + parts/log_<job>.txt (job order) + log_aggregate.txt
+
+===== parts/log_jobs.txt =====
+[jobs 2026-11-17T14:49:02] python ../P7-E008\_env\venv\Scripts\python.exe; jobs to run 26 of 26; parallelism (worker processes) = 8
+[jobs 2026-11-17T14:49:02] start direct__D06m1
+[jobs 2026-11-17T14:49:02] start direct__D06m2
+[jobs 2026-11-17T14:49:02] start direct__D06m4
+[jobs 2026-11-17T14:49:02] start direct__D16m1
+[jobs 2026-11-17T14:49:02] start direct__D16m2
+[jobs 2026-11-17T14:49:02] start direct__D16m4
+[jobs 2026-11-17T14:49:02] start direct__G15
+[jobs 2026-11-17T14:49:02] start trace__D16m4
+[jobs 2026-11-17T14:49:04] end trace__D16m4 rc 0
+[jobs 2026-11-17T14:49:06] start trace__D06m2
+[jobs 2026-11-17T14:49:08] end trace__D06m2 rc 0
+[jobs 2026-11-17T14:49:10] start proxy__D06m1__P_fix
+[jobs 2026-11-17T14:50:11] end direct__D06m4 rc 0
+[jobs 2026-11-17T14:50:13] start proxy__D06m1__e
+[jobs 2026-11-17T14:50:13] end direct__D06m1 rc 0
+[jobs 2026-11-17T14:50:13] end direct__D06m2 rc 0
+[jobs 2026-11-17T14:50:15] start proxy__D06m2__P_fix
+[jobs 2026-11-17T14:50:15] start proxy__D06m2__e
+[jobs 2026-11-17T14:50:15] end direct__D16m4 rc 0
+[jobs 2026-11-17T14:50:17] start proxy__D06m4__P_fix
+[jobs 2026-11-17T14:50:17] end direct__D16m2 rc 0
+[jobs 2026-11-17T14:50:19] start proxy__D06m4__e
+[jobs 2026-11-17T14:50:19] end direct__D16m1 rc 0
+[jobs 2026-11-17T14:50:19] end direct__G15 rc 0
+[jobs 2026-11-17T14:50:21] start proxy__D16m1__P_fix
+[jobs 2026-11-17T14:50:21] start proxy__D16m1__e
+[jobs 2026-11-17T14:59:18] end proxy__D06m1__P_fix rc 0
+[jobs 2026-11-17T14:59:20] start proxy__D16m2__P_fix
+[jobs 2026-11-17T15:01:06] end proxy__D06m1__e rc 0
+[jobs 2026-11-17T15:01:06] end proxy__D06m2__e rc 0
+[jobs 2026-11-17T15:01:08] start proxy__D16m2__e
+[jobs 2026-11-17T15:01:08] start proxy__D16m4__P_fix
+[jobs 2026-11-17T15:01:10] end proxy__D06m2__P_fix rc 0
+[jobs 2026-11-17T15:01:13] start proxy__D16m4__e
+[jobs 2026-11-17T15:01:13] end proxy__D06m4__P_fix rc 0
+[jobs 2026-11-17T15:01:15] start proxy__G15__P_fix
+[jobs 2026-11-17T15:01:19] end proxy__D06m4__e rc 0
+[jobs 2026-11-17T15:01:21] start proxy__G15__e
+[jobs 2026-11-17T15:01:21] end proxy__D16m1__e rc 0
+[jobs 2026-11-17T15:01:23] start sdk_ref__D16m2__P_fix
+[jobs 2026-11-17T15:01:23] end proxy__D16m1__P_fix rc 0
+[jobs 2026-11-17T15:01:25] start sdk_ref__D16m2__e
+[jobs 2026-11-17T15:06:04] end sdk_ref__D16m2__P_fix rc 0
+[jobs 2026-11-17T15:06:06] start sdk_ref__D16m2__e_rx0
+[jobs 2026-11-17T15:06:06] end sdk_ref__D16m2__e rc 0
+[jobs 2026-11-17T15:09:21] end proxy__D16m2__P_fix rc 0
+[jobs 2026-11-17T15:09:51] end sdk_ref__D16m2__e_rx0 rc 0
+[jobs 2026-11-17T15:11:13] end proxy__D16m4__P_fix rc 0
+[jobs 2026-11-17T15:11:17] end proxy__D16m2__e rc 0
+[jobs 2026-11-17T15:11:17] end proxy__D16m4__e rc 0
+[jobs 2026-11-17T15:11:17] end proxy__G15__P_fix rc 0
+[jobs 2026-11-17T15:11:21] end proxy__G15__e rc 0
+[jobs 2026-11-17T15:11:23] all jobs finished; aggregate
+[jobs 2026-11-17T15:11:24] aggregate rc 0
+
+===== parts/log_direct__D06m1.txt =====
+P7-E015 start 2026-11-17T14:49:03 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode direct: K1/K4/K5 in one process, no MCP messages, synthetic catalogue; all 10 methods
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+direct D06m1 P      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 2  REJECT_TIMEOUT 0 (sim 0)
+direct D06m1 P_od   runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 321  catch-up 36  REJECT_TIMEOUT 5 (sim 5)
+direct D06m1 P_q    runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 2  REJECT_TIMEOUT 0 (sim 0)
+direct D06m1 a      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 308  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct D06m1 b_plus runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 243  catch-up 0  REJECT_TIMEOUT 395 (sim 395)
+direct D06m1 c2     runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 286  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct D06m1 d      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 286  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct D06m1 P_fix  runs 30/30  calls 29996  mismatched calls 16  |count diff| 8  N1max 285  catch-up 2  REJECT_TIMEOUT 0 (sim 0)
+direct D06m1 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct D06m1 e_rx0  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+mode direct done: runs 300, missing 0, mismatch rows 16
+P7-E015 end 2026-11-17T14:50:12 (wall-clock bookkeeping only)
+
+===== parts/log_direct__D06m2.txt =====
+P7-E015 start 2026-11-17T14:49:03 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode direct: K1/K4/K5 in one process, no MCP messages, synthetic catalogue; all 10 methods
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+direct D06m2 P      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 66  REJECT_TIMEOUT 36 (sim 36)
+direct D06m2 P_od   runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 513  catch-up 199  REJECT_TIMEOUT 1914 (sim 1914)
+direct D06m2 P_q    runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 70  REJECT_TIMEOUT 46 (sim 46)
+direct D06m2 a      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 297  catch-up 0  REJECT_TIMEOUT 2501 (sim 2501)
+direct D06m2 b_plus runs 30/30  calls 29996  mismatched calls 0  |count diff| 8  N1max 201  catch-up 0  REJECT_TIMEOUT 1546 (sim 1546)
+direct D06m2 c2     runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 290  catch-up 0  REJECT_TIMEOUT 7 (sim 7)
+direct D06m2 d      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 290  catch-up 0  REJECT_TIMEOUT 7 (sim 7)
+direct D06m2 P_fix  runs 30/30  calls 29996  mismatched calls 576  |count diff| 286  N1max 285  catch-up 66  REJECT_TIMEOUT 69 (sim 23)
+direct D06m2 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 0  REJECT_TIMEOUT 23 (sim 23)
+direct D06m2 e_rx0  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 290  catch-up 0  REJECT_TIMEOUT 1 (sim 1)
+mode direct done: runs 300, missing 0, mismatch rows 576
+P7-E015 end 2026-11-17T14:50:11 (wall-clock bookkeeping only)
+
+===== parts/log_direct__D06m4.txt =====
+P7-E015 start 2026-11-17T14:49:03 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode direct: K1/K4/K5 in one process, no MCP messages, synthetic catalogue; all 10 methods
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+direct D06m4 P      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 149  REJECT_TIMEOUT 376 (sim 376)
+direct D06m4 P_od   runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 386  catch-up 618  REJECT_TIMEOUT 7783 (sim 7783)
+direct D06m4 P_q    runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 167  REJECT_TIMEOUT 403 (sim 403)
+direct D06m4 a      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 220  catch-up 0  REJECT_TIMEOUT 4310 (sim 4310)
+direct D06m4 b_plus runs 30/30  calls 29996  mismatched calls 0  |count diff| 42  N1max 226  catch-up 0  REJECT_TIMEOUT 3030 (sim 3030)
+direct D06m4 c2     runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 290  catch-up 0  REJECT_TIMEOUT 72 (sim 72)
+direct D06m4 d      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 290  catch-up 0  REJECT_TIMEOUT 72 (sim 72)
+direct D06m4 P_fix  runs 30/30  calls 29996  mismatched calls 1476  |count diff| 684  N1max 285  catch-up 149  REJECT_TIMEOUT 417 (sim 131)
+direct D06m4 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 0  REJECT_TIMEOUT 131 (sim 131)
+direct D06m4 e_rx0  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 290  catch-up 0  REJECT_TIMEOUT 78 (sim 78)
+mode direct done: runs 300, missing 0, mismatch rows 1476
+P7-E015 end 2026-11-17T14:50:09 (wall-clock bookkeeping only)
+
+===== parts/log_direct__D16m1.txt =====
+P7-E015 start 2026-11-17T14:49:03 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode direct: K1/K4/K5 in one process, no MCP messages, synthetic catalogue; all 10 methods
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+direct D16m1 P      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 10  REJECT_TIMEOUT 0 (sim 0)
+direct D16m1 P_od   runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 382  catch-up 91  REJECT_TIMEOUT 30 (sim 30)
+direct D16m1 P_q    runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 8  REJECT_TIMEOUT 244 (sim 244)
+direct D16m1 a      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 312  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct D16m1 b_plus runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 311  catch-up 0  REJECT_TIMEOUT 1880 (sim 1880)
+direct D16m1 c2     runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 325  catch-up 0  REJECT_TIMEOUT 571 (sim 571)
+direct D16m1 d      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 279  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct D16m1 P_fix  runs 30/30  calls 29996  mismatched calls 65  |count diff| 42  N1max 319  catch-up 10  REJECT_TIMEOUT 0 (sim 0)
+direct D16m1 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct D16m1 e_rx0  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+mode direct done: runs 300, missing 0, mismatch rows 65
+P7-E015 end 2026-11-17T14:50:18 (wall-clock bookkeeping only)
+
+===== parts/log_direct__D16m2.txt =====
+P7-E015 start 2026-11-17T14:49:03 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode direct: K1/K4/K5 in one process, no MCP messages, synthetic catalogue; all 10 methods
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+direct D16m2 P      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 92  REJECT_TIMEOUT 70 (sim 70)
+direct D16m2 P_od   runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 585  catch-up 405  REJECT_TIMEOUT 2830 (sim 2830)
+direct D16m2 P_q    runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 107  REJECT_TIMEOUT 363 (sim 363)
+direct D16m2 a      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 243  catch-up 0  REJECT_TIMEOUT 2963 (sim 2963)
+direct D16m2 b_plus runs 30/30  calls 29996  mismatched calls 0  |count diff| 30  N1max 239  catch-up 0  REJECT_TIMEOUT 3397 (sim 3397)
+direct D16m2 c2     runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 311  catch-up 0  REJECT_TIMEOUT 859 (sim 859)
+direct D16m2 d      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 279  catch-up 0  REJECT_TIMEOUT 15 (sim 15)
+direct D16m2 P_fix  runs 30/30  calls 29996  mismatched calls 902  |count diff| 366  N1max 319  catch-up 92  REJECT_TIMEOUT 121 (sim 53)
+direct D16m2 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 53 (sim 53)
+direct D16m2 e_rx0  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 15 (sim 15)
+mode direct done: runs 300, missing 0, mismatch rows 902
+P7-E015 end 2026-11-17T14:50:16 (wall-clock bookkeeping only)
+
+===== parts/log_direct__D16m4.txt =====
+P7-E015 start 2026-11-17T14:49:03 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode direct: K1/K4/K5 in one process, no MCP messages, synthetic catalogue; all 10 methods
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+direct D16m4 P      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 163  REJECT_TIMEOUT 422 (sim 422)
+direct D16m4 P_od   runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 424  catch-up 668  REJECT_TIMEOUT 8248 (sim 8248)
+direct D16m4 P_q    runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 202  REJECT_TIMEOUT 744 (sim 744)
+direct D16m4 a      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 180  catch-up 0  REJECT_TIMEOUT 4479 (sim 4479)
+direct D16m4 b_plus runs 30/30  calls 29996  mismatched calls 0  |count diff| 30  N1max 225  catch-up 0  REJECT_TIMEOUT 5224 (sim 5224)
+direct D16m4 c2     runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 269  catch-up 0  REJECT_TIMEOUT 1084 (sim 1084)
+direct D16m4 d      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 287  catch-up 0  REJECT_TIMEOUT 98 (sim 98)
+direct D16m4 P_fix  runs 30/30  calls 29996  mismatched calls 1681  |count diff| 712  N1max 319  catch-up 163  REJECT_TIMEOUT 470 (sim 158)
+direct D16m4 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 158 (sim 158)
+direct D16m4 e_rx0  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 138 (sim 138)
+mode direct done: runs 300, missing 0, mismatch rows 1681
+P7-E015 end 2026-11-17T14:50:13 (wall-clock bookkeeping only)
+
+===== parts/log_direct__G15.txt =====
+P7-E015 start 2026-11-17T14:49:03 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode direct: K1/K4/K5 in one process, no MCP messages, synthetic catalogue; all 10 methods
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+direct G15 P      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 313  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct G15 P_od   runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 88  REJECT_TIMEOUT 0 (sim 0)
+direct G15 P_q    runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 313  catch-up 0  REJECT_TIMEOUT 218 (sim 218)
+direct G15 a      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 52  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct G15 b_plus runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 269  catch-up 0  REJECT_TIMEOUT 623 (sim 623)
+direct G15 c2     runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 245  catch-up 0  REJECT_TIMEOUT 71 (sim 71)
+direct G15 d      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 279  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct G15 P_fix  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 313  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct G15 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 313  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+direct G15 e_rx0  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 313  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+mode direct done: runs 300, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T14:50:19 (wall-clock bookkeeping only)
+
+===== parts/log_trace__D16m4.txt =====
+P7-E015 start 2026-11-17T14:49:03 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode trace: direct mode on the P7-E014 trace seeds (e_rx0 maximum-N1 runs: D16m4 seed 32, D06m2 seed 58)
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+trace D16m4 P_fix  runs 1/1  calls 1033  mismatched calls 94  |count diff| 28  N1max 56  catch-up 9  REJECT_TIMEOUT 22 (sim 36)
+trace D16m4 e      runs 1/1  calls 1033  mismatched calls 0  |count diff| 0  N1max 56  catch-up 0  REJECT_TIMEOUT 36 (sim 36)
+trace D16m4 e_rx0  runs 1/1  calls 1033  mismatched calls 0  |count diff| 0  N1max 564  catch-up 0  REJECT_TIMEOUT 2 (sim 2)
+mode trace done: runs 3, missing 0, mismatch rows 94
+P7-E015 end 2026-11-17T14:49:04 (wall-clock bookkeeping only)
+
+===== parts/log_trace__D06m2.txt =====
+P7-E015 start 2026-11-17T14:49:07 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode trace: direct mode on the P7-E014 trace seeds (e_rx0 maximum-N1 runs: D16m4 seed 32, D06m2 seed 58)
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+trace D06m2 P_fix  runs 1/1  calls 906  mismatched calls 17  |count diff| 4  N1max 215  catch-up 1  REJECT_TIMEOUT 12 (sim 12)
+trace D06m2 e      runs 1/1  calls 906  mismatched calls 0  |count diff| 0  N1max 215  catch-up 0  REJECT_TIMEOUT 12 (sim 12)
+trace D06m2 e_rx0  runs 1/1  calls 906  mismatched calls 0  |count diff| 0  N1max 468  catch-up 0  REJECT_TIMEOUT 7 (sim 7)
+mode trace done: runs 3, missing 0, mismatch rows 17
+P7-E015 end 2026-11-17T14:49:07 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D06m1__P_fix.txt =====
+P7-E015 start 2026-11-17T14:49:11 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D06m1 P_fix  runs 30/30  calls 29996  mismatched calls 16  |count diff| 8  N1max 285  catch-up 2  REJECT_TIMEOUT 0 (sim 0)
+mode proxy done: runs 30, missing 0, mismatch rows 16
+P7-E015 end 2026-11-17T14:59:16 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D06m1__e.txt =====
+P7-E015 start 2026-11-17T14:50:13 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D06m1 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+mode proxy done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:01:04 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D06m2__P_fix.txt =====
+P7-E015 start 2026-11-17T14:50:15 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D06m2 P_fix  runs 30/30  calls 29996  mismatched calls 576  |count diff| 286  N1max 285  catch-up 66  REJECT_TIMEOUT 69 (sim 23)
+mode proxy done: runs 30, missing 0, mismatch rows 576
+P7-E015 end 2026-11-17T15:01:10 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D06m2__e.txt =====
+P7-E015 start 2026-11-17T14:50:15 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D06m2 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 0  REJECT_TIMEOUT 23 (sim 23)
+mode proxy done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:01:05 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D06m4__P_fix.txt =====
+P7-E015 start 2026-11-17T14:50:17 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D06m4 P_fix  runs 30/30  calls 29996  mismatched calls 1476  |count diff| 684  N1max 285  catch-up 149  REJECT_TIMEOUT 417 (sim 131)
+mode proxy done: runs 30, missing 0, mismatch rows 1476
+P7-E015 end 2026-11-17T15:01:11 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D06m4__e.txt =====
+P7-E015 start 2026-11-17T14:50:19 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D06m4 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 285  catch-up 0  REJECT_TIMEOUT 131 (sim 131)
+mode proxy done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:01:17 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D16m1__P_fix.txt =====
+P7-E015 start 2026-11-17T14:50:21 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D16m1 P_fix  runs 30/30  calls 29996  mismatched calls 65  |count diff| 42  N1max 319  catch-up 10  REJECT_TIMEOUT 0 (sim 0)
+mode proxy done: runs 30, missing 0, mismatch rows 65
+P7-E015 end 2026-11-17T15:01:22 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D16m1__e.txt =====
+P7-E015 start 2026-11-17T14:50:21 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D16m1 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+mode proxy done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:01:19 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D16m2__P_fix.txt =====
+P7-E015 start 2026-11-17T14:59:21 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D16m2 P_fix  runs 30/30  calls 29996  mismatched calls 902  |count diff| 366  N1max 319  catch-up 92  REJECT_TIMEOUT 121 (sim 53)
+mode proxy done: runs 30, missing 0, mismatch rows 902
+P7-E015 end 2026-11-17T15:09:19 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D16m2__e.txt =====
+P7-E015 start 2026-11-17T15:01:09 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D16m2 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 53 (sim 53)
+mode proxy done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:11:15 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D16m4__P_fix.txt =====
+P7-E015 start 2026-11-17T15:01:10 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D16m4 P_fix  runs 30/30  calls 29996  mismatched calls 1681  |count diff| 712  N1max 319  catch-up 163  REJECT_TIMEOUT 470 (sim 158)
+mode proxy done: runs 30, missing 0, mismatch rows 1681
+P7-E015 end 2026-11-17T15:11:12 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__D16m4__e.txt =====
+P7-E015 start 2026-11-17T15:01:14 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy D16m4 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 158 (sim 158)
+mode proxy done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:11:16 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__G15__P_fix.txt =====
+P7-E015 start 2026-11-17T15:01:15 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy G15 P_fix  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 313  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+mode proxy done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:11:17 (wall-clock bookkeeping only)
+
+===== parts/log_proxy__G15__e.txt =====
+P7-E015 start 2026-11-17T15:01:21 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode proxy: K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+proxy process: freshgate-proxy 0.1.0 protocol 2025-11-25
+proxy G15 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 313  catch-up 0  REJECT_TIMEOUT 0 (sim 0)
+mode proxy done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:11:21 (wall-clock bookkeeping only)
+
+===== parts/log_sdk_ref__D16m2__P_fix.txt =====
+P7-E015 start 2026-11-17T15:01:23 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode sdk_ref: K2 GatedClientSession + K6 shim/synthetic in-process MCP servers; official servers over stdio; K4 over httpx ASGI
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+sandbox <home>\AppData\Local\Temp\p7e015_sdk_ref_0v0cua0t (fresh temp folder; fsroot/a.txt, one-commit git repo, memory.jsonl)
+reference servers: {"everything": {"name": "mcp-servers/everything", "protocol": "2025-11-25", "version": "2.1.0"}, "filesystem": {"name": "secure-filesystem-server", "protocol": "2025-11-25", "version": "2.1.0"}, "memory": {"name": "memory-server", "protocol": "2025-11-25", "version": "2.0.1"}}
+sdk_ref D16m2 P_fix  runs 30/30  calls 29996  mismatched calls 902  |count diff| 366  N1max 319  catch-up 92  REJECT_TIMEOUT 121 (sim 53)
+mode sdk_ref done: runs 30, missing 0, mismatch rows 902
+P7-E015 end 2026-11-17T15:06:02 (wall-clock bookkeeping only)
+
+===== parts/log_sdk_ref__D16m2__e.txt =====
+P7-E015 start 2026-11-17T15:01:25 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode sdk_ref: K2 GatedClientSession + K6 shim/synthetic in-process MCP servers; official servers over stdio; K4 over httpx ASGI
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+sandbox <home>\AppData\Local\Temp\p7e015_sdk_ref_zu8agjm7 (fresh temp folder; fsroot/a.txt, one-commit git repo, memory.jsonl)
+reference servers: {"everything": {"name": "mcp-servers/everything", "protocol": "2025-11-25", "version": "2.1.0"}, "filesystem": {"name": "secure-filesystem-server", "protocol": "2025-11-25", "version": "2.1.0"}, "memory": {"name": "memory-server", "protocol": "2025-11-25", "version": "2.0.1"}}
+sdk_ref D16m2 e      runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 53 (sim 53)
+mode sdk_ref done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:06:04 (wall-clock bookkeeping only)
+
+===== parts/log_sdk_ref__D16m2__e_rx0.txt =====
+P7-E015 start 2026-11-17T15:06:07 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+== mode sdk_ref: K2 GatedClientSession + K6 shim/synthetic in-process MCP servers; official servers over stdio; K4 over httpx ASGI
+simulators loaded (P7-E008d patched copies; R-TUF on): sim_e004b sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00, sim_e006 sha256 da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c (checked against config); RTUF True/True, RTUF_CLAUSE2 True/True
+simulator loaded (P7-E015): sim_e014 sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked against config; byte copy of P7-E014/run.py)
+sandbox <home>\AppData\Local\Temp\p7e015_sdk_ref_4am5d6r_ (fresh temp folder; fsroot/a.txt, one-commit git repo, memory.jsonl)
+reference servers: {"everything": {"name": "mcp-servers/everything", "protocol": "2025-11-25", "version": "2.1.0"}, "filesystem": {"name": "secure-filesystem-server", "protocol": "2025-11-25", "version": "2.1.0"}, "memory": {"name": "memory-server", "protocol": "2025-11-25", "version": "2.0.1"}}
+sdk_ref D16m2 e_rx0  runs 30/30  calls 29996  mismatched calls 0  |count diff| 0  N1max 319  catch-up 0  REJECT_TIMEOUT 15 (sim 15)
+mode sdk_ref done: runs 30, missing 0, mismatch rows 0
+P7-E015 end 2026-11-17T15:09:50 (wall-clock bookkeeping only)
+
+===== log_aggregate.txt =====
+P7-E015 start 2026-11-17T15:11:24 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+aggregate: direct <- parts/direct__D06m1
+aggregate: direct <- parts/direct__D06m2
+aggregate: direct <- parts/direct__D06m4
+aggregate: direct <- parts/direct__D16m1
+aggregate: direct <- parts/direct__D16m2
+aggregate: direct <- parts/direct__D16m4
+aggregate: direct <- parts/direct__G15
+aggregate: trace <- parts/trace__D06m2
+aggregate: trace <- parts/trace__D16m4
+aggregate: proxy <- parts/proxy__D06m1__P_fix
+aggregate: proxy <- parts/proxy__D06m1__e
+aggregate: proxy <- parts/proxy__D06m2__P_fix
+aggregate: proxy <- parts/proxy__D06m2__e
+aggregate: proxy <- parts/proxy__D06m4__P_fix
+aggregate: proxy <- parts/proxy__D06m4__e
+aggregate: proxy <- parts/proxy__D16m1__P_fix
+aggregate: proxy <- parts/proxy__D16m1__e
+aggregate: proxy <- parts/proxy__D16m2__P_fix
+aggregate: proxy <- parts/proxy__D16m2__e
+aggregate: proxy <- parts/proxy__D16m4__P_fix
+aggregate: proxy <- parts/proxy__D16m4__e
+aggregate: proxy <- parts/proxy__G15__P_fix
+aggregate: proxy <- parts/proxy__G15__e
+aggregate: sdk_ref <- parts/sdk_ref__D16m2__P_fix
+aggregate: sdk_ref <- parts/sdk_ref__D16m2__e
+aggregate: sdk_ref <- parts/sdk_ref__D16m2__e_rx0
+logs_sha256.txt: 93 jsonl.gz files
+regression inputs: P7-E008d results.csv / agreement.csv sha256 as in config
+regression rows 14, failing 0
+verdict: NOT MET (failing: S1; README '불일치 분석')
+P7-E015 end 2026-11-17T15:11:24 (wall-clock bookkeeping only)

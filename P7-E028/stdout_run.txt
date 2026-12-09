@@ -1,0 +1,34 @@
+[2026-11-24 16:33:04] P7-E028 start · run.py sha256 ac9f151223afaae8129196b35dcb54c6a266689dac27173c9090b51a9849ae8f · config sha256 72bdcd43652a5e3398e296825ea03286bbde346901b2961c19421a46b98d647b
+[2026-11-24 16:33:04] python 3.10.11 · registration: 연구/P7_MCP도구신선도/01_B07_사전등록.md v1 (commit f90ab1cb) 4절 · 0절 P0 · 11절 결정 기록 D-4 = A
+[2026-11-24 16:33:04] H-1 start E020_partC 52fc85d5deb9 ok
+[2026-11-24 16:33:04] H-1 start E020_summary 6fa435b2487c ok
+[2026-11-24 16:33:04] H-1 start E020_config f61047d5416f ok
+[2026-11-24 16:33:04] H-1 start E018_results cbbd8dff400f ok
+[2026-11-24 16:33:04] H-1 start E018_summary 479b4b021b26 ok
+[2026-11-24 16:33:04] H-1 start E018_config d40969c341f5 ok
+[2026-11-24 16:33:04] E020 T=6000 warm=300 · E018 T=6000 warm=300
+[2026-11-24 16:33:04] E020 C rows 7700 of 7700 after filter
+[2026-11-24 16:33:05] E018 part S rows 19200
+[2026-11-24 16:33:05] E018 part C rows 19200
+[2026-11-24 16:33:05] E018 part I rows 2880
+[2026-11-24 16:33:05] 4-4 part S P_fix runs 9600 · req_c1_warm = 10*epochs in 9600 · not equal 0
+[2026-11-24 16:33:05] 4-4 part I P_fix runs 1440 · req_c1_warm = 10*epochs in 1440 · not equal 0
+[2026-11-24 16:33:05] groups 365 · bootstrap B=10000 · workers 8
+[2026-11-24 16:33:06] bootstrap 50/365 groups (1 s)
+[2026-11-24 16:33:09] bootstrap 100/365 groups (4 s)
+[2026-11-24 16:33:17] bootstrap 150/365 groups (12 s)
+[2026-11-24 16:33:24] bootstrap 200/365 groups (19 s)
+[2026-11-24 16:33:31] bootstrap 250/365 groups (26 s)
+[2026-11-24 16:33:35] bootstrap 300/365 groups (30 s)
+[2026-11-24 16:33:37] bootstrap 350/365 groups (32 s)
+[2026-11-24 16:33:37] bootstrap done 32 s
+[2026-11-24 16:33:38] wrote per_run.csv 48980 · by_cell.csv 365 · by_axis.csv 30 · fig_count.csv 22 · checks.csv 2477 rows
+[2026-11-24 16:33:38] check H-1 start sha256                                             pass 6 / 6
+[2026-11-24 16:33:38] check H-3 rows after filter                                        pass 4 / 4
+[2026-11-24 16:33:38] check E018 cell classes (p_late>0 late x4 mult / p_late=0 sync)    pass 1 / 1
+[2026-11-24 16:33:38] check 4-4 req_c1_warm = hosts*epochs (P_fix)                       pass 2 / 2
+[2026-11-24 16:33:38] check H-2 strict rel<=1e-09                                        pass 811 / 1229
+[2026-11-24 16:33:38] check H-2f printed-format equality (diagnostic, not registered)    pass 1229 / 1229
+[2026-11-24 16:33:38] check H-1 end sha256                                               pass 6 / 6
+[2026-11-24 16:33:38] H-2 strict failures 418 · max rel_diff 4.081686190635984e-06 at E020_summary C/C01/c1 N3_full
+[2026-11-24 16:33:38] end · 34.0 s · exit 0

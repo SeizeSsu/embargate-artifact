@@ -1,0 +1,41 @@
+P7-E025 start 2026-11-21T19:51:13 (wall clock, bookkeeping only)
+python 3.10.11 · numpy 2.2.6
+run.py sha256 9412fb79bd30767b36aa901e107f7622251ff3af04f8a862949b28213c9b5b8f
+config sha256 c49f246a96f1a642f1323eaa3282ba61d5894feae9a8720a092e8559166de0c3
+input e013_results  d984c9f825fe9bfff808605196d36d459a3831db57a2780ea7920ae11fb5d632 expected d984c9f825fe (registered) -> OK
+input e013_summary  14b0ce73790191df7781b6584e5075d9e36b64e2760bc0fea76f7d50dbe8866e expected 14b0ce73790191df (reference (P7-E013/재현.md 42행)) -> OK
+input e014_results  1da88829bd6a73c413cd0e2bff71d03d3c71d22df0219aaea5d91cce2bab45f8 expected 1da88829bd6a73c4 (registered) -> OK
+input e014_summary  6bd43cd3238b180bace789e27720ea1d2617012cfb431501ffc2b54eda71a501 expected 6bd43cd3238b180b (reference (P7-E014/재현.md 54행)) -> OK
+input e016_results  fcae2292a2e14e28000e46cd7e7df9485bbb094417231afd43b2eba54bd5a7ff expected fcae2292a2e14e28000e46cd7e7df9485bbb094417231afd43b2eba54bd5a7ff (reference (P7-E018/config.yaml inputs)) -> OK
+input e016_summary  c60b8a05366dbaa28fdb5e477487f7429f74325877968c4ae8674dce8c463482 expected c60b8a05366dbaa2 (reference (P7-E016/재현.md 48행)) -> OK
+input e018_results  cbbd8dff400f6fd13c1dbfca4e851da1a71e9db78a66803098d843cd4e89402b expected cbbd8dff400f6fd1 (reference (P7-E018/재현.md, 재현 판정)) -> OK
+input e018_summary  479b4b021b2605b05779ae5c90615884ba1623e7eb8f06e5ec46a9caee1ccb51 expected 479b4b021b2605b0 (reference (P7-E018/재현.md, 재현 판정)) -> OK
+rows: E013 14400 · E014 76800 · E016 904 · E018 83280 (S 22800 · I 2880)
+rows E013: 14400 · first-attempt ok 14400 · ok after retry (excluded) 0 · not ok 0
+rows E014: 76800 · first-attempt ok 76800 · ok after retry (excluded) 0 · not ok 0
+rows E016: 904 · first-attempt ok 904 · ok after retry (excluded) 0 · not ok 0
+rows E018_S: 22800 · first-attempt ok 22800 · ok after retry (excluded) 0 · not ok 0
+rows E018_I: 2880 · first-attempt ok 2880 · ok after retry (excluded) 0 · not ok 0
+groups: E013 72 · E014 384 · E018 S 114 · E018 I 96
+bootstrap matrix Random(20261111) 10000 x 30 built (col sums total 300000)
+bootstrap matrix Random(20261111) 10000 x 50 built (col sums total 500000)
+bootstrap matrix Random(20261111) 10000 x 100 built (col sums total 1000000)
+bootstrap matrix Random(20261111) 10000 x 200 built (col sums total 2000000)
+A: n1_dist.csv 666 rows
+B: subsets Random(20261121) [30, 50, 100, 200] x 200
+B: results.csv 57888 rows · summary.csv 288 rows
+C: n2_causes.csv 72 rows · rows with block + timeout != normal_err: 0
+D: catchup_counts.csv 767 rows (old-number arrival: not available)
+harness summary E013       compared 1584 · equal 1584 · original empty 0 · column absent 0
+harness summary E014       compared 9216 · equal 9216 · original empty 0 · column absent 0
+harness summary E016       compared 442 · equal 442 · original empty 0 · column absent 0
+harness summary E018_S     compared 2280 · equal 2280 · original empty 0 · column absent 0
+harness summary E018_I     compared 1920 · equal 1920 · original empty 0 · column absent 0
+harness summary A_E013     compared 288 · equal 288 · original empty 0 · column absent 0
+harness summary A_E014     compared 1536 · equal 1536 · original empty 0 · column absent 0
+harness summary A_E018_S   compared 570 · equal 570 · original empty 0 · column absent 0
+harness summary A_E018_I   compared 480 · equal 480 · original empty 0 · column absent 0
+harness summary B200_E013  compared 108 · equal 108 · original empty 0 · column absent 0
+harness summary B200_E018_S compared 108 · equal 108 · original empty 0 · column absent 0
+harness: input sha256 OK · recomputed = original summary OK
+P7-E025 end 2026-11-21T19:53:35

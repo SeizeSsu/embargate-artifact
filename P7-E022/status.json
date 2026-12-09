@@ -1,0 +1,20 @@
+{
+ "run_id": "P7-E022",
+ "regression_partA": "PASS",
+ "regression_rows": 8000,
+ "regression_rows_identical": 8000,
+ "accounting_A_I": {
+  "planned": 18000,
+  "ok1": 18000,
+  "fail1": 0,
+  "retry_ok": 0
+ },
+ "expected_registered_hold": 6,
+ "expected_registered_total": 6,
+ "P_fix_N1_over_Delta": [],
+ "internal_check_combined_window": [
+  8000,
+  8000
+ ],
+ "partC": "대기"
+}

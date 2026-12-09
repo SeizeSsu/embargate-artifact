@@ -1,0 +1,25 @@
+{
+ "run_id": "P7-E022",
+ "part": "C",
+ "C_R1": "PASS",
+ "C_R1_rows": [
+  800,
+  800
+ ],
+ "C_R2": "PASS",
+ "C_R2_rows": [
+  3600,
+  3600
+ ],
+ "accounting": {
+  "planned": 7200,
+  "ok1": 7200,
+  "fail1": 0,
+  "retry_ok": 0
+ },
+ "expected_registered_hold": [
+  4,
+  4
+ ],
+ "P_fix_N1_over_Delta": []
+}

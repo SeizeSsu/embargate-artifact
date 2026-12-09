@@ -1,0 +1,123 @@
+12a13,20
+> 
+> P7-E019 (01_B06_사전등록.md v1.4 3절, allowed changes 1-4; changed lines carry "P7-E019"):
+>   1. spec["calls"] = [[t_k, tool_name_k]]; scenario() walks this list and passes the name to observe / call.
+>   2. the three frameworks' observe / call take the tool name (langchain: load_mcp_tools once, name -> tool dict).
+>   3. arguments: every `required` property of the observed schema gets a fixed value by type
+>      (string "k<k>-v<version>", integer 0, number 0, boolean false, other null).
+>   4. TimeoutError of the final wait_for is caught: unfinished tasks are cancelled, freshgate/log is read,
+>      calls without a framework result are returned with result None (category D) and "liveness_guard": true.
+40a49,75
+> def _schema_dict(schema):                                                   # P7-E019 (allowed change 3)
+>     if schema is None:                                                      # P7-E019
+>         return {}                                                           # P7-E019
+>     if hasattr(schema, "model_json_schema"):                                # P7-E019
+>         schema = schema.model_json_schema()                                 # P7-E019
+>     if isinstance(schema, str):                                             # P7-E019
+>         schema = json.loads(schema)                                         # P7-E019
+>     return schema or {}                                                     # P7-E019
+> 
+> 
+> def _args(schema, k, ver):                                                  # P7-E019 (allowed change 3)
+>     sd = _schema_dict(schema)                                               # P7-E019
+>     props = sd.get("properties", {}) or {}                                  # P7-E019
+>     out = {}                                                                # P7-E019
+>     for name in sd.get("required", []) or []:                               # P7-E019
+>         typ = (props.get(name) or {}).get("type")                           # P7-E019
+>         if typ == "string":                                                 # P7-E019
+>             out[name] = "k%d-v%s" % (k, "init" if ver is None else ver)     # P7-E019
+>         elif typ in ("integer", "number"):                                  # P7-E019
+>             out[name] = 0                                                   # P7-E019
+>         elif typ == "boolean":                                              # P7-E019
+>             out[name] = False                                               # P7-E019
+>         else:                                                               # P7-E019
+>             out[name] = None                                                # P7-E019
+>     return out                                                              # P7-E019
+> 
+> 
+74c109
+<     async def call_task(k, args):
+---
+>     async def call_task(k, name, args):                                     # P7-E019: + name
+76c111
+<             results[k] = await call(args)
+---
+>             results[k] = await call(name, args)                             # P7-E019: + name
+80c115
+<     for k, t in enumerate(spec["call_times"], start=1):
+---
+>     for k, (t, name) in enumerate(spec["calls"], start=1):                  # P7-E019 (change 1): calls list
+82c117
+<         desc, schema = await observe()
+---
+>         desc, schema = await observe(name)                                  # P7-E019: + name
+85,88c120,121
+<         args = {"x": "k%d-v%s" % (k, "init" if ver is None else ver)}
+<         if "y" in props:
+<             args["y"] = "1"
+<         rows.append({"k": k, "t": t, "obs_version": ver, "obs_desc": desc, "obs_props": props,
+---
+>         args = _args(schema, k, ver)                                        # P7-E019 (change 3): required-property rule
+>         rows.append({"k": k, "t": t, "name": name, "obs_version": ver, "obs_desc": desc, "obs_props": props,   # P7-E019: + name
+90c123
+<         tasks.append(asyncio.create_task(call_task(k, args)))
+---
+>         tasks.append(asyncio.create_task(call_task(k, name, args)))         # P7-E019: + name
+92,93c125,134
+<     await ctl.call("freshgate/advance", {"t": 10 ** 12, "cls": 99, "n_calls": len(spec["call_times"])})
+<     await asyncio.wait_for(asyncio.gather(*tasks), timeout=spec["liveness_timeout_s"])
+---
+>     await ctl.call("freshgate/advance", {"t": 10 ** 12, "cls": 99, "n_calls": len(spec["calls"])})   # P7-E019: calls
+>     guard = False                                                           # P7-E019 (change 4)
+>     try:                                                                    # P7-E019 (change 4)
+>         await asyncio.wait_for(asyncio.gather(*tasks), timeout=spec["liveness_timeout_s"])
+>     except asyncio.TimeoutError:                                            # P7-E019 (change 4): liveness guard only
+>         guard = True                                                        # P7-E019
+>         for tk in tasks:                                                    # P7-E019
+>             if not tk.done():                                               # P7-E019
+>                 tk.cancel()                                                 # P7-E019
+>         await asyncio.gather(*tasks, return_exceptions=True)                # P7-E019
+94a136
+>     log["liveness_guard"] = guard                                           # P7-E019 (change 4)
+96c138
+<         r["result"] = results.get(r["k"])
+---
+>         r["result"] = results.get(r["k"])                                   # P7-E019: None = no framework result (D)
+110d151
+<     name = spec["tool_name"]
+115c156
+<         async def observe():
+---
+>         async def observe(name):                                            # P7-E019 (change 2): + name
+121c162
+<         async def call(args):
+---
+>         async def call(name, args):                                         # P7-E019 (change 2): + name
+132d172
+<     name = spec["tool_name"]
+138c178
+<             async def observe():
+---
+>             async def observe(name):                                        # P7-E019 (change 2): + name
+142,143c182,183
+<                     holder["t"] = [x for x in tools if x.name == name][0]
+<                 t = holder["t"]
+---
+>                     holder["t"] = {x.name: x for x in tools}                # P7-E019: name -> tool, loaded once
+>                 t = holder["t"][name]                                       # P7-E019
+146,147c186,187
+<             async def call(args):
+<                 out = await holder["t"].ainvoke(args)
+---
+>             async def call(name, args):                                     # P7-E019 (change 2): + name
+>                 out = await holder["t"][name].ainvoke(args)                 # P7-E019
+157d196
+<     name = spec["tool_name"]
+160c199
+<         async def observe():
+---
+>         async def observe(name):                                            # P7-E019 (change 2): + name
+166c205
+<         async def call(args):
+---
+>         async def call(name, args):                                         # P7-E019 (change 2): + name

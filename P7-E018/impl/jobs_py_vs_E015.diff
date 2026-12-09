@@ -1,0 +1,70 @@
+diff --git a/P7-E015/jobs.py b/P7-E018/impl/jobs.py
+index eee3ea02..66368995 100644
+--- a/P7-E015/jobs.py
++++ b/P7-E018/impl/jobs.py
+@@ -1,5 +1,8 @@
+ #!/usr/bin/env python3
+-"""Execution convenience for P7-E015 (copy of P7-E008d jobs.py; changes: job list of README E15-03, no simulator
++"""P7-E018 part I job runner: copy of P7-E015/jobs.py (sha256 ccd1739a2c2d...); changes (tagged "P7-E018"): job list =
++direct mode x the 48 cells of config.yaml (methods P_fix, e from config), no aggregate step (../run.py compares),
++log.txt header. Original text follows.
++Execution convenience for P7-E015 (copy of P7-E008d jobs.py; changes: job list of README E15-03, no simulator
+ pre-check step (the P7-E015 row has none), parallelism 1..12 (caller: parallelism free), log.txt header).
+ Usage: python jobs.py [--workers 8]
+ Original P7-E008d text: Execution convenience for P7-E008d (copy of P7-E008c jobs.py; changes: cells D06 / D16, parallelism fixed at 1
+@@ -24,22 +27,14 @@ import time  # noqa: E402
+ from datetime import datetime  # noqa: E402
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-CELLS = ["D06m1", "D06m2", "D06m4", "D16m1", "D16m2", "D16m4", "G15"]     # P7-E015 (README E15-01)
++import json  # noqa: E402                                                   P7-E018
++with open(os.path.join(HERE, "config.yaml"), encoding="utf-8") as _fh:     # P7-E018: cells from config (48)
++    CELLS = list(json.loads("".join(ln for ln in _fh if not ln.lstrip().startswith("#")))["cells"])
+ 
+ 
+ def jobs():
+     """P7-E015 job list (README E15-03)."""
+-    out = []
+-    for c in CELLS:
+-        out.append(("direct", c, None))
+-    for c in ["D16m4", "D06m2"]:
+-        out.append(("trace", c, None))
+-    for c in CELLS:
+-        for m in ["P_fix", "e"]:
+-            out.append(("proxy", c, m))
+-    for m in ["P_fix", "e", "e_rx0"]:
+-        out.append(("sdk_ref", "D16m2", m))
+-    return out
++    return [("direct", c, None) for c in CELLS]                             # P7-E018: direct x 48 cells only
+ 
+ 
+ def tag(j):
+@@ -86,13 +81,12 @@ def main():
+                 running.remove(item)
+                 say("end %s rc %d" % (tag(j), p.returncode))
+         time.sleep(2)
+-    say("all jobs finished; aggregate")
+-    rc = subprocess.call([sys.executable, "-B", os.path.join(HERE, "run.py"), "--aggregate-only"], cwd=HERE, env=env)
+-    say("aggregate rc %d" % rc)
++    say("all jobs finished (P7-E018: no aggregate step; ../run.py compares)")   # P7-E018
++    rc = 0                                                                      # P7-E018
+     dlog.close()
+     parts = os.path.join(HERE, "parts")
+     with open(os.path.join(HERE, "log.txt"), "w", encoding="utf-8", newline="\n") as fh:
+-        fh.write("# P7-E015 log.txt = parts/log_jobs.txt + parts/log_<job>.txt (job order) + log_aggregate.txt\n")
++        fh.write("# P7-E018 part I log.txt = parts/log_jobs.txt + parts/log_<job>.txt (job order)\n")
+         for name in ["log_jobs.txt"] + ["log_%s.txt" % tag(j) for j in jobs()]:
+             p = os.path.join(parts, name)
+             fh.write("\n===== parts/%s =====\n" % name)
+@@ -106,11 +100,6 @@ def main():
+                 fh.write("----- stderr %s -----\n" % os.path.basename(se))
+                 with open(se, encoding="utf-8", errors="replace") as src:
+                     fh.write(src.read())
+-        fh.write("\n===== log_aggregate.txt =====\n")
+-        p = os.path.join(HERE, "log_aggregate.txt")
+-        if os.path.exists(p):
+-            with open(p, encoding="utf-8") as src:
+-                fh.write(src.read())
+     sys.exit(rc)
+ 
+ 

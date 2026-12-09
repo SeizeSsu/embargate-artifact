@@ -1,0 +1,16 @@
+P7-E016 start 2026-11-17T16:48:26 (wall clock, bookkeeping only)
+config config.yaml sha256 73cd729f9b52994b93e74a402e2dd322ef05cc30b979b67f692c05c418ffef1e; python 3.10.11
+run.py sha256 c7c9b8191ce0193009d26dcf40334e4d7a61b662f98158acc076b6d3d56aa868
+simulator e016 sims/sim_e016.py sha256 d8c18dc6abf1627b86bb9bd33c6b495052a065c7fe177920fd4e096d9402c0c5 (checked)
+simulator e004b sims/sim_e004b.py sha256 7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00 (checked)
+simulator e014 sims/sim_e014.py sha256 4c687601aa8f21a1ee08d248e86888e746abeadca4c530454c590d198a55ff22 (checked)
+E015 results.csv sha256 7da1905f6f404d99c55b9da25b379d16a3109fde99cdc9f89ea90bb3fef2f94e (checked)
+E015 agreement.csv sha256 d5c81142c59d11df6600d07174a9cb8fd789f9d790f40a1c0a58ad70cc6168c6 (checked)
+E015 logs_sha256.txt sha256 093f38fc19ea3ac6da0929157d44f35f0f547eafa9950a7458bbe8f3dd3e7312 (checked)
+tasks: 41 log bundles (P_fix / e compare + P regression R2), 42 R1 (cell, method) jobs; workers 8
+results.csv 904 rows · agreement.csv 904 rows · agreement_detail.csv 0 rows
+regression R1 True (42/42 jobs equal) · R2 True (210/210 runs equal)
+summary.csv 34 rows
+compare_Pfix_vs_e.csv 7 rows (bootstrap 10000 resamples, seed 20261111)
+verdict: SUCCESS · S1 True · R1 True · R2 True
+P7-E016 end 2026-11-17T16:48:37

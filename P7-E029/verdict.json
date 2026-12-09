@@ -1,0 +1,350 @@
+{
+ "run_id": "P7-E029",
+ "prereg": "연구/P7_MCP도구신선도/01_B08_사전등록.md v1 (등록 커밋 f1b0777c) 0절 · 3절 · 5–8절; 결정 #ND-1 A · #ND-2 B · #ND-3 A · #ND-4 A · #ND-5 A",
+ "valid": true,
+ "invalid_reasons": [],
+ "regression": {
+  "R1": true,
+  "R2": true,
+  "R3": true,
+  "RT-1": "P7-E030 (not part of this run)"
+ },
+ "invariant_checks": 227,
+ "invariant_failures": 0,
+ "H8": {
+  "verdict": "성립",
+  "rule_result_ignoring_validity": "성립",
+  "rule": "rejected if any main cell has EF_M2r ND_win >= L + d",
+  "cells": [
+   {
+    "cell": "E-r0-c",
+    "ND_win": 315,
+    "rejects": false
+   },
+   {
+    "cell": "E-r0-x",
+    "ND_win": 315,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-c",
+    "ND_win": 315,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-x",
+    "ND_win": 315,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-c",
+    "ND_win": 315,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-x",
+    "ND_win": 315,
+    "rejects": false
+   }
+  ]
+ },
+ "H9": {
+  "verdict": "성립",
+  "rule_result_ignoring_validity": "성립",
+  "rule": "rejected if any of 9 cells has EF_M2mr ND_allow >= 1",
+  "cells": [
+   {
+    "cell": "E-r0-c",
+    "ND_allow": 0,
+    "ND_calls": 1919,
+    "rejects": false
+   },
+   {
+    "cell": "E-r0-x",
+    "ND_allow": 0,
+    "ND_calls": 1919,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-c",
+    "ND_allow": 0,
+    "ND_calls": 1919,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-x",
+    "ND_allow": 0,
+    "ND_calls": 1919,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-c",
+    "ND_allow": 0,
+    "ND_calls": 1919,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-x",
+    "ND_allow": 0,
+    "ND_calls": 1919,
+    "rejects": false
+   },
+   {
+    "cell": "L-r0-x",
+    "ND_allow": 0,
+    "ND_calls": 314,
+    "rejects": false
+   },
+   {
+    "cell": "L-r60-x",
+    "ND_allow": 0,
+    "ND_calls": 314,
+    "rejects": false
+   },
+   {
+    "cell": "L-r300-x",
+    "ND_allow": 0,
+    "ND_calls": 314,
+    "rejects": false
+   }
+  ]
+ },
+ "H10_simulation_side": {
+  "verdict": "성립",
+  "rule_result_ignoring_validity": "성립",
+  "rule": "simulation side only: rejected if any ND-c main cell has EF_M1 ND_win >= L + d; the text side (merges in P7-E030) is not part of this run, so H10 as a whole is not judged here",
+  "cells": [
+   {
+    "cell": "E-r0-c",
+    "ND_win": 315,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-c",
+    "ND_win": 315,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-c",
+    "ND_win": 315,
+    "rejects": false
+   }
+  ]
+ },
+ "H11": {
+  "verdict": "성립",
+  "rule_result_ignoring_validity": "성립",
+  "rule": "rejected if any main cell has |N2_nq(M2 variant) - N2_nq(EF)| > eps2 = 0.01",
+  "cells": [
+   {
+    "cell": "E-r0-c",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r0-c",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r0-c",
+    "method": "EF_M2mr",
+    "N2_nq": 0.009614060713451902,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009614060713451902,
+    "rejects": false
+   },
+   {
+    "cell": "E-r0-c",
+    "method": "EF_M2ma",
+    "N2_nq": 0.009602088035103894,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009602088035103894,
+    "rejects": false
+   },
+   {
+    "cell": "E-r0-x",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r0-x",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r0-x",
+    "method": "EF_M2mr",
+    "N2_nq": 0.009614060713451902,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009614060713451902,
+    "rejects": false
+   },
+   {
+    "cell": "E-r0-x",
+    "method": "EF_M2ma",
+    "N2_nq": 0.009602088035103894,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009602088035103894,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-c",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-c",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-c",
+    "method": "EF_M2mr",
+    "N2_nq": 0.009614060713451902,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009614060713451902,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-c",
+    "method": "EF_M2ma",
+    "N2_nq": 0.009602088035103894,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009602088035103894,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-x",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-x",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-x",
+    "method": "EF_M2mr",
+    "N2_nq": 0.009614060713451902,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009614060713451902,
+    "rejects": false
+   },
+   {
+    "cell": "E-r60-x",
+    "method": "EF_M2ma",
+    "N2_nq": 0.009602088035103894,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009602088035103894,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-c",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-c",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-c",
+    "method": "EF_M2mr",
+    "N2_nq": 0.009614060713451902,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009614060713451902,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-c",
+    "method": "EF_M2ma",
+    "N2_nq": 0.009602088035103894,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009602088035103894,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-x",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-x",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-x",
+    "method": "EF_M2mr",
+    "N2_nq": 0.009614060713451902,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009614060713451902,
+    "rejects": false
+   },
+   {
+    "cell": "E-r300-x",
+    "method": "EF_M2ma",
+    "N2_nq": 0.009602088035103894,
+    "N2_nq_EF": 0.0,
+    "diff": 0.009602088035103894,
+    "rejects": false
+   }
+  ]
+ },
+ "accounting": {
+  "runs_planned_S": 25200,
+  "first_attempt_failures": 0,
+  "retry_ok": 0,
+  "missing": 0,
+  "excluded": 0
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261111,
+  "unit": "seed",
+  "ci_low_pct": 2.5,
+  "ci_high_pct": 97.5,
+  "paired": "same resample matrix for every compared pair"
+ },
+ "eps2": 0.01,
+ "eps3": 0.1
+}

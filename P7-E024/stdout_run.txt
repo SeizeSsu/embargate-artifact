@@ -1,0 +1,74 @@
+[2026-11-21 16:36:01] start P7-E024 (B06 8절); config sha256 7f311da524a884ffe80331dfc5eadc1a6fb14159e01193b75f6633095de2d31c; run.py sha256 d4d83c360bd0ec639f63b3afa810ab72f43242cf2cc987460dc6f727decabc60; link.py sha256 e729366e48dc656e88683395c4ef5c4ff494ef436079d10a2ee16bb21859889f
+[2026-11-21 16:36:01] P0: implementation gates in code/freshgate (harness.METHODS + e015.E015_METHODS + acache.ACacheGate for a_cache, B06 v1.3 allowed change 5): ['P', 'P_fix', 'P_od', 'P_q', 'a', 'a_cache', 'b_plus', 'c2', 'd', 'e', 'e_rx0']
+[2026-11-21 16:36:01] P0: method P_fix (P_fix): gate present
+[2026-11-21 16:36:01] P0: method (a) (a): gate present
+[2026-11-21 16:36:01] P0: method (a') (a_cache): gate present
+[2026-11-21 16:36:01] P0: method (e) (e): gate present
+[2026-11-21 16:36:01] P0: zero-revocation script: Registry.schedule / run ok (certs signed 20); evlog.metrics(n_revocations=0) returns N1_run=0 n1_events='' -> this run does not use evlog.metrics for N1; N1 is written as 'undefined' (0 revocations)
+[2026-11-21 16:36:01] input E015 results.csv sha256 7da1905f6f404d99c55b9da25b379d16a3109fde99cdc9f89ea90bb3fef2f94e (= config)
+[2026-11-21 16:36:03] regression E015 direct G15 P_fix seeds [1, '...', 30]: 30/30 rows equal -> PASS
+[2026-11-21 16:36:03] F-A24: sim_e004b sha256 53ee4ab9d9b254451f7e3e18477094fa627af16618ee80babda6e495c37d9d34, E003 results.csv sha256 c61134f3117d914ad0b8654a6ea595561f71381768054920156b7c781e058b30 (= config)
+[2026-11-21 16:36:21] F-A24: runs 60, script_equal 60/60, sim rows = E003 60/60, calls matched 59992/59992, runs with count diff 0, count |diff| sum 0 -> PASS
+[2026-11-21 16:36:21] main runs planned: 330
+[2026-11-21 16:36:35] done: planned 330, first attempt ok 330, first attempt failed 0 (retry ok 0)
+[2026-11-21 16:36:35] summary P_fix form A dp 120 same N 10: req_total sum 2 (min 2 max 2) held_max max 10 merged sum 9 allow 10 timeout 0 undecided 0 wait p95(calls) 60
+[2026-11-21 16:36:35] summary P_fix form A dp 120 dispersed N 10: req_total sum 20 (min 2 max 2) held_max max 4 merged sum 17 allow 100 timeout 0 undecided 0 wait p95(calls) 46
+[2026-11-21 16:36:35] summary P_fix form A dp 120 same N 100: req_total sum 2 (min 2 max 2) held_max max 100 merged sum 99 allow 100 timeout 0 undecided 0 wait p95(calls) 60
+[2026-11-21 16:36:35] summary P_fix form A dp 120 dispersed N 100: req_total sum 20 (min 2 max 2) held_max max 26 merged sum 188 allow 1000 timeout 0 undecided 0 wait p95(calls) 45
+[2026-11-21 16:36:35] summary P_fix form A dp 120 same N 1000: req_total sum 2 (min 2 max 2) held_max max 1000 merged sum 999 allow 1000 timeout 0 undecided 0 wait p95(calls) 60
+[2026-11-21 16:36:35] summary P_fix form A dp 120 dispersed N 1000: req_total sum 20 (min 2 max 2) held_max max 229 merged sum 2061 allow 10000 timeout 0 undecided 0 wait p95(calls) 46
+[2026-11-21 16:36:35] summary P_fix form A dp 480 same N 10: req_total sum 5 (min 5 max 5) held_max max 10 merged sum 9 allow 0 timeout 10 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form A dp 480 dispersed N 10: req_total sum 50 (min 5 max 5) held_max max 10 merged sum 90 allow 49 timeout 51 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form A dp 480 same N 100: req_total sum 5 (min 5 max 5) held_max max 100 merged sum 99 allow 0 timeout 100 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form A dp 480 dispersed N 100: req_total sum 50 (min 5 max 5) held_max max 100 merged sum 990 allow 598 timeout 402 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form A dp 480 same N 1000: req_total sum 5 (min 5 max 5) held_max max 1000 merged sum 999 allow 0 timeout 1000 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form A dp 480 dispersed N 1000: req_total sum 50 (min 5 max 5) held_max max 1000 merged sum 9990 allow 5975 timeout 4025 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form B dp 120 same N 10: req_total sum 3 (min 3 max 3) held_max max 10 merged sum 9 allow 10 timeout 0 undecided 0 wait p95(calls) 180
+[2026-11-21 16:36:35] summary P_fix form B dp 120 dispersed N 10: req_total sum 30 (min 3 max 3) held_max max 8 merged sum 50 allow 100 timeout 0 undecided 0 wait p95(calls) 166
+[2026-11-21 16:36:35] summary P_fix form B dp 120 same N 100: req_total sum 3 (min 3 max 3) held_max max 100 merged sum 99 allow 100 timeout 0 undecided 0 wait p95(calls) 180
+[2026-11-21 16:36:35] summary P_fix form B dp 120 dispersed N 100: req_total sum 30 (min 3 max 3) held_max max 70 merged sum 568 allow 1000 timeout 0 undecided 0 wait p95(calls) 165
+[2026-11-21 16:36:35] summary P_fix form B dp 120 same N 1000: req_total sum 3 (min 3 max 3) held_max max 1000 merged sum 999 allow 1000 timeout 0 undecided 0 wait p95(calls) 180
+[2026-11-21 16:36:35] summary P_fix form B dp 120 dispersed N 1000: req_total sum 30 (min 3 max 3) held_max max 630 merged sum 5957 allow 10000 timeout 0 undecided 0 wait p95(calls) 166
+[2026-11-21 16:36:35] summary P_fix form B dp 480 same N 10: req_total sum 6 (min 6 max 6) held_max max 10 merged sum 9 allow 0 timeout 10 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form B dp 480 dispersed N 10: req_total sum 60 (min 6 max 6) held_max max 10 merged sum 90 allow 73 timeout 27 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form B dp 480 same N 100: req_total sum 6 (min 6 max 6) held_max max 100 merged sum 99 allow 0 timeout 100 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form B dp 480 dispersed N 100: req_total sum 60 (min 6 max 6) held_max max 100 merged sum 990 allow 802 timeout 198 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form B dp 480 same N 1000: req_total sum 6 (min 6 max 6) held_max max 1000 merged sum 999 allow 0 timeout 1000 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary P_fix form B dp 480 dispersed N 1000: req_total sum 60 (min 6 max 6) held_max max 1000 merged sum 9990 allow 7929 timeout 2071 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a form A dp 120 same N 10: req_total sum 10 (min 10 max 10) held_max max 10 merged sum 0 allow 10 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a form A dp 120 dispersed N 10: req_total sum 100 (min 10 max 10) held_max max 7 merged sum 0 allow 100 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a form A dp 120 same N 100: req_total sum 100 (min 100 max 100) held_max max 100 merged sum 0 allow 100 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a form A dp 120 dispersed N 100: req_total sum 1000 (min 100 max 100) held_max max 53 merged sum 0 allow 1000 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a form A dp 120 same N 1000: req_total sum 1000 (min 1000 max 1000) held_max max 1000 merged sum 0 allow 1000 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a form A dp 120 dispersed N 1000: req_total sum 10000 (min 1000 max 1000) held_max max 442 merged sum 0 allow 10000 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a form A dp 480 same N 10: req_total sum 10 (min 10 max 10) held_max max 10 merged sum 0 allow 0 timeout 10 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a form A dp 480 dispersed N 10: req_total sum 100 (min 10 max 10) held_max max 10 merged sum 0 allow 0 timeout 100 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a form A dp 480 same N 100: req_total sum 100 (min 100 max 100) held_max max 100 merged sum 0 allow 0 timeout 100 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a form A dp 480 dispersed N 100: req_total sum 1000 (min 100 max 100) held_max max 100 merged sum 0 allow 0 timeout 1000 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a form A dp 480 same N 1000: req_total sum 1000 (min 1000 max 1000) held_max max 1000 merged sum 0 allow 0 timeout 1000 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a form A dp 480 dispersed N 1000: req_total sum 10000 (min 1000 max 1000) held_max max 1000 merged sum 0 allow 0 timeout 10000 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a_cache form A dp 120 same N 10: req_total sum 10 (min 10 max 10) held_max max 10 merged sum 0 allow 10 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a_cache form A dp 120 dispersed N 10: req_total sum 80 (min 6 max 9) held_max max 7 merged sum 8 allow 100 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a_cache form A dp 120 same N 100: req_total sum 20 (min 20 max 20) held_max max 100 merged sum 80 allow 100 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a_cache form A dp 120 dispersed N 100: req_total sum 198 (min 18 max 20) held_max max 50 merged sum 389 allow 1000 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a_cache form A dp 120 same N 1000: req_total sum 20 (min 20 max 20) held_max max 1000 merged sum 980 allow 1000 timeout 0 undecided 0 wait p95(calls) 120
+[2026-11-21 16:36:35] summary a_cache form A dp 120 dispersed N 1000: req_total sum 200 (min 20 max 20) held_max max 428 merged sum 3992 allow 10000 timeout 0 undecided 0 wait p95(calls) 112
+[2026-11-21 16:36:35] summary a_cache form A dp 480 same N 10: req_total sum 10 (min 10 max 10) held_max max 10 merged sum 0 allow 0 timeout 10 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a_cache form A dp 480 dispersed N 10: req_total sum 80 (min 6 max 9) held_max max 10 merged sum 20 allow 12 timeout 88 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a_cache form A dp 480 same N 100: req_total sum 20 (min 20 max 20) held_max max 100 merged sum 80 allow 0 timeout 100 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a_cache form A dp 480 dispersed N 100: req_total sum 198 (min 18 max 20) held_max max 100 merged sum 802 allow 413 timeout 587 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a_cache form A dp 480 same N 1000: req_total sum 20 (min 20 max 20) held_max max 1000 merged sum 980 allow 0 timeout 1000 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary a_cache form A dp 480 dispersed N 1000: req_total sum 200 (min 20 max 20) held_max max 1000 merged sum 9800 allow 5808 timeout 4192 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary e form A dp 120 same N 10: req_total sum 2 (min 2 max 2) held_max max 10 merged sum 9 allow 10 timeout 0 undecided 0 wait p95(calls) 60
+[2026-11-21 16:36:35] summary e form A dp 120 dispersed N 10: req_total sum 20 (min 2 max 2) held_max max 4 merged sum 17 allow 100 timeout 0 undecided 0 wait p95(calls) 46
+[2026-11-21 16:36:35] summary e form A dp 120 same N 100: req_total sum 2 (min 2 max 2) held_max max 100 merged sum 99 allow 100 timeout 0 undecided 0 wait p95(calls) 60
+[2026-11-21 16:36:35] summary e form A dp 120 dispersed N 100: req_total sum 20 (min 2 max 2) held_max max 26 merged sum 188 allow 1000 timeout 0 undecided 0 wait p95(calls) 45
+[2026-11-21 16:36:35] summary e form A dp 120 same N 1000: req_total sum 2 (min 2 max 2) held_max max 1000 merged sum 999 allow 1000 timeout 0 undecided 0 wait p95(calls) 60
+[2026-11-21 16:36:35] summary e form A dp 120 dispersed N 1000: req_total sum 20 (min 2 max 2) held_max max 229 merged sum 2061 allow 10000 timeout 0 undecided 0 wait p95(calls) 46
+[2026-11-21 16:36:35] summary e form A dp 480 same N 10: req_total sum 4 (min 4 max 4) held_max max 10 merged sum 9 allow 0 timeout 10 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary e form A dp 480 dispersed N 10: req_total sum 50 (min 5 max 5) held_max max 10 merged sum 90 allow 49 timeout 51 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary e form A dp 480 same N 100: req_total sum 4 (min 4 max 4) held_max max 100 merged sum 99 allow 0 timeout 100 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary e form A dp 480 dispersed N 100: req_total sum 50 (min 5 max 5) held_max max 100 merged sum 990 allow 598 timeout 402 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary e form A dp 480 same N 1000: req_total sum 4 (min 4 max 4) held_max max 1000 merged sum 999 allow 0 timeout 1000 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] summary e form A dp 480 dispersed N 1000: req_total sum 50 (min 5 max 5) held_max max 1000 merged sum 9990 allow 5975 timeout 4025 undecided 0 wait p95(calls) 360
+[2026-11-21 16:36:35] end

@@ -1,0 +1,245 @@
+check,source,variant,cell,method,item,runs,byte_identical,expect,pass
+equivalence_ts_expiry_off,E003,rtuf,G01,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G02,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G03,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G04,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G05,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G06,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G07,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G08,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G09,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G10,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G11,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G12,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G13,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G14,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G15,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,rtuf,G16,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G01,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G02,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G03,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G04,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G05,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G06,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G07,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G08,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G09,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G10,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G11,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G12,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G13,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G14,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G15,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E003,spec,G16,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S01,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S02,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S03,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S04,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S05,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S06,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S07,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S08,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S09,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S10,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S11,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S12,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S13,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S14,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S15,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S16,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S17,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S18,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S19,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,rtuf,S20,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S01,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S02,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S03,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S04,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S05,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S06,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S07,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S08,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S09,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S10,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S11,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S12,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S13,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S14,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S15,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S16,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S17,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S18,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S19,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E004b,spec,S20,b_plus,sim_e004b,200,200,identical,True
+equivalence_ts_expiry_off,E006,rtuf,E-r0,b_plus,sim_e006,200,200,identical,True
+equivalence_ts_expiry_off,E006,rtuf,E-r300,b_plus,sim_e006,200,200,identical,True
+equivalence_ts_expiry_off,E006,rtuf,E-r60,b_plus,sim_e006,200,200,identical,True
+equivalence_ts_expiry_off,E006,spec,E-r0,b_plus,sim_e006,200,200,identical,True
+equivalence_ts_expiry_off,E006,spec,E-r300,b_plus,sim_e006,200,200,identical,True
+equivalence_ts_expiry_off,E006,spec,E-r60,b_plus,sim_e006,200,200,identical,True
+regression_other_method,E004b,spec,S01,P,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S01,P_od,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S01,a,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S01,a_cache,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S01,c2,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S10,P,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S10,P_od,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S10,a,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S10,a_cache,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S10,c2,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S20,P,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S20,P_od,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S20,a,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S20,a_cache,sim_e004b,200,200,identical,True
+regression_other_method,E004b,spec,S20,c2,sim_e004b,200,200,identical,True
+regression_other_method,E006,spec,E-r60,P,sim_e006,200,200,identical,True
+regression_other_method,E006,spec,E-r60,P_q,sim_e006,200,200,identical,True
+regression_other_method,E006,spec,E-r60,c1,sim_e006,200,200,identical,True
+regression_other_method,E006,spec,E-r60,c2,sim_e006,200,200,identical,True
+regression_other_method,E006,spec,E-r60,d,sim_e006,200,200,identical,True
+xcheck_e006_sim_e004b_common_keys,E006,rtuf,E-r0,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_common_keys,E006,rtuf,E-r300,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_common_keys,E006,rtuf,E-r60,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_common_keys,E006,spec,E-r0,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_common_keys,E006,spec,E-r300,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_common_keys,E006,spec,E-r60,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_expired_count,E006,rtuf,E-r0,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_expired_count,E006,rtuf,E-r300,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_expired_count,E006,rtuf,E-r60,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_expired_count,E006,spec,E-r0,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_expired_count,E006,spec,E-r300,b_plus,sim_e004b,200,200,identical,True
+xcheck_e006_sim_e004b_expired_count,E006,spec,E-r60,b_plus,sim_e004b,200,200,identical,True
+file_vs_E011_reanalysis,E003,spec,,(file),ci.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,spec,,(file),compare.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,spec,,(file),fig_n3_ratio.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,spec,,(file),invariants.csv,,1,info (expired > 0),
+file_vs_E011_reanalysis,E003,spec,,(file),results.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,spec,,(file),results_extra.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,spec,,(file),summary.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,spec,,(file),verdict.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,spec,,(file),verdict.json,,1,info (expired > 0),
+file_vs_E011_reanalysis,E003,spec,,(file),verdict.md,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),ci.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),compare.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),fig_n3_ratio.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),invariants.csv,,1,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),results.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),results_extra.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),summary.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),verdict.csv,,0,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),verdict.json,,1,info (expired > 0),
+file_vs_E011_reanalysis,E003,rtuf,,(file),verdict.md,,0,info (expired > 0),
+rows_vs_E011_reanalysis,E003,spec,,P,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,P_sig,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,a,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,a_cache,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,b,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,b_plus,results.csv,3200,3196,info (expired > 0),
+rows_vs_E011_reanalysis,E003,spec,,c1,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,c2,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,d,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,P,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,P_sig,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,a,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,a_cache,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,b,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,b_plus,results.csv,3200,3197,info (expired > 0),
+rows_vs_E011_reanalysis,E003,rtuf,,c1,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,c2,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,d,results.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,P,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,P_sig,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,a,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,a_cache,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,b,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,b_plus,results_extra.csv,3200,3199,info (expired > 0),
+rows_vs_E011_reanalysis,E003,spec,,c1,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,c2,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,spec,,d,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,P,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,P_sig,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,a,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,a_cache,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,b,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,b_plus,results_extra.csv,3200,3198,info (expired > 0),
+rows_vs_E011_reanalysis,E003,rtuf,,c1,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,c2,results_extra.csv,3200,3200,identical,True
+rows_vs_E011_reanalysis,E003,rtuf,,d,results_extra.csv,3200,3200,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),ci.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),compare.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),compare_E004.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),crossover.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),fig_n3_vs_g.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),h3.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),h4.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),invariants.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),regression.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),results.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),results_extra.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),summary.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),verdict.json,,1,identical,True
+file_vs_E011_reanalysis,E004b,spec,,(file),verdict.md,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),ci.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),compare.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),compare_E004.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),crossover.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),fig_n3_vs_g.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),h3.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),h4.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),invariants.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),regression.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),results.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),results_extra.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),summary.csv,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),verdict.json,,1,identical,True
+file_vs_E011_reanalysis,E004b,rtuf,,(file),verdict.md,,1,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,P,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,P_od,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,a,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,a_cache,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,b_plus,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,c2,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,P,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,P_od,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,a,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,a_cache,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,b_plus,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,c2,results.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,P,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,P_od,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,a,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,a_cache,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,b_plus,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,spec,,c2,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,P,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,P_od,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,a,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,a_cache,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,b_plus,results_extra.csv,4000,4000,identical,True
+rows_vs_E011_reanalysis,E004b,rtuf,,c2,results_extra.csv,4000,4000,identical,True
+file_vs_E011_reanalysis,E006,spec,,(file),ci.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,spec,,(file),invariants.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,spec,,(file),regression.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,spec,,(file),results.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,spec,,(file),summary.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,spec,,(file),verdict.json,,1,identical,True
+file_vs_E011_reanalysis,E006,spec,,(file),verdict.md,,1,identical,True
+file_vs_E011_reanalysis,E006,rtuf,,(file),ci.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,rtuf,,(file),invariants.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,rtuf,,(file),regression.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,rtuf,,(file),results.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,rtuf,,(file),summary.csv,,1,identical,True
+file_vs_E011_reanalysis,E006,rtuf,,(file),verdict.json,,1,identical,True
+file_vs_E011_reanalysis,E006,rtuf,,(file),verdict.md,,1,identical,True
+rows_vs_E011_reanalysis,E006,spec,,P,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,spec,,P_q,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,spec,,b_plus,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,spec,,c1,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,spec,,c2,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,spec,,d,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,rtuf,,P,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,rtuf,,P_q,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,rtuf,,b_plus,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,rtuf,,c1,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,rtuf,,c2,results.csv,600,600,identical,True
+rows_vs_E011_reanalysis,E006,rtuf,,d,results.csv,600,600,identical,True

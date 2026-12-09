@@ -1,0 +1,1215 @@
+# B06 2절: one example per (cell, method) = the run with the largest |N1_run chain - cum| (sequential delays; first seed on ties); host = host of the larger maximum-lag allow. Example only.
+
+== EXAMPLE (one run per cell, B06 2절) cell G10m2 method P_fix seed 136 host 2: revoked v 25 tau 2443; N1_run chain 213 cum 297; max-lag allow in cum (call idx 262, lag 297); window [1843, 2741]
+-- model chain
+     1843  call idx 179 t 1843 v 25: first ALLOW final ALLOW None at 1843
+     1846  call idx 180 t 1846 v 2: first ALLOW final ALLOW None at 1846
+     1850  call idx 181 t 1850 v 9: first ALLOW final ALLOW None at 1850
+     1857  arrive cert k=6 (k_H before 5)
+     1858  call idx 182 t 1858 v 1: first ALLOW final ALLOW None at 1858
+     1914  call idx 183 t 1914 v 14: first ALLOW final ALLOW None at 1914
+     1929  call idx 184 t 1929 v 0: first ALLOW final ALLOW None at 1929
+     1936  call idx 185 t 1936 v 17: first ALLOW final ALLOW None at 1936
+     1945  call idx 186 t 1945 v 0: first ALLOW final ALLOW None at 1945
+     1952  call idx 187 t 1952 v 17: first ALLOW final ALLOW None at 1952
+     1957  call idx 188 t 1957 v 28: first ALLOW final ALLOW None at 1957
+     1967  call idx 189 t 1967 v 11: first ALLOW final ALLOW None at 1967
+     1978  call idx 190 t 1978 v 27: first ALLOW final ALLOW None at 1978
+     1991  call idx 191 t 1991 v 1: first ALLOW final ALLOW None at 1991
+     1995  call idx 192 t 1995 v 27: first ALLOW final ALLOW None at 1995
+     1996  call idx 193 t 1996 v 25: first ALLOW final ALLOW None at 1996
+     1997  call idx 194 t 1997 v 4: first ALLOW final ALLOW None at 1997
+     2004  call idx 195 t 2004 v 22: first ALLOW final ALLOW None at 2004
+     2033  call idx 196 t 2033 v 3: first ALLOW final ALLOW None at 2033
+     2059  call idx 197 t 2059 v 3: first ALLOW final ALLOW None at 2059
+     2066  call idx 198 t 2066 v 10: first ALLOW final ALLOW None at 2066
+     2100  send kind c=1
+     2117  call idx 199 t 2117 v 15: first ALLOW final ALLOW None at 2117
+     2128  call idx 200 t 2128 v 2: first ALLOW final ALLOW None at 2128
+     2129  arrive cert k=7 (k_H before 6)
+     2132  call idx 201 t 2132 v 12: first ALLOW final ALLOW None at 2132
+     2141  call idx 202 t 2141 v 0: first ALLOW final ALLOW None at 2141
+     2143  call idx 203 t 2143 v 27: first ALLOW final ALLOW None at 2143
+     2144  call idx 204 t 2144 v 26: first ALLOW final ALLOW None at 2144
+     2163  call idx 205 t 2163 v 16: first ALLOW final ALLOW None at 2163
+     2174  call idx 206 t 2174 v 16: first ALLOW final ALLOW None at 2174
+     2195  call idx 207 t 2195 v 3: first ALLOW final ALLOW None at 2195
+     2201  call idx 208 t 2201 v 10: first ALLOW final ALLOW None at 2201
+     2213  call idx 209 t 2213 v 15: first ALLOW final ALLOW None at 2213
+     2215  call idx 210 t 2215 v 27: first ALLOW final ALLOW None at 2215
+     2223  call idx 211 t 2223 v 16: first ALLOW final ALLOW None at 2223
+     2230  call idx 212 t 2230 v 24: first ALLOW final ALLOW None at 2230
+     2237  call idx 213 t 2237 v 22: first ALLOW final ALLOW None at 2237
+     2243  call idx 214 t 2243 v 17: first ALLOW final ALLOW None at 2243
+     2246  call idx 215 t 2246 v 26: first ALLOW final ALLOW None at 2246
+     2280  call idx 216 t 2280 v 4: first ALLOW final ALLOW None at 2280
+     2284  call idx 217 t 2284 v 27: first ALLOW final ALLOW None at 2284
+     2287  call idx 218 t 2287 v 15: first ALLOW final ALLOW None at 2287
+     2295  call idx 219 t 2295 v 16: first ALLOW final ALLOW None at 2295
+     2305  call idx 220 t 2305 v 24: first ALLOW final ALLOW None at 2305
+     2331  call idx 221 t 2331 v 3: first ALLOW final ALLOW None at 2331
+     2332  call idx 222 t 2332 v 26: first ALLOW final ALLOW None at 2332
+     2340  call idx 223 t 2340 v 25: first ALLOW final ALLOW None at 2340
+     2344  call idx 224 t 2344 v 25: first ALLOW final ALLOW None at 2344
+     2368  call idx 225 t 2368 v 29: first ALLOW final ALLOW None at 2368
+     2369  call idx 226 t 2369 v 16: first ALLOW final ALLOW None at 2369
+     2373  call idx 227 t 2373 v 26: first ALLOW final ALLOW None at 2373
+     2375  call idx 228 t 2375 v 9: first ALLOW final ALLOW None at 2375
+     2380  call idx 229 t 2380 v 25: first ALLOW final ALLOW None at 2380
+     2382  call idx 230 t 2382 v 28: first ALLOW final ALLOW None at 2382
+     2387  call idx 231 t 2387 v 10: first ALLOW final ALLOW None at 2387
+     2388  call idx 232 t 2388 v 28: first ALLOW final ALLOW None at 2388
+     2400  send kind c=1
+     2401  call idx 233 t 2401 v 25: first ALLOW final ALLOW None at 2401
+     2410  call idx 234 t 2410 v 15: first ALLOW final ALLOW None at 2410
+     2413  call idx 235 t 2413 v 9: first ALLOW final ALLOW None at 2413
+     2446  call idx 236 t 2446 v 27: first ALLOW final ALLOW None at 2446
+     2448  call idx 237 t 2448 v 29: first ALLOW final ALLOW None at 2448
+     2473  send kind c=2
+     2491  arrive cert k=8 (k_H before 7)
+     2491  call idx 238 t 2473 v 1: first DEFER final ALLOW None at 2491
+     2491  call idx 239 t 2479 revoked v 25: first DEFER final ALLOW None at 2491
+     2491  call idx 240 t 2481 v 14: first DEFER final ALLOW None at 2491
+     2491  call idx 241 t 2483 v 4: first DEFER final ALLOW None at 2491
+     2547  arrive cert k=8 (k_H before 8)
+     2552  call idx 242 t 2552 v 11: first ALLOW final ALLOW None at 2552
+     2556  call idx 243 t 2556 v 29: first ALLOW final ALLOW None at 2556
+     2563  call idx 244 t 2563 v 28: first ALLOW final ALLOW None at 2563
+     2585  call idx 245 t 2585 v 27: first ALLOW final ALLOW None at 2585
+     2587  call idx 246 t 2587 v 26: first ALLOW final ALLOW None at 2587
+     2590  call idx 247 t 2590 v 14: first ALLOW final ALLOW None at 2590
+     2591  call idx 248 t 2591 v 1: first ALLOW final ALLOW None at 2591
+     2593  call idx 249 t 2593 v 9: first ALLOW final ALLOW None at 2593
+     2609  call idx 250 t 2609 v 18: first ALLOW final ALLOW None at 2609
+     2611  call idx 251 t 2611 v 1: first ALLOW final ALLOW None at 2611
+     2625  call idx 252 t 2625 v 10: first ALLOW final ALLOW None at 2625
+     2659  call idx 253 t 2659 v 10: first ALLOW final ALLOW None at 2659
+     2671  call idx 254 t 2671 v 9: first ALLOW final ALLOW None at 2671
+     2679  call idx 255 t 2679 v 18: first ALLOW final ALLOW None at 2679
+     2681  call idx 256 t 2681 v 14: first ALLOW final ALLOW None at 2681
+     2684  call idx 257 t 2684 v 22: first ALLOW final ALLOW None at 2684
+     2700  send kind c=1
+     2704  call idx 258 t 2704 v 11: first ALLOW final ALLOW None at 2704
+     2710  call idx 259 t 2710 v 9: first ALLOW final ALLOW None at 2710
+     2711  call idx 260 t 2711 v 16: first ALLOW final ALLOW None at 2711
+     2726  arrive cert k=9 (k_H before 8)
+     2726  call idx 261 t 2726 v 28: first ALLOW final ALLOW None at 2726
+     2740  call idx 262 t 2740 revoked v 25: first REJECT final REJECT rev at 2740
+-- model cum
+     1843  call idx 179 t 1843 v 25: first ALLOW final ALLOW None at 1843
+     1845  arrive cert k=6 (k_H before 5)
+     1846  call idx 180 t 1846 v 2: first ALLOW final ALLOW None at 1846
+     1850  call idx 181 t 1850 v 9: first ALLOW final ALLOW None at 1850
+     1858  call idx 182 t 1858 v 1: first ALLOW final ALLOW None at 1858
+     1914  call idx 183 t 1914 v 14: first ALLOW final ALLOW None at 1914
+     1929  call idx 184 t 1929 v 0: first ALLOW final ALLOW None at 1929
+     1936  call idx 185 t 1936 v 17: first ALLOW final ALLOW None at 1936
+     1945  call idx 186 t 1945 v 0: first ALLOW final ALLOW None at 1945
+     1952  call idx 187 t 1952 v 17: first ALLOW final ALLOW None at 1952
+     1957  call idx 188 t 1957 v 28: first ALLOW final ALLOW None at 1957
+     1967  call idx 189 t 1967 v 11: first ALLOW final ALLOW None at 1967
+     1978  call idx 190 t 1978 v 27: first ALLOW final ALLOW None at 1978
+     1991  call idx 191 t 1991 v 1: first ALLOW final ALLOW None at 1991
+     1995  call idx 192 t 1995 v 27: first ALLOW final ALLOW None at 1995
+     1996  call idx 193 t 1996 v 25: first ALLOW final ALLOW None at 1996
+     1997  call idx 194 t 1997 v 4: first ALLOW final ALLOW None at 1997
+     2004  call idx 195 t 2004 v 22: first ALLOW final ALLOW None at 2004
+     2033  call idx 196 t 2033 v 3: first ALLOW final ALLOW None at 2033
+     2059  call idx 197 t 2059 v 3: first ALLOW final ALLOW None at 2059
+     2066  call idx 198 t 2066 v 10: first ALLOW final ALLOW None at 2066
+     2100  send kind c=1
+     2117  call idx 199 t 2117 v 15: first ALLOW final ALLOW None at 2117
+     2128  call idx 200 t 2128 v 2: first ALLOW final ALLOW None at 2128
+     2132  call idx 201 t 2132 v 12: first ALLOW final ALLOW None at 2132
+     2141  call idx 202 t 2141 v 0: first ALLOW final ALLOW None at 2141
+     2143  call idx 203 t 2143 v 27: first ALLOW final ALLOW None at 2143
+     2144  call idx 204 t 2144 v 26: first ALLOW final ALLOW None at 2144
+     2157  arrive cert k=7 (k_H before 6)
+     2163  call idx 205 t 2163 v 16: first ALLOW final ALLOW None at 2163
+     2174  call idx 206 t 2174 v 16: first ALLOW final ALLOW None at 2174
+     2195  call idx 207 t 2195 v 3: first ALLOW final ALLOW None at 2195
+     2201  call idx 208 t 2201 v 10: first ALLOW final ALLOW None at 2201
+     2213  call idx 209 t 2213 v 15: first ALLOW final ALLOW None at 2213
+     2215  call idx 210 t 2215 v 27: first ALLOW final ALLOW None at 2215
+     2223  call idx 211 t 2223 v 16: first ALLOW final ALLOW None at 2223
+     2230  call idx 212 t 2230 v 24: first ALLOW final ALLOW None at 2230
+     2237  call idx 213 t 2237 v 22: first ALLOW final ALLOW None at 2237
+     2243  call idx 214 t 2243 v 17: first ALLOW final ALLOW None at 2243
+     2246  call idx 215 t 2246 v 26: first ALLOW final ALLOW None at 2246
+     2280  call idx 216 t 2280 v 4: first ALLOW final ALLOW None at 2280
+     2284  call idx 217 t 2284 v 27: first ALLOW final ALLOW None at 2284
+     2287  call idx 218 t 2287 v 15: first ALLOW final ALLOW None at 2287
+     2295  call idx 219 t 2295 v 16: first ALLOW final ALLOW None at 2295
+     2305  call idx 220 t 2305 v 24: first ALLOW final ALLOW None at 2305
+     2331  call idx 221 t 2331 v 3: first ALLOW final ALLOW None at 2331
+     2332  call idx 222 t 2332 v 26: first ALLOW final ALLOW None at 2332
+     2340  call idx 223 t 2340 v 25: first ALLOW final ALLOW None at 2340
+     2344  call idx 224 t 2344 v 25: first ALLOW final ALLOW None at 2344
+     2368  call idx 225 t 2368 v 29: first ALLOW final ALLOW None at 2368
+     2369  call idx 226 t 2369 v 16: first ALLOW final ALLOW None at 2369
+     2373  call idx 227 t 2373 v 26: first ALLOW final ALLOW None at 2373
+     2375  call idx 228 t 2375 v 9: first ALLOW final ALLOW None at 2375
+     2380  call idx 229 t 2380 v 25: first ALLOW final ALLOW None at 2380
+     2382  call idx 230 t 2382 v 28: first ALLOW final ALLOW None at 2382
+     2387  call idx 231 t 2387 v 10: first ALLOW final ALLOW None at 2387
+     2388  call idx 232 t 2388 v 28: first ALLOW final ALLOW None at 2388
+     2400  send kind c=1
+     2401  call idx 233 t 2401 v 25: first ALLOW final ALLOW None at 2401
+     2410  call idx 234 t 2410 v 15: first ALLOW final ALLOW None at 2410
+     2413  call idx 235 t 2413 v 9: first ALLOW final ALLOW None at 2413
+     2429  arrive cert k=8 (k_H before 7)
+     2446  call idx 236 t 2446 v 27: first ALLOW final ALLOW None at 2446
+     2448  call idx 237 t 2448 v 29: first ALLOW final ALLOW None at 2448
+     2473  call idx 238 t 2473 v 1: first ALLOW final ALLOW None at 2473
+     2479  call idx 239 t 2479 revoked v 25: first ALLOW final ALLOW None at 2479
+     2481  call idx 240 t 2481 v 14: first ALLOW final ALLOW None at 2481
+     2483  call idx 241 t 2483 v 4: first ALLOW final ALLOW None at 2483
+     2552  call idx 242 t 2552 v 11: first ALLOW final ALLOW None at 2552
+     2556  call idx 243 t 2556 v 29: first ALLOW final ALLOW None at 2556
+     2563  call idx 244 t 2563 v 28: first ALLOW final ALLOW None at 2563
+     2585  call idx 245 t 2585 v 27: first ALLOW final ALLOW None at 2585
+     2587  call idx 246 t 2587 v 26: first ALLOW final ALLOW None at 2587
+     2590  call idx 247 t 2590 v 14: first ALLOW final ALLOW None at 2590
+     2591  call idx 248 t 2591 v 1: first ALLOW final ALLOW None at 2591
+     2593  call idx 249 t 2593 v 9: first ALLOW final ALLOW None at 2593
+     2609  call idx 250 t 2609 v 18: first ALLOW final ALLOW None at 2609
+     2611  call idx 251 t 2611 v 1: first ALLOW final ALLOW None at 2611
+     2625  call idx 252 t 2625 v 10: first ALLOW final ALLOW None at 2625
+     2659  call idx 253 t 2659 v 10: first ALLOW final ALLOW None at 2659
+     2671  call idx 254 t 2671 v 9: first ALLOW final ALLOW None at 2671
+     2679  call idx 255 t 2679 v 18: first ALLOW final ALLOW None at 2679
+     2681  call idx 256 t 2681 v 14: first ALLOW final ALLOW None at 2681
+     2684  call idx 257 t 2684 v 22: first ALLOW final ALLOW None at 2684
+     2700  send kind c=1
+     2704  call idx 258 t 2704 v 11: first ALLOW final ALLOW None at 2704
+     2710  call idx 259 t 2710 v 9: first ALLOW final ALLOW None at 2710
+     2711  call idx 260 t 2711 v 16: first ALLOW final ALLOW None at 2711
+     2726  call idx 261 t 2726 v 28: first ALLOW final ALLOW None at 2726
+     2740  call idx 262 t 2740 revoked v 25: first ALLOW final ALLOW None at 2740
+
+== EXAMPLE (one run per cell, B06 2절) cell G10m4 method P_fix seed 136 host 2: revoked v 25 tau 2443; N1_run chain 213 cum 297; max-lag allow in cum (call idx 262, lag 297); window [1843, 2741]
+-- model chain
+     1843  call idx 179 t 1843 v 25: first ALLOW final ALLOW None at 1843
+     1846  call idx 180 t 1846 v 2: first ALLOW final ALLOW None at 1846
+     1850  call idx 181 t 1850 v 9: first ALLOW final ALLOW None at 1850
+     1857  arrive cert k=6 (k_H before 5)
+     1858  call idx 182 t 1858 v 1: first ALLOW final ALLOW None at 1858
+     1914  call idx 183 t 1914 v 14: first ALLOW final ALLOW None at 1914
+     1929  call idx 184 t 1929 v 0: first ALLOW final ALLOW None at 1929
+     1936  call idx 185 t 1936 v 17: first ALLOW final ALLOW None at 1936
+     1945  call idx 186 t 1945 v 0: first ALLOW final ALLOW None at 1945
+     1952  call idx 187 t 1952 v 17: first ALLOW final ALLOW None at 1952
+     1957  call idx 188 t 1957 v 28: first ALLOW final ALLOW None at 1957
+     1967  call idx 189 t 1967 v 11: first ALLOW final ALLOW None at 1967
+     1978  call idx 190 t 1978 v 27: first ALLOW final ALLOW None at 1978
+     1991  call idx 191 t 1991 v 1: first ALLOW final ALLOW None at 1991
+     1995  call idx 192 t 1995 v 27: first ALLOW final ALLOW None at 1995
+     1996  call idx 193 t 1996 v 25: first ALLOW final ALLOW None at 1996
+     1997  call idx 194 t 1997 v 4: first ALLOW final ALLOW None at 1997
+     2004  call idx 195 t 2004 v 22: first ALLOW final ALLOW None at 2004
+     2033  call idx 196 t 2033 v 3: first ALLOW final ALLOW None at 2033
+     2059  call idx 197 t 2059 v 3: first ALLOW final ALLOW None at 2059
+     2066  call idx 198 t 2066 v 10: first ALLOW final ALLOW None at 2066
+     2100  send kind c=1
+     2117  call idx 199 t 2117 v 15: first ALLOW final ALLOW None at 2117
+     2128  call idx 200 t 2128 v 2: first ALLOW final ALLOW None at 2128
+     2129  arrive cert k=7 (k_H before 6)
+     2132  call idx 201 t 2132 v 12: first ALLOW final ALLOW None at 2132
+     2141  call idx 202 t 2141 v 0: first ALLOW final ALLOW None at 2141
+     2143  call idx 203 t 2143 v 27: first ALLOW final ALLOW None at 2143
+     2144  call idx 204 t 2144 v 26: first ALLOW final ALLOW None at 2144
+     2163  call idx 205 t 2163 v 16: first ALLOW final ALLOW None at 2163
+     2174  call idx 206 t 2174 v 16: first ALLOW final ALLOW None at 2174
+     2195  call idx 207 t 2195 v 3: first ALLOW final ALLOW None at 2195
+     2201  call idx 208 t 2201 v 10: first ALLOW final ALLOW None at 2201
+     2213  call idx 209 t 2213 v 15: first ALLOW final ALLOW None at 2213
+     2215  call idx 210 t 2215 v 27: first ALLOW final ALLOW None at 2215
+     2223  call idx 211 t 2223 v 16: first ALLOW final ALLOW None at 2223
+     2230  call idx 212 t 2230 v 24: first ALLOW final ALLOW None at 2230
+     2237  call idx 213 t 2237 v 22: first ALLOW final ALLOW None at 2237
+     2243  call idx 214 t 2243 v 17: first ALLOW final ALLOW None at 2243
+     2246  call idx 215 t 2246 v 26: first ALLOW final ALLOW None at 2246
+     2280  call idx 216 t 2280 v 4: first ALLOW final ALLOW None at 2280
+     2284  call idx 217 t 2284 v 27: first ALLOW final ALLOW None at 2284
+     2287  call idx 218 t 2287 v 15: first ALLOW final ALLOW None at 2287
+     2295  call idx 219 t 2295 v 16: first ALLOW final ALLOW None at 2295
+     2305  call idx 220 t 2305 v 24: first ALLOW final ALLOW None at 2305
+     2331  call idx 221 t 2331 v 3: first ALLOW final ALLOW None at 2331
+     2332  call idx 222 t 2332 v 26: first ALLOW final ALLOW None at 2332
+     2340  call idx 223 t 2340 v 25: first ALLOW final ALLOW None at 2340
+     2344  call idx 224 t 2344 v 25: first ALLOW final ALLOW None at 2344
+     2368  call idx 225 t 2368 v 29: first ALLOW final ALLOW None at 2368
+     2369  call idx 226 t 2369 v 16: first ALLOW final ALLOW None at 2369
+     2373  call idx 227 t 2373 v 26: first ALLOW final ALLOW None at 2373
+     2375  call idx 228 t 2375 v 9: first ALLOW final ALLOW None at 2375
+     2380  call idx 229 t 2380 v 25: first ALLOW final ALLOW None at 2380
+     2382  call idx 230 t 2382 v 28: first ALLOW final ALLOW None at 2382
+     2387  call idx 231 t 2387 v 10: first ALLOW final ALLOW None at 2387
+     2388  call idx 232 t 2388 v 28: first ALLOW final ALLOW None at 2388
+     2400  send kind c=1
+     2401  call idx 233 t 2401 v 25: first ALLOW final ALLOW None at 2401
+     2410  call idx 234 t 2410 v 15: first ALLOW final ALLOW None at 2410
+     2413  call idx 235 t 2413 v 9: first ALLOW final ALLOW None at 2413
+     2446  call idx 236 t 2446 v 27: first ALLOW final ALLOW None at 2446
+     2448  call idx 237 t 2448 v 29: first ALLOW final ALLOW None at 2448
+     2473  send kind c=2
+     2491  arrive cert k=8 (k_H before 7)
+     2491  call idx 238 t 2473 v 1: first DEFER final ALLOW None at 2491
+     2491  call idx 239 t 2479 revoked v 25: first DEFER final ALLOW None at 2491
+     2491  call idx 240 t 2481 v 14: first DEFER final ALLOW None at 2491
+     2491  call idx 241 t 2483 v 4: first DEFER final ALLOW None at 2491
+     2552  call idx 242 t 2552 v 11: first ALLOW final ALLOW None at 2552
+     2556  call idx 243 t 2556 v 29: first ALLOW final ALLOW None at 2556
+     2563  call idx 244 t 2563 v 28: first ALLOW final ALLOW None at 2563
+     2585  call idx 245 t 2585 v 27: first ALLOW final ALLOW None at 2585
+     2587  call idx 246 t 2587 v 26: first ALLOW final ALLOW None at 2587
+     2590  call idx 247 t 2590 v 14: first ALLOW final ALLOW None at 2590
+     2591  call idx 248 t 2591 v 1: first ALLOW final ALLOW None at 2591
+     2593  call idx 249 t 2593 v 9: first ALLOW final ALLOW None at 2593
+     2609  call idx 250 t 2609 v 18: first ALLOW final ALLOW None at 2609
+     2611  call idx 251 t 2611 v 1: first ALLOW final ALLOW None at 2611
+     2625  call idx 252 t 2625 v 10: first ALLOW final ALLOW None at 2625
+     2634  arrive cert k=8 (k_H before 8)
+     2659  call idx 253 t 2659 v 10: first ALLOW final ALLOW None at 2659
+     2671  call idx 254 t 2671 v 9: first ALLOW final ALLOW None at 2671
+     2679  call idx 255 t 2679 v 18: first ALLOW final ALLOW None at 2679
+     2681  call idx 256 t 2681 v 14: first ALLOW final ALLOW None at 2681
+     2684  call idx 257 t 2684 v 22: first ALLOW final ALLOW None at 2684
+     2700  send kind c=1
+     2704  call idx 258 t 2704 v 11: first ALLOW final ALLOW None at 2704
+     2710  call idx 259 t 2710 v 9: first ALLOW final ALLOW None at 2710
+     2711  call idx 260 t 2711 v 16: first ALLOW final ALLOW None at 2711
+     2726  arrive cert k=9 (k_H before 8)
+     2726  call idx 261 t 2726 v 28: first ALLOW final ALLOW None at 2726
+     2740  call idx 262 t 2740 revoked v 25: first REJECT final REJECT rev at 2740
+-- model cum
+     1843  call idx 179 t 1843 v 25: first ALLOW final ALLOW None at 1843
+     1845  arrive cert k=6 (k_H before 5)
+     1846  call idx 180 t 1846 v 2: first ALLOW final ALLOW None at 1846
+     1850  call idx 181 t 1850 v 9: first ALLOW final ALLOW None at 1850
+     1858  call idx 182 t 1858 v 1: first ALLOW final ALLOW None at 1858
+     1914  call idx 183 t 1914 v 14: first ALLOW final ALLOW None at 1914
+     1929  call idx 184 t 1929 v 0: first ALLOW final ALLOW None at 1929
+     1936  call idx 185 t 1936 v 17: first ALLOW final ALLOW None at 1936
+     1945  call idx 186 t 1945 v 0: first ALLOW final ALLOW None at 1945
+     1952  call idx 187 t 1952 v 17: first ALLOW final ALLOW None at 1952
+     1957  call idx 188 t 1957 v 28: first ALLOW final ALLOW None at 1957
+     1967  call idx 189 t 1967 v 11: first ALLOW final ALLOW None at 1967
+     1978  call idx 190 t 1978 v 27: first ALLOW final ALLOW None at 1978
+     1991  call idx 191 t 1991 v 1: first ALLOW final ALLOW None at 1991
+     1995  call idx 192 t 1995 v 27: first ALLOW final ALLOW None at 1995
+     1996  call idx 193 t 1996 v 25: first ALLOW final ALLOW None at 1996
+     1997  call idx 194 t 1997 v 4: first ALLOW final ALLOW None at 1997
+     2004  call idx 195 t 2004 v 22: first ALLOW final ALLOW None at 2004
+     2033  call idx 196 t 2033 v 3: first ALLOW final ALLOW None at 2033
+     2059  call idx 197 t 2059 v 3: first ALLOW final ALLOW None at 2059
+     2066  call idx 198 t 2066 v 10: first ALLOW final ALLOW None at 2066
+     2100  send kind c=1
+     2117  call idx 199 t 2117 v 15: first ALLOW final ALLOW None at 2117
+     2128  call idx 200 t 2128 v 2: first ALLOW final ALLOW None at 2128
+     2132  call idx 201 t 2132 v 12: first ALLOW final ALLOW None at 2132
+     2141  call idx 202 t 2141 v 0: first ALLOW final ALLOW None at 2141
+     2143  call idx 203 t 2143 v 27: first ALLOW final ALLOW None at 2143
+     2144  call idx 204 t 2144 v 26: first ALLOW final ALLOW None at 2144
+     2157  arrive cert k=7 (k_H before 6)
+     2163  call idx 205 t 2163 v 16: first ALLOW final ALLOW None at 2163
+     2174  call idx 206 t 2174 v 16: first ALLOW final ALLOW None at 2174
+     2195  call idx 207 t 2195 v 3: first ALLOW final ALLOW None at 2195
+     2201  call idx 208 t 2201 v 10: first ALLOW final ALLOW None at 2201
+     2213  call idx 209 t 2213 v 15: first ALLOW final ALLOW None at 2213
+     2215  call idx 210 t 2215 v 27: first ALLOW final ALLOW None at 2215
+     2223  call idx 211 t 2223 v 16: first ALLOW final ALLOW None at 2223
+     2230  call idx 212 t 2230 v 24: first ALLOW final ALLOW None at 2230
+     2237  call idx 213 t 2237 v 22: first ALLOW final ALLOW None at 2237
+     2243  call idx 214 t 2243 v 17: first ALLOW final ALLOW None at 2243
+     2246  call idx 215 t 2246 v 26: first ALLOW final ALLOW None at 2246
+     2280  call idx 216 t 2280 v 4: first ALLOW final ALLOW None at 2280
+     2284  call idx 217 t 2284 v 27: first ALLOW final ALLOW None at 2284
+     2287  call idx 218 t 2287 v 15: first ALLOW final ALLOW None at 2287
+     2295  call idx 219 t 2295 v 16: first ALLOW final ALLOW None at 2295
+     2305  call idx 220 t 2305 v 24: first ALLOW final ALLOW None at 2305
+     2331  call idx 221 t 2331 v 3: first ALLOW final ALLOW None at 2331
+     2332  call idx 222 t 2332 v 26: first ALLOW final ALLOW None at 2332
+     2340  call idx 223 t 2340 v 25: first ALLOW final ALLOW None at 2340
+     2344  call idx 224 t 2344 v 25: first ALLOW final ALLOW None at 2344
+     2368  call idx 225 t 2368 v 29: first ALLOW final ALLOW None at 2368
+     2369  call idx 226 t 2369 v 16: first ALLOW final ALLOW None at 2369
+     2373  call idx 227 t 2373 v 26: first ALLOW final ALLOW None at 2373
+     2375  call idx 228 t 2375 v 9: first ALLOW final ALLOW None at 2375
+     2380  call idx 229 t 2380 v 25: first ALLOW final ALLOW None at 2380
+     2382  call idx 230 t 2382 v 28: first ALLOW final ALLOW None at 2382
+     2387  call idx 231 t 2387 v 10: first ALLOW final ALLOW None at 2387
+     2388  call idx 232 t 2388 v 28: first ALLOW final ALLOW None at 2388
+     2400  send kind c=1
+     2401  call idx 233 t 2401 v 25: first ALLOW final ALLOW None at 2401
+     2410  call idx 234 t 2410 v 15: first ALLOW final ALLOW None at 2410
+     2413  call idx 235 t 2413 v 9: first ALLOW final ALLOW None at 2413
+     2429  arrive cert k=8 (k_H before 7)
+     2446  call idx 236 t 2446 v 27: first ALLOW final ALLOW None at 2446
+     2448  call idx 237 t 2448 v 29: first ALLOW final ALLOW None at 2448
+     2473  call idx 238 t 2473 v 1: first ALLOW final ALLOW None at 2473
+     2479  call idx 239 t 2479 revoked v 25: first ALLOW final ALLOW None at 2479
+     2481  call idx 240 t 2481 v 14: first ALLOW final ALLOW None at 2481
+     2483  call idx 241 t 2483 v 4: first ALLOW final ALLOW None at 2483
+     2552  call idx 242 t 2552 v 11: first ALLOW final ALLOW None at 2552
+     2556  call idx 243 t 2556 v 29: first ALLOW final ALLOW None at 2556
+     2563  call idx 244 t 2563 v 28: first ALLOW final ALLOW None at 2563
+     2585  call idx 245 t 2585 v 27: first ALLOW final ALLOW None at 2585
+     2587  call idx 246 t 2587 v 26: first ALLOW final ALLOW None at 2587
+     2590  call idx 247 t 2590 v 14: first ALLOW final ALLOW None at 2590
+     2591  call idx 248 t 2591 v 1: first ALLOW final ALLOW None at 2591
+     2593  call idx 249 t 2593 v 9: first ALLOW final ALLOW None at 2593
+     2609  call idx 250 t 2609 v 18: first ALLOW final ALLOW None at 2609
+     2611  call idx 251 t 2611 v 1: first ALLOW final ALLOW None at 2611
+     2625  call idx 252 t 2625 v 10: first ALLOW final ALLOW None at 2625
+     2659  call idx 253 t 2659 v 10: first ALLOW final ALLOW None at 2659
+     2671  call idx 254 t 2671 v 9: first ALLOW final ALLOW None at 2671
+     2679  call idx 255 t 2679 v 18: first ALLOW final ALLOW None at 2679
+     2681  call idx 256 t 2681 v 14: first ALLOW final ALLOW None at 2681
+     2684  call idx 257 t 2684 v 22: first ALLOW final ALLOW None at 2684
+     2700  send kind c=1
+     2704  call idx 258 t 2704 v 11: first ALLOW final ALLOW None at 2704
+     2710  call idx 259 t 2710 v 9: first ALLOW final ALLOW None at 2710
+     2711  call idx 260 t 2711 v 16: first ALLOW final ALLOW None at 2711
+     2726  call idx 261 t 2726 v 28: first ALLOW final ALLOW None at 2726
+     2740  call idx 262 t 2740 revoked v 25: first ALLOW final ALLOW None at 2740
+
+== EXAMPLE (one run per cell, B06 2절) cell G12m2 method P_fix seed 136 host 2: revoked v 25 tau 2443; N1_run chain 213 cum 297; max-lag allow in cum (call idx 262, lag 297); window [1843, 2741]
+-- model chain
+     1843  call idx 179 t 1843 v 25: first ALLOW final ALLOW None at 1843
+     1846  call idx 180 t 1846 v 2: first ALLOW final ALLOW None at 1846
+     1850  call idx 181 t 1850 v 9: first ALLOW final ALLOW None at 1850
+     1857  arrive cert k=6 (k_H before 5)
+     1858  call idx 182 t 1858 v 1: first ALLOW final ALLOW None at 1858
+     1914  call idx 183 t 1914 v 14: first ALLOW final ALLOW None at 1914
+     1929  call idx 184 t 1929 v 0: first ALLOW final ALLOW None at 1929
+     1936  call idx 185 t 1936 v 17: first ALLOW final ALLOW None at 1936
+     1945  call idx 186 t 1945 v 0: first ALLOW final ALLOW None at 1945
+     1952  call idx 187 t 1952 v 17: first ALLOW final ALLOW None at 1952
+     1957  call idx 188 t 1957 v 28: first ALLOW final ALLOW None at 1957
+     1967  call idx 189 t 1967 v 11: first ALLOW final ALLOW None at 1967
+     1978  call idx 190 t 1978 v 27: first ALLOW final ALLOW None at 1978
+     1991  call idx 191 t 1991 v 1: first ALLOW final ALLOW None at 1991
+     1995  call idx 192 t 1995 v 27: first ALLOW final ALLOW None at 1995
+     1996  call idx 193 t 1996 v 25: first ALLOW final ALLOW None at 1996
+     1997  call idx 194 t 1997 v 4: first ALLOW final ALLOW None at 1997
+     2004  call idx 195 t 2004 v 22: first ALLOW final ALLOW None at 2004
+     2033  call idx 196 t 2033 v 3: first ALLOW final ALLOW None at 2033
+     2059  call idx 197 t 2059 v 3: first ALLOW final ALLOW None at 2059
+     2066  call idx 198 t 2066 v 10: first ALLOW final ALLOW None at 2066
+     2100  send kind c=1
+     2117  call idx 199 t 2117 v 15: first ALLOW final ALLOW None at 2117
+     2128  call idx 200 t 2128 v 2: first ALLOW final ALLOW None at 2128
+     2129  arrive cert k=7 (k_H before 6)
+     2132  call idx 201 t 2132 v 12: first ALLOW final ALLOW None at 2132
+     2141  call idx 202 t 2141 v 0: first ALLOW final ALLOW None at 2141
+     2143  call idx 203 t 2143 v 27: first ALLOW final ALLOW None at 2143
+     2144  call idx 204 t 2144 v 26: first ALLOW final ALLOW None at 2144
+     2163  call idx 205 t 2163 v 16: first ALLOW final ALLOW None at 2163
+     2174  call idx 206 t 2174 v 16: first ALLOW final ALLOW None at 2174
+     2195  call idx 207 t 2195 v 3: first ALLOW final ALLOW None at 2195
+     2201  call idx 208 t 2201 v 10: first ALLOW final ALLOW None at 2201
+     2213  call idx 209 t 2213 v 15: first ALLOW final ALLOW None at 2213
+     2215  call idx 210 t 2215 v 27: first ALLOW final ALLOW None at 2215
+     2223  call idx 211 t 2223 v 16: first ALLOW final ALLOW None at 2223
+     2230  call idx 212 t 2230 v 24: first ALLOW final ALLOW None at 2230
+     2237  call idx 213 t 2237 v 22: first ALLOW final ALLOW None at 2237
+     2243  call idx 214 t 2243 v 17: first ALLOW final ALLOW None at 2243
+     2246  call idx 215 t 2246 v 26: first ALLOW final ALLOW None at 2246
+     2280  call idx 216 t 2280 v 4: first ALLOW final ALLOW None at 2280
+     2284  call idx 217 t 2284 v 27: first ALLOW final ALLOW None at 2284
+     2287  call idx 218 t 2287 v 15: first ALLOW final ALLOW None at 2287
+     2295  call idx 219 t 2295 v 16: first ALLOW final ALLOW None at 2295
+     2305  call idx 220 t 2305 v 24: first ALLOW final ALLOW None at 2305
+     2331  call idx 221 t 2331 v 3: first ALLOW final ALLOW None at 2331
+     2332  call idx 222 t 2332 v 26: first ALLOW final ALLOW None at 2332
+     2340  call idx 223 t 2340 v 25: first ALLOW final ALLOW None at 2340
+     2344  call idx 224 t 2344 v 25: first ALLOW final ALLOW None at 2344
+     2368  call idx 225 t 2368 v 29: first ALLOW final ALLOW None at 2368
+     2369  call idx 226 t 2369 v 16: first ALLOW final ALLOW None at 2369
+     2373  call idx 227 t 2373 v 26: first ALLOW final ALLOW None at 2373
+     2375  call idx 228 t 2375 v 9: first ALLOW final ALLOW None at 2375
+     2380  call idx 229 t 2380 v 25: first ALLOW final ALLOW None at 2380
+     2382  call idx 230 t 2382 v 28: first ALLOW final ALLOW None at 2382
+     2387  call idx 231 t 2387 v 10: first ALLOW final ALLOW None at 2387
+     2388  call idx 232 t 2388 v 28: first ALLOW final ALLOW None at 2388
+     2400  send kind c=1
+     2401  call idx 233 t 2401 v 25: first ALLOW final ALLOW None at 2401
+     2410  call idx 234 t 2410 v 15: first ALLOW final ALLOW None at 2410
+     2413  call idx 235 t 2413 v 9: first ALLOW final ALLOW None at 2413
+     2446  call idx 236 t 2446 v 27: first ALLOW final ALLOW None at 2446
+     2448  call idx 237 t 2448 v 29: first ALLOW final ALLOW None at 2448
+     2473  send kind c=2
+     2491  arrive cert k=8 (k_H before 7)
+     2491  call idx 238 t 2473 v 1: first DEFER final ALLOW None at 2491
+     2491  call idx 239 t 2479 revoked v 25: first DEFER final ALLOW None at 2491
+     2491  call idx 240 t 2481 v 14: first DEFER final ALLOW None at 2491
+     2491  call idx 241 t 2483 v 4: first DEFER final ALLOW None at 2491
+     2547  arrive cert k=8 (k_H before 8)
+     2552  call idx 242 t 2552 v 11: first ALLOW final ALLOW None at 2552
+     2556  call idx 243 t 2556 v 29: first ALLOW final ALLOW None at 2556
+     2563  call idx 244 t 2563 v 28: first ALLOW final ALLOW None at 2563
+     2585  call idx 245 t 2585 v 27: first ALLOW final ALLOW None at 2585
+     2587  call idx 246 t 2587 v 26: first ALLOW final ALLOW None at 2587
+     2590  call idx 247 t 2590 v 14: first ALLOW final ALLOW None at 2590
+     2591  call idx 248 t 2591 v 1: first ALLOW final ALLOW None at 2591
+     2593  call idx 249 t 2593 v 9: first ALLOW final ALLOW None at 2593
+     2609  call idx 250 t 2609 v 18: first ALLOW final ALLOW None at 2609
+     2611  call idx 251 t 2611 v 1: first ALLOW final ALLOW None at 2611
+     2625  call idx 252 t 2625 v 10: first ALLOW final ALLOW None at 2625
+     2659  call idx 253 t 2659 v 10: first ALLOW final ALLOW None at 2659
+     2671  call idx 254 t 2671 v 9: first ALLOW final ALLOW None at 2671
+     2679  call idx 255 t 2679 v 18: first ALLOW final ALLOW None at 2679
+     2681  call idx 256 t 2681 v 14: first ALLOW final ALLOW None at 2681
+     2684  call idx 257 t 2684 v 22: first ALLOW final ALLOW None at 2684
+     2700  send kind c=1
+     2704  call idx 258 t 2704 v 11: first ALLOW final ALLOW None at 2704
+     2710  call idx 259 t 2710 v 9: first ALLOW final ALLOW None at 2710
+     2711  call idx 260 t 2711 v 16: first ALLOW final ALLOW None at 2711
+     2726  arrive cert k=9 (k_H before 8)
+     2726  call idx 261 t 2726 v 28: first ALLOW final ALLOW None at 2726
+     2740  call idx 262 t 2740 revoked v 25: first REJECT final REJECT rev at 2740
+-- model cum
+     1843  call idx 179 t 1843 v 25: first ALLOW final ALLOW None at 1843
+     1845  arrive cert k=6 (k_H before 5)
+     1846  call idx 180 t 1846 v 2: first ALLOW final ALLOW None at 1846
+     1850  call idx 181 t 1850 v 9: first ALLOW final ALLOW None at 1850
+     1858  call idx 182 t 1858 v 1: first ALLOW final ALLOW None at 1858
+     1914  call idx 183 t 1914 v 14: first ALLOW final ALLOW None at 1914
+     1929  call idx 184 t 1929 v 0: first ALLOW final ALLOW None at 1929
+     1936  call idx 185 t 1936 v 17: first ALLOW final ALLOW None at 1936
+     1945  call idx 186 t 1945 v 0: first ALLOW final ALLOW None at 1945
+     1952  call idx 187 t 1952 v 17: first ALLOW final ALLOW None at 1952
+     1957  call idx 188 t 1957 v 28: first ALLOW final ALLOW None at 1957
+     1967  call idx 189 t 1967 v 11: first ALLOW final ALLOW None at 1967
+     1978  call idx 190 t 1978 v 27: first ALLOW final ALLOW None at 1978
+     1991  call idx 191 t 1991 v 1: first ALLOW final ALLOW None at 1991
+     1995  call idx 192 t 1995 v 27: first ALLOW final ALLOW None at 1995
+     1996  call idx 193 t 1996 v 25: first ALLOW final ALLOW None at 1996
+     1997  call idx 194 t 1997 v 4: first ALLOW final ALLOW None at 1997
+     2004  call idx 195 t 2004 v 22: first ALLOW final ALLOW None at 2004
+     2033  call idx 196 t 2033 v 3: first ALLOW final ALLOW None at 2033
+     2059  call idx 197 t 2059 v 3: first ALLOW final ALLOW None at 2059
+     2066  call idx 198 t 2066 v 10: first ALLOW final ALLOW None at 2066
+     2100  send kind c=1
+     2117  call idx 199 t 2117 v 15: first ALLOW final ALLOW None at 2117
+     2128  call idx 200 t 2128 v 2: first ALLOW final ALLOW None at 2128
+     2132  call idx 201 t 2132 v 12: first ALLOW final ALLOW None at 2132
+     2141  call idx 202 t 2141 v 0: first ALLOW final ALLOW None at 2141
+     2143  call idx 203 t 2143 v 27: first ALLOW final ALLOW None at 2143
+     2144  call idx 204 t 2144 v 26: first ALLOW final ALLOW None at 2144
+     2157  arrive cert k=7 (k_H before 6)
+     2163  call idx 205 t 2163 v 16: first ALLOW final ALLOW None at 2163
+     2174  call idx 206 t 2174 v 16: first ALLOW final ALLOW None at 2174
+     2195  call idx 207 t 2195 v 3: first ALLOW final ALLOW None at 2195
+     2201  call idx 208 t 2201 v 10: first ALLOW final ALLOW None at 2201
+     2213  call idx 209 t 2213 v 15: first ALLOW final ALLOW None at 2213
+     2215  call idx 210 t 2215 v 27: first ALLOW final ALLOW None at 2215
+     2223  call idx 211 t 2223 v 16: first ALLOW final ALLOW None at 2223
+     2230  call idx 212 t 2230 v 24: first ALLOW final ALLOW None at 2230
+     2237  call idx 213 t 2237 v 22: first ALLOW final ALLOW None at 2237
+     2243  call idx 214 t 2243 v 17: first ALLOW final ALLOW None at 2243
+     2246  call idx 215 t 2246 v 26: first ALLOW final ALLOW None at 2246
+     2280  call idx 216 t 2280 v 4: first ALLOW final ALLOW None at 2280
+     2284  call idx 217 t 2284 v 27: first ALLOW final ALLOW None at 2284
+     2287  call idx 218 t 2287 v 15: first ALLOW final ALLOW None at 2287
+     2295  call idx 219 t 2295 v 16: first ALLOW final ALLOW None at 2295
+     2305  call idx 220 t 2305 v 24: first ALLOW final ALLOW None at 2305
+     2331  call idx 221 t 2331 v 3: first ALLOW final ALLOW None at 2331
+     2332  call idx 222 t 2332 v 26: first ALLOW final ALLOW None at 2332
+     2340  call idx 223 t 2340 v 25: first ALLOW final ALLOW None at 2340
+     2344  call idx 224 t 2344 v 25: first ALLOW final ALLOW None at 2344
+     2368  call idx 225 t 2368 v 29: first ALLOW final ALLOW None at 2368
+     2369  call idx 226 t 2369 v 16: first ALLOW final ALLOW None at 2369
+     2373  call idx 227 t 2373 v 26: first ALLOW final ALLOW None at 2373
+     2375  call idx 228 t 2375 v 9: first ALLOW final ALLOW None at 2375
+     2380  call idx 229 t 2380 v 25: first ALLOW final ALLOW None at 2380
+     2382  call idx 230 t 2382 v 28: first ALLOW final ALLOW None at 2382
+     2387  call idx 231 t 2387 v 10: first ALLOW final ALLOW None at 2387
+     2388  call idx 232 t 2388 v 28: first ALLOW final ALLOW None at 2388
+     2400  send kind c=1
+     2401  call idx 233 t 2401 v 25: first ALLOW final ALLOW None at 2401
+     2410  call idx 234 t 2410 v 15: first ALLOW final ALLOW None at 2410
+     2413  call idx 235 t 2413 v 9: first ALLOW final ALLOW None at 2413
+     2429  arrive cert k=8 (k_H before 7)
+     2446  call idx 236 t 2446 v 27: first ALLOW final ALLOW None at 2446
+     2448  call idx 237 t 2448 v 29: first ALLOW final ALLOW None at 2448
+     2473  call idx 238 t 2473 v 1: first ALLOW final ALLOW None at 2473
+     2479  call idx 239 t 2479 revoked v 25: first ALLOW final ALLOW None at 2479
+     2481  call idx 240 t 2481 v 14: first ALLOW final ALLOW None at 2481
+     2483  call idx 241 t 2483 v 4: first ALLOW final ALLOW None at 2483
+     2552  call idx 242 t 2552 v 11: first ALLOW final ALLOW None at 2552
+     2556  call idx 243 t 2556 v 29: first ALLOW final ALLOW None at 2556
+     2563  call idx 244 t 2563 v 28: first ALLOW final ALLOW None at 2563
+     2585  call idx 245 t 2585 v 27: first ALLOW final ALLOW None at 2585
+     2587  call idx 246 t 2587 v 26: first ALLOW final ALLOW None at 2587
+     2590  call idx 247 t 2590 v 14: first ALLOW final ALLOW None at 2590
+     2591  call idx 248 t 2591 v 1: first ALLOW final ALLOW None at 2591
+     2593  call idx 249 t 2593 v 9: first ALLOW final ALLOW None at 2593
+     2609  call idx 250 t 2609 v 18: first ALLOW final ALLOW None at 2609
+     2611  call idx 251 t 2611 v 1: first ALLOW final ALLOW None at 2611
+     2625  call idx 252 t 2625 v 10: first ALLOW final ALLOW None at 2625
+     2659  call idx 253 t 2659 v 10: first ALLOW final ALLOW None at 2659
+     2671  call idx 254 t 2671 v 9: first ALLOW final ALLOW None at 2671
+     2679  call idx 255 t 2679 v 18: first ALLOW final ALLOW None at 2679
+     2681  call idx 256 t 2681 v 14: first ALLOW final ALLOW None at 2681
+     2684  call idx 257 t 2684 v 22: first ALLOW final ALLOW None at 2684
+     2700  send kind c=1
+     2704  call idx 258 t 2704 v 11: first ALLOW final ALLOW None at 2704
+     2710  call idx 259 t 2710 v 9: first ALLOW final ALLOW None at 2710
+     2711  call idx 260 t 2711 v 16: first ALLOW final ALLOW None at 2711
+     2726  call idx 261 t 2726 v 28: first ALLOW final ALLOW None at 2726
+     2740  call idx 262 t 2740 revoked v 25: first ALLOW final ALLOW None at 2740
+
+== EXAMPLE (one run per cell, B06 2절) cell G12m4 method P_fix seed 136 host 2: revoked v 25 tau 2443; N1_run chain 213 cum 297; max-lag allow in cum (call idx 262, lag 297); window [1843, 2741]
+-- model chain
+     1843  call idx 179 t 1843 v 25: first ALLOW final ALLOW None at 1843
+     1846  call idx 180 t 1846 v 2: first ALLOW final ALLOW None at 1846
+     1850  call idx 181 t 1850 v 9: first ALLOW final ALLOW None at 1850
+     1857  arrive cert k=6 (k_H before 5)
+     1858  call idx 182 t 1858 v 1: first ALLOW final ALLOW None at 1858
+     1914  call idx 183 t 1914 v 14: first ALLOW final ALLOW None at 1914
+     1929  call idx 184 t 1929 v 0: first ALLOW final ALLOW None at 1929
+     1936  call idx 185 t 1936 v 17: first ALLOW final ALLOW None at 1936
+     1945  call idx 186 t 1945 v 0: first ALLOW final ALLOW None at 1945
+     1952  call idx 187 t 1952 v 17: first ALLOW final ALLOW None at 1952
+     1957  call idx 188 t 1957 v 28: first ALLOW final ALLOW None at 1957
+     1967  call idx 189 t 1967 v 11: first ALLOW final ALLOW None at 1967
+     1978  call idx 190 t 1978 v 27: first ALLOW final ALLOW None at 1978
+     1991  call idx 191 t 1991 v 1: first ALLOW final ALLOW None at 1991
+     1995  call idx 192 t 1995 v 27: first ALLOW final ALLOW None at 1995
+     1996  call idx 193 t 1996 v 25: first ALLOW final ALLOW None at 1996
+     1997  call idx 194 t 1997 v 4: first ALLOW final ALLOW None at 1997
+     2004  call idx 195 t 2004 v 22: first ALLOW final ALLOW None at 2004
+     2033  call idx 196 t 2033 v 3: first ALLOW final ALLOW None at 2033
+     2059  call idx 197 t 2059 v 3: first ALLOW final ALLOW None at 2059
+     2066  call idx 198 t 2066 v 10: first ALLOW final ALLOW None at 2066
+     2100  send kind c=1
+     2117  call idx 199 t 2117 v 15: first ALLOW final ALLOW None at 2117
+     2128  call idx 200 t 2128 v 2: first ALLOW final ALLOW None at 2128
+     2129  arrive cert k=7 (k_H before 6)
+     2132  call idx 201 t 2132 v 12: first ALLOW final ALLOW None at 2132
+     2141  call idx 202 t 2141 v 0: first ALLOW final ALLOW None at 2141
+     2143  call idx 203 t 2143 v 27: first ALLOW final ALLOW None at 2143
+     2144  call idx 204 t 2144 v 26: first ALLOW final ALLOW None at 2144
+     2163  call idx 205 t 2163 v 16: first ALLOW final ALLOW None at 2163
+     2174  call idx 206 t 2174 v 16: first ALLOW final ALLOW None at 2174
+     2195  call idx 207 t 2195 v 3: first ALLOW final ALLOW None at 2195
+     2201  call idx 208 t 2201 v 10: first ALLOW final ALLOW None at 2201
+     2213  call idx 209 t 2213 v 15: first ALLOW final ALLOW None at 2213
+     2215  call idx 210 t 2215 v 27: first ALLOW final ALLOW None at 2215
+     2223  call idx 211 t 2223 v 16: first ALLOW final ALLOW None at 2223
+     2230  call idx 212 t 2230 v 24: first ALLOW final ALLOW None at 2230
+     2237  call idx 213 t 2237 v 22: first ALLOW final ALLOW None at 2237
+     2243  call idx 214 t 2243 v 17: first ALLOW final ALLOW None at 2243
+     2246  call idx 215 t 2246 v 26: first ALLOW final ALLOW None at 2246
+     2280  call idx 216 t 2280 v 4: first ALLOW final ALLOW None at 2280
+     2284  call idx 217 t 2284 v 27: first ALLOW final ALLOW None at 2284
+     2287  call idx 218 t 2287 v 15: first ALLOW final ALLOW None at 2287
+     2295  call idx 219 t 2295 v 16: first ALLOW final ALLOW None at 2295
+     2305  call idx 220 t 2305 v 24: first ALLOW final ALLOW None at 2305
+     2331  call idx 221 t 2331 v 3: first ALLOW final ALLOW None at 2331
+     2332  call idx 222 t 2332 v 26: first ALLOW final ALLOW None at 2332
+     2340  call idx 223 t 2340 v 25: first ALLOW final ALLOW None at 2340
+     2344  call idx 224 t 2344 v 25: first ALLOW final ALLOW None at 2344
+     2368  call idx 225 t 2368 v 29: first ALLOW final ALLOW None at 2368
+     2369  call idx 226 t 2369 v 16: first ALLOW final ALLOW None at 2369
+     2373  call idx 227 t 2373 v 26: first ALLOW final ALLOW None at 2373
+     2375  call idx 228 t 2375 v 9: first ALLOW final ALLOW None at 2375
+     2380  call idx 229 t 2380 v 25: first ALLOW final ALLOW None at 2380
+     2382  call idx 230 t 2382 v 28: first ALLOW final ALLOW None at 2382
+     2387  call idx 231 t 2387 v 10: first ALLOW final ALLOW None at 2387
+     2388  call idx 232 t 2388 v 28: first ALLOW final ALLOW None at 2388
+     2400  send kind c=1
+     2401  call idx 233 t 2401 v 25: first ALLOW final ALLOW None at 2401
+     2410  call idx 234 t 2410 v 15: first ALLOW final ALLOW None at 2410
+     2413  call idx 235 t 2413 v 9: first ALLOW final ALLOW None at 2413
+     2446  call idx 236 t 2446 v 27: first ALLOW final ALLOW None at 2446
+     2448  call idx 237 t 2448 v 29: first ALLOW final ALLOW None at 2448
+     2473  send kind c=2
+     2491  arrive cert k=8 (k_H before 7)
+     2491  call idx 238 t 2473 v 1: first DEFER final ALLOW None at 2491
+     2491  call idx 239 t 2479 revoked v 25: first DEFER final ALLOW None at 2491
+     2491  call idx 240 t 2481 v 14: first DEFER final ALLOW None at 2491
+     2491  call idx 241 t 2483 v 4: first DEFER final ALLOW None at 2491
+     2552  call idx 242 t 2552 v 11: first ALLOW final ALLOW None at 2552
+     2556  call idx 243 t 2556 v 29: first ALLOW final ALLOW None at 2556
+     2563  call idx 244 t 2563 v 28: first ALLOW final ALLOW None at 2563
+     2585  call idx 245 t 2585 v 27: first ALLOW final ALLOW None at 2585
+     2587  call idx 246 t 2587 v 26: first ALLOW final ALLOW None at 2587
+     2590  call idx 247 t 2590 v 14: first ALLOW final ALLOW None at 2590
+     2591  call idx 248 t 2591 v 1: first ALLOW final ALLOW None at 2591
+     2593  call idx 249 t 2593 v 9: first ALLOW final ALLOW None at 2593
+     2609  call idx 250 t 2609 v 18: first ALLOW final ALLOW None at 2609
+     2611  call idx 251 t 2611 v 1: first ALLOW final ALLOW None at 2611
+     2625  call idx 252 t 2625 v 10: first ALLOW final ALLOW None at 2625
+     2634  arrive cert k=8 (k_H before 8)
+     2659  call idx 253 t 2659 v 10: first ALLOW final ALLOW None at 2659
+     2671  call idx 254 t 2671 v 9: first ALLOW final ALLOW None at 2671
+     2679  call idx 255 t 2679 v 18: first ALLOW final ALLOW None at 2679
+     2681  call idx 256 t 2681 v 14: first ALLOW final ALLOW None at 2681
+     2684  call idx 257 t 2684 v 22: first ALLOW final ALLOW None at 2684
+     2700  send kind c=1
+     2704  call idx 258 t 2704 v 11: first ALLOW final ALLOW None at 2704
+     2710  call idx 259 t 2710 v 9: first ALLOW final ALLOW None at 2710
+     2711  call idx 260 t 2711 v 16: first ALLOW final ALLOW None at 2711
+     2726  arrive cert k=9 (k_H before 8)
+     2726  call idx 261 t 2726 v 28: first ALLOW final ALLOW None at 2726
+     2740  call idx 262 t 2740 revoked v 25: first REJECT final REJECT rev at 2740
+-- model cum
+     1843  call idx 179 t 1843 v 25: first ALLOW final ALLOW None at 1843
+     1845  arrive cert k=6 (k_H before 5)
+     1846  call idx 180 t 1846 v 2: first ALLOW final ALLOW None at 1846
+     1850  call idx 181 t 1850 v 9: first ALLOW final ALLOW None at 1850
+     1858  call idx 182 t 1858 v 1: first ALLOW final ALLOW None at 1858
+     1914  call idx 183 t 1914 v 14: first ALLOW final ALLOW None at 1914
+     1929  call idx 184 t 1929 v 0: first ALLOW final ALLOW None at 1929
+     1936  call idx 185 t 1936 v 17: first ALLOW final ALLOW None at 1936
+     1945  call idx 186 t 1945 v 0: first ALLOW final ALLOW None at 1945
+     1952  call idx 187 t 1952 v 17: first ALLOW final ALLOW None at 1952
+     1957  call idx 188 t 1957 v 28: first ALLOW final ALLOW None at 1957
+     1967  call idx 189 t 1967 v 11: first ALLOW final ALLOW None at 1967
+     1978  call idx 190 t 1978 v 27: first ALLOW final ALLOW None at 1978
+     1991  call idx 191 t 1991 v 1: first ALLOW final ALLOW None at 1991
+     1995  call idx 192 t 1995 v 27: first ALLOW final ALLOW None at 1995
+     1996  call idx 193 t 1996 v 25: first ALLOW final ALLOW None at 1996
+     1997  call idx 194 t 1997 v 4: first ALLOW final ALLOW None at 1997
+     2004  call idx 195 t 2004 v 22: first ALLOW final ALLOW None at 2004
+     2033  call idx 196 t 2033 v 3: first ALLOW final ALLOW None at 2033
+     2059  call idx 197 t 2059 v 3: first ALLOW final ALLOW None at 2059
+     2066  call idx 198 t 2066 v 10: first ALLOW final ALLOW None at 2066
+     2100  send kind c=1
+     2117  call idx 199 t 2117 v 15: first ALLOW final ALLOW None at 2117
+     2128  call idx 200 t 2128 v 2: first ALLOW final ALLOW None at 2128
+     2132  call idx 201 t 2132 v 12: first ALLOW final ALLOW None at 2132
+     2141  call idx 202 t 2141 v 0: first ALLOW final ALLOW None at 2141
+     2143  call idx 203 t 2143 v 27: first ALLOW final ALLOW None at 2143
+     2144  call idx 204 t 2144 v 26: first ALLOW final ALLOW None at 2144
+     2157  arrive cert k=7 (k_H before 6)
+     2163  call idx 205 t 2163 v 16: first ALLOW final ALLOW None at 2163
+     2174  call idx 206 t 2174 v 16: first ALLOW final ALLOW None at 2174
+     2195  call idx 207 t 2195 v 3: first ALLOW final ALLOW None at 2195
+     2201  call idx 208 t 2201 v 10: first ALLOW final ALLOW None at 2201
+     2213  call idx 209 t 2213 v 15: first ALLOW final ALLOW None at 2213
+     2215  call idx 210 t 2215 v 27: first ALLOW final ALLOW None at 2215
+     2223  call idx 211 t 2223 v 16: first ALLOW final ALLOW None at 2223
+     2230  call idx 212 t 2230 v 24: first ALLOW final ALLOW None at 2230
+     2237  call idx 213 t 2237 v 22: first ALLOW final ALLOW None at 2237
+     2243  call idx 214 t 2243 v 17: first ALLOW final ALLOW None at 2243
+     2246  call idx 215 t 2246 v 26: first ALLOW final ALLOW None at 2246
+     2280  call idx 216 t 2280 v 4: first ALLOW final ALLOW None at 2280
+     2284  call idx 217 t 2284 v 27: first ALLOW final ALLOW None at 2284
+     2287  call idx 218 t 2287 v 15: first ALLOW final ALLOW None at 2287
+     2295  call idx 219 t 2295 v 16: first ALLOW final ALLOW None at 2295
+     2305  call idx 220 t 2305 v 24: first ALLOW final ALLOW None at 2305
+     2331  call idx 221 t 2331 v 3: first ALLOW final ALLOW None at 2331
+     2332  call idx 222 t 2332 v 26: first ALLOW final ALLOW None at 2332
+     2340  call idx 223 t 2340 v 25: first ALLOW final ALLOW None at 2340
+     2344  call idx 224 t 2344 v 25: first ALLOW final ALLOW None at 2344
+     2368  call idx 225 t 2368 v 29: first ALLOW final ALLOW None at 2368
+     2369  call idx 226 t 2369 v 16: first ALLOW final ALLOW None at 2369
+     2373  call idx 227 t 2373 v 26: first ALLOW final ALLOW None at 2373
+     2375  call idx 228 t 2375 v 9: first ALLOW final ALLOW None at 2375
+     2380  call idx 229 t 2380 v 25: first ALLOW final ALLOW None at 2380
+     2382  call idx 230 t 2382 v 28: first ALLOW final ALLOW None at 2382
+     2387  call idx 231 t 2387 v 10: first ALLOW final ALLOW None at 2387
+     2388  call idx 232 t 2388 v 28: first ALLOW final ALLOW None at 2388
+     2400  send kind c=1
+     2401  call idx 233 t 2401 v 25: first ALLOW final ALLOW None at 2401
+     2410  call idx 234 t 2410 v 15: first ALLOW final ALLOW None at 2410
+     2413  call idx 235 t 2413 v 9: first ALLOW final ALLOW None at 2413
+     2429  arrive cert k=8 (k_H before 7)
+     2446  call idx 236 t 2446 v 27: first ALLOW final ALLOW None at 2446
+     2448  call idx 237 t 2448 v 29: first ALLOW final ALLOW None at 2448
+     2473  call idx 238 t 2473 v 1: first ALLOW final ALLOW None at 2473
+     2479  call idx 239 t 2479 revoked v 25: first ALLOW final ALLOW None at 2479
+     2481  call idx 240 t 2481 v 14: first ALLOW final ALLOW None at 2481
+     2483  call idx 241 t 2483 v 4: first ALLOW final ALLOW None at 2483
+     2552  call idx 242 t 2552 v 11: first ALLOW final ALLOW None at 2552
+     2556  call idx 243 t 2556 v 29: first ALLOW final ALLOW None at 2556
+     2563  call idx 244 t 2563 v 28: first ALLOW final ALLOW None at 2563
+     2585  call idx 245 t 2585 v 27: first ALLOW final ALLOW None at 2585
+     2587  call idx 246 t 2587 v 26: first ALLOW final ALLOW None at 2587
+     2590  call idx 247 t 2590 v 14: first ALLOW final ALLOW None at 2590
+     2591  call idx 248 t 2591 v 1: first ALLOW final ALLOW None at 2591
+     2593  call idx 249 t 2593 v 9: first ALLOW final ALLOW None at 2593
+     2609  call idx 250 t 2609 v 18: first ALLOW final ALLOW None at 2609
+     2611  call idx 251 t 2611 v 1: first ALLOW final ALLOW None at 2611
+     2625  call idx 252 t 2625 v 10: first ALLOW final ALLOW None at 2625
+     2659  call idx 253 t 2659 v 10: first ALLOW final ALLOW None at 2659
+     2671  call idx 254 t 2671 v 9: first ALLOW final ALLOW None at 2671
+     2679  call idx 255 t 2679 v 18: first ALLOW final ALLOW None at 2679
+     2681  call idx 256 t 2681 v 14: first ALLOW final ALLOW None at 2681
+     2684  call idx 257 t 2684 v 22: first ALLOW final ALLOW None at 2684
+     2700  send kind c=1
+     2704  call idx 258 t 2704 v 11: first ALLOW final ALLOW None at 2704
+     2710  call idx 259 t 2710 v 9: first ALLOW final ALLOW None at 2710
+     2711  call idx 260 t 2711 v 16: first ALLOW final ALLOW None at 2711
+     2726  call idx 261 t 2726 v 28: first ALLOW final ALLOW None at 2726
+     2740  call idx 262 t 2740 revoked v 25: first ALLOW final ALLOW None at 2740
+
+== EXAMPLE (one run per cell, B06 2절) cell G14m2 method P_fix seed 21 host 9: revoked v 33 tau 4270; N1_run chain 0 cum 251; max-lag allow in cum (call idx 68, lag 251); window [3670, 4522]
+-- model chain
+     3867  call idx 51 t 3867 v 20: first ALLOW final ALLOW None at 3867
+     3891  call idx 52 t 3891 v 22: first ALLOW final ALLOW None at 3891
+     3900  send kind c=1
+     3939  arrive cert k=13 (k_H before 12)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4230  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4517  arrive cert k=15 (k_H before 14)
+     4521  call idx 68 t 4521 revoked v 33: first REJECT final REJECT rev at 4521
+-- model cum
+     3867  call idx 51 t 3867 v 20: first ALLOW final ALLOW None at 3867
+     3891  call idx 52 t 3891 v 22: first ALLOW final ALLOW None at 3891
+     3900  send kind c=1
+     3924  arrive cert k=13 (k_H before 12)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4239  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4521  call idx 68 t 4521 revoked v 33: first ALLOW final ALLOW None at 4521
+
+== EXAMPLE (one run per cell, B06 2절) cell G14m4 method P_fix seed 21 host 9: revoked v 33 tau 4270; N1_run chain 0 cum 251; max-lag allow in cum (call idx 68, lag 251); window [3670, 4522]
+-- model chain
+     3867  call idx 51 t 3867 v 20: first ALLOW final ALLOW None at 3867
+     3891  call idx 52 t 3891 v 22: first ALLOW final ALLOW None at 3891
+     3900  send kind c=1
+     3939  arrive cert k=13 (k_H before 12)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4230  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4517  arrive cert k=15 (k_H before 14)
+     4521  call idx 68 t 4521 revoked v 33: first REJECT final REJECT rev at 4521
+-- model cum
+     3867  call idx 51 t 3867 v 20: first ALLOW final ALLOW None at 3867
+     3891  call idx 52 t 3891 v 22: first ALLOW final ALLOW None at 3891
+     3900  send kind c=1
+     3924  arrive cert k=13 (k_H before 12)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4239  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4521  call idx 68 t 4521 revoked v 33: first ALLOW final ALLOW None at 4521
+
+== EXAMPLE (one run per cell, B06 2절) cell G16m2 method P_fix seed 21 host 9: revoked v 33 tau 4270; N1_run chain 0 cum 251; max-lag allow in cum (call idx 68, lag 251); window [3670, 4522]
+-- model chain
+     3867  call idx 51 t 3867 v 20: first ALLOW final ALLOW None at 3867
+     3891  call idx 52 t 3891 v 22: first ALLOW final ALLOW None at 3891
+     3900  send kind c=1
+     3939  arrive cert k=13 (k_H before 12)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4230  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4517  arrive cert k=15 (k_H before 14)
+     4521  call idx 68 t 4521 revoked v 33: first REJECT final REJECT rev at 4521
+-- model cum
+     3867  call idx 51 t 3867 v 20: first ALLOW final ALLOW None at 3867
+     3891  call idx 52 t 3891 v 22: first ALLOW final ALLOW None at 3891
+     3900  send kind c=1
+     3924  arrive cert k=13 (k_H before 12)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4239  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4521  call idx 68 t 4521 revoked v 33: first ALLOW final ALLOW None at 4521
+
+== EXAMPLE (one run per cell, B06 2절) cell G16m4 method P_fix seed 21 host 9: revoked v 33 tau 4270; N1_run chain 0 cum 251; max-lag allow in cum (call idx 68, lag 251); window [3670, 4522]
+-- model chain
+     3867  call idx 51 t 3867 v 20: first ALLOW final ALLOW None at 3867
+     3891  call idx 52 t 3891 v 22: first ALLOW final ALLOW None at 3891
+     3900  send kind c=1
+     3939  arrive cert k=13 (k_H before 12)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4230  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4517  arrive cert k=15 (k_H before 14)
+     4521  call idx 68 t 4521 revoked v 33: first REJECT final REJECT rev at 4521
+-- model cum
+     3867  call idx 51 t 3867 v 20: first ALLOW final ALLOW None at 3867
+     3891  call idx 52 t 3891 v 22: first ALLOW final ALLOW None at 3891
+     3900  send kind c=1
+     3924  arrive cert k=13 (k_H before 12)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4239  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4521  call idx 68 t 4521 revoked v 33: first ALLOW final ALLOW None at 4521
+
+== EXAMPLE (one run per cell, B06 2절) cell D06m1 method P_fix seed 44 host 5: revoked v 14 tau 1861; N1_run chain 46 cum 43; max-lag allow in chain (call idx 19, lag 46); window [1261, 1908]
+-- model chain
+     1351  call idx 12 t 1351 v 6: first ALLOW final ALLOW None at 1351
+     1364  call idx 13 t 1364 v 20: first ALLOW final ALLOW None at 1364
+     1448  call idx 14 t 1448 v 17: first ALLOW final ALLOW None at 1448
+     1500  send kind c=1
+     1502  arrive cert k=5 (k_H before 4)
+     1520  call idx 15 t 1520 v 19: first ALLOW final ALLOW None at 1520
+     1608  call idx 16 t 1608 v 26: first ALLOW final ALLOW None at 1608
+     1750  call idx 17 t 1750 v 6: first ALLOW final ALLOW None at 1750
+     1800  send kind c=1
+     1806  call idx 18 t 1806 v 6: first ALLOW final ALLOW None at 1806
+     1904  send kind c=2
+     1907  arrive cert k=6 (k_H before 5)
+     1907  call idx 19 t 1904 revoked v 14: first DEFER final ALLOW None at 1907
+-- model cum
+     1351  call idx 12 t 1351 v 6: first ALLOW final ALLOW None at 1351
+     1364  call idx 13 t 1364 v 20: first ALLOW final ALLOW None at 1364
+     1448  call idx 14 t 1448 v 17: first ALLOW final ALLOW None at 1448
+     1500  send kind c=1
+     1500  arrive cert k=5 (k_H before 4)
+     1520  call idx 15 t 1520 v 19: first ALLOW final ALLOW None at 1520
+     1608  call idx 16 t 1608 v 26: first ALLOW final ALLOW None at 1608
+     1750  call idx 17 t 1750 v 6: first ALLOW final ALLOW None at 1750
+     1800  send kind c=1
+     1802  arrive cert k=6 (k_H before 5)
+     1806  call idx 18 t 1806 v 6: first ALLOW final ALLOW None at 1806
+     1904  call idx 19 t 1904 revoked v 14: first ALLOW final ALLOW None at 1904
+
+== EXAMPLE (one run per cell, B06 2절) cell D06m2 method P_fix seed 112 host 4: revoked v 17 tau 4907; N1_run chain 0 cum 187; max-lag allow in cum (call idx 83, lag 187); window [4307, 5095]
+-- model chain
+     4399  call idx 63 t 4399 v 27: first ALLOW final ALLOW None at 4399
+     4414  call idx 64 t 4414 v 17: first ALLOW final ALLOW None at 4414
+     4461  call idx 65 t 4461 v 21: first ALLOW final ALLOW None at 4461
+     4466  call idx 66 t 4466 v 36: first ALLOW final ALLOW None at 4466
+     4485  call idx 67 t 4485 v 10: first ALLOW final ALLOW None at 4485
+     4500  send kind c=1
+     4524  send kind c=2
+     4800  send kind c=1
+     4810  range request sent (applied 5267)
+     4810  send kind c=3
+     4810  arrive cert k=16 (k_H before 14)
+     4884  call idx 68 t 4524 v 37: first DEFER final REJECT timeout at 4884
+     4905  call idx 69 t 4545 v 20: first DEFER final REJECT timeout at 4905
+     4913  call idx 70 t 4553 v 3: first DEFER final REJECT timeout at 4913
+     4934  call idx 71 t 4574 v 25: first DEFER final REJECT timeout at 4934
+     4956  call idx 72 t 4596 v 28: first DEFER final REJECT timeout at 4956
+     4987  call idx 73 t 4627 v 29: first DEFER final REJECT timeout at 4987
+     4991  arrive cert k=15 (k_H before 14)
+     5003  arrive cert k=15 (k_H before 14)
+     5056  call idx 74 t 4696 v 3: first DEFER final REJECT timeout at 5056
+     5078  call idx 75 t 4718 v 15: first DEFER final REJECT timeout at 5078
+     5115  call idx 76 t 4755 v 31: first DEFER final REJECT timeout at 5115
+     5156  call idx 77 t 4796 v 20: first DEFER final REJECT timeout at 5156
+     5174  call idx 78 t 4814 v 3: first DEFER final REJECT timeout at 5174
+     5184  call idx 79 t 4824 v 31: first DEFER final REJECT timeout at 5184
+     5267  call idx 80 t 4907 v 20: first DEFER final ALLOW None at 5267
+     5267  call idx 81 t 4910 v 35: first DEFER final ALLOW None at 5267
+     5267  call idx 82 t 5002 v 10: first DEFER final ALLOW None at 5267
+     5267  call idx 83 t 5094 revoked v 17: first DEFER final REJECT rev at 5267
+-- model cum
+     4399  call idx 63 t 4399 v 27: first ALLOW final ALLOW None at 4399
+     4414  call idx 64 t 4414 v 17: first ALLOW final ALLOW None at 4414
+     4461  call idx 65 t 4461 v 21: first ALLOW final ALLOW None at 4461
+     4466  call idx 66 t 4466 v 36: first ALLOW final ALLOW None at 4466
+     4485  call idx 67 t 4485 v 10: first ALLOW final ALLOW None at 4485
+     4500  send kind c=1
+     4524  send kind c=2
+     4800  send kind c=1
+     4810  arrive cert k=16 (k_H before 14)
+     4810  call idx 68 t 4524 v 37: first DEFER final ALLOW None at 4810
+     4810  call idx 69 t 4545 v 20: first DEFER final ALLOW None at 4810
+     4810  call idx 70 t 4553 v 3: first DEFER final ALLOW None at 4810
+     4810  call idx 71 t 4574 v 25: first DEFER final ALLOW None at 4810
+     4810  call idx 72 t 4596 v 28: first DEFER final ALLOW None at 4810
+     4810  call idx 73 t 4627 v 29: first DEFER final ALLOW None at 4810
+     4810  call idx 74 t 4696 v 3: first DEFER final ALLOW None at 4810
+     4810  call idx 75 t 4718 v 15: first DEFER final ALLOW None at 4810
+     4810  call idx 76 t 4755 v 31: first DEFER final ALLOW None at 4810
+     4810  call idx 77 t 4796 v 20: first DEFER final ALLOW None at 4810
+     4814  call idx 78 t 4814 v 3: first ALLOW final ALLOW None at 4814
+     4824  call idx 79 t 4824 v 31: first ALLOW final ALLOW None at 4824
+     4907  call idx 80 t 4907 v 20: first ALLOW final ALLOW None at 4907
+     4910  call idx 81 t 4910 v 35: first ALLOW final ALLOW None at 4910
+     4991  arrive cert k=15 (k_H before 16)
+     5002  call idx 82 t 5002 v 10: first ALLOW final ALLOW None at 5002
+     5003  arrive cert k=15 (k_H before 16)
+     5094  call idx 83 t 5094 revoked v 17: first ALLOW final ALLOW None at 5094
+
+== EXAMPLE (one run per cell, B06 2절) cell D06m4 method P_fix seed 112 host 4: revoked v 17 tau 4907; N1_run chain 0 cum 187; max-lag allow in cum (call idx 83, lag 187); window [4307, 5095]
+-- model chain
+     4399  call idx 63 t 4399 v 27: first ALLOW final ALLOW None at 4399
+     4414  call idx 64 t 4414 v 17: first ALLOW final ALLOW None at 4414
+     4420  arrive cert k=11 (k_H before 14)
+     4461  call idx 65 t 4461 v 21: first ALLOW final ALLOW None at 4461
+     4466  call idx 66 t 4466 v 36: first ALLOW final ALLOW None at 4466
+     4485  call idx 67 t 4485 v 10: first ALLOW final ALLOW None at 4485
+     4500  send kind c=1
+     4524  send kind c=2
+     4800  send kind c=1
+     4810  range request sent (applied 5713)
+     4810  send kind c=3
+     4810  arrive cert k=16 (k_H before 14)
+     4884  call idx 68 t 4524 v 37: first DEFER final REJECT timeout at 4884
+     4905  call idx 69 t 4545 v 20: first DEFER final REJECT timeout at 4905
+     4913  call idx 70 t 4553 v 3: first DEFER final REJECT timeout at 4913
+     4934  call idx 71 t 4574 v 25: first DEFER final REJECT timeout at 4934
+     4956  call idx 72 t 4596 v 28: first DEFER final REJECT timeout at 4956
+     4987  call idx 73 t 4627 v 29: first DEFER final REJECT timeout at 4987
+     5056  call idx 74 t 4696 v 3: first DEFER final REJECT timeout at 5056
+     5078  call idx 75 t 4718 v 15: first DEFER final REJECT timeout at 5078
+     5115  call idx 76 t 4755 v 31: first DEFER final REJECT timeout at 5115
+     5156  call idx 77 t 4796 v 20: first DEFER final REJECT timeout at 5156
+     5174  call idx 78 t 4814 v 3: first DEFER final REJECT timeout at 5174
+     5184  call idx 79 t 4824 v 31: first DEFER final REJECT timeout at 5184
+     5267  call idx 80 t 4907 v 20: first DEFER final REJECT timeout at 5267
+     5270  call idx 81 t 4910 v 35: first DEFER final REJECT timeout at 5270
+     5362  call idx 82 t 5002 v 10: first DEFER final REJECT timeout at 5362
+     5454  call idx 83 t 5094 revoked v 17: first DEFER final REJECT timeout at 5454
+-- model cum
+     4399  call idx 63 t 4399 v 27: first ALLOW final ALLOW None at 4399
+     4414  call idx 64 t 4414 v 17: first ALLOW final ALLOW None at 4414
+     4420  arrive cert k=11 (k_H before 14)
+     4461  call idx 65 t 4461 v 21: first ALLOW final ALLOW None at 4461
+     4466  call idx 66 t 4466 v 36: first ALLOW final ALLOW None at 4466
+     4485  call idx 67 t 4485 v 10: first ALLOW final ALLOW None at 4485
+     4500  send kind c=1
+     4524  send kind c=2
+     4800  send kind c=1
+     4810  arrive cert k=16 (k_H before 14)
+     4810  call idx 68 t 4524 v 37: first DEFER final ALLOW None at 4810
+     4810  call idx 69 t 4545 v 20: first DEFER final ALLOW None at 4810
+     4810  call idx 70 t 4553 v 3: first DEFER final ALLOW None at 4810
+     4810  call idx 71 t 4574 v 25: first DEFER final ALLOW None at 4810
+     4810  call idx 72 t 4596 v 28: first DEFER final ALLOW None at 4810
+     4810  call idx 73 t 4627 v 29: first DEFER final ALLOW None at 4810
+     4810  call idx 74 t 4696 v 3: first DEFER final ALLOW None at 4810
+     4810  call idx 75 t 4718 v 15: first DEFER final ALLOW None at 4810
+     4810  call idx 76 t 4755 v 31: first DEFER final ALLOW None at 4810
+     4810  call idx 77 t 4796 v 20: first DEFER final ALLOW None at 4810
+     4814  call idx 78 t 4814 v 3: first ALLOW final ALLOW None at 4814
+     4824  call idx 79 t 4824 v 31: first ALLOW final ALLOW None at 4824
+     4907  call idx 80 t 4907 v 20: first ALLOW final ALLOW None at 4907
+     4910  call idx 81 t 4910 v 35: first ALLOW final ALLOW None at 4910
+     5002  call idx 82 t 5002 v 10: first ALLOW final ALLOW None at 5002
+     5094  call idx 83 t 5094 revoked v 17: first ALLOW final ALLOW None at 5094
+
+== EXAMPLE (one run per cell, B06 2절) cell D16m2 method P_fix seed 21 host 9: revoked v 33 tau 4270; N1_run chain 0 cum 251; max-lag allow in cum (call idx 68, lag 251); window [3670, 4522]
+-- model chain
+     3867  send kind c=2
+     3900  send kind c=1
+     3911  range request sent (applied 3930)
+     3911  send kind c=3
+     3911  arrive cert k=13 (k_H before 11)
+     3919  arrive cert k=12 (k_H before 11)
+     3929  arrive cert k=12 (k_H before 11)
+     3930  arrive range k=13 (k_H before 11)
+     3930  call idx 51 t 3867 v 20: first DEFER final ALLOW None at 3930
+     3930  call idx 52 t 3891 v 22: first DEFER final ALLOW None at 3930
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4241  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4506  arrive cert k=15 (k_H before 14)
+     4521  call idx 68 t 4521 revoked v 33: first REJECT final REJECT rev at 4521
+-- model cum
+     3867  send kind c=2
+     3900  send kind c=1
+     3911  arrive cert k=13 (k_H before 11)
+     3911  call idx 51 t 3867 v 20: first DEFER final ALLOW None at 3911
+     3911  call idx 52 t 3891 v 22: first DEFER final ALLOW None at 3911
+     3919  arrive cert k=12 (k_H before 13)
+     3929  arrive cert k=12 (k_H before 13)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4219  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4521  call idx 68 t 4521 revoked v 33: first ALLOW final ALLOW None at 4521
+
+== EXAMPLE (one run per cell, B06 2절) cell D16m4 method P_fix seed 21 host 9: revoked v 33 tau 4270; N1_run chain 0 cum 251; max-lag allow in cum (call idx 68, lag 251); window [3670, 4522]
+-- model chain
+     3867  call idx 51 t 3867 v 20: first ALLOW final ALLOW None at 3867
+     3891  call idx 52 t 3891 v 22: first ALLOW final ALLOW None at 3891
+     3898  arrive cert k=11 (k_H before 12)
+     3900  send kind c=1
+     3919  arrive cert k=13 (k_H before 12)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4241  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4506  arrive cert k=15 (k_H before 14)
+     4521  call idx 68 t 4521 revoked v 33: first REJECT final REJECT rev at 4521
+-- model cum
+     3867  send kind c=2
+     3900  send kind c=1
+     3911  arrive cert k=13 (k_H before 11)
+     3911  call idx 51 t 3867 v 20: first DEFER final ALLOW None at 3911
+     3911  call idx 52 t 3891 v 22: first DEFER final ALLOW None at 3911
+     3919  arrive cert k=12 (k_H before 13)
+     3990  call idx 53 t 3990 v 21: first ALLOW final ALLOW None at 3990
+     4045  call idx 54 t 4045 v 26: first ALLOW final ALLOW None at 4045
+     4054  call idx 55 t 4054 v 21: first ALLOW final ALLOW None at 4054
+     4073  call idx 56 t 4073 v 26: first ALLOW final ALLOW None at 4073
+     4098  call idx 57 t 4098 v 22: first ALLOW final ALLOW None at 4098
+     4107  call idx 58 t 4107 v 24: first ALLOW final ALLOW None at 4107
+     4137  call idx 59 t 4137 v 36: first ALLOW final ALLOW None at 4137
+     4168  call idx 60 t 4168 v 24: first ALLOW final ALLOW None at 4168
+     4198  arrive cert k=12 (k_H before 13)
+     4199  call idx 61 t 4199 v 34: first ALLOW final ALLOW None at 4199
+     4200  send kind c=1
+     4219  arrive cert k=14 (k_H before 13)
+     4287  call idx 62 t 4287 v 21: first ALLOW final ALLOW None at 4287
+     4348  call idx 63 t 4348 v 24: first ALLOW final ALLOW None at 4348
+     4430  call idx 64 t 4430 v 8: first ALLOW final ALLOW None at 4430
+     4483  call idx 65 t 4483 v 38: first ALLOW final ALLOW None at 4483
+     4488  call idx 66 t 4488 v 35: first ALLOW final ALLOW None at 4488
+     4494  call idx 67 t 4494 v 25: first ALLOW final ALLOW None at 4494
+     4500  send kind c=1
+     4521  call idx 68 t 4521 revoked v 33: first ALLOW final ALLOW None at 4521

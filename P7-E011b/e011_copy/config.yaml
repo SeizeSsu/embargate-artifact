@@ -1,0 +1,58 @@
+# P7-E011 configuration -- (b+) re-run with the python-tuf ngclient local-reuse rule R-TUF (user decision P7-20 = A).
+# Design: 연구/P7_MCP도구신선도/02_설계.md v1.1 + 변경로그 2026-11-16 (P7-20 = A) -- 8절 P7-E011 row (277행) ·
+# 6절 (b+) row (215행) · 2절 H2/H3/H4 (49-51행) · 7절 metrics, tolerance 0 (225-259행).
+# Format: JSON subset of YAML ('#' lines are comments), same as P7-E003/E004b/E006/E008.
+# Paths are relative to this folder. Logical integer ticks only; no wall-clock value enters any metric or verdict.
+{
+  "run_id": "P7-E011",
+  "design_doc": "연구/P7_MCP도구신선도/02_설계.md",
+  "design_version": "v1.1 + 변경로그 2026-11-16 행 (P7-20 = A)",
+  "sources": {
+    "E003":  {"dir": "../P7-E003",  "module": "sim_e003",
+              "run_py_sha256": "0f9901bc96aa3e975da39ad154d18b9b688cb534a01f0a645a92a587c1d4cce1",
+              "config_sha256": "403810bae7a216843e41ff87c1ee59e9cdd9f1e0abd5d05ca23aef719a9f9aec",
+              "results_sha256": "c61134f3117d914ad0b8654a6ea595561f71381768054920156b7c781e058b30",
+              "results_extra_sha256": "fc0279790931f886c9699bb31977c5ca59d776ced70fc2a1a6825343645660ee"},
+    "E004b": {"dir": "../P7-E004b", "module": "sim_e004b",
+              "run_py_sha256": "f1e8572ea90c947d63cbc24f45dcfe520eeb71124985fa374d1a706dfe3bc32a",
+              "config_sha256": "be221b5185ef85e830a0bd1dea8d1447e175f619c60a0daf14eb0e069cb5bdad",
+              "results_sha256": "463f387d4b371d93ce6c6d923d927e1fc1e27ef5850f531b7770dc62a118d49f",
+              "results_extra_sha256": "208a00418c7bc41f515e85b4b62927f73de84a81c29d03a9dd85d8a3f40f18d8"},
+    "E006":  {"dir": "../P7-E006",  "module": "sim_e006",
+              "run_py_sha256": "c446ecb138b078cc3f243051c68ee48fd66f927524dd34ef4278b98ae963628b",
+              "config_sha256": "c2786eebc3213a9ff050b13bf891db694818417bf49b3fc75d2e59fbfa1c0e4b",
+              "results_sha256": "f3e1a4d4475609d461653a4ae5ddf6d499f37b561e778e6fa181cc1493d090a6",
+              "results_extra_sha256": null}
+  },
+  "source_order": ["E003", "E004b", "E006"],
+  "seeds_note": "each source uses its own config.yaml seeds (1-200) and cells unchanged; read-only from the source folder",
+  "rtuf_method": "b_plus",
+  "e008": {
+    "dir": "../P7-E008",
+    "run_py_sha256": "770a59050a165b3fb1a964e07b0fc880c4b608bcc6c035eb96523daaa3e75872",
+    "config_sha256": "4c1144a5f0fc39c534c86a83837bb977685039f37114594594b9364805f0039d",
+    "code_sha256": {
+      "code/freshgate/baselines.py": "cd6265b56bcd3207b6518d4f8189f28a149731204b2f5d316a972f0151e74e0b",
+      "code/freshgate/harness.py": "ee7d32bb3d3271b94cc78b2e6e7bb976d150e4e695029ba841877be0e683a60a",
+      "code/freshgate/evlog.py": "6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5",
+      "code/freshgate/tufrepo.py": "3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1",
+      "code/freshgate/script.py": "90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976",
+      "code/freshgate/catalog.py": "81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b",
+      "code/simref.py": "e4b8592e8ac767ed71d6ba2a24d520994712a2ae0d053ce41ed7cfe38bd59150"
+    },
+    "cells": ["G05", "G07", "G13", "G15"],
+    "seeds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],
+    "mode": "direct",
+    "variants": ["rtuf", "asis", "asis_c1"],
+    "variants_note": "rtuf = E008 diag_tuf_reuse + clause-2 wrapper vs simulator R-TUF (success criterion); asis = E008 unchanged vs simulator R-TUF; asis_c1 = E008 unchanged vs simulator R-TUF clause 1 only (diagnostic, README E11-03)",
+    "success": {"verdict_agreement": 1.0, "count_diff": 0, "variant": "rtuf"}
+  },
+  "workers": 6,
+  "interpreters": {
+    "sim": "../P7-E008/_env/venv/Scripts/python.exe",
+    "analysis": "<home>/AppData/Local/Programs/Python/Python310/python.exe",
+    "analysis_note": "the venv has no numpy; the bootstrap of the source analyse() code needs numpy 2.2.6, the interpreter that produced P7-E003/E004b/E006 (README E11-09)"
+  },
+  "tolerance": 0,
+  "data": "none (synthetic workloads from seeds, B02 generator inside each source simulator)"
+}

@@ -1,0 +1,52 @@
+P7-E032 start 2026-12-09T13:44:28 (wall clock, bookkeeping only)
+config config.yaml sha256 48bb9dc1471a089df660c83aca2cde8b5ef6fad1bd0181ce033b855ba2461200 · run.py sha256 02c706cbf251df05ea692d882ea59d1e4bc33a30adea659e12958347848e8a72 · python 3.10.11 · numpy 2.2.6
+POST HOC sensitivity analysis (B08a). No verdict is produced; the registered H11 verdict is P7-E029's.
+file sim_e032 sims/sim_e032.py sha256 5949424891ccf4125fcc21ac7f17ebecda97739c9b99bd0637c270a39e17ae6f (config 5949424891ccf4125fcc21ac7f17ebecda97739c9b99bd0637c270a39e17ae6f) OK
+file sim_e018 sims/sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 (config ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660) OK
+file canon code/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 (config bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08) OK
+file e029_sim ../P7-E029/sims/sim_e029.py sha256 e500d1750b2f31e9236dddc36bd5481b5856d5d1ec2c1884739d1a11f5fbd915 (config e500d1750b2f31e9236dddc36bd5481b5856d5d1ec2c1884739d1a11f5fbd915) OK
+file e029_config ../P7-E029/config.yaml sha256 4d29cd304d3f6b732a81619cfb3787f4b4cb59cc78c82f9c547f3d095c99667e (config 4d29cd304d3f6b732a81619cfb3787f4b4cb59cc78c82f9c547f3d095c99667e) OK
+file e029_results ../P7-E029/results.csv sha256 162989d814e25b7098468b0a6aa247cbf9ed2d75c3846a33988778440344ac5e (config 162989d814e25b7098468b0a6aa247cbf9ed2d75c3846a33988778440344ac5e) OK
+file e029_summary ../P7-E029/summary.csv sha256 4224fefb39745eceaf99f48590314484466ee476db61c02a0be42854176da926 (config 4224fefb39745eceaf99f48590314484466ee476db61c02a0be42854176da926) OK
+file e029_compare ../P7-E029/compare_EF.csv sha256 4260cd744f1083e88424dd27f5d427127376708ac4e510a2386a10e2027a6d02 (config 4260cd744f1083e88424dd27f5d427127376708ac4e510a2386a10e2027a6d02) OK
+V-1 sim_e032.py vs P7-E029 sim_e029.py: lines 1926 / 1926, differing lines [374, 379] -> PASS
+V-1   line 374: E029 '            while k * L < T:' -> E032 '            while k * L < T + L:                                          # P7-E032 (B08a D-1)'
+V-1   line 379: E029 '            while k * L < T:' -> E032 '            while k * L < T + L:                                          # P7-E032 (B08a D-1)'
+I-1 add_evasion(offset 1) == original: 200/200 seeds
+part S: 9 cells x 14 methods x 200 seeds = 25200 runs
+part S progress 2000/25200 (2026-12-09T13:44:40, wall clock bookkeeping only)
+part S progress 4000/25200 (2026-12-09T13:44:52, wall clock bookkeeping only)
+part S progress 6000/25200 (2026-12-09T13:45:05, wall clock bookkeeping only)
+part S progress 8000/25200 (2026-12-09T13:45:18, wall clock bookkeeping only)
+part S progress 10000/25200 (2026-12-09T13:45:30, wall clock bookkeeping only)
+part S progress 12000/25200 (2026-12-09T13:45:43, wall clock bookkeeping only)
+part S progress 14000/25200 (2026-12-09T13:45:57, wall clock bookkeeping only)
+part S progress 16000/25200 (2026-12-09T13:46:11, wall clock bookkeeping only)
+part S progress 18000/25200 (2026-12-09T13:46:24, wall clock bookkeeping only)
+part S progress 20000/25200 (2026-12-09T13:46:36, wall clock bookkeeping only)
+part S progress 22000/25200 (2026-12-09T13:46:49, wall clock bookkeeping only)
+part S progress 24000/25200 (2026-12-09T13:47:01, wall clock bookkeeping only)
+part S progress 25200/25200 (2026-12-09T13:47:09, wall clock bookkeeping only)
+results.csv rows 25200 · first-attempt failures 0 · retry ok 0 · missing 0
+V-2 calls · ev_calls · revoked_calls == P7-E029 (header same True): 25200/25200 -> PASS
+V-3 rows of ['c1', 'c2', 'd'] byte-identical to P7-E029: 5400/5400 -> PASS
+V-4 invariants I-1..I-6: 226 checks, 0 fail (+ 30 information rows) -> PASS
+V-5 missing 0 · first-attempt failures 0 · retry ok 0 -> PASS
+table_E032_diff.csv: 5544 (cell, method, metric) rows, 673 changed
+valid True []
+classification (B08a 4-3): end-of-horizon effect confirmed · by method {'EF_M2mr': ['confirmed'], 'EF_M2ma': ['confirmed']}
+  E-r0-c EF_M2mr delta E029 0.009614060713451902 · E032 0.0008859781977527283 · half E029 0.004807030356725951 -> confirmed
+  E-r0-c EF_M2ma delta E029 0.009602088035103894 · E032 0.0008740055194047184 · half E029 0.004801044017551947 -> confirmed
+  E-r0-x EF_M2mr delta E029 0.009614060713451902 · E032 0.0008859781977527283 · half E029 0.004807030356725951 -> confirmed
+  E-r0-x EF_M2ma delta E029 0.009602088035103894 · E032 0.0008740055194047184 · half E029 0.004801044017551947 -> confirmed
+  E-r60-c EF_M2mr delta E029 0.009614060713451902 · E032 0.0008859781977527283 · half E029 0.004807030356725951 -> confirmed
+  E-r60-c EF_M2ma delta E029 0.009602088035103894 · E032 0.0008740055194047184 · half E029 0.004801044017551947 -> confirmed
+  E-r60-x EF_M2mr delta E029 0.009614060713451902 · E032 0.0008859781977527283 · half E029 0.004807030356725951 -> confirmed
+  E-r60-x EF_M2ma delta E029 0.009602088035103894 · E032 0.0008740055194047184 · half E029 0.004801044017551947 -> confirmed
+  E-r300-c EF_M2mr delta E029 0.009614060713451902 · E032 0.0008859781977527283 · half E029 0.004807030356725951 -> confirmed
+  E-r300-c EF_M2ma delta E029 0.009602088035103894 · E032 0.0008740055194047184 · half E029 0.004801044017551947 -> confirmed
+  E-r300-x EF_M2mr delta E029 0.009614060713451902 · E032 0.0008859781977527283 · half E029 0.004807030356725951 -> confirmed
+  E-r300-x EF_M2ma delta E029 0.009602088035103894 · E032 0.0008740055194047184 · half E029 0.004801044017551947 -> confirmed
+H11 formula on E032 values (observation): max |diff| 0.0008859781977527283; ['would not exceed eps2']
+analysis done: summary.csv 126 rows, ci.csv 882, compare_EF.csv 819, table_J1 36, table_J2 54, E032_diff 5544
+P7-E032 end 2026-12-09T13:47:17

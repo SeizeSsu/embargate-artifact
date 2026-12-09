@@ -1,0 +1,211 @@
+=== e_rx D16m4 seed 32 N1_run 564 (results.csv 564) n1 [51, 564, 0, 10] ; event i=1 tau=2157 v=18
+allow: (2721, 2, 'ALLOW_REVOKED', {'ci': 38, 't_call': 2515, 'v': 18, 'i': 1, 'tau': 2157, 'lag': 564, 'ek': 7, 'base': 2721, 'age': 0})
+  (1586, 2, 'send', {'od': True, 'latest': 5, 'inflight': False})
+  1637 revoke i=2 v=27
+  (1643, 2, 'arr_ecrl', {'od': True, 'k': 5, 'sent': None, 'ek_before': 4, 'base_before': 1236, 'ek_after': 5, 'base_after': 1643, 'same_k_base_change': False, 'latest_now': 5})
+  1800 sign k=6 contains_v=False updated_at=None
+  (1800, 2, 'send', {'od': False, 'latest': 6, 'inflight': False})
+  (1853, 2, 'arr_ecrl', {'od': False, 'k': 6, 'sent': None, 'ek_before': 5, 'base_before': 1643, 'ek_after': 6, 'base_after': 1853, 'same_k_base_change': False, 'latest_now': 6})
+  2100 sign k=7 contains_v=False updated_at=None
+  (2100, 2, 'send', {'od': False, 'latest': 7, 'inflight': False})
+  2157 revoke i=1 v=18
+  (2322, 2, 'send', {'od': True, 'latest': 7, 'inflight': False})
+  (2392, 2, 'arr_ecrl', {'od': False, 'k': 5, 'sent': None, 'ek_before': 6, 'base_before': 1853, 'ek_after': 6, 'base_after': 1853, 'same_k_base_change': False, 'latest_now': 7})
+  2400 sign k=8 contains_v=True updated_at=None
+  (2400, 2, 'send', {'od': False, 'latest': 8, 'inflight': True})
+  2700 sign k=9 contains_v=True updated_at=None
+  (2700, 2, 'send', {'od': False, 'latest': 9, 'inflight': True})
+  (2721, 2, 'ALLOW_REVOKED', {'ci': 38, 't_call': 2515, 'v': 18, 'i': 1, 'tau': 2157, 'lag': 564, 'ek': 7, 'base': 2721, 'age': 0})
+  (2721, 2, 'arr_ecrl', {'od': True, 'k': 7, 'sent': None, 'ek_before': 6, 'base_before': 1853, 'ek_after': 7, 'base_after': 2721, 'same_k_base_change': False, 'latest_now': 9})
+(e) same cell/seed N1_run 56 n1_events 51;56;0;10
+=== e_rx0 D16m4 seed 32 N1_run 564 (results.csv 564) n1 [51, 564, 0, 10] ; event i=1 tau=2157 v=18
+allow: (2721, 2, 'ALLOW_REVOKED', {'ci': 38, 't_call': 2515, 'v': 18, 'i': 1, 'tau': 2157, 'lag': 564, 'ek': 7, 'base': 2721, 'age': 0})
+  (1586, 2, 'send', {'od': True, 'latest': 5, 'inflight': False})
+  1637 revoke i=2 v=27
+  (1643, 2, 'arr_ecrl', {'od': True, 'k': 5, 'sent': 1586, 'ek_before': 4, 'base_before': 1236, 'ek_after': 5, 'base_after': 1643, 'same_k_base_change': False, 'latest_now': 5})
+  1800 sign k=6 contains_v=False updated_at=1800
+  (1800, 2, 'send', {'od': False, 'latest': 6, 'inflight': False})
+  (1853, 2, 'arr_ecrl', {'od': False, 'k': 6, 'sent': 1800, 'ek_before': 5, 'base_before': 1643, 'ek_after': 6, 'base_after': 1853, 'same_k_base_change': False, 'latest_now': 6})
+  2100 sign k=7 contains_v=False updated_at=1800
+  (2100, 2, 'send', {'od': False, 'latest': 7, 'inflight': False})
+  2157 revoke i=1 v=18
+  (2322, 2, 'send', {'od': True, 'latest': 7, 'inflight': False})
+  (2392, 2, 'arr_ecrl', {'od': False, 'k': 5, 'sent': 1500, 'ek_before': 6, 'base_before': 1853, 'ek_after': 6, 'base_after': 1853, 'same_k_base_change': False, 'latest_now': 7})
+  2400 sign k=8 contains_v=True updated_at=2400
+  (2400, 2, 'send', {'od': False, 'latest': 8, 'inflight': True})
+  2700 sign k=9 contains_v=True updated_at=2400
+  (2700, 2, 'send', {'od': False, 'latest': 9, 'inflight': True})
+  (2721, 2, 'ALLOW_REVOKED', {'ci': 38, 't_call': 2515, 'v': 18, 'i': 1, 'tau': 2157, 'lag': 564, 'ek': 7, 'base': 2721, 'age': 0})
+  (2721, 2, 'arr_ecrl', {'od': True, 'k': 7, 'sent': 2322, 'ek_before': 6, 'base_before': 1853, 'ek_after': 7, 'base_after': 2721, 'same_k_base_change': False, 'latest_now': 9})
+(e) same cell/seed N1_run 56 n1_events 51;56;0;10
+=== e_rq D16m1 seed 114 N1_run 350 (results.csv 350) n1 [0, 0, 350, 0] ; event i=2 tau=3128 v=21
+allow: (3478, 9, 'ALLOW_REVOKED', {'ci': 54, 't_call': 3478, 'v': 21, 'i': 2, 'tau': 3128, 'lag': 350, 'ek': 10, 'base': 3183, 'age': 295})
+  2700 sign k=9 contains_v=False updated_at=2400
+  (2700, 9, 'send', {'od': False, 'latest': 9, 'inflight': False})
+  (2757, 9, 'arr_ecrl', {'od': False, 'k': 9, 'sent': 2700, 'ek_before': 8, 'base_before': 2400, 'ek_after': 9, 'base_after': 2700, 'same_k_base_change': False, 'latest_now': 9})
+  3000 sign k=10 contains_v=False updated_at=2400
+  (3000, 9, 'send', {'od': False, 'latest': 10, 'inflight': False})
+  3128 revoke i=2 v=21
+  (3183, 9, 'send', {'od': True, 'latest': 10, 'inflight': False})
+  (3196, 9, 'arr_ecrl', {'od': True, 'k': 10, 'sent': 3183, 'ek_before': 9, 'base_before': 2700, 'ek_after': 10, 'base_after': 3183, 'same_k_base_change': False, 'latest_now': 10})
+  3300 sign k=11 contains_v=True updated_at=3300
+  (3300, 9, 'send', {'od': False, 'latest': 11, 'inflight': False})
+  (3335, 9, 'arr_ecrl', {'od': False, 'k': 10, 'sent': 3000, 'ek_before': 10, 'base_before': 3183, 'ek_after': 10, 'base_after': 3183, 'same_k_base_change': False, 'latest_now': 11})
+  (3478, 9, 'ALLOW_REVOKED', {'ci': 54, 't_call': 3478, 'v': 21, 'i': 2, 'tau': 3128, 'lag': 350, 'ek': 10, 'base': 3183, 'age': 295})
+(e) same cell/seed N1_run 67 n1_events 0;0;67;0
+=== e_rq0 D16m1 seed 114 N1_run 350 (results.csv 350) n1 [0, 0, 350, 0] ; event i=2 tau=3128 v=21
+allow: (3478, 9, 'ALLOW_REVOKED', {'ci': 54, 't_call': 3478, 'v': 21, 'i': 2, 'tau': 3128, 'lag': 350, 'ek': 10, 'base': 3183, 'age': 295})
+  2700 sign k=9 contains_v=False updated_at=2400
+  (2700, 9, 'send', {'od': False, 'latest': 9, 'inflight': False})
+  (2757, 9, 'arr_ecrl', {'od': False, 'k': 9, 'sent': 2700, 'ek_before': 8, 'base_before': 2400, 'ek_after': 9, 'base_after': 2700, 'same_k_base_change': False, 'latest_now': 9})
+  3000 sign k=10 contains_v=False updated_at=2400
+  (3000, 9, 'send', {'od': False, 'latest': 10, 'inflight': False})
+  3128 revoke i=2 v=21
+  (3183, 9, 'send', {'od': True, 'latest': 10, 'inflight': False})
+  (3196, 9, 'arr_ecrl', {'od': True, 'k': 10, 'sent': 3183, 'ek_before': 9, 'base_before': 2700, 'ek_after': 10, 'base_after': 3183, 'same_k_base_change': False, 'latest_now': 10})
+  3300 sign k=11 contains_v=True updated_at=3300
+  (3300, 9, 'send', {'od': False, 'latest': 11, 'inflight': False})
+  (3335, 9, 'arr_ecrl', {'od': False, 'k': 10, 'sent': 3000, 'ek_before': 10, 'base_before': 3183, 'ek_after': 10, 'base_after': 3183, 'same_k_base_change': False, 'latest_now': 11})
+  (3478, 9, 'ALLOW_REVOKED', {'ci': 54, 't_call': 3478, 'v': 21, 'i': 2, 'tau': 3128, 'lag': 350, 'ek': 10, 'base': 3183, 'age': 295})
+(e) same cell/seed N1_run 67 n1_events 0;0;67;0
+=== e_ua G01 seed 2 N1_run 287 (results.csv 287) n1 [0, 0, 0, 287] ; event i=3 tau=4508 v=33
+allow: (4795, 0, 'ALLOW_REVOKED', {'ci': 472, 't_call': 4795, 'v': 33, 'i': 3, 'tau': 4508, 'lag': 287, 'ek': 15, 'base': 4500, 'age': 295})
+  (3914, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 3906, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (3918, 0, 'requery', {})
+  (3918, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (3918, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 3918, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (3928, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (3937, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 3928, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (3937, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (3939, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 3937, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (3943, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (3943, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 3943, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (3948, 0, 'requery', {})
+  (3948, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (3955, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 3948, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (3961, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (3962, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 3961, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (3973, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (3979, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 3973, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (3983, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (3985, 0, 'requery', {})
+  (3991, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 3983, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4005, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4008, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4005, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4015, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4021, 0, 'requery', {})
+  (4023, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4015, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4024, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4028, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4024, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4036, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4042, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4036, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4053, 0, 'requery', {})
+  (4053, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4063, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4053, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4072, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4079, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4072, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4088, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4091, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4088, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4093, 0, 'requery', {})
+  (4093, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4096, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4093, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4096, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4096, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4096, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4121, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4126, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4121, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4126, 0, 'requery', {})
+  (4126, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4134, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4126, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4136, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4138, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4136, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4164, 0, 'requery', {})
+  (4164, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4174, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4164, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4193, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  (4194, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4193, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 13})
+  (4199, 0, 'send', {'od': True, 'latest': 13, 'inflight': False})
+  4200 sign k=14 contains_v=False updated_at=3300
+  (4200, 0, 'send', {'od': False, 'latest': 14, 'inflight': True})
+  (4202, 0, 'arr_ecrl', {'od': True, 'k': 13, 'sent': 4199, 'ek_before': 13, 'base_before': 3300, 'ek_after': 13, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4204, 0, 'requery', {})
+  (4204, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4209, 0, 'arr_ecrl', {'od': False, 'k': 14, 'sent': 4200, 'ek_before': 13, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4213, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4204, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4242, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4243, 0, 'requery', {})
+  (4250, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4242, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4273, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4280, 0, 'requery', {})
+  (4281, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4273, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4311, 0, 'requery', {})
+  (4311, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4316, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4311, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4322, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4329, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4322, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4337, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4339, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4337, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4346, 0, 'requery', {})
+  (4346, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4346, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4346, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4348, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4348, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4348, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4358, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4358, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4358, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4365, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4375, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4365, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4376, 0, 'requery', {})
+  (4376, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4386, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4376, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4386, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4392, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4386, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4400, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4408, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4400, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4416, 0, 'requery', {})
+  (4416, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4416, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4416, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4418, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4427, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4418, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4437, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4444, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4437, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4446, 0, 'requery', {})
+  (4446, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4450, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4446, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4478, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  4479 revoke i=0 v=38
+  4479 revoke i=1 v=32
+  (4480, 0, 'requery', {})
+  (4483, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4478, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4485, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  (4487, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4485, 'ek_before': 14, 'base_before': 3300, 'ek_after': 14, 'base_after': 3300, 'same_k_base_change': False, 'latest_now': 14})
+  (4497, 0, 'send', {'od': True, 'latest': 14, 'inflight': False})
+  4500 sign k=15 contains_v=False updated_at=4500
+  (4500, 0, 'send', {'od': False, 'latest': 15, 'inflight': True})
+  (4505, 0, 'arr_ecrl', {'od': False, 'k': 15, 'sent': 4500, 'ek_before': 14, 'base_before': 3300, 'ek_after': 15, 'base_after': 4500, 'same_k_base_change': False, 'latest_now': 15})
+  (4507, 0, 'arr_ecrl', {'od': True, 'k': 14, 'sent': 4497, 'ek_before': 15, 'base_before': 4500, 'ek_after': 15, 'base_after': 4500, 'same_k_base_change': False, 'latest_now': 15})
+  4508 revoke i=3 v=33
+  (4513, 0, 'requery', {})
+  (4590, 0, 'ALLOW_REVOKED', {'ci': 445, 't_call': 4590, 'v': 33, 'i': 3, 'tau': 4508, 'lag': 82, 'ek': 15, 'base': 4500, 'age': 90})
+  (4606, 0, 'ALLOW_REVOKED', {'ci': 448, 't_call': 4606, 'v': 33, 'i': 3, 'tau': 4508, 'lag': 98, 'ek': 15, 'base': 4500, 'age': 106})
+  (4680, 0, 'ALLOW_REVOKED', {'ci': 456, 't_call': 4680, 'v': 33, 'i': 3, 'tau': 4508, 'lag': 172, 'ek': 15, 'base': 4500, 'age': 180})
+  (4765, 0, 'ALLOW_REVOKED', {'ci': 466, 't_call': 4765, 'v': 33, 'i': 3, 'tau': 4508, 'lag': 257, 'ek': 15, 'base': 4500, 'age': 265})
+  (4795, 0, 'ALLOW_REVOKED', {'ci': 472, 't_call': 4795, 'v': 33, 'i': 3, 'tau': 4508, 'lag': 287, 'ek': 15, 'base': 4500, 'age': 295})
+(e) same cell/seed N1_run 287 n1_events 26;0;43;287
+=== e_nc G10m1 seed 16 N1_run 591 (results.csv 591) n1 [146, 591, 21, 240] ; event i=1 tau=4533 v=16
+allow: (5124, 4, 'ALLOW_REVOKED', {'ci': 516, 't_call': 5124, 'v': 16, 'i': 1, 'tau': 4533, 'lag': 591, 'ek': 15, 'base': None, 'age': None})
+  4200 sign k=14 contains_v=False updated_at=3900
+  (4200, 4, 'send', {'od': False, 'latest': 14, 'inflight': False})
+  (4244, 4, 'arr_ecrl', {'od': False, 'k': 14, 'sent': 4200, 'ek_before': 13, 'base_before': None, 'ek_after': 14, 'base_after': None, 'same_k_base_change': False, 'latest_now': 14})
+  4500 sign k=15 contains_v=False updated_at=3900
+  (4500, 4, 'send', {'od': False, 'latest': 15, 'inflight': False})
+  4533 revoke i=1 v=16
+  (4534, 4, 'arr_ecrl', {'od': False, 'k': 15, 'sent': 4500, 'ek_before': 14, 'base_before': None, 'ek_after': 15, 'base_after': None, 'same_k_base_change': False, 'latest_now': 15})
+  4800 sign k=16 contains_v=True updated_at=4800
+  (4800, 4, 'send', {'od': False, 'latest': 16, 'inflight': False})
+  (4905, 4, 'ALLOW_REVOKED', {'ci': 494, 't_call': 4905, 'v': 16, 'i': 1, 'tau': 4533, 'lag': 372, 'ek': 15, 'base': None, 'age': None})
+  (4906, 4, 'ALLOW_REVOKED', {'ci': 495, 't_call': 4906, 'v': 16, 'i': 1, 'tau': 4533, 'lag': 373, 'ek': 15, 'base': None, 'age': None})
+  4909 revoke i=3 v=11
+  (4975, 4, 'ALLOW_REVOKED', {'ci': 502, 't_call': 4975, 'v': 16, 'i': 1, 'tau': 4533, 'lag': 442, 'ek': 15, 'base': None, 'age': None})
+  5100 sign k=17 contains_v=True updated_at=5100
+  (5100, 4, 'send', {'od': False, 'latest': 17, 'inflight': False})
+  (5124, 4, 'ALLOW_REVOKED', {'ci': 516, 't_call': 5124, 'v': 16, 'i': 1, 'tau': 4533, 'lag': 591, 'ek': 15, 'base': None, 'age': None})
+(e) same cell/seed N1_run 240 n1_events 146;240;21;240

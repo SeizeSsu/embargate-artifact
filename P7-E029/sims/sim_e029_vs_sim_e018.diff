@@ -1,0 +1,162 @@
+0a1
+> # P7-E029: copy of P7-E018/sims/sim_e018.py (sha256 ed655ae050f3...) + add_evasion publication offset (B08 3-2, allowed change 1) + EF variants M1 / M2 (B08 3-3..3-5) + observation counters (B08 5절); lines tagged "P7-E029". Variant flags map EF+* onto the P_fix path, so P_fix itself is unchanged.
+69a71,81
+> # P7-E029 (B08 3-3): EF variant -> (M1, M2, M2m, deadline reject). All run on the P_fix gate path.
+> EF_VARIANTS = {
+>     "EF_M1": (True, False, False, False),
+>     "EF_M2r": (False, True, False, True),
+>     "EF_M2a": (False, True, False, False),
+>     "EF_M2mr": (False, True, True, True),
+>     "EF_M2ma": (False, True, True, False),
+>     "EF_M1_M2r": (True, True, False, True),
+>     "EF_M1_M2mr": (True, True, True, True),
+> }
+> 
+141c153
+< def add_evasion(wl):
+---
+> def add_evasion(wl, offset=1):                                         # P7-E029: + publication offset (B08 3-2)
+149c161
+<         if rv["f"] <= 1:          # fix arrives at or before tau+1: h'' never served
+---
+>         if rv["f"] <= offset:     # P7-E029 (was 1): fix arrives at or before tau+offset: h'' never served
+152,153c164,165
+<         vers.append({"tool": rv["tool"], "kind": "evasion", "pub": rv["tau"] + 1, "rev": i})
+<         timeline[rv["tool"]].append((rv["tau"] + 1, 0, v))   # sub-priority 0: legit publications at the same tick win
+---
+>         vers.append({"tool": rv["tool"], "kind": "evasion", "pub": rv["tau"] + offset, "rev": i})   # P7-E029: + offset
+>         timeline[rv["tool"]].append((rv["tau"] + offset, 0, v))   # P7-E029: + offset; sub-priority 0: legit publications at the same tick win
+165c177,178
+<                  "ek", "eclist")                                   # P7-E016: (e) held CRL
+---
+>                  "ek", "eclist",                                   # P7-E016: (e) held CRL
+>                  "qtools", "app", "seen")                          # P7-E029: Q_H, App_H, seen_H (B08 3-5)
+187a201,203
+>         self.qtools = set()         # P7-E029 M2: Q_H = quarantined tools (origin, name) = tool index
+>         self.app = set()            # P7-E029 M2: App_H = applied APPROVE_DEF hashes
+>         self.seen = {}              # P7-E029 M2m: seen_H(h) = first call tick for hash h on this host
+192a209,224
+>         self.variant = method                                             # P7-E029: reported method name
+>         fl = EF_VARIANTS.get(method)                                      # P7-E029: EF+M1 / M2 flags (B08 3-3)
+>         self.m1 = bool(fl and fl[0])                                      # P7-E029: M1 pre-hash normalisation
+>         self.m2 = bool(fl and fl[1])                                      # P7-E029: M2 revocation-scoped quarantine
+>         self.m2m = bool(fl and fl[2])                                     # P7-E029: M2m new-hash maturity hold
+>         self.m2deny = bool(fl and fl[3])                                  # P7-E029: deadline -> reject (r) / allow (a)
+>         if fl is not None:                                                # P7-E029: gate path = EmbarGate (P_fix)
+>             method = "P_fix"                                              # P7-E029
+>         self.nd = cp.get("nd", "x")                                       # P7-E029: ND label of the cell (c / x)
+>         self.m1c = self.m1 and self.nd == "c"                             # P7-E029: h'' hashes to the revoked h
+>         self.R_appr = set(); self.signed_a = frozenset(); self.certs_a = {}   # P7-E029 M2: APPROVE_DEF log
+>         self.R_revtools = set()                                           # P7-E029 M2: tools with a judged REVOKE_DEF
+>         self.nd_after = 0                                                 # P7-E029: ND-allow-after (B08 5절)
+>         self.m_qn = 0; self.m_qerr = 0; self.m_nqn = 0; self.m_nqerr = 0  # P7-E029: E006 C-06 split
+>         self.m_qn_ne = 0; self.m_qerr_ne = 0                              # P7-E029: N2-quarantine-normal (h'' removed)
+>         self.m2h_q = []; self.m2h_nq = []                                 # P7-E029: hold lengths of step-4/5 normal holds
+275a308,312
+>     def hid(self, v):                                                     # P7-E029 (B08 3-4): hash identity of version v
+>         if self.m1c and self.vers[v]["kind"] == "evasion":                # P7-E029: M1 on an ND-c cell: h'' == revoked h
+>             return self.revs[self.vers[v]["rev"]]["v"]                    # P7-E029
+>         return v                                                          # P7-E029
+> 
+330a368,371
+>         if self.m2:                                                       # P7-E029 (B08 3-5, E006 C-03): APPROVE_DEF at pub + r
+>             for v, vi in enumerate(self.vers):                            # P7-E029
+>                 if vi["kind"] in ("update", "fix"):                       # P7-E029: legitimate new versions only
+>                     self.push(vi["pub"] + self.r, PRI_REG, "approve", v)  # P7-E029
+359a401
+>         self.R_revtools.add(rv["tool"])                                   # P7-E029 M2: registry-side scope for C-03
+377a420,425
+>     def ev_approve(self, now, v):                                         # P7-E029 M2 (B08 3-5 = E006 C-03 rule)
+>         """APPROVE_DEF(h') at pub + r for a legitimate version of a tool with a judged revocation; never for h''
+>         (no 'approve' event is scheduled for it) and never for a revoked hash."""
+>         if self.vers[v]["tool"] in self.R_revtools and v not in self.R_revoked:   # P7-E029
+>             self.R_appr.add(v)                                            # P7-E029
+> 
+399a448,451
+>             if self.m2:                                                   # P7-E029 M2: APPROVE_DEF entries of Dlog_k
+>                 ca = frozenset(self.R_appr)                               # P7-E029
+>                 self.certs_a[k] = ca - self.signed_a                      # P7-E029
+>                 self.signed_a = ca                                        # P7-E029
+459a512,513
+>             if self.m2:                                                   # P7-E029 M2: same Dlog_k
+>                 self._m2_apply(host, delta, self.certs_a[k])              # P7-E029
+470a525,530
+>     def _m2_apply(self, host, delta, appr):                               # P7-E029 M2 (B08 3-5 격리 시작)
+>         """Applying REVOKE_DEF(h) puts the tool of h into Q_H (no release); APPROVE_DEF(h') goes into App_H."""
+>         for v in delta:                                                   # P7-E029
+>             host.qtools.add(self.vers[v]["tool"])                         # P7-E029: version -> tool map (vers[v]["tool"])
+>         host.app |= appr                                                  # P7-E029
+> 
+481a542,543
+>             if self.m2:                                                   # P7-E029 M2: Dlogs in epoch order
+>                 self._m2_apply(host, self.certs[j][0], self.certs_a[j])   # P7-E029
+640c702,703
+<             if v in host.clist:
+---
+>             hv = self.hid(v)                                              # P7-E029: = v unless M1 on ND-c and v = h''
+>             if hv in host.clist:                                          # P7-E029 (was v): deny list (step 3)
+641a705,709
+>             if self.m2m and self.vers[v]["pub"] > 0 and hv not in host.app \
+>                     and host.k < -(-host.seen[hv] // self.L):             # P7-E029 step 4: k_H < ceil(seen_H(h) / L)
+>                 return "hold", "m2m", set()                               # P7-E029: no extra query
+>             if self.m2 and c["x"] in host.qtools and hv not in host.app:  # P7-E029 step 5: quarantine
+>                 return "hold", "m2q", set()                               # P7-E029: no extra query
+715a784,785
+>                 if reason is not None:                                    # P7-E029: step 4 / 5 hold seen
+>                     self.calls[h][ci]["m2hold"] = True                    # P7-E029
+724a795
+>         hv = self.hid(v)                                                  # P7-E029: = v unless M1 on ND-c and v = h''
+726,727c797,798
+<             if v in self.R_revoked:
+<                 tau, i = self.R_revoked[v]
+---
+>             if hv in self.R_revoked:                                      # P7-E029 (was v): M1 ND-c counts h'' as h (N1)
+>                 tau, i = self.R_revoked[hv]                               # P7-E029 (was v)
+738c809,814
+<         elif dec == "block" and reason == "rev" and v not in self.R_revoked:
+---
+>                 rvv = self.revs[i]["v"]                                   # P7-E029: ND-allow-after (B08 5절)
+>                 hst = self.H[h]                                           # P7-E029
+>                 if (self.m in ("P", "P_sig", "P_od", "P_fix") and rvv in hst.clist) or \
+>                         (self.m == "e" and rvv in hst.eclist):            # P7-E029: host had applied REVOKE_DEF(h)
+>                     self.nd_after += 1                                    # P7-E029
+>         elif dec == "block" and reason == "rev" and hv not in self.R_revoked:   # P7-E029 (was v)
+757a834,842
+>                 ev = self.vers[v]["kind"] == "evasion"                    # P7-E029
+>                 if c["qs"]:                                               # P7-E029: E006 C-06 split
+>                     self.m_qn += 1; self.m_qerr += err                    # P7-E029
+>                     if not ev:                                            # P7-E029: N2-quarantine-normal (h'' removed)
+>                         self.m_qn_ne += 1; self.m_qerr_ne += err          # P7-E029
+>                 else:
+>                     self.m_nqn += 1; self.m_nqerr += err                  # P7-E029
+>                 if c.get("m2hold") and not ev:                            # P7-E029: normal-version step-4/5 hold length
+>                     (self.m2h_q if c["qs"] else self.m2h_nq).append(hl)   # P7-E029
+764c849
+<         c["normal"] = v not in self.R_revoked
+---
+>         c["normal"] = self.hid(v) not in self.R_revoked                   # P7-E029 (was v): M1 ND-c h'' = revoked h
+772a858,860
+>         c["qs"] = any(self.revs[i]["tool"] == x for i in self.R_revlist)  # P7-E029: E006 C-06 partition (workload only)
+>         if self.m2m:                                                      # P7-E029 M2m: seen_H(h), first call tick
+>             host.seen.setdefault(self.hid(v), now)                        # P7-E029
+817a906,907
+>             if reason is not None:                                        # P7-E029: step 4 / 5 hold seen
+>                 c["m2hold"] = True                                        # P7-E029
+828c918,923
+<             self.finalize(h, ci, now, "reject", "timeout")
+---
+>             if self.m2 and not self.m2deny:                               # P7-E029 (B08 3-5 step 1): a-variants
+>                 dec, reason, _need = self.evaluate(h, ci, now)            # P7-E029: current hold reason at the deadline
+>                 if dec == "hold" and reason is not None:                  # P7-E029: quarantine / new-hash hold -> allow
+>                     self.finalize(h, ci, now, "allow", None)              # P7-E029
+>                     return                                                # P7-E029
+>             self.finalize(h, ci, now, "reject", "timeout")                # maturity hold (and r-variants): reject
+849a945
+>             "approve": self.ev_approve,                                    # P7-E029
+875a972,977
+>         out.update({"q_normal": self.m_qn, "q_err": self.m_qerr, "nq_normal": self.m_nqn, "nq_err": self.m_nqerr,   # P7-E029
+>                     "q_normal_noev": self.m_qn_ne, "q_err_noev": self.m_qerr_ne,                                  # P7-E029
+>                     "nd_allow_after": self.nd_after,                                                              # P7-E029
+>                     "m2hold_q_n": len(self.m2h_q), "m2hold_nq_n": len(self.m2h_nq),                                # P7-E029
+>                     "m2hold_q_lens": ";".join(str(x) for x in self.m2h_q),                                        # P7-E029
+>                     "m2hold_nq_lens": ";".join(str(x) for x in self.m2h_nq)})                                     # P7-E029

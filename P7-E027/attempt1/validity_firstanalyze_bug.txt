@@ -1,0 +1,8 @@
+verdict=valid
+run_status=completed
+K-C1_all=True
+K-T4=True ratio=24.647658785350025 medians=[1038.5009765625, 1008.203125, 1009.1796875]
+K-T6_all=True
+start/end checks=[{"id": "K-T7", "when": "start", "value": "bad=[]", "pass": true}, {"id": "K-T5", "when": "start", "value": "set=0x1 read=0x1 system=0xffff lp=0", "pass": true}, {"id": "K-T1", "when": "start", "value": "monotonic=True decreases=0 of 1000000 reads", "pass": true}, {"id": "K-T2", "when": "start", "value": "r=100 ns", "pass": true}, {"id": "K-T5", "when": "end", "value": "set=0x1 read=0x1", "pass": true}, {"id": "K-T7", "when": "end", "value": "bad=[]", "pass": true}]
+K-T3 resolution_fail inputs (0)=[]
+items=142 (incl. 3 control blocks)

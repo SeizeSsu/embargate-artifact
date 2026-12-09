@@ -1,0 +1,15 @@
+cell,e008d_cell,method,runs_new,runs_e008d,results_line_identical,agreement_line_identical,pass
+D06m2,D06,P,30,30,30,30,True
+D06m2,D06,P_od,30,30,30,30,True
+D06m2,D06,P_q,30,30,30,30,True
+D06m2,D06,a,30,30,30,30,True
+D06m2,D06,b_plus,30,30,30,30,True
+D06m2,D06,c2,30,30,30,30,True
+D06m2,D06,d,30,30,30,30,True
+D16m2,D16,P,30,30,30,30,True
+D16m2,D16,P_od,30,30,30,30,True
+D16m2,D16,P_q,30,30,30,30,True
+D16m2,D16,a,30,30,30,30,True
+D16m2,D16,b_plus,30,30,30,30,True
+D16m2,D16,c2,30,30,30,30,True
+D16m2,D16,d,30,30,30,30,True

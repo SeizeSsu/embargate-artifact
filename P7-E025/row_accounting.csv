@@ -1,0 +1,6 @@
+input,rows,first_attempt_ok,ok_after_retry_excluded,not_ok
+E013,14400,14400,0,0
+E014,76800,76800,0,0
+E016,904,904,0,0
+E018_S,22800,22800,0,0
+E018_I,2880,2880,0,0

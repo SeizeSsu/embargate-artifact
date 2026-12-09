@@ -1,0 +1,8 @@
+P7-E024 P0 code check (B06 0절)
+implementation gates in code/freshgate (harness.METHODS + e015.E015_METHODS + acache.ACacheGate for a_cache, B06 v1.3 allowed change 5): ['P', 'P_fix', 'P_od', 'P_q', 'a', 'a_cache', 'b_plus', 'c2', 'd', 'e', 'e_rx0']
+method P_fix (P_fix): gate present
+method (a) (a): gate present
+method (a') (a_cache): gate present
+method (e) (e): gate present
+zero-revocation script: Registry.schedule / run ok (certs signed 20); evlog.metrics(n_revocations=0) returns N1_run=0 n1_events='' -> this run does not use evlog.metrics for N1; N1 is written as 'undefined' (0 revocations)
+P0 result: PASS

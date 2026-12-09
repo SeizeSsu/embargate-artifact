@@ -1,0 +1,9 @@
+input,path,sha256,expected_prefix,expected_kind,equal
+e013_results,P7-E013/results.csv,d984c9f825fe9bfff808605196d36d459a3831db57a2780ea7920ae11fb5d632,d984c9f825fe,registered,1
+e013_summary,P7-E013/summary.csv,14b0ce73790191df7781b6584e5075d9e36b64e2760bc0fea76f7d50dbe8866e,14b0ce73790191df,reference (P7-E013/재현.md 42행),1
+e014_results,P7-E014/results.csv,1da88829bd6a73c413cd0e2bff71d03d3c71d22df0219aaea5d91cce2bab45f8,1da88829bd6a73c4,registered,1
+e014_summary,P7-E014/summary.csv,6bd43cd3238b180bace789e27720ea1d2617012cfb431501ffc2b54eda71a501,6bd43cd3238b180b,reference (P7-E014/재현.md 54행),1
+e016_results,P7-E016/results.csv,fcae2292a2e14e28000e46cd7e7df9485bbb094417231afd43b2eba54bd5a7ff,fcae2292a2e14e28000e46cd7e7df9485bbb094417231afd43b2eba54bd5a7ff,reference (P7-E018/config.yaml inputs),1
+e016_summary,P7-E016/summary.csv,c60b8a05366dbaa28fdb5e477487f7429f74325877968c4ae8674dce8c463482,c60b8a05366dbaa2,reference (P7-E016/재현.md 48행),1
+e018_results,P7-E018/results.csv,cbbd8dff400f6fd13c1dbfca4e851da1a71e9db78a66803098d843cd4e89402b,cbbd8dff400f6fd1,"reference (P7-E018/재현.md, 재현 판정)",1
+e018_summary,P7-E018/summary.csv,479b4b021b2605b05779ae5c90615884ba1623e7eb8f06e5ec46a9caee1ccb51,479b4b021b2605b0,"reference (P7-E018/재현.md, 재현 판정)",1

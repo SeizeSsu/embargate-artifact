@@ -1,0 +1,44 @@
+P7-E022 start 2026-11-21T08:48:50 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 15a027490aeea3b1dd9b86d66cb9903b700b7316af1e79ac585300ee91238512
+config.yaml sha256 a865af9eec56354d3bd20d410f4226c6e1bb2c0f030cb72ae629871c73464990
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]
+numpy 2.2.6
+E012 results.csv sha256 1124d3e7fbf2be84f40cb3458f41982a8486c99fb1b840f95612fff7e9891b5c (expected 1124d3e7fbf2be84f40cb3458f41982a8486c99fb1b840f95612fff7e9891b5c)
+E013 run.py sha256 1e617a22bbb9956b16a9af91f4df8bd2832ac9b1992e2d0ee0fee81bdcffbf4c (expected 1e617a22bbb9956b16a9af91f4df8bd2832ac9b1992e2d0ee0fee81bdcffbf4c; source of simulator lines 1-1017)
+cells: part A 10, part I 8; methods P,P_fix,e,a,a_cache; seeds 200; planned runs 18000 (part C: see below)
+  cell outage B01 g=10 W=0 kind=single P=None w=0
+  cell outage B02 g=10 W=150 kind=single P=None w=150
+  cell outage B03 g=10 W=300 kind=single P=None w=300
+  cell outage B04 g=10 W=600 kind=single P=None w=600
+  cell outage B05 g=10 W=1200 kind=single P=None w=1200
+  cell outage B06 g=60 W=0 kind=single P=None w=0
+  cell outage B07 g=60 W=150 kind=single P=None w=150
+  cell outage B08 g=60 W=300 kind=single P=None w=300
+  cell outage B09 g=60 W=600 kind=single P=None w=600
+  cell outage B10 g=60 W=1200 kind=single P=None w=1200
+  cell intermittent I01 g=10 W=60 kind=multi P=300 w=60
+  cell intermittent I02 g=10 W=60 kind=multi P=600 w=60
+  cell intermittent I03 g=10 W=150 kind=multi P=600 w=150
+  cell intermittent I04 g=10 W=150 kind=multi P=300 w=150
+  cell intermittent I05 g=60 W=60 kind=multi P=300 w=60
+  cell intermittent I06 g=60 W=60 kind=multi P=600 w=60
+  cell intermittent I07 g=60 W=150 kind=multi P=600 w=150
+  cell intermittent I08 g=60 W=150 kind=multi P=300 w=150
+processes 8
+progress 2000/18000
+progress 4000/18000
+progress 6000/18000
+progress 8000/18000
+progress 10000/18000
+progress 12000/18000
+progress 14000/18000
+progress 16000/18000
+progress 18000/18000
+regression (part A vs E012 part B, P/e/a/a_cache): rows 8000, identical by key 8000, reference rows 8000, concatenated bytes same (sha256 E012-subset a6dc8df90a2394469a5fdb9235f47ab53dba9dd9180fb9cd5bf2084d1d8220c3 / E022 a6dc8df90a2394469a5fdb9235f47ab53dba9dd9180fb9cd5bf2084d1d8220c3) -> PASS
+internal check: part A W>0 runs where E022 combined window counts = E012 out_normal/out_err: 8000 / 8000
+compare.csv rows 564 (individual CIs, exploratory, no multiplicity correction -- 0절)
+expected properties (registered, W=0 cells): 6 / 6 hold; reference rows 210
+P_fix N1 > Delta cells: none
+part C: ../P7-E018\sim_e018.py absent -> status 대기 (7,200 runs not run)
+ACCOUNTING parts A+I: planned 18000, first-attempt ok 18000, first-attempt failed 0, retry ok 0, not run 0; part C planned 7200, status see above
+P7-E022 end 2026-11-21T08:50:17 (wall-clock bookkeeping only)

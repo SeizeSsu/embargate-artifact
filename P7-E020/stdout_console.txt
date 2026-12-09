@@ -1,0 +1,51 @@
+P7-E020 start 2026-11-21T15:13:13 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 ed965a34e6b17d1f76fa4ac3bcbe3734dab3a4394afa0c39c97b1151449035e2
+config.yaml sha256 f61047d5416fa857850123a867efa4b69bfebfa8d4b9583face1a07cb8df6d33
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] | numpy 2.2.6
+file sims/orig_E013_run.py sha256 1e617a22bbb9956b16a9af91f4df8bd2832ac9b1992e2d0ee0fee81bdcffbf4c (config 1e617a22bbb9956b16a9af91f4df8bd2832ac9b1992e2d0ee0fee81bdcffbf4c)
+file sims/sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 (config ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660)
+file sims/orig_E005_run.py sha256 436997a13c8692cd4fbbf1bc6493b70c1385c281fcc55bb67d148665ec66017f (config 436997a13c8692cd4fbbf1bc6493b70c1385c281fcc55bb67d148665ec66017f)
+file sims/sim_e020a.py sha256 c147a828e00683ffd41a8676101900236383d13460bdf556369b5eef5ae3bab6 (config c147a828e00683ffd41a8676101900236383d13460bdf556369b5eef5ae3bab6)
+file sims/sim_e020b.py sha256 1cf696b5a625a281f0cea8d626a7249583e5ba9b78054daba2712efedea5d093 (config 1cf696b5a625a281f0cea8d626a7249583e5ba9b78054daba2712efedea5d093)
+file sims/sim_e020c.py sha256 dcf7ad2a84eb1a8d13c5c3b5c044a9d5a30990720a5d3d43c4e2df17f50ba90a (config dcf7ad2a84eb1a8d13c5c3b5c044a9d5a30990720a5d3d43c4e2df17f50ba90a)
+file ../P7-E011/sims/sim_e003.py sha256 426c22994edac4c18f6ef503343a4c2971cf3377cb4c9391260ebfb79d048061 (config 426c22994edac4c18f6ef503343a4c2971cf3377cb4c9391260ebfb79d048061)
+original ../P7-E018/sims/sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 (copy ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660) -> same
+input ../P7-E013/results.csv sha256 d984c9f825fe9bfff808605196d36d459a3831db57a2780ea7920ae11fb5d632 (config d984c9f825fe9bfff808605196d36d459a3831db57a2780ea7920ae11fb5d632)
+input ../P7-E003/results.csv sha256 c61134f3117d914ad0b8654a6ea595561f71381768054920156b7c781e058b30 (config c61134f3117d914ad0b8654a6ea595561f71381768054920156b7c781e058b30)
+input ../P7-E011b/results.csv sha256 93c7faeb13c1d3c5ae7b59be306ac5cdac3c588542112a48a4c49e615470f36c (config 93c7faeb13c1d3c5ae7b59be306ac5cdac3c588542112a48a4c49e615470f36c)
+input ../P7-E018/results.csv sha256 cbbd8dff400f6fd13c1dbfca4e851da1a71e9db78a66803098d843cd4e89402b (config cbbd8dff400f6fd13c1dbfca4e851da1a71e9db78a66803098d843cd4e89402b)
+input ../P7-E005/results.csv sha256 c33f8f875791595efdf30595397842c1ad0269f197bdb7625ff68b39b019ef31 (config c33f8f875791595efdf30595397842c1ad0269f197bdb7625ff68b39b019ef31)
+workers 14
+A phase1 (W0) progress 10000/28800 (2026-11-21T15:15:48)
+A phase1 (W0) progress 20000/28800 (2026-11-21T15:18:14)
+A phase1 (W0) done 28800 runs (2026-11-21T15:18:51)
+R1 (A W0 vs E013 P_fix/e rows): 7200/7200 rows byte-identical (expected 7200), concatenated same | (A W0 vs E003 a/a_cache/c1/c2/d G01-G16, E003 50-column rows): 16000/16000 (expected 16000), concatenated same -> PASS
+R2 (A W0 b_plus G01-G16 vs E011b E003 rtuf, columns calls..ev_windows + ts_expired_all + rtuf_reuse_*): 3200/3200 runs equal (expected 3200) -> PASS
+A phase2 (W1-W3) progress 10000/86400 (2026-11-21T15:21:24)
+A phase2 (W1-W3) progress 20000/86400 (2026-11-21T15:23:51)
+A phase2 (W1-W3) progress 30000/86400 (2026-11-21T15:24:52)
+A phase2 (W1-W3) progress 40000/86400 (2026-11-21T15:26:44)
+A phase2 (W1-W3) progress 50000/86400 (2026-11-21T15:28:55)
+A phase2 (W1-W3) progress 60000/86400 (2026-11-21T15:30:12)
+A phase2 (W1-W3) progress 70000/86400 (2026-11-21T15:31:52)
+A phase2 (W1-W3) progress 80000/86400 (2026-11-21T15:34:09)
+A phase2 (W1-W3) done 86400 runs (2026-11-21T15:34:35)
+A internal: gen_workload sha256 equal across the 8 methods for every (variant, cell, seed): True (0 differ)
+B phase0 (W0, R3) done 7200 runs (2026-11-21T15:35:44)
+R3 (B W0 P_fix/e vs E018 part S chain seq, 32 columns incl. wl_sha256): 7200/7200 runs equal (expected 7200) -> PASS
+B phase1 (W1-W3) progress 10000/21600 (2026-11-21T15:37:27)
+B phase1 (W1-W3) progress 20000/21600 (2026-11-21T15:39:08)
+B phase1 (W1-W3) done 21600 runs (2026-11-21T15:39:14)
+B input check: gen_workload sha256 B = A for 28800/28800 B runs -> PASS | (e) values B = A (N1_run,n1_events,calls,normal,normal_err,held,q_total,v_total) for 14400/14400 -> PASS
+C cells 11: {"C00": ["base", "base"], "C01": ["servers", 20], "C02": ["servers", 100], "C03": ["tools_per_server", 20], "C04": ["hosts", 100], "C05": ["n_revocations", 1], "C06": ["n_revocations", 16], "C07": ["n_revocations", 64], "C08": ["burst", "4_per_epoch"], "C11": ["n_updates", 5], "C12": ["n_updates", 80]}
+C note: 등록서 4-C는 '기준점 중복을 빼면 12칸 · 12 x 7 x 100 = 8,400회'라고 적지만 같은 절의 칸 목록(서버 {5,20,100} · 도구/서버 {4,20} · 호스트 {10,100} · 철회 {1,4,16,64} · 버스트 {없음,4건/에폭} · 갱신 {5,20,80})은 기준점 1 + 비기준 값 10 = 11칸이다. 이 실행은 칸 목록을 그대로 따른다(11 x 7 x 100 = 7,700회). 12번째 칸은 만들지 않았다.
+C done 7700 runs (2026-11-21T15:40:16)
+C regression (existing methods, E005 sigma-0 cells C00,C01,C02,C03,C04,C05,C06,C07,C08 vs E005 results.csv rows): 5400/5400 byte-identical (expected 5400), concatenated same -> PASS
+results: A 115200 rows (results.csv) · B 28800 rows (results_partB.csv) · C 7700 rows (results_partC.csv)
+summary.csv 797 rows
+compare.csv 1758 rows (individual CIs, exploratory, no multiple-comparison correction)
+expected properties (results, not harness checks): 706 rows, 0 do not hold
+ALARM P_fix N1 > Delta: none
+attempt failures 0 (retry ok 0, retry fail 0) · excluded 0
+P7-E020 end 2026-11-21T15:40:58 (wall-clock bookkeeping only)
+exit 0

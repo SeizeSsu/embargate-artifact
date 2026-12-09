@@ -1,0 +1,943 @@
+diff --git a/../P7-E012/run.py b/run.py
+index 619f4fac..c84b7943 100644
+--- a/../P7-E012/run.py
++++ b/run.py
+@@ -1,6 +1,16 @@
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+-"""P7-E012 (B04): P versus the definition-hash CRL baseline (e), registry-outage axis.
++"""P7-E013: D06 defect-fix check (decision P7-33 = A; design 02_설계.md 8절 P7-E013 row).
++Copy of 연구/P7_MCP도구신선도/실험/P7-E012/run.py
++(sha256 3201222f4aac63a932658d6fb7bc2c2d65a1c50414bbe12604e4799a2fcda712) with one new method:
++  P_fix = P, but a held call is re-evaluated with the maturity epoch of the evaluation time,
++          k*(now) = (now - d) // L, instead of the call time k*(t_call) (E13-01).
++Simulator paths of P, e, e_rx are unchanged (regression = byte-identical to E012 rows, E13-03).
++The E012 driver is replaced by the E013 driver (part A only; part B not run).
++Usage: python run.py --config config.yaml
++
++--- original E012 docstring ---
++P7-E012 (B04): P versus the definition-hash CRL baseline (e), registry-outage axis.
+ Pre-registration 01_B04_사전등록.md (registered 2026-11-17, commit fcafa889); design 02_설계.md 8절 P7-E012 row.
+ 
+ Derived from 연구/P7_MCP도구신선도/실험/P7-E003/run.py
+@@ -54,7 +64,7 @@ N_HOSTS = 10
+ METHODS = ["P", "P_sig", "a", "a_cache", "b", "b_plus", "c1", "c2", "d"]
+ B02_METHODS = ["P", "a", "b", "c1", "c2", "d"]
+ E_METHODS = ["e", "e_ph", "e_rx"]                       # E012
+-ALL_METHODS = METHODS + E_METHODS                      # E012 (sort order)
++ALL_METHODS = METHODS + E_METHODS + ["P_fix"]           # E012 (sort order) + E013 P_fix (last, so E012 order unchanged)
+ 
+ # same-tick event priority (README "구현 선택" I-03)
+ PRI_REVOKE, PRI_REG, PRI_SIGN, PRI_ARRIVE, PRI_SEND, PRI_CALL, PRI_TIMEOUT = 0, 1, 2, 3, 4, 5, 6
+@@ -217,7 +227,8 @@ class Sim:
+                         "d": {"fresh": "crl"},
+                         "P_sig": {"fresh": "cert"}, "a_cache": {},
+                         "b_plus": {"fresh": "tuf", "ny": "tuf"},
+-                        "e": {"fresh": "ecrl"}, "e_ph": {"fresh": "ecrl"}, "e_rx": {"fresh": "ecrl"}}[method]
++                        "e": {"fresh": "ecrl"}, "e_ph": {"fresh": "ecrl"}, "e_rx": {"fresh": "ecrl"},
++                        "P_fix": {"fresh": "cert"}}[method]   # E013
+         for h in self.H:
+             for c in set(self.chan_of.values()):
+                 h.chan[c] = [False, False]   # inflight, scheduled requery
+@@ -286,12 +297,12 @@ class Sim:
+             for v, vi in enumerate(self.vers):
+                 if vi["kind"] in ("update", "fix"):
+                     self.push(vi["pub"] + self.r, PRI_REG, "register", v)
+-        if m in ("P", "b", "P_sig", "b_plus", "e", "e_ph", "e_rx"):
++        if m in ("P", "b", "P_sig", "b_plus", "e", "e_ph", "e_rx", "P_fix"):   # E013: + P_fix
+             k = 0
+             while k * L < T:
+                 self.push(k * L, PRI_SIGN, "sign", k)
+                 k += 1
+-        if m in ("P", "P_sig", "e", "e_rx"):
++        if m in ("P", "P_sig", "e", "e_rx", "P_fix"):                          # E013: + P_fix
+             k = 0
+             while k * L < T:
+                 for h in range(N_HOSTS):
+@@ -348,7 +359,7 @@ class Sim:
+             self.pp_issued.add(v)
+ 
+     def ev_sign(self, now, k):
+-        if self.m in ("P", "P_sig"):
++        if self.m in ("P", "P_sig", "P_fix"):                                  # E013: + P_fix
+             self.certs[k] = frozenset(self.R_revoked.keys())
+             self.cert_latest = k
+         elif self.m in ("b", "b_plus"):
+@@ -543,8 +554,10 @@ class Sim:
+         host = self.H[h]
+         c = self.calls[h][ci]
+         v = c["v"]; m = self.m
+-        if m in ("P", "P_sig"):
+-            t = c["t"]
++        if m in ("P", "P_sig", "P_fix"):
++            # E013 (E13-01): P_fix judges maturity at the evaluation time now, k*(now) = (now - d) // L.
++            # At the call event now == c["t"], so only re-evaluation of held calls differs from P.
++            t = now if m == "P_fix" else c["t"]
+             kreq = (t - self.d) // self.L if t >= self.d else 0
+             if host.k < kreq:
+                 return "hold", None, {"fresh"}
+@@ -765,7 +778,8 @@ class Sim:
+ 
+     def ev_periodic(self, now, h):
+         chan = {"P": "cert", "b": "tuf", "c1": "crl", "c2": "crl", "d": "crl",
+-                "P_sig": "cert", "b_plus": "tuf", "e": "ecrl", "e_ph": "ecrl", "e_rx": "ecrl"}[self.m]
++                "P_sig": "cert", "b_plus": "tuf", "e": "ecrl", "e_ph": "ecrl", "e_rx": "ecrl",
++                "P_fix": "cert"}[self.m]   # E013
+         self.send(h, chan, now, False)
+ 
+     def ev_requery(self, now, h, chan):
+@@ -815,13 +829,13 @@ class Sim:
+         out["_x_n1_list"] = list(self.n1)
+         # E012 extras (E12-05 size, E12-10 outage)
+         items = 0; epochs = 0
+-        if self.m in ("P", "P_sig", "e", "e_ph", "e_rx"):
+-            art = self.certs if self.m in ("P", "P_sig") else self.ecrls
++        if self.m in ("P", "P_sig", "e", "e_ph", "e_rx", "P_fix"):              # E013: + P_fix
++            art = self.certs if self.m in ("P", "P_sig", "P_fix") else self.ecrls
+             k = 0
+             while k * self.L < self.T:
+                 if k * self.L >= self.warm:
+                     epochs += 1
+-                    if self.m in ("P", "P_sig"):
++                    if self.m in ("P", "P_sig", "P_fix"):
+                         items += len(art[k]) - (len(art[k - 1]) if k > 0 else 0)   # |Δlog_k|
+                     else:
+                         items += len(art[k])                                       # |CRL_k|
+@@ -842,7 +856,7 @@ class Sim:
+         (a'): not applicable (None) -- no periodic schedule, and its query count depends on
+         response delays (cache age runs from receipt), so no delay-free floor exists."""
+         m, L, T, warm = self.m, self.L, self.T, self.warm
+-        if m in ("P", "P_sig", "e", "e_rx"):
++        if m in ("P", "P_sig", "e", "e_rx", "P_fix"):                          # E013: + P_fix
+             k = 0; n = 0
+             while k * L < T:
+                 if k * L >= warm:
+@@ -1002,14 +1016,158 @@ def csv_line(row):
+     return buf.getvalue()
+ 
+ 
++# ------------------------------------------------------------------ driver (E013)
++# Everything above this line is the P7-E012 simulator plus the P_fix branch (E13-01).
++# The E012 driver (main/_main/analyse/write_report) is replaced by the E013 driver below.
++# result_row / csv_line / RES_COLS / X_COLS / run_task / cell_params above are E012 code unchanged.
++
++E13_SCOLS = ["part", "set", "cell", "L", "d", "g", "r", "p_late", "late_max_mult", "W", "dist", "method",
++             "seeds_ok", "seeds_missing",
++             "N1", "N1_event_p50", "N1_event_p95", "N1_event_mean", "N2", "N2_num", "N2_den", "N2_upd",
++             "N2_upd_den", "N2_sib", "N2_sib_den", "N2_block", "N2_timeout", "N3_full", "N3_core",
++             "N3_queries_per1000", "N3_verifs_per1000", "messages_per1000"] + \
++            [k + "_per1000" for k in Q_COMPONENTS + V_COMPONENTS] + \
++            ["items_per_epoch", "items_sum", "epochs", "calls", "held", "hold_p50", "hold_p95", "hold_max",
++             "wrongful_rev_blocks", "revoked_calls", "revoked_allowed",
++             "N2_out", "N2_out_num", "N2_out_den", "first_allow_mean", "first_allow_p95", "first_allow_max",
++             "first_allow_runs", "first_allow_missing_hosts"]          # = E012 summary.csv columns
++
++
++def build_cells_A(cfg):
++    """E012 build_cells restricted to part A (grid G01-G16 + diag D06/D16); part B not run (E13-06)."""
++    W = cfg["workload"]
++    base = {"T": W["T"], "warm": cfg["warmup_end"], "Delta": cfg["verdict"]["Delta"],
++            "rho": cfg["rho"], "dist": "uniform", "late_max_mult": 1, "outage": False, "W": 0}
++    cells = {}
++    G = cfg["grid"]
++    n = 0
++    for d in G["d"]:
++        for g in G["g"]:
++            for r in G["r"]:
++                for p in G["p_late"]:
++                    n += 1
++                    cells[("grid", "G%02d" % n)] = cell_params(base, L=G["L"], d=d, g=g, r=r, p_late=p)
++    for cid, c in cfg["diag_cells"].items():
++        cells[("diag", cid)] = cell_params(base, L=c["L"], d=c["d"], g=c["g"], r=c["r"], p_late=c["p_late"],
++                                           dist=c["dist"], late_max_mult=c["late_max_mult"])
++    return cells
++
++
++SET_ORDER = {"grid": 0, "diag": 1, "outage": 2}
++
++
++def sort_results(results):
++    results.sort(key=lambda r: (SET_ORDER[r[0]], r[1], ALL_METHODS.index(r[2]), r[3]))   # = E012 analyse
++
++
++def results_line(cells, r):
++    """results.csv row exactly as the E012 analyse() wrote it (part A)."""
++    setname, cid, method, seed, res, errs = r
++    cp = cells[(setname, cid)]
++    if res["status"] != "ok":
++        return csv_line(result_row(cells, r) + ["B" if setname == "outage" else "A", cp["W"], "",
++                                                cp["late_max_mult"]] + [""] * 7)
++    fa = res["_x_first_allow_max"]
++    return csv_line(result_row(cells, r) + [
++        "B" if setname == "outage" else "A", cp["W"], "" if res["_t_o"] is None else res["_t_o"],
++        cp["late_max_mult"], res["q_total"] + res["v_total"], res["_x_items"], res["_x_epochs"],
++        res["_x_out_normal"] if cp["outage"] else "", res["_x_out_err"] if cp["outage"] else "",
++        "" if fa is None else fa, res["_x_first_allow_missing"] if cp["outage"] else ""])
++
++
++def summarise(cells, results, methods):
++    """Per (cell, method) summary rows, computed with the E012 analyse() code (copied unchanged)."""
++    set_of = {c: s for (s, c) in cells}
++    ordered = sorted(cells, key=lambda k: (SET_ORDER[k[0]], k[1]))
++    A_cells = [c for (s, c) in ordered]
++    agg = {}
++    for (setname, cid, method, seed, res, errs) in results:
++        a = agg.setdefault((cid, method), {"ok": 0, "missing": 0, "hist": {}, "n1max": 0, "n1ev": [], "sums": {},
++                                           "fa": [], "fa_missing": 0})
++        if res["status"] != "ok":
++            a["missing"] += 1
++            continue
++        a["ok"] += 1
++        a["n1max"] = max(a["n1max"], res["N1_run"])
++        a["n1ev"] += res["_x_n1_list"]
++        for k, v in res.items():
++            if isinstance(v, int) and not k.startswith("_") and k not in ("attempts", "N1_run", "ev_window_run"):
++                a["sums"][k] = a["sums"].get(k, 0) + v
++        for k in ("_x_items", "_x_epochs", "_x_out_normal", "_x_out_err"):
++            a["sums"][k] = a["sums"].get(k, 0) + res[k]
++        if res["_x_first_allow_max"] is not None:
++            a["fa"].append(res["_x_first_allow_max"])
++        a["fa_missing"] += res["_x_first_allow_missing"]
++        for k, v in res["_hold_hist"].items():
++            a["hist"][k] = a["hist"].get(k, 0) + v
++
++    def ratio(x, y):
++        return (x / y) if y else ""
++
++    summary = {}
++    lines = {}
++    for cid in A_cells:
++        for method in methods:
++            a = agg[(cid, method)]
++            s = a["sums"]
++            cp = cells[(set_of[cid], cid)]
++            calls = s.get("calls", 0)
++
++            def p1(k, s=s, calls=calls):
++                return (1000.0 * s.get(k, 0) / calls) if calls else ""
++            ev = sorted(a["n1ev"])
++            fa = sorted(a["fa"])
++            row = {
++                "part": "A", "set": set_of[cid], "cell": cid,
++                "L": cp["L"], "d": cp["d"], "g": cp["g"], "r": cp["r"], "p_late": cp["p_late"],
++                "late_max_mult": cp["late_max_mult"], "W": cp["W"], "dist": cp["dist"], "method": method,
++                "seeds_ok": a["ok"], "seeds_missing": a["missing"],
++                "N1": a["n1max"], "N1_event_p50": ev[(len(ev) - 1) // 2] if ev else "",
++                "N1_event_p95": ev[max(0, math.ceil(0.95 * len(ev)) - 1)] if ev else "",
++                "N1_event_mean": (sum(ev) / len(ev)) if ev else "",
++                "N2": ratio(s.get("normal_err", 0), s.get("normal", 0)),
++                "N2_num": s.get("normal_err", 0), "N2_den": s.get("normal", 0),
++                "N2_upd": ratio(s.get("upd_err", 0), s.get("upd_normal", 0)),
++                "N2_upd_den": s.get("upd_normal", 0),
++                "N2_sib": ratio(s.get("sib_err", 0), s.get("sib_normal", 0)),
++                "N2_sib_den": s.get("sib_normal", 0),
++                "N2_block": s.get("normal_err_block", 0), "N2_timeout": s.get("normal_err_timeout", 0),
++                "N3_full": (1000.0 * (s.get("q_total", 0) + s.get("v_total", 0)) / calls) if calls else "",
++                "N3_core": (1000.0 * (s.get("q_total", 0) + s.get("v_total", 0) - s.get("v_toolsig", 0))
++                            / calls) if calls else "",
++                "N3_queries_per1000": p1("q_total"), "N3_verifs_per1000": p1("v_total"),
++                "messages_per1000": p1("messages"),
++                "items_per_epoch": ratio(s.get("_x_items", 0), s.get("_x_epochs", 0)),
++                "items_sum": s.get("_x_items", 0), "epochs": s.get("_x_epochs", 0),
++                "calls": calls, "held": s.get("held", 0),
++                "hold_p50": pct(a["hist"], 0.5), "hold_p95": pct(a["hist"], 0.95),
++                "hold_max": max(a["hist"]) if a["hist"] else "",
++                "wrongful_rev_blocks": s.get("wrongful_rev_blocks", 0),
++                "revoked_calls": s.get("revoked_calls", 0), "revoked_allowed": s.get("revoked_allowed", 0),
++                "N2_out": ratio(s.get("_x_out_err", 0), s.get("_x_out_normal", 0)) if cp["outage"] else "",
++                "N2_out_num": s.get("_x_out_err", 0) if cp["outage"] else "",
++                "N2_out_den": s.get("_x_out_normal", 0) if cp["outage"] else "",
++                "first_allow_mean": (sum(fa) / len(fa)) if fa else "",
++                "first_allow_p95": fa[max(0, math.ceil(0.95 * len(fa)) - 1)] if fa else "",
++                "first_allow_max": fa[-1] if fa else "",
++                "first_allow_runs": len(fa) if cp["outage"] else "",
++                "first_allow_missing_hosts": a["fa_missing"] if cp["outage"] else "",
++            }
++            for k in Q_COMPONENTS + V_COMPONENTS:
++                row[k + "_per1000"] = p1(k)
++            summary[(cid, method)] = row
++            lines[(cid, method)] = csv_line([row[c] for c in E13_SCOLS])
++    return A_cells, set_of, summary, lines
++
++
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--config", default="config.yaml")
+     ap.add_argument("--out", default=None)
+     ap.add_argument("--seeds", default=None, help="smoke only: comma list overriding config seeds")
+     ap.add_argument("--procs", type=int, default=None)
+-    ap.add_argument("--skip-regression-compare", action="store_true",
+-                    help="smoke only (a subset of seeds cannot match the full E003 file)")
++    ap.add_argument("--smoke", action="store_true",
++                    help="smoke only: regression is compared by key only (a seed subset cannot match whole files)")
+     args = ap.parse_args()
+     here = os.path.dirname(os.path.abspath(__file__))
+     cfg_path = args.config if os.path.isabs(args.config) else os.path.join(here, args.config)
+@@ -1019,8 +1177,7 @@ def main():
+     out = args.out or here
+     os.makedirs(out, exist_ok=True)
+     logf = open(os.path.join(out, "log.txt"), "w", encoding="utf-8")
+-
+-    try:                                   # console may be cp949; log.txt is always UTF-8
++    try:
+         sys.stdout.reconfigure(errors="backslashreplace")
+     except Exception:
+         pass
+@@ -1038,35 +1195,46 @@ def main():
+         log("FATAL\n" + traceback.format_exc())
+         raise
+     finally:
+-        log("P7-E012 end %s (wall-clock bookkeeping only)" % datetime.now().isoformat(timespec="seconds"))
++        log("P7-E013 end %s (wall-clock bookkeeping only)" % datetime.now().isoformat(timespec="seconds"))
+         logf.close()
+ 
+ 
+ def _main(cfg, cfg_path, here, out, args, log):
+-    log("P7-E012 start %s (wall-clock bookkeeping only; not used by any metric or verdict)"
++    log("P7-E013 start %s (wall-clock bookkeeping only; not used by any metric or verdict)"
+         % datetime.now().isoformat(timespec="seconds"))
+     with open(os.path.abspath(__file__), "rb") as fh:
+         log("run.py sha256 %s" % hashlib.sha256(fh.read()).hexdigest())
+     with open(cfg_path, "rb") as fh:
+         log("config.yaml sha256 %s" % hashlib.sha256(fh.read()).hexdigest())
+     log("python %s" % sys.version.replace("\n", " "))
++
++    def sha(b):
++        return hashlib.sha256(b).hexdigest()
+     R = cfg["regression"]
+     ref = {}
+-    for key in ("results", "results_extra"):
+-        pth = os.path.normpath(os.path.join(here, R["e003_" + key]))
++    for key in ("results", "summary"):
++        pth = os.path.normpath(os.path.join(here, R["e012_" + key]))
+         with open(pth, "rb") as fh:
+             b = fh.read()
+-        sha = hashlib.sha256(b).hexdigest()
+-        log("E003 %s.csv sha256 %s (expected %s)" % (key, sha, R["e003_" + key + "_sha256"]))
+-        if sha != R["e003_" + key + "_sha256"]:
+-            log("STOP: E003 %s.csv sha256 differs from config" % key)
++        log("E012 %s.csv sha256 %s (expected %s)" % (key, sha(b), R["e012_" + key + "_sha256"]))
++        if sha(b) != R["e012_" + key + "_sha256"]:
++            log("STOP: E012 %s.csv sha256 differs from config" % key)
+             sys.exit(3)
+-        ref[key] = b
+-    cells = build_cells(cfg)
+-    phase1, phase2 = build_tasks(cfg, cells)
+-    log("cells: grid %d, diag %d, outage %d; phase1 (E003 regression) %d runs, phase2 %d runs, seeds %d"
+-        % (sum(1 for k in cells if k[0] == "grid"), sum(1 for k in cells if k[0] == "diag"),
+-           sum(1 for k in cells if k[0] == "outage"), len(phase1), len(phase2), len(cfg["seeds"])))
++        ref[key] = b.decode("utf-8").splitlines(keepends=True)
++
++    cells = build_cells_A(cfg)
++    seeds = cfg["seeds"]
++    reg_methods = cfg["regression_methods"]          # P, e, e_rx
++    new_methods = cfg["new_methods"]                 # P_fix
++    methods = cfg["methods"]                         # P, P_fix, e, e_rx (summary order)
++    W = cfg["workload"]
++    ordered = sorted(cells, key=lambda k: (SET_ORDER[k[0]], k[1]))
++    phase1 = [(s, c, m, sd, cells[(s, c)], W) for (s, c) in ordered for m in reg_methods for sd in seeds]
++    phase2 = [(s, c, m, sd, cells[(s, c)], W) for (s, c) in ordered for m in new_methods for sd in seeds]
++    log("cells: part A %d (grid %d, diag %d); part B not run; phase1 (regression vs E012: %s) %d runs, "
++        "phase2 (%s) %d runs, seeds %d"
++        % (len(cells), sum(1 for k in cells if k[0] == "grid"), sum(1 for k in cells if k[0] == "diag"),
++           ",".join(reg_methods), len(phase1), ",".join(new_methods), len(phase2), len(seeds)))
+     procs = args.procs or max(1, (os.cpu_count() or 2) - 2)
+     log("processes %d" % procs)
+ 
+@@ -1078,426 +1246,206 @@ def _main(cfg, cfg_path, here, out, args, log):
+                 setname, cid, method, seed, rr, errs = r
+                 for e in errs:
+                     log("ERROR %s %s %s seed %d attempt-failure:\n%s" % (setname, cid, method, seed, e))
+-                if (i + 1) % 4000 == 0:
++                if (i + 1) % 2000 == 0:
+                     log("%s progress %d/%d" % (label, i + 1, len(tasks)))
+         return res
+ 
+-    # ---- phase 1: regression (pre-reg 2절, E12-07) -- stop if not byte-identical
++    # ---- phase 1: regression P, (e), (e-rx) vs E012 (E13-03) -- stop if not byte-identical
+     res1 = run_batch(phase1, "phase1")
+-    res1.sort(key=lambda r: (r[1], METHODS.index(r[2]), r[3]))
+-    new_main = csv_line(RES_COLS) + "".join(csv_line(result_row(cells, r)) for r in res1)
+-    new_extra = csv_line(["set", "cell", "method", "sub", "seed", "status", "v_toolsig_init", "n3_full_count",
+-                          "n3_core_count", "n3_min_count"]) + "".join(csv_line(extra_row_e003(r)) for r in res1)
+-    nb_main, nb_extra = new_main.encode("utf-8"), new_extra.encode("utf-8")
+-    ref_lines = ref["results"].decode("utf-8").splitlines(keepends=True)
+-    refx_lines = ref["results_extra"].decode("utf-8").splitlines(keepends=True)
+-    new_lines = new_main.splitlines(keepends=True)
+-    newx_lines = new_extra.splitlines(keepends=True)
+-    def keyed(lines):                      # (cell, method, sub, seed) -> line
+-        m = {}
+-        for ln in lines[1:]:
+-            f = next(csv.reader([ln]))
+-            m[(f[1], f[2] if len(f) == 10 else f[8], f[3] if len(f) == 10 else f[9], f[4] if len(f) == 10 else f[10])] = ln
+-        return m
+-    ref_k, refx_k = keyed(ref_lines), keyed(refx_lines)
++    sort_results(res1)
++    new_res_lines = [results_line(cells, r) for r in res1]
++    seedset = set(str(s) for s in seeds)
++    ref_res = []
++    ref_res_key = {}
++    for ln in ref["results"][1:]:
++        f = next(csv.reader([ln]))
++        if f[len(RES_COLS)] == "A" and f[8] in reg_methods:    # columns part, method
++            ref_res_key[(f[1], f[8], f[10])] = ln
++            if f[10] in seedset:
++                ref_res.append(ln)
++    hdr_ok = csv_line(RES_COLS + X_COLS) == ref["results"][0]
+     reg_rows = []
+     n_same = 0
+-    for ln, lnx in zip(new_lines[1:], newx_lines[1:]):
++    for ln, r in zip(new_res_lines, res1):
++        key = (r[1], r[2], str(r[3]))
++        same = int(ref_res_key.get(key) == ln)
++        n_same += same
++        reg_rows.append(["results", key[0], key[1], key[2], same])
++    res_bytes_ok = hdr_ok and "".join(new_res_lines) == "".join(ref_res)
++    A1, set_of1, summ1, slines1 = summarise(cells, res1, reg_methods)
++    ref_sum_key = {}
++    for ln in ref["summary"][1:]:
+         f = next(csv.reader([ln]))
+-        key = (f[1], f[8], f[9], f[10])
+-        a = int(ref_k.get(key) == ln)
+-        b = int(refx_k.get(key) == lnx)
+-        n_same += a and b
+-        reg_rows.append([key[0], key[1], key[2], key[3], a, b, int(a and b)])
++        if f[0] == "A" and f[11] in reg_methods:
++            ref_sum_key[(f[2], f[11])] = ln
++    shdr_ok = csv_line(E13_SCOLS) == ref["summary"][0]
++    n_sum_same = 0
++    new_sum = []
++    ref_sum = []
++    for c in A1:
++        for m in reg_methods:
++            same = int(ref_sum_key.get((c, m)) == slines1[(c, m)])
++            n_sum_same += same
++            reg_rows.append(["summary", c, m, "all", same])
++            new_sum.append(slines1[(c, m)])
++            ref_sum.append(ref_sum_key.get((c, m), ""))
++    sum_bytes_ok = shdr_ok and "".join(new_sum) == "".join(ref_sum)
+     with open(os.path.join(out, "regression.csv"), "w", newline="", encoding="utf-8") as fh:
+         w = csv.writer(fh)
+-        w.writerow(["cell", "method", "sub", "seed", "results_row_identical", "extra_row_identical", "both"])
++        w.writerow(["file", "cell", "method", "seed", "row_byte_identical_to_E012"])
+         for r in reg_rows:
+             w.writerow(r)
+-
+-    def sha(b):
+-        return hashlib.sha256(b).hexdigest()
+-    reg_ok = nb_main == ref["results"] and nb_extra == ref["results_extra"]
+-    log("regression (pre-reg 2절): E003 rows %d, E012 rows %d, rows identical by key %d; "
+-        "results.csv sha256 E003 %s / E012-regen %s; results_extra.csv sha256 E003 %s / E012-regen %s -> %s"
+-        % (len(ref_lines) - 1, len(new_lines) - 1, n_same, sha(ref["results"]), sha(nb_main),
+-           sha(ref["results_extra"]), sha(nb_extra), "PASS" if reg_ok else "FAIL"))
+-    if not reg_ok and not args.skip_regression_compare:
+-        log("STOP: regression failed -- phase 2 not run (pre-reg 7절)")
++    reg_ok = res_bytes_ok and sum_bytes_ok and n_same == len(res1) and n_sum_same == len(A1) * len(reg_methods)
++    log("regression (E13-03): results rows %d, identical to E012 by key %d, concatenated bytes %s "
++        "(sha256 E012-subset %s / E013 %s); summary rows %d, identical %d, concatenated bytes %s -> %s"
++        % (len(res1), n_same, "same" if res_bytes_ok else "DIFF",
++           sha("".join(ref_res).encode("utf-8")), sha("".join(new_res_lines).encode("utf-8")),
++           len(A1) * len(reg_methods), n_sum_same, "same" if sum_bytes_ok else "DIFF",
++           "PASS" if reg_ok else "FAIL"))
++    if not reg_ok and not args.smoke:
++        log("STOP: regression failed -- phase 2 (P_fix) not run (E13-03)")
+         with open(os.path.join(out, "verdict.md"), "w", encoding="utf-8", newline="\n") as fh:
+-            fh.write("# P7-E012 판정 보고\n\n- 상태: **중단 — 회귀 점검 실패** (E003 바이트 대조 %d/%d행 일치). 판정하지 않음.\n"
+-                     % (n_same, len(ref_lines) - 1))
++            fh.write("# P7-E013 판정 보고\n\n- 상태: **중단 — 회귀 점검 실패** (results %d/%d행 · summary %d/%d행 일치). "
++                     "P_fix 실행하지 않음.\n" % (n_same, len(res1), n_sum_same, len(A1) * len(reg_methods)))
+         sys.exit(2)
+ 
+-    # ---- phase 2
++    # ---- phase 2: P_fix
+     res2 = run_batch(phase2, "phase2")
+-    keep = [r for r in res1 if r[2] == "P"] + res2
+-    analyse(cfg, cells, keep, out, log, reg_ok, n_same, len(ref_lines) - 1)
+-
+-
+-def analyse(cfg, cells, results, out, log, reg_ok, reg_same, reg_rows):
+-    import numpy as np
+-    log("numpy %s (bootstrap only)" % np.__version__)
+-    seeds = sorted(cfg["seeds"])
+-    sidx = {s: i for i, s in enumerate(seeds)}
+-    SET_ORDER = {"grid": 0, "diag": 1, "outage": 2}
+-    results.sort(key=lambda r: (SET_ORDER[r[0]], r[1], ALL_METHODS.index(r[2]), r[3]))
+-    ordered = sorted(cells, key=lambda k: (SET_ORDER[k[0]], k[1]))
+-    A_cells = [c for (s, c) in ordered if s in ("grid", "diag")]
+-    B_cells = [c for (s, c) in ordered if s == "outage"]
+-    set_of = {c: s for (s, c) in cells}
+-    A_M = cfg["partA_methods"]
+-    B_M = cfg["partB_methods"]
+-
+-    n_fail_attempts = 0
+-    n_missing = 0
++    results = res1 + res2
++    sort_results(results)
++    n_fail_attempts = sum(len(r[5]) for r in results)
++    n_missing = sum(1 for r in results if r[4]["status"] != "ok")
+     with open(os.path.join(out, "results.csv"), "w", newline="", encoding="utf-8") as fh:
+-        w = csv.writer(fh)
+-        w.writerow(RES_COLS + X_COLS)
++        fh.write(csv_line(RES_COLS + X_COLS))
+         for r in results:
+-            setname, cid, method, seed, res, errs = r
+-            cp = cells[(setname, cid)]
+-            n_fail_attempts += len(errs)
+-            if res["status"] != "ok":
+-                n_missing += 1
+-                w.writerow(result_row(cells, r) + ["B" if setname == "outage" else "A", cp["W"], "",
+-                                                   cp["late_max_mult"]] + [""] * 7)
+-                continue
+-            fa = res["_x_first_allow_max"]
+-            w.writerow(result_row(cells, r) + [
+-                "B" if setname == "outage" else "A", cp["W"], "" if res["_t_o"] is None else res["_t_o"],
+-                cp["late_max_mult"], res["q_total"] + res["v_total"], res["_x_items"], res["_x_epochs"],
+-                res["_x_out_normal"] if cp["outage"] else "", res["_x_out_err"] if cp["outage"] else "",
+-                "" if fa is None else fa, res["_x_first_allow_missing"] if cp["outage"] else ""])
+-
+-    per = {}
+-    agg = {}
+-    for (setname, cid, method, seed, res, errs) in results:
+-        a = agg.setdefault((cid, method), {"ok": 0, "missing": 0, "hist": {}, "n1max": 0, "n1ev": [], "sums": {},
+-                                           "fa": [], "fa_missing": 0})
+-        if res["status"] != "ok":
+-            a["missing"] += 1
+-            continue
+-        a["ok"] += 1
+-        a["n1max"] = max(a["n1max"], res["N1_run"])
+-        a["n1ev"] += res["_x_n1_list"]
+-        for k, v in res.items():
+-            if isinstance(v, int) and not k.startswith("_") and k not in ("attempts", "N1_run", "ev_window_run"):
+-                a["sums"][k] = a["sums"].get(k, 0) + v
+-        for k in ("_x_items", "_x_epochs", "_x_out_normal", "_x_out_err"):
+-            a["sums"][k] = a["sums"].get(k, 0) + res[k]
+-        if res["_x_first_allow_max"] is not None:
+-            a["fa"].append(res["_x_first_allow_max"])
+-        a["fa_missing"] += res["_x_first_allow_missing"]
+-        for k, v in res["_hold_hist"].items():
+-            a["hist"][k] = a["hist"].get(k, 0) + v
+-        arr = per.setdefault((cid, method), np.zeros((len(seeds), 5), dtype=np.int64))
+-        full = res["q_total"] + res["v_total"]
+-        arr[sidx[seed]] = [res["normal_err"], res["normal"], full, full - res["v_toolsig"], res["calls"]]
+-
+-    def ratio(x, y):
+-        return (x / y) if y else ""
+-
+-    scols = ["part", "set", "cell", "L", "d", "g", "r", "p_late", "late_max_mult", "W", "dist", "method",
+-             "seeds_ok", "seeds_missing",
+-             "N1", "N1_event_p50", "N1_event_p95", "N1_event_mean", "N2", "N2_num", "N2_den", "N2_upd",
+-             "N2_upd_den", "N2_sib", "N2_sib_den", "N2_block", "N2_timeout", "N3_full", "N3_core",
+-             "N3_queries_per1000", "N3_verifs_per1000", "messages_per1000"] + \
+-            [k + "_per1000" for k in Q_COMPONENTS + V_COMPONENTS] + \
+-            ["items_per_epoch", "items_sum", "epochs", "calls", "held", "hold_p50", "hold_p95", "hold_max",
+-             "wrongful_rev_blocks", "revoked_calls", "revoked_allowed",
+-             "N2_out", "N2_out_num", "N2_out_den", "first_allow_mean", "first_allow_p95", "first_allow_max",
+-             "first_allow_runs", "first_allow_missing_hosts"]
+-    summary = {}
++            fh.write(results_line(cells, r))
++    A_cells, set_of, summary, slines = summarise(cells, results, methods)
+     with open(os.path.join(out, "summary.csv"), "w", newline="", encoding="utf-8") as fh:
++        fh.write(csv_line(E13_SCOLS))
++        for c in A_cells:
++            for m in methods:
++                fh.write(slines[(c, m)])
++
++    # ---- success criteria (02_설계.md 8절 P7-E013 행, E13-04)
++    Delta = cfg["verdict"]["Delta"]
++    runs = {(r[1], r[2], r[3]): r[4] for r in results}
++    c1_cells = [c for c in A_cells if summary[(c, "P_fix")]["N1"] <= Delta]
++    c1 = len(c1_cells) == len(A_cells)
++    G = [c for c in A_cells if set_of[c] == "grid"]
++    c2_rows = []
++    for c in G:
++        sp, sf = summary[(c, "P")], summary[(c, "P_fix")]
++        eqN1 = sf["N1"] == sp["N1"]
++        eqN2 = sf["N2"] == sp["N2"] and sf["N2_num"] == sp["N2_num"] and sf["N2_den"] == sp["N2_den"]
++        eqN3 = sf["N3_full"] == sp["N3_full"]
++        nd = 0
++        for s in seeds:
++            a, b = runs[(c, "P", s)], runs[(c, "P_fix", s)]
++            if any(a.get(k) != b.get(k) for k in ("N1_run", "n1_events", "normal_err", "normal", "q_total",
++                                                   "v_total", "calls", "held")):
++                nd += 1
++        c2_rows.append((c, sp["N1"], sf["N1"], sp["N2"], sf["N2"], sp["N3_full"], sf["N3_full"],
++                        sp["held"], sf["held"], int(eqN1), int(eqN2), int(eqN3), nd))
++    c2 = all(r[9] and r[10] and r[11] for r in c2_rows)
++    d58 = runs.get(("D06", "P_fix", 58))
++    d58p = runs.get(("D06", "P", 58))
++    c3 = d58 is not None and d58["status"] == "ok" and d58["N1_run"] < Delta
++    ok_all = c1 and c2 and c3 and reg_ok and n_missing == 0
++
++    with open(os.path.join(out, "criteria.csv"), "w", newline="", encoding="utf-8") as fh:
+         w = csv.writer(fh)
+-        w.writerow(scols)
+-        for cid in A_cells + B_cells:
+-            for method in (A_M if cid in A_cells else B_M):
+-                a = agg[(cid, method)]
+-                s = a["sums"]
+-                cp = cells[(set_of[cid], cid)]
+-                calls = s.get("calls", 0)
+-
+-                def p1(k, s=s, calls=calls):
+-                    return (1000.0 * s.get(k, 0) / calls) if calls else ""
+-                ev = sorted(a["n1ev"])
+-                fa = sorted(a["fa"])
+-                row = {
+-                    "part": "B" if cid in B_cells else "A", "set": set_of[cid], "cell": cid,
+-                    "L": cp["L"], "d": cp["d"], "g": cp["g"], "r": cp["r"], "p_late": cp["p_late"],
+-                    "late_max_mult": cp["late_max_mult"], "W": cp["W"], "dist": cp["dist"], "method": method,
+-                    "seeds_ok": a["ok"], "seeds_missing": a["missing"],
+-                    "N1": a["n1max"], "N1_event_p50": ev[(len(ev) - 1) // 2] if ev else "",
+-                    "N1_event_p95": ev[max(0, math.ceil(0.95 * len(ev)) - 1)] if ev else "",
+-                    "N1_event_mean": (sum(ev) / len(ev)) if ev else "",
+-                    "N2": ratio(s.get("normal_err", 0), s.get("normal", 0)),
+-                    "N2_num": s.get("normal_err", 0), "N2_den": s.get("normal", 0),
+-                    "N2_upd": ratio(s.get("upd_err", 0), s.get("upd_normal", 0)),
+-                    "N2_upd_den": s.get("upd_normal", 0),
+-                    "N2_sib": ratio(s.get("sib_err", 0), s.get("sib_normal", 0)),
+-                    "N2_sib_den": s.get("sib_normal", 0),
+-                    "N2_block": s.get("normal_err_block", 0), "N2_timeout": s.get("normal_err_timeout", 0),
+-                    "N3_full": (1000.0 * (s.get("q_total", 0) + s.get("v_total", 0)) / calls) if calls else "",
+-                    "N3_core": (1000.0 * (s.get("q_total", 0) + s.get("v_total", 0) - s.get("v_toolsig", 0))
+-                                / calls) if calls else "",
+-                    "N3_queries_per1000": p1("q_total"), "N3_verifs_per1000": p1("v_total"),
+-                    "messages_per1000": p1("messages"),
+-                    "items_per_epoch": ratio(s.get("_x_items", 0), s.get("_x_epochs", 0)),
+-                    "items_sum": s.get("_x_items", 0), "epochs": s.get("_x_epochs", 0),
+-                    "calls": calls, "held": s.get("held", 0),
+-                    "hold_p50": pct(a["hist"], 0.5), "hold_p95": pct(a["hist"], 0.95),
+-                    "hold_max": max(a["hist"]) if a["hist"] else "",
+-                    "wrongful_rev_blocks": s.get("wrongful_rev_blocks", 0),
+-                    "revoked_calls": s.get("revoked_calls", 0), "revoked_allowed": s.get("revoked_allowed", 0),
+-                    "N2_out": ratio(s.get("_x_out_err", 0), s.get("_x_out_normal", 0)) if cp["outage"] else "",
+-                    "N2_out_num": s.get("_x_out_err", 0) if cp["outage"] else "",
+-                    "N2_out_den": s.get("_x_out_normal", 0) if cp["outage"] else "",
+-                    "first_allow_mean": (sum(fa) / len(fa)) if fa else "",
+-                    "first_allow_p95": fa[max(0, math.ceil(0.95 * len(fa)) - 1)] if fa else "",
+-                    "first_allow_max": fa[-1] if fa else "",
+-                    "first_allow_runs": len(fa) if cp["outage"] else "",
+-                    "first_allow_missing_hosts": a["fa_missing"] if cp["outage"] else "",
+-                }
+-                for k in Q_COMPONENTS + V_COMPONENTS:
+-                    row[k + "_per1000"] = p1(k)
+-                summary[(cid, method)] = row
+-                w.writerow([row[c] for c in scols])
+-
+-    # ---- seed-level bootstrap (E-06 / E12-13)
+-    BS = cfg["bootstrap"]
+-    brng = random.Random(BS["seed"])
+-    nS = len(seeds)
+-    C = np.zeros((BS["resamples"], nS), dtype=np.int64)
+-    for b in range(BS["resamples"]):
+-        for _ in range(nS):
+-            C[b, brng.randrange(nS)] += 1
+-    q_lo, q_hi = BS["ci_low_pct"], BS["ci_high_pct"]
+-    boot = {}
+-    for k, arr in per.items():
+-        if k[0] not in A_cells or agg[k]["missing"]:
+-            continue
+-        Sm = C @ arr
+-        boot[k] = {"N2": Sm[:, 0] / Sm[:, 1], "N3_full": 1000.0 * Sm[:, 2] / Sm[:, 4]}
+-
+-    def ci(x):
+-        lo, hi = np.percentile(x, [q_lo, q_hi])
+-        return float(lo), float(hi)
+-
+-    with open(os.path.join(out, "ci.csv"), "w", newline="", encoding="utf-8") as fh:
+-        w = csv.writer(fh)
+-        w.writerow(["cell", "method", "metric", "point", "ci_lo", "ci_hi"])
+-        for cid in A_cells:
+-            for m in A_M:
+-                for met in ("N2", "N3_full"):
+-                    if (cid, m) in boot:
+-                        lo, hi = ci(boot[(cid, m)][met])
+-                        w.writerow([cid, m, met, summary[(cid, m)][met], lo, hi])
+-                    else:
+-                        w.writerow([cid, m, met, summary[(cid, m)][met], "", ""])
+-
+-    V = cfg["verdict"]
+-    Delta, e2, e3 = V["Delta"], V["eps2"], V["eps3"]
+-    comp = {}
+-    with open(os.path.join(out, "compare.csv"), "w", newline="", encoding="utf-8") as fh:
+-        w = csv.writer(fh)
+-        w.writerow(["cell", "method", "versus", "N1_method", "N1_P", "N2_diff_point", "N2_diff_lo", "N2_diff_hi",
+-                    "N2_ci_rule", "N3_rel_point", "N3_rel_lo", "N3_rel_hi", "N3_ci_rule",
+-                    "items_per_epoch_method", "items_per_epoch_P"])
+-        for cid in A_cells:
+-            for B in E_METHODS:
+-                sp, sb = summary[(cid, "P")], summary[(cid, B)]
+-                if (cid, B) not in boot or (cid, "P") not in boot:
+-                    w.writerow([cid, B, "P", sb["N1"], sp["N1"]] + [""] * 8 + [sb["items_per_epoch"],
+-                                                                             sp["items_per_epoch"]])
+-                    continue
+-                bp, bb = boot[(cid, "P")], boot[(cid, B)]
+-                d2lo, d2hi = ci(bb["N2"] - bp["N2"])
+-                rlo, rhi = ci(bb["N3_full"] / bp["N3_full"] - 1.0)
+-                row = [cid, B, "P", sb["N1"], sp["N1"], sb["N2"] - sp["N2"], d2lo, d2hi, int(d2lo > e2),
+-                       sb["N3_full"] / sp["N3_full"] - 1.0, rlo, rhi, int(rlo > e3),
+-                       sb["items_per_epoch"], sp["items_per_epoch"]]
+-                comp[(cid, B)] = row
+-                w.writerow(row)
+-
+-    # ---- S_e (pre-reg 6절), versus P, N3-full (= core)
+-    S = {}
+-    worse = {}
+-    cipass = {}
+-    with open(os.path.join(out, "verdict.csv"), "w", newline="", encoding="utf-8") as fh:
+-        w = csv.writer(fh)
+-        w.writerow(["cell", "method", "N1_e", "N2_e", "N3_e", "N1_P", "N2_P", "N3_P", "worse_N1", "worse_N2",
+-                    "worse_N3", "S_e", "ci_rule_pass_N2", "ci_rule_pass_N3", "N1_worse_no_ci",
+-                    "used_in_verdict"])
+-        for cid in A_cells:
+-            Pr = summary[(cid, "P")]
+-            for B in E_METHODS:
+-                Br = summary[(cid, B)]
+-                f1 = Br["N1"] > Delta
+-                f2 = Br["N2"] > Pr["N2"] + e2
+-                f3 = Br["N3_full"] > (1 + e3) * Pr["N3_full"]
+-                s_ok = not (f1 or f2 or f3)
+-                r = comp.get((cid, B))
+-                c2 = bool(f2 and r and r[8])
+-                c3 = bool(f3 and r and r[12])
+-                S[(cid, B)] = s_ok
+-                worse[(cid, B)] = (f1, f2, f3)
+-                cipass[(cid, B)] = (c2, c3, f1)
+-                w.writerow([cid, B, Br["N1"], Br["N2"], Br["N3_full"], Pr["N1"], Pr["N2"], Pr["N3_full"],
+-                            int(f1), int(f2), int(f3), int(s_ok), int(c2), int(c3), int(f1), int(B == "e")])
+-
+-    missing_A = [(c, m) for c in A_cells for m in A_M if agg[(c, m)]["missing"]]
+-    Se_cells = [c for c in A_cells if S[(c, "e")]]
+-    notSe = [c for c in A_cells if not S[(c, "e")]]
+-    notSe_ci = [c for c in notSe if any(cipass[(c, "e")])]
+-    P_fail = [c for c in A_cells if summary[(c, "P")]["N1"] > Delta]
+-
+-    # invariants (pre-reg 7절, E12-12)
+-    inv = []
+-    for c in A_cells:
+-        cp = cells[(set_of[c], c)]
+-        if cp["p_late"] == 0:
+-            for m in ("P", "e"):
+-                n1 = summary[(c, m)]["N1"]
+-                inv.append(("%s N1 < L+d (p_late=0)" % m, c, n1, cp["L"] + cp["d"], n1 < cp["L"] + cp["d"]))
+-            wr = summary[(c, "e")]["wrongful_rev_blocks"]
+-            inv.append(("(e) wrongful revocation blocks = 0", c, wr, 0, wr == 0))
+-    inv.append(("regression: E003 outputs byte-identical", "E003 grid", "PASS" if reg_ok else "FAIL", "PASS", reg_ok))
+-    inv_fail = [r for r in inv if not r[4]]
+-    ref_wr = [(c, m, summary[(c, m)]["wrongful_rev_blocks"]) for c in A_cells + B_cells
+-              for m in (A_M if c in A_cells else B_M)]
+-    with open(os.path.join(out, "invariants.csv"), "w", newline="", encoding="utf-8") as fh:
++        w.writerow(["criterion", "where", "value", "bound", "pass"])
++        for c in A_cells:
++            v = summary[(c, "P_fix")]["N1"]
++            w.writerow(["C1 P_fix N1 <= Delta", c, v, Delta, int(v <= Delta)])
++        for r in c2_rows:
++            w.writerow(["C2 P_fix N1 = P N1", r[0], r[2], r[1], r[9]])
++            w.writerow(["C2 P_fix N2 = P N2", r[0], r[4], r[3], r[10]])
++            w.writerow(["C2 P_fix N3_full = P N3_full", r[0], r[6], r[5], r[11]])
++        w.writerow(["C3 D06 seed 58 P_fix N1_run < Delta", "D06/seed58",
++                    "" if d58 is None else d58.get("N1_run", ""), Delta, int(c3)])
++        w.writerow(["regression P,e,e_rx byte-identical to E012", "results+summary", "PASS" if reg_ok else "FAIL",
++                    "PASS", int(reg_ok)])
++
++    # ---- P_fix versus (e): differences per cell (report only, no verdict -- E13-05)
++    cmp_rows = []
++    with open(os.path.join(out, "compare_Pfix_vs_e.csv"), "w", newline="", encoding="utf-8") as fh:
+         w = csv.writer(fh)
+-        w.writerow(["check", "where", "value", "bound", "pass"])
+-        for r in inv:
+-            w.writerow(list(r[:4]) + [int(r[4])])
+-        for (c, m, wr) in ref_wr:
+-            if not (m == "e" and c in A_cells and cells[(set_of[c], c)]["p_late"] == 0):
+-                w.writerow(["(reference, not an invariant) wrongful revocation blocks", "%s/%s" % (c, m), wr, 0,
+-                            int(wr == 0)])
+-    log("invariants: %d checks, %d fail" % (len(inv), len(inv_fail)))
+-    for r in inv_fail:
+-        log("INVARIANT FAIL %s" % (r,))
+-
+-    if inv_fail:
+-        verdict = "무효(불변식 위반 — 판정하지 않음)"
+-    elif missing_A:
+-        verdict = "중간(결측 칸)"
+-    elif P_fail:
+-        verdict = "제안 기각(N1_P > Δ 칸 있음)"
+-    elif not notSe:
+-        verdict = "P 고유 이득 없음"
+-    elif notSe_ci:
+-        verdict = "P 고유 이득 있음"
+-    else:
+-        verdict = "중간"
+-
+-    vj = {
+-        "verdict": verdict, "S_e_cells": len(Se_cells), "A_cells": len(A_cells), "S_e_cell_list": Se_cells,
+-        "notS_e_cells": notSe, "notS_e_cells_ci_rule_pass": notSe_ci,
+-        "notS_e_reasons": {c: {"worse_N1": worse[(c, "e")][0], "worse_N2": worse[(c, "e")][1],
+-                               "worse_N3": worse[(c, "e")][2], "ci_N2": cipass[(c, "e")][0],
+-                               "ci_N3": cipass[(c, "e")][1]} for c in notSe},
+-        "proposal_N1_over_Delta_cells": P_fail,
+-        "S_ref_e_ph_cells": sum(1 for c in A_cells if S[(c, "e_ph")]),
+-        "S_ref_e_rx_cells": sum(1 for c in A_cells if S[(c, "e_rx")]),
+-        "regression": "PASS" if reg_ok else "FAIL", "regression_rows_identical": reg_same,
+-        "regression_rows": reg_rows,
+-        "invariant_checks": len(inv), "invariant_failures": len(inv_fail),
+-        "attempt_failures": n_fail_attempts, "missing_runs": n_missing, "missing_A_cells": missing_A,
+-        "bootstrap": BS,
+-    }
++        w.writerow(["cell", "N1_Pfix", "N1_e", "N1_diff", "N2_Pfix", "N2_e", "N2_diff", "N3_Pfix", "N3_e",
++                    "N3_diff", "N3_rel_diff", "held_Pfix", "held_e", "held_diff",
++                    "N1_P", "N2_P", "N3_P", "held_P"])
++        for c in A_cells:
++            f, e, p = summary[(c, "P_fix")], summary[(c, "e")], summary[(c, "P")]
++            row = [c, f["N1"], e["N1"], f["N1"] - e["N1"], f["N2"], e["N2"], f["N2"] - e["N2"],
++                   f["N3_full"], e["N3_full"], f["N3_full"] - e["N3_full"], f["N3_full"] / e["N3_full"] - 1.0,
++                   f["held"], e["held"], f["held"] - e["held"], p["N1"], p["N2"], p["N3_full"], p["held"]]
++            cmp_rows.append(row)
++            w.writerow(row)
++
++    vj = {"run_id": "P7-E013", "success": ok_all,
++          "C1_PFix_N1_le_Delta_cells": len(c1_cells), "A_cells": len(A_cells), "C1": c1,
++          "C1_fail_cells": [c for c in A_cells if c not in c1_cells],
++          "C2_G_cells_equal_N1_N2_N3": sum(1 for r in c2_rows if r[9] and r[10] and r[11]), "C2": c2,
++          "C2_runs_differing_reference": sum(r[12] for r in c2_rows),
++          "C3_D06_seed58_N1_Pfix": None if d58 is None else d58.get("N1_run"),
++          "C3_D06_seed58_N1_P": None if d58p is None else d58p.get("N1_run"), "C3": c3,
++          "regression": "PASS" if reg_ok else "FAIL", "regression_results_rows": len(res1),
++          "regression_results_rows_identical": n_same,
++          "regression_summary_rows": len(A1) * len(reg_methods), "regression_summary_rows_identical": n_sum_same,
++          "attempt_failures": n_fail_attempts, "missing_runs": n_missing, "runs": len(results)}
+     with open(os.path.join(out, "verdict.json"), "w", encoding="utf-8") as fh:
+         json.dump(vj, fh, ensure_ascii=False, indent=1)
+-
+-    with open(os.path.join(out, "fig_outage_n2.csv"), "w", newline="", encoding="utf-8") as fh:
+-        w = csv.writer(fh)
+-        w.writerow(["g", "W", "method", "N2_out", "first_allow_mean", "first_allow_max"])
+-        for c in B_cells:
+-            for m in B_M:
+-                s = summary[(c, m)]
+-                w.writerow([s["g"], s["W"], m, s["N2_out"], s["first_allow_mean"], s["first_allow_max"]])
+-
+-    log("VERDICT (pre-reg 6절): %s | S_e cells %d/%d | notS_e %s | notS_e passing CI rule %s | P N1>Delta %s"
+-        % (verdict, len(Se_cells), len(A_cells), notSe, notSe_ci, P_fail))
+-    log("reference only: S cells (e-ph) %d, (e-rx) %d" % (vj["S_ref_e_ph_cells"], vj["S_ref_e_rx_cells"]))
++    log("CRITERIA: C1 P_fix N1<=Delta %d/%d cells -> %s | C2 G-cells P_fix=P (N1,N2,N3) %d/%d -> %s | "
++        "C3 D06 seed58 N1 P_fix %s (P %s) < %d -> %s | regression %s | success %s"
++        % (len(c1_cells), len(A_cells), c1, vj["C2_G_cells_equal_N1_N2_N3"], len(G), c2,
++           vj["C3_D06_seed58_N1_Pfix"], vj["C3_D06_seed58_N1_P"], Delta, c3, vj["regression"], ok_all))
+     log("attempt failures %d, missing runs %d" % (n_fail_attempts, n_missing))
+-    write_report(cfg, cells, set_of, A_cells, B_cells, A_M, B_M, summary, comp, worse, cipass, vj, inv, out)
++    write_report(cfg, cells, set_of, A_cells, methods, summary, c2_rows, cmp_rows, vj, out)
+ 
+ 
+-def write_report(cfg, cells, set_of, A_cells, B_cells, A_M, B_M, summary, comp, worse, cipass, vj, inv, out):
++def write_report(cfg, cells, set_of, A_cells, methods, summary, c2_rows, cmp_rows, vj, out):
+     """verdict.md generated from the computed values (no hand-written numbers)."""
+-    V = cfg["verdict"]
++    Delta = cfg["verdict"]["Delta"]
+     L = []
+-    L.append("# P7-E012 (B04) 판정 보고 (run.py가 생성 — 손으로 적은 수치 없음)\n")
+-    L.append("사전 등록 `01_B04_사전등록.md`(2026-11-17 등록) 6절 판정 줄. 출처 파일: `summary.csv` · `compare.csv` · "
+-             "`verdict.csv` · `verdict.json`. 시드 1–200 합산. N3 = N3-full(= core, (e) 계열·P 모두 도구 서명 검증 없음). "
+-             "Δ = %s · ε2 = %s · ε3 = %s.\n" % (V["Delta"], V["eps2"], V["eps3"]))
+-    L.append("## ① A부 판정 줄\n")
+-    L.append("- 판정: **%s**" % vj["verdict"])
+-    L.append("- S_e 칸 수: **%d / %d**" % (vj["S_e_cells"], vj["A_cells"]))
+-    L.append("- ¬S_e 칸: %s" % (vj["notS_e_cells"] or "없음"))
+-    L.append("- ¬S_e 중 CI 규칙(N2 하한 > ε2 · N3 상대 하한 > ε3; N1은 CI 없음 — E12-11) 통과 칸: %s"
+-             % (vj["notS_e_cells_ci_rule_pass"] or "없음"))
+-    if vj["notS_e_cells"]:
+-        L.append("- ¬S_e 사유: `%s`" % json.dumps(vj["notS_e_reasons"], ensure_ascii=False))
+-    L.append("- 제안 기각 조건(N1_P > Δ) 칸: %s" % (vj["proposal_N1_over_Delta_cells"] or "없음"))
+-    L.append("- 참고(판정 미사용): 같은 S 정의로 (e-ph) S %d칸 · (e-rx) S %d칸"
+-             % (vj["S_ref_e_ph_cells"], vj["S_ref_e_rx_cells"]))
+-    L.append("- 회귀: %s (E003 %d행 중 %d행 바이트 동일) · 불변식 %d건 중 위반 %d · 시도 실패 %d · 결측 %d\n"
+-             % (vj["regression"], vj["regression_rows"], vj["regression_rows_identical"], vj["invariant_checks"],
+-                vj["invariant_failures"], vj["attempt_failures"], vj["missing_runs"]))
+-    L.append("## ② A부 18칸 × 방식 (N1 최댓값 · 사건 p95 · N2 · N3(1000호출당) · 에폭당 전달 항목 수)\n")
+-    L.append("| 칸 | d,g,r,p_late,late×L | 방식 | N1 | N1 p95 | N2 | N3 | 항목/에폭 | S(대 P) |")
+-    L.append("|---|---|---|---|---|---|---|---|---|")
++    L.append("# P7-E013 판정 보고 (run.py가 생성 — 손으로 적은 수치 없음)\n")
++    L.append("근거: `02_설계.md` 8절 P7-E013 행 성공 기준. 출처 파일: `summary.csv` · `criteria.csv` · "
++             "`compare_Pfix_vs_e.csv` · `verdict.json` · `regression.csv`. 시드 %d–%d(%d개) 합산. N3 = N3_full(1000호출당). "
++             "Δ = %d. 허용 오차 0.\n" % (min(cfg["seeds"]), max(cfg["seeds"]), len(cfg["seeds"]), Delta))
++    L.append("## ① 성공 기준\n")
++    L.append("- 종합: **%s**" % ("성공(세 기준 + 회귀 모두 충족)" if vj["success"] else "성공 아님"))
++    L.append("- C1 P_fix 18칸 모두 N1 ≤ Δ: %s (%d / %d칸, 실패 칸 %s)"
++             % ("충족" if vj["C1"] else "미충족", vj["C1_PFix_N1_le_Delta_cells"], vj["A_cells"],
++                vj["C1_fail_cells"] or "없음"))
++    L.append("- C2 G01–G16에서 P_fix와 P의 N1·N2·N3 같음: %s (%d / 16칸) · 참고: (N1_run·n1_events·normal_err·normal·"
++             "q_total·v_total·calls·held 중 하나라도 다른 실행) %d건"
++             % ("충족" if vj["C2"] else "미충족", vj["C2_G_cells_equal_N1_N2_N3"], vj["C2_runs_differing_reference"]))
++    L.append("- C3 D06 시드 58 P_fix N1 < Δ: %s (P_fix %s · P %s)"
++             % ("충족" if vj["C3"] else "미충족", vj["C3_D06_seed58_N1_Pfix"], vj["C3_D06_seed58_N1_P"]))
++    L.append("- 회귀(P·(e)·(e-rx) 대 E012): %s — results %d행 중 %d행 · summary %d행 중 %d행 바이트 동일"
++             % (vj["regression"], vj["regression_results_rows"], vj["regression_results_rows_identical"],
++                vj["regression_summary_rows"], vj["regression_summary_rows_identical"]))
++    L.append("- 실행 %d회 · 시도 실패 %d · 결측 %d\n" % (vj["runs"], vj["attempt_failures"], vj["missing_runs"]))
++    L.append("## ② 18칸 × 방식 (N1 최댓값 · N2 · N3 · 보류 호출 수)\n")
++    L.append("| 칸 | d,g,r,p_late,late×L | 방식 | N1 | N2 | N3 | 보류 |")
++    L.append("|---|---|---|---|---|---|---|")
+     for c in A_cells:
+         cp = cells[(set_of[c], c)]
+-        for m in A_M:
+-            s = summary[(c, m)]
+-            sflag = "—" if m == "P" else ("S" if not any(worse[(c, m)]) else "¬S")
+-            L.append("| %s | %s,%s,%s,%s,%s | %s | %d | %s | %.6f | %.3f | %.3f | %s |"
+-                     % (c, cp["d"], cp["g"], cp["r"], cp["p_late"], cp["late_max_mult"], m, s["N1"],
+-                        s["N1_event_p95"], s["N2"], s["N3_full"], s["items_per_epoch"], sflag))
+-    L.append("\n## ③ (e) 대 P 차이 · 시드 부트스트랩 95% CI (판정에 쓰는 방식)\n")
+-    L.append("| 칸 | N1_e / N1_P | N2_e − N2_P [CI] | N3_e/N3_P − 1 [CI] | 나쁨(N1,N2,N3) | CI 규칙 통과(N2,N3) |")
+-    L.append("|---|---|---|---|---|---|")
+-    for c in A_cells:
+-        r = comp.get((c, "e"))
+-        if not r:
+-            L.append("| %s | — | — | — | — | — |" % c)
+-            continue
+-        L.append("| %s | %d / %d | %.5f [%.5f, %.5f] | %.4f [%.4f, %.4f] | %s | %s |"
+-                 % (c, r[3], r[4], r[5], r[6], r[7], r[9], r[10], r[11],
+-                    ",".join(str(int(x)) for x in worse[(c, "e")]),
+-                    ",".join(str(int(x)) for x in cipass[(c, "e")][:2])))
+-    L.append("\n## ④ P 대 (e-rx) · P 대 (e-ph) 차이 (원인 분해용, 판정 미사용)\n")
+-    L.append("(e-rx)와 P의 차이는 \"발급 시각 만료 대 수신 시각 나이\" 규칙 차이로만 읽는다(사전 등록 6절 마지막 줄).\n")
+-    L.append("| 칸 | 방식 | N1 (방식 / P) | N2 차 [CI] | N3 상대 차 [CI] |")
+-    L.append("|---|---|---|---|---|")
+-    for c in A_cells:
+-        for B in ("e_rx", "e_ph"):
+-            r = comp.get((c, B))
+-            if r:
+-                L.append("| %s | %s | %d / %d | %.5f [%.5f, %.5f] | %.4f [%.4f, %.4f] |"
+-                         % (c, B, r[3], r[4], r[5], r[6], r[7], r[9], r[10], r[11]))
+-    L.append("\n## ⑤ B부 레지스트리 불통 (보고, 판정 아님)\n")
+-    L.append("N2-불통 = t ∈ [t_o, t_o + W + Δ) 정상 호출 중 거부·Δ 초과 보류 비율(시드 합산). 첫 허용 = 불통 끝 뒤 호스트별 "
+-             "첫 허용까지 시간의 호스트 최댓값(시드 평균·p95·최댓값). L 300 · d 60 · r 0 · p_late 0.\n")
+-    L.append("| 칸 | g | W | 방식 | N2-불통 (분자/분모) | 첫 허용 평균 | p95 | 최댓값 | 결측 호스트 | N2 | N1 | N3 |")
+-    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+-    for c in B_cells:
+-        for m in B_M:
++        for m in methods:
+             s = summary[(c, m)]
+-            fam = ("%.2f" % s["first_allow_mean"]) if s["first_allow_mean"] != "" else "—"
+-            L.append("| %s | %s | %s | %s | %.6f (%d/%d) | %s | %s | %s | %s | %.6f | %d | %.3f |"
+-                     % (c, s["g"], s["W"], m, s["N2_out"], s["N2_out_num"], s["N2_out_den"], fam,
+-                        s["first_allow_p95"], s["first_allow_max"], s["first_allow_missing_hosts"], s["N2"],
+-                        s["N1"], s["N3_full"]))
+-    L.append("\n## ⑥ 불변식 (사전 등록 7절)\n")
+-    L.append("| 점검 | 위치 | 값 | 한계 | 통과 |")
+-    L.append("|---|---|---|---|---|")
+-    for r in inv:
+-        L.append("| %s | %s | %s | %s | %s |" % (r[0], r[1], r[2], r[3], "예" if r[4] else "아니오"))
++            L.append("| %s | %s,%s,%s,%s,%s | %s | %d | %r | %r | %d |"
++                     % (c, cp["d"], cp["g"], cp["r"], cp["p_late"], cp["late_max_mult"], m, s["N1"], s["N2"],
++                        s["N3_full"], s["held"]))
++    L.append("\n## ③ G01–G16 P 대 P_fix (C2)\n")
++    L.append("| 칸 | N1 P | N1 P_fix | N2 P | N2 P_fix | N3 P | N3 P_fix | 보류 P | 보류 P_fix | 같음 N1·N2·N3 | 다른 실행(참고) |")
++    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
++    for r in c2_rows:
++        L.append("| %s | %d | %d | %r | %r | %r | %r | %d | %d | %d·%d·%d | %d |" % r)
++    L.append("\n## ④ P_fix 대 (e) 칸별 차이 (보고용, 판정 아님)\n")
++    L.append("| 칸 | N1 P_fix | N1 (e) | N1 차 | N2 P_fix | N2 (e) | N2 차 | N3 P_fix | N3 (e) | N3 차 | N3 상대 차 | 보류 P_fix | 보류 (e) | 보류 차 |")
++    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
++    for r in cmp_rows:
++        L.append("| %s | %d | %d | %d | %r | %r | %r | %r | %r | %r | %r | %d | %d | %d |" % tuple(r[:14]))
++    L.append("")
+     with open(os.path.join(out, "verdict.md"), "w", encoding="utf-8", newline="\n") as fh:
+         fh.write("\n".join(L) + "\n")
+ 

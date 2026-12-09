@@ -1,0 +1,994 @@
+diff --git a/P7-E013/run.py b/P7-E022/run.py
+index c84b7943..7da96083 100644
+--- a/P7-E013/run.py
++++ b/P7-E022/run.py
+@@ -1,6 +1,16 @@
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+-"""P7-E013: D06 defect-fix check (decision P7-33 = A; design 02_설계.md 8절 P7-E013 row).
++"""P7-E022 (B06 6절): registry outage (part A, single interval) and intermittent connectivity (part I),
++cumulative-certificate simulator. Registration 01_B06_사전등록.md v1.2 (commit e04f33e1) 6절 + 0절.
++Copy of 연구/P7_MCP도구신선도/실험/P7-E013/run.py lines 1-1017
++(sha256 1e617a22bbb9956b16a9af91f4df8bd2832ac9b1992e2d0ee0fee81bdcffbf4c): simulator unchanged except
++Sim.lost() reading an interval list (one line, marked E022). The E013 driver is replaced by the E022
++driver at the end (observation subclass ObsSim, cells, regression vs E012 part B, bootstrap, reports).
++Part C (chained sim_e018) is not in this file.
++Usage: python run.py --config config.yaml
++
++--- original E013 docstring ---
++P7-E013: D06 defect-fix check (decision P7-33 = A; design 02_설계.md 8절 P7-E013 row).
+ Copy of 연구/P7_MCP도구신선도/실험/P7-E012/run.py
+ (sha256 3201222f4aac63a932658d6fb7bc2c2d65a1c50414bbe12604e4799a2fcda712) with one new method:
+   P_fix = P, but a held call is re-evaluated with the maturity epoch of the evaluation time,
+@@ -286,7 +296,7 @@ class Sim:
+ 
+     def lost(self, now):
+         """E012 (E12-09): a query sent at `now` is lost if the registry is unreachable."""
+-        return self.t_o is not None and self.t_o <= now < self.t_o + self.W
++        return self.t_o is not None and any(a <= now < b for (a, b) in self._iv)   # E022: outage interval list (6절)
+ 
+     # ---- schedule
+     def setup(self):
+@@ -1016,44 +1026,200 @@ def csv_line(row):
+     return buf.getvalue()
+ 
+ 
+-# ------------------------------------------------------------------ driver (E013)
+-# Everything above this line is the P7-E012 simulator plus the P_fix branch (E13-01).
+-# The E012 driver (main/_main/analyse/write_report) is replaced by the E013 driver below.
+-# result_row / csv_line / RES_COLS / X_COLS / run_task / cell_params above are E012 code unchanged.
+ 
+-E13_SCOLS = ["part", "set", "cell", "L", "d", "g", "r", "p_late", "late_max_mult", "W", "dist", "method",
+-             "seeds_ok", "seeds_missing",
+-             "N1", "N1_event_p50", "N1_event_p95", "N1_event_mean", "N2", "N2_num", "N2_den", "N2_upd",
+-             "N2_upd_den", "N2_sib", "N2_sib_den", "N2_block", "N2_timeout", "N3_full", "N3_core",
+-             "N3_queries_per1000", "N3_verifs_per1000", "messages_per1000"] + \
+-            [k + "_per1000" for k in Q_COMPONENTS + V_COMPONENTS] + \
+-            ["items_per_epoch", "items_sum", "epochs", "calls", "held", "hold_p50", "hold_p95", "hold_max",
+-             "wrongful_rev_blocks", "revoked_calls", "revoked_allowed",
+-             "N2_out", "N2_out_num", "N2_out_den", "first_allow_mean", "first_allow_p95", "first_allow_max",
+-             "first_allow_runs", "first_allow_missing_hosts"]          # = E012 summary.csv columns
++# ------------------------------------------------------------------ driver (E022)
++# Everything above this line is P7-E013/run.py lines 1-1017 (simulator + E012 run_task/result_row/csv_line)
++# with one changed line in Sim.lost() (outage interval list, marked "E022"). The E013 driver is replaced below.
++# Allowed changes (registration 01_B06 v1.2 6절): driver/config lines, lost() interval list (one line),
++# observation subclass (no behaviour change). Simulator decisions are untouched.
++
++import numpy as np
++
++SET_ORDER = {"grid": 0, "diag": 1, "outage": 2, "intermittent": 3}
++CATS = ("during", "recovery", "combined")
++HCATS = ("during", "recovery", "outside")
++
++
++def intervals_for(cp, t_o, T):
++    """Outage interval list. Part A: [t_o, t_o + W) (empty if W = 0). Part I: [t_o + i*P, t_o + i*P + w),
++    i = 0..n-1; an interval starting at or after T is dropped, the last one is clipped at T."""
++    if t_o is None:
++        return []
++    if cp["iv_kind"] == "single":
++        return [(t_o, min(t_o + cp["W"], T))] if cp["W"] > 0 else []
++    out = []
++    for i in range(cp["n_iv"]):
++        s = t_o + i * cp["P_iv"]
++        if s >= T:
++            break
++        out.append((s, min(s + cp["w_iv"], T)))
++    return out
++
++
++def _in(t, ivs):
++    for (a, b) in ivs:
++        if a <= t < b:
++            return True
++    return False
++
++
++def call_cat(t, iv, Delta):
++    """Window of a call by its call time t: during = in an outage interval; recovery = in some
++    [end_i, end_i + Delta) but not in an outage interval; outside = neither."""
++    if _in(t, iv):
++        return "during"
++    if _in(t, [(b, b + Delta) for (_a, b) in iv]):
++        return "recovery"
++    return "outside"
++
++
++def win_counts(calls_by_host, iv, Delta):
++    """N2 numerator/denominator per window (normal calls only), split by reason:
++    block (dec block), timeout (dec reject), late (allowed after hold > Delta). E12-10 error rule."""
++    z = {}
++    for c in CATS:
++        for k in ("den", "err", "block", "timeout", "late"):
++            z[c + "_" + k] = 0
++    if not iv:
++        return z
++    rec = [(b, b + Delta) for (_a, b) in iv]
++    for arr in calls_by_host:
++        for c in arr:
++            if not c["normal"]:
++                continue
++            t = c["t"]
++            if _in(t, iv):
++                cat = "during"
++            elif _in(t, rec):
++                cat = "recovery"
++            else:
++                continue
++            hl = c["at"] - t
++            err = c["dec"] != "allow" or hl > Delta
++            for cc in (cat, "combined"):
++                z[cc + "_den"] += 1
++                if err:
++                    z[cc + "_err"] += 1
++                    if c["dec"] == "block":
++                        z[cc + "_block"] += 1
++                    elif c["dec"] == "reject":
++                        z[cc + "_timeout"] += 1
++                    else:
++                        z[cc + "_late"] += 1
++    return z
+ 
+ 
+-def build_cells_A(cfg):
+-    """E012 build_cells restricted to part A (grid G01-G16 + diag D06/D16); part B not run (E13-06)."""
++class ObsSim(Sim):
++    """E022 observation subclass: sets the outage interval list read by Sim.lost() and computes the
++    registered E022 metrics from the finished call records after Sim.run(). No decision path changes."""
++
++    def __init__(self, method, cp, wl, seed):
++        super().__init__(method, cp, wl, seed)
++        self._iv = cp["_iv"]                       # E022: interval list for Sim.lost()
++
++    def run(self):
++        out = super().run()
++        iv = self._iv
++        Delta = self.Delta
++        out["_e22_iv"] = list(iv)
++        out["_e22_win"] = win_counts(self.calls, iv, Delta)
++        # recovery: per host, first allow with decision time in [E_last, T] after the end of the last interval
++        if iv:
++            e_last = iv[-1][1]
++            per = []
++            miss = 0
++            for h in range(N_HOSTS):
++                best = None
++                for c in self.calls[h]:
++                    if c["dec"] == "allow" and e_last <= c["at"] <= self.T:
++                        if best is None or c["at"] < best:
++                            best = c["at"]
++                if best is None:
++                    miss += 1
++                else:
++                    per.append(best - e_last)
++            out["_e22_rec_max"] = max(per) if per else None
++            out["_e22_rec_missing"] = miss
++        else:
++            out["_e22_rec_max"] = None
++            out["_e22_rec_missing"] = None
++        # hold length (held calls with t >= warm-up) by window of the call time
++        hh = {k: {} for k in HCATS}
++        for h in range(N_HOSTS):
++            for c in self.calls[h]:
++                if c["t"] >= self.warm and c.get("entered_hold"):
++                    k = call_cat(c["t"], iv, Delta)
++                    hl = c["at"] - c["t"]
++                    hh[k][hl] = hh[k].get(hl, 0) + 1
++        out["_e22_hold"] = hh
++        # partner windows (W = 0 cells only): the same windows of every outage cell with the same g and seed
++        pw = {}
++        for (pid, piv) in self._partners:
++            pw[pid] = win_counts(self.calls, piv, Delta)
++        out["_e22_pw"] = pw
++        return out
++
++
++def run_task_e022(task):
++    """E012/E013 run_task logic (same-seed rerun once) with ObsSim and the E022 interval list."""
++    setname, cell, method, seed, cp, W, partner_specs = task
++    attempts = 0
++    errs = []
++    while attempts < 2:
++        attempts += 1
++        try:
++            wl = gen_workload(seed, W, cp["g"])
++            cp2 = dict(cp)
++            ob = cp["outage_rng"]
++            cp2["t_o"] = random.Random(seed * ob["mul"] + ob["add"]).randint(ob["lo"], ob["hi"])
++            cp2["_iv"] = intervals_for(cp, cp2["t_o"], cp["T"])
++            sim = ObsSim(method, cp2, wl, seed)
++            sim._partners = [(pid, intervals_for(pcp, cp2["t_o"], cp["T"])) for (pid, pcp) in partner_specs]
++            res = sim.run()
++            res["attempts"] = attempts
++            res["status"] = "ok"
++            res["_t_o"] = cp2["t_o"]
++            return (setname, cell, method, seed, res, errs)
++        except Exception:
++            errs.append(traceback.format_exc())
++    return (setname, cell, method, seed, {"status": "missing", "attempts": attempts}, errs)
++
++
++def build_cells_e022(cfg):
+     W = cfg["workload"]
+     base = {"T": W["T"], "warm": cfg["warmup_end"], "Delta": cfg["verdict"]["Delta"],
+-            "rho": cfg["rho"], "dist": "uniform", "late_max_mult": 1, "outage": False, "W": 0}
++            "rho": cfg["rho"], "dist": "uniform", "late_max_mult": 1, "outage": True,
++            "outage_rng": cfg["t_o_rng"]}
+     cells = {}
+-    G = cfg["grid"]
++    A = cfg["partA"]
+     n = 0
+-    for d in G["d"]:
+-        for g in G["g"]:
+-            for r in G["r"]:
+-                for p in G["p_late"]:
+-                    n += 1
+-                    cells[("grid", "G%02d" % n)] = cell_params(base, L=G["L"], d=d, g=g, r=r, p_late=p)
+-    for cid, c in cfg["diag_cells"].items():
+-        cells[("diag", cid)] = cell_params(base, L=c["L"], d=c["d"], g=c["g"], r=c["r"], p_late=c["p_late"],
+-                                           dist=c["dist"], late_max_mult=c["late_max_mult"])
++    for g in A["g"]:                                   # = E012 build_cells part B numbering B01-B10
++        for Wl in A["W"]:
++            n += 1
++            cells[("outage", "B%02d" % n)] = cell_params(base, L=A["L"], d=A["d"], g=g, r=A["r"], p_late=A["p_late"],
++                                                         W=Wl, iv_kind="single", P_iv=None, w_iv=Wl, n_iv=1)
++    I = cfg["partI"]
++    n = 0
++    for g in I["g"]:
++        for (P_, w_) in I["patterns"]:
++            n += 1
++            cells[("intermittent", "I%02d" % n)] = cell_params(base, L=I["L"], d=I["d"], g=g, r=I["r"],
++                                                               p_late=I["p_late"], W=w_, iv_kind="multi",
++                                                               P_iv=P_, w_iv=w_, n_iv=I["n_intervals"])
+     return cells
+ 
+ 
+-SET_ORDER = {"grid": 0, "diag": 1, "outage": 2}
++def partners_of(cells, key):
++    """For a W = 0 cell: every outage cell (part A W > 0 and part I) with the same g."""
++    cp = cells[key]
++    if not (cp["iv_kind"] == "single" and cp["W"] == 0):
++        return []
++    out = []
++    for k2 in sorted(cells, key=lambda k: (SET_ORDER[k[0]], k[1])):
++        c2 = cells[k2]
++        if c2["g"] == cp["g"] and not (c2["iv_kind"] == "single" and c2["W"] == 0):
++            out.append((k2[1], c2))
++    return out
+ 
+ 
+ def sort_results(results):
+@@ -1061,22 +1227,61 @@ def sort_results(results):
+ 
+ 
+ def results_line(cells, r):
+-    """results.csv row exactly as the E012 analyse() wrote it (part A)."""
++    """E012-format results.csv row (copied from P7-E013 run.py results_line; part label A/I for E022)."""
+     setname, cid, method, seed, res, errs = r
+     cp = cells[(setname, cid)]
++    part = "B" if setname == "outage" else "I"     # E012 format: outage rows carry part "B" (= E022 part A)
+     if res["status"] != "ok":
+-        return csv_line(result_row(cells, r) + ["B" if setname == "outage" else "A", cp["W"], "",
+-                                                cp["late_max_mult"]] + [""] * 7)
++        return csv_line(result_row(cells, r) + [part, cp["W"], "", cp["late_max_mult"]] + [""] * 7)
+     fa = res["_x_first_allow_max"]
+     return csv_line(result_row(cells, r) + [
+-        "B" if setname == "outage" else "A", cp["W"], "" if res["_t_o"] is None else res["_t_o"],
++        part, cp["W"], "" if res["_t_o"] is None else res["_t_o"],
+         cp["late_max_mult"], res["q_total"] + res["v_total"], res["_x_items"], res["_x_epochs"],
+         res["_x_out_normal"] if cp["outage"] else "", res["_x_out_err"] if cp["outage"] else "",
+         "" if fa is None else fa, res["_x_first_allow_missing"] if cp["outage"] else ""])
+ 
+ 
+-def summarise(cells, results, methods):
+-    """Per (cell, method) summary rows, computed with the E012 analyse() code (copied unchanged)."""
++E22_RCOLS = ["e22_part", "e22_intervals"] + ["w_" + c + "_" + k for c in CATS
++                                             for k in ("den", "err", "block", "timeout", "late")] + \
++            ["rec_max", "rec_missing_hosts"] + ["hold_" + k + "_n" for k in HCATS]
++
++
++def e22_cols(cells, r):
++    setname, cid, method, seed, res, errs = r
++    if res["status"] != "ok":
++        return [("A" if setname == "outage" else "I"), ""] + [""] * (len(E22_RCOLS) - 2)
++    w = res["_e22_win"]
++    row = [("A" if setname == "outage" else "I"), ";".join("%d-%d" % (a, b) for (a, b) in res["_e22_iv"])]
++    row += [w[c + "_" + k] for c in CATS for k in ("den", "err", "block", "timeout", "late")]
++    row += ["" if res["_e22_rec_max"] is None else res["_e22_rec_max"],
++            "" if res["_e22_rec_missing"] is None else res["_e22_rec_missing"]]
++    row += [sum(res["_e22_hold"][k].values()) for k in HCATS]
++    return row
++
++
++def nr_quant(vals, q):
++    """0절 nearest-rank quantile: sorted ascending, index max(0, ceil(q n) - 1); '' if empty."""
++    if not vals:
++        return ""
++    s = sorted(vals)
++    return s[max(0, math.ceil(q * len(s)) - 1)]
++
++
++def hist_quant(hist, q):
++    n = sum(hist.values())
++    if n == 0:
++        return ""
++    need = max(0, math.ceil(q * n) - 1)       # 0-based index
++    acc = 0
++    for k in sorted(hist):
++        acc += hist[k]
++        if acc > need:
++            return k
++    return max(hist)
++
++
++def summarise_e013(cells, results, methods):
++    """P7-E013 summarise() code (copied unchanged except the cell list), per (cell, method)."""
+     set_of = {c: s for (s, c) in cells}
+     ordered = sorted(cells, key=lambda k: (SET_ORDER[k[0]], k[1]))
+     A_cells = [c for (s, c) in ordered]
+@@ -1105,10 +1310,10 @@ def summarise(cells, results, methods):
+         return (x / y) if y else ""
+ 
+     summary = {}
+-    lines = {}
+     for cid in A_cells:
+         for method in methods:
+-            a = agg[(cid, method)]
++            a = agg.get((cid, method), {"ok": 0, "missing": 0, "hist": {}, "n1max": 0, "n1ev": [], "sums": {},
++                                        "fa": [], "fa_missing": 0})
+             s = a["sums"]
+             cp = cells[(set_of[cid], cid)]
+             calls = s.get("calls", 0)
+@@ -1156,8 +1361,113 @@ def summarise(cells, results, methods):
+             for k in Q_COMPONENTS + V_COMPONENTS:
+                 row[k + "_per1000"] = p1(k)
+             summary[(cid, method)] = row
+-            lines[(cid, method)] = csv_line([row[c] for c in E13_SCOLS])
+-    return A_cells, set_of, summary, lines
++    return A_cells, set_of, summary
++
++
++E13_SCOLS = ["part", "set", "cell", "L", "d", "g", "r", "p_late", "late_max_mult", "W", "dist", "method",
++             "seeds_ok", "seeds_missing",
++             "N1", "N1_event_p50", "N1_event_p95", "N1_event_mean", "N2", "N2_num", "N2_den", "N2_upd",
++             "N2_upd_den", "N2_sib", "N2_sib_den", "N2_block", "N2_timeout", "N3_full", "N3_core",
++             "N3_queries_per1000", "N3_verifs_per1000", "messages_per1000"] + \
++            [k + "_per1000" for k in Q_COMPONENTS + V_COMPONENTS] + \
++            ["items_per_epoch", "items_sum", "epochs", "calls", "held", "hold_p50", "hold_p95", "hold_max",
++             "wrongful_rev_blocks", "revoked_calls", "revoked_allowed",
++             "N2_out", "N2_out_num", "N2_out_den", "first_allow_mean", "first_allow_p95", "first_allow_max",
++             "first_allow_runs", "first_allow_missing_hosts"]
++E22_SCOLS = ["pattern_P", "pattern_w", "n_intervals_max"] + \
++            [p + c + s for c in CATS for (p, s) in (("N2_", ""), ("N2_", "_num"), ("N2_", "_den"),
++                                                     ("N2_", "_block"), ("N2_", "_timeout"), ("N2_", "_late"))] + \
++            ["rec_runs", "rec_mean", "rec_p50", "rec_p95", "rec_max", "rec_missing_hosts", "rec_runs_with_missing"] + \
++            ["hold_" + k + s for k in HCATS for s in ("_n", "_p50", "_p95", "_max")] + \
++            ["planned_runs", "first_attempt_ok", "first_attempt_failed", "retry_ok", "not_run"]
++
++
++def summarise_e022(cells, results, methods, set_of):
++    agg = {}
++    for (setname, cid, method, seed, res, errs) in results:
++        a = agg.setdefault((cid, method), {"w": {}, "rec": [], "miss": 0, "rmiss": 0, "hold": {k: {} for k in HCATS},
++                                           "niv": 0})
++        if res["status"] != "ok":
++            continue
++        for k, v in res["_e22_win"].items():
++            a["w"][k] = a["w"].get(k, 0) + v
++        if res["_e22_rec_max"] is not None:
++            a["rec"].append(res["_e22_rec_max"])
++        if res["_e22_rec_missing"]:
++            a["miss"] += res["_e22_rec_missing"]
++            a["rmiss"] += 1
++        for k in HCATS:
++            for hl, n in res["_e22_hold"][k].items():
++                a["hold"][k][hl] = a["hold"][k].get(hl, 0) + n
++        a["niv"] = max(a["niv"], len(res["_e22_iv"]))
++    out = {}
++    for (cid, method), a in agg.items():
++        cp = cells[(set_of[cid], cid)]
++        row = {"pattern_P": cp["P_iv"] if cp["P_iv"] is not None else "", "pattern_w": cp["w_iv"],
++               "n_intervals_max": a["niv"]}
++        for c in CATS:
++            den = a["w"].get(c + "_den", 0)
++            row["N2_" + c] = (a["w"].get(c + "_err", 0) / den) if den else ""
++            row["N2_" + c + "_num"] = a["w"].get(c + "_err", 0)
++            row["N2_" + c + "_den"] = den
++            for k in ("block", "timeout", "late"):
++                row["N2_" + c + "_" + k] = a["w"].get(c + "_" + k, 0)
++        has_iv = not (cp["iv_kind"] == "single" and cp["W"] == 0)
++        rec = a["rec"]
++        row["rec_runs"] = len(rec) if has_iv else ""
++        row["rec_mean"] = (sum(rec) / len(rec)) if rec else ""
++        row["rec_p50"] = nr_quant(rec, 0.5)
++        row["rec_p95"] = nr_quant(rec, 0.95)
++        row["rec_max"] = max(rec) if rec else ""
++        row["rec_missing_hosts"] = a["miss"] if has_iv else ""
++        row["rec_runs_with_missing"] = a["rmiss"] if has_iv else ""
++        for k in HCATS:
++            hh = a["hold"][k]
++            row["hold_" + k + "_n"] = sum(hh.values())
++            row["hold_" + k + "_p50"] = hist_quant(hh, 0.5)
++            row["hold_" + k + "_p95"] = hist_quant(hh, 0.95)
++            row["hold_" + k + "_max"] = max(hh) if hh else ""
++        out[(cid, method)] = row
++    return out
++
++
++def boot_matrix(n, B, seed):
++    """0절: random.Random(20261111); B rows, each row = n draws of randrange(n); counts matrix (B x n)."""
++    rng = random.Random(seed)
++    C = np.zeros((B, n), dtype=np.int64)
++    for b in range(B):
++        row = C[b]
++        for _ in range(n):
++            row[rng.randrange(n)] += 1
++    return C
++
++
++def classify(lo, hi, eps):
++    if lo > eps or hi < -eps:
++        return "다르다"
++    if lo >= -eps and hi <= eps:
++        return "작다(동등 범위 안)"
++    return "미결정"
++
++
++def ratio_diff_ci(C, nx, dx, ny, dy, pl, ph):
++    """Paired seed bootstrap of (sum nx / sum dx) - (sum ny / sum dy). Vectors indexed by seed."""
++    NX = C @ nx; DX = C @ dx; NY = C @ ny; DY = C @ dy
++    ok = (DX > 0) & (DY > 0)
++    vals = NX[ok] / DX[ok] - NY[ok] / DY[ok]
++    if vals.size == 0:
++        return None, None, int((~ok).sum())
++    return float(np.percentile(vals, pl)), float(np.percentile(vals, ph)), int((~ok).sum())
++
++
++def rel_ci(C, nx, dx, ny, dy, pl, ph):
++    """Paired seed bootstrap of (sum nx / sum dx) / (sum ny / sum dy) - 1 (N3 relative difference)."""
++    NX = C @ nx; DX = C @ dx; NY = C @ ny; DY = C @ dy
++    ok = (DX > 0) & (DY > 0) & (NY > 0)
++    vals = (NX[ok] / DX[ok]) / (NY[ok] / DY[ok]) - 1.0
++    if vals.size == 0:
++        return None, None, int((~ok).sum())
++    return float(np.percentile(vals, pl)), float(np.percentile(vals, ph)), int((~ok).sum())
+ 
+ 
+ def main():
+@@ -1166,8 +1476,7 @@ def main():
+     ap.add_argument("--out", default=None)
+     ap.add_argument("--seeds", default=None, help="smoke only: comma list overriding config seeds")
+     ap.add_argument("--procs", type=int, default=None)
+-    ap.add_argument("--smoke", action="store_true",
+-                    help="smoke only: regression is compared by key only (a seed subset cannot match whole files)")
++    ap.add_argument("--smoke", action="store_true", help="smoke only: regression is compared by key only")
+     args = ap.parse_args()
+     here = os.path.dirname(os.path.abspath(__file__))
+     cfg_path = args.config if os.path.isabs(args.config) else os.path.join(here, args.config)
+@@ -1195,259 +1504,305 @@ def main():
+         log("FATAL\n" + traceback.format_exc())
+         raise
+     finally:
+-        log("P7-E013 end %s (wall-clock bookkeeping only)" % datetime.now().isoformat(timespec="seconds"))
++        log("P7-E022 end %s (wall-clock bookkeeping only)" % datetime.now().isoformat(timespec="seconds"))
+         logf.close()
+ 
+ 
+ def _main(cfg, cfg_path, here, out, args, log):
+-    log("P7-E013 start %s (wall-clock bookkeeping only; not used by any metric or verdict)"
++    log("P7-E022 start %s (wall-clock bookkeeping only; not used by any metric or verdict)"
+         % datetime.now().isoformat(timespec="seconds"))
+-    with open(os.path.abspath(__file__), "rb") as fh:
+-        log("run.py sha256 %s" % hashlib.sha256(fh.read()).hexdigest())
+-    with open(cfg_path, "rb") as fh:
+-        log("config.yaml sha256 %s" % hashlib.sha256(fh.read()).hexdigest())
+-    log("python %s" % sys.version.replace("\n", " "))
+ 
+     def sha(b):
+         return hashlib.sha256(b).hexdigest()
++    with open(os.path.abspath(__file__), "rb") as fh:
++        log("run.py sha256 %s" % sha(fh.read()))
++    with open(cfg_path, "rb") as fh:
++        log("config.yaml sha256 %s" % sha(fh.read()))
++    log("python %s" % sys.version.replace("\n", " "))
++    log("numpy %s" % np.__version__)
+     R = cfg["regression"]
+-    ref = {}
+-    for key in ("results", "summary"):
+-        pth = os.path.normpath(os.path.join(here, R["e012_" + key]))
+-        with open(pth, "rb") as fh:
+-            b = fh.read()
+-        log("E012 %s.csv sha256 %s (expected %s)" % (key, sha(b), R["e012_" + key + "_sha256"]))
+-        if sha(b) != R["e012_" + key + "_sha256"]:
+-            log("STOP: E012 %s.csv sha256 differs from config" % key)
+-            sys.exit(3)
+-        ref[key] = b.decode("utf-8").splitlines(keepends=True)
+-
+-    cells = build_cells_A(cfg)
++    pth = os.path.normpath(os.path.join(here, R["e012_results"]))
++    with open(pth, "rb") as fh:
++        b = fh.read()
++    log("E012 results.csv sha256 %s (expected %s)" % (sha(b), R["e012_results_sha256"]))
++    if sha(b) != R["e012_results_sha256"]:
++        log("STOP: E012 results.csv sha256 differs from config")
++        sys.exit(3)
++    ref_lines = b.decode("utf-8").splitlines(keepends=True)
++    with open(os.path.normpath(os.path.join(here, R["e013_run_py"])), "rb") as fh:
++        h13 = sha(fh.read())
++    log("E013 run.py sha256 %s (expected %s; source of simulator lines 1-1017)" % (h13, R["e013_run_py_sha256"]))
++
++    cells = build_cells_e022(cfg)
+     seeds = cfg["seeds"]
+-    reg_methods = cfg["regression_methods"]          # P, e, e_rx
+-    new_methods = cfg["new_methods"]                 # P_fix
+-    methods = cfg["methods"]                         # P, P_fix, e, e_rx (summary order)
++    methods = cfg["methods"]
++    reg_methods = cfg["regression_methods"]
+     W = cfg["workload"]
++    Delta = cfg["verdict"]["Delta"]
+     ordered = sorted(cells, key=lambda k: (SET_ORDER[k[0]], k[1]))
+-    phase1 = [(s, c, m, sd, cells[(s, c)], W) for (s, c) in ordered for m in reg_methods for sd in seeds]
+-    phase2 = [(s, c, m, sd, cells[(s, c)], W) for (s, c) in ordered for m in new_methods for sd in seeds]
+-    log("cells: part A %d (grid %d, diag %d); part B not run; phase1 (regression vs E012: %s) %d runs, "
+-        "phase2 (%s) %d runs, seeds %d"
+-        % (len(cells), sum(1 for k in cells if k[0] == "grid"), sum(1 for k in cells if k[0] == "diag"),
+-           ",".join(reg_methods), len(phase1), ",".join(new_methods), len(phase2), len(seeds)))
+-    procs = args.procs or max(1, (os.cpu_count() or 2) - 2)
++    tasks = [(s, c, m, sd, cells[(s, c)], W, partners_of(cells, (s, c)))
++             for (s, c) in ordered for m in methods for sd in seeds]
++    log("cells: part A %d, part I %d; methods %s; seeds %d; planned runs %d (part C: see below)"
++        % (sum(1 for k in cells if k[0] == "outage"), sum(1 for k in cells if k[0] == "intermittent"),
++           ",".join(methods), len(seeds), len(tasks)))
++    for (s, c) in ordered:
++        cp = cells[(s, c)]
++        log("  cell %s %s g=%s W=%s kind=%s P=%s w=%s" % (s, c, cp["g"], cp["W"], cp["iv_kind"], cp["P_iv"], cp["w_iv"]))
++    procs = args.procs or 8
+     log("processes %d" % procs)
+-
+-    def run_batch(tasks, label):
+-        res = []
+-        with Pool(procs) as pool:
+-            for i, r in enumerate(pool.imap_unordered(run_task, tasks, chunksize=4)):
+-                res.append(r)
+-                setname, cid, method, seed, rr, errs = r
+-                for e in errs:
+-                    log("ERROR %s %s %s seed %d attempt-failure:\n%s" % (setname, cid, method, seed, e))
+-                if (i + 1) % 2000 == 0:
+-                    log("%s progress %d/%d" % (label, i + 1, len(tasks)))
+-        return res
+-
+-    # ---- phase 1: regression P, (e), (e-rx) vs E012 (E13-03) -- stop if not byte-identical
+-    res1 = run_batch(phase1, "phase1")
+-    sort_results(res1)
+-    new_res_lines = [results_line(cells, r) for r in res1]
++    res = []
++    with Pool(procs) as pool:
++        for i, r in enumerate(pool.imap_unordered(run_task_e022, tasks, chunksize=4)):
++            res.append(r)
++            setname, cid, method, seed, rr, errs = r
++            for e in errs:
++                log("ERROR %s %s %s seed %d attempt-failure:\n%s" % (setname, cid, method, seed, e))
++            if (i + 1) % 2000 == 0:
++                log("progress %d/%d" % (i + 1, len(tasks)))
++    sort_results(res)
++
++    # ---- accounting (0절): first attempt is the reported value; attempts = 2 & ok -> first-attempt failure
++    acct = {}
++    for r in res:
++        a = acct.setdefault((r[1], r[2]), {"planned": 0, "ok1": 0, "fail1": 0, "retry_ok": 0})
++        a["planned"] += 1
++        st, at = r[4]["status"], r[4]["attempts"]
++        if st == "ok" and at == 1:
++            a["ok1"] += 1
++        else:
++            a["fail1"] += 1
++            if st == "ok":
++                a["retry_ok"] += 1
++    main_res = [r for r in res if r[4]["status"] == "ok" and r[4]["attempts"] == 1]
++    retry_res = [r for r in res if r[4]["status"] == "ok" and r[4]["attempts"] > 1]
++    excluded_main = [r for r in res if not (r[4]["status"] == "ok" and r[4]["attempts"] == 1)]
++
++    # ---- regression: part A rows of P, e, a, a_cache vs E012 part B rows (byte, by key and concatenated)
++    ref_key = {}
++    ref_seq = []
+     seedset = set(str(s) for s in seeds)
+-    ref_res = []
+-    ref_res_key = {}
+-    for ln in ref["results"][1:]:
++    for ln in ref_lines[1:]:
+         f = next(csv.reader([ln]))
+-        if f[len(RES_COLS)] == "A" and f[8] in reg_methods:    # columns part, method
+-            ref_res_key[(f[1], f[8], f[10])] = ln
++        if f[len(RES_COLS)] == "B" and f[8] in reg_methods:
++            ref_key[(f[1], f[8], f[10])] = ln
+             if f[10] in seedset:
+-                ref_res.append(ln)
+-    hdr_ok = csv_line(RES_COLS + X_COLS) == ref["results"][0]
++                ref_seq.append(ln)
++    hdr_ok = csv_line(RES_COLS + X_COLS) == ref_lines[0]
++    new_seq = []
+     reg_rows = []
+     n_same = 0
+-    for ln, r in zip(new_res_lines, res1):
+-        key = (r[1], r[2], str(r[3]))
+-        same = int(ref_res_key.get(key) == ln)
+-        n_same += same
+-        reg_rows.append(["results", key[0], key[1], key[2], same])
+-    res_bytes_ok = hdr_ok and "".join(new_res_lines) == "".join(ref_res)
+-    A1, set_of1, summ1, slines1 = summarise(cells, res1, reg_methods)
+-    ref_sum_key = {}
+-    for ln in ref["summary"][1:]:
+-        f = next(csv.reader([ln]))
+-        if f[0] == "A" and f[11] in reg_methods:
+-            ref_sum_key[(f[2], f[11])] = ln
+-    shdr_ok = csv_line(E13_SCOLS) == ref["summary"][0]
+-    n_sum_same = 0
+-    new_sum = []
+-    ref_sum = []
+-    for c in A1:
+-        for m in reg_methods:
+-            same = int(ref_sum_key.get((c, m)) == slines1[(c, m)])
+-            n_sum_same += same
+-            reg_rows.append(["summary", c, m, "all", same])
+-            new_sum.append(slines1[(c, m)])
+-            ref_sum.append(ref_sum_key.get((c, m), ""))
+-    sum_bytes_ok = shdr_ok and "".join(new_sum) == "".join(ref_sum)
++    for r in res:
++        if r[0] == "outage" and r[2] in reg_methods:
++            ln = results_line(cells, r)
++            new_seq.append(ln)
++            key = (r[1], r[2], str(r[3]))
++            same = int(ref_key.get(key) == ln)
++            n_same += same
++            reg_rows.append([key[0], key[1], key[2], same])
++    bytes_ok = hdr_ok and "".join(new_seq) == "".join(ref_seq)
++    reg_ok = bytes_ok and n_same == len(new_seq) and len(new_seq) == len(ref_seq)
+     with open(os.path.join(out, "regression.csv"), "w", newline="", encoding="utf-8") as fh:
+         w = csv.writer(fh)
+-        w.writerow(["file", "cell", "method", "seed", "row_byte_identical_to_E012"])
+-        for r in reg_rows:
+-            w.writerow(r)
+-    reg_ok = res_bytes_ok and sum_bytes_ok and n_same == len(res1) and n_sum_same == len(A1) * len(reg_methods)
+-    log("regression (E13-03): results rows %d, identical to E012 by key %d, concatenated bytes %s "
+-        "(sha256 E012-subset %s / E013 %s); summary rows %d, identical %d, concatenated bytes %s -> %s"
+-        % (len(res1), n_same, "same" if res_bytes_ok else "DIFF",
+-           sha("".join(ref_res).encode("utf-8")), sha("".join(new_res_lines).encode("utf-8")),
+-           len(A1) * len(reg_methods), n_sum_same, "same" if sum_bytes_ok else "DIFF",
++        w.writerow(["cell", "method", "seed", "row_byte_identical_to_E012_partB"])
++        for rr in reg_rows:
++            w.writerow(rr)
++    log("regression (part A vs E012 part B, P/e/a/a_cache): rows %d, identical by key %d, reference rows %d, "
++        "concatenated bytes %s (sha256 E012-subset %s / E022 %s) -> %s"
++        % (len(new_seq), n_same, len(ref_seq), "same" if bytes_ok else "DIFF",
++           sha("".join(ref_seq).encode("utf-8")), sha("".join(new_seq).encode("utf-8")),
+            "PASS" if reg_ok else "FAIL"))
+     if not reg_ok and not args.smoke:
+-        log("STOP: regression failed -- phase 2 (P_fix) not run (E13-03)")
+-        with open(os.path.join(out, "verdict.md"), "w", encoding="utf-8", newline="\n") as fh:
+-            fh.write("# P7-E013 판정 보고\n\n- 상태: **중단 — 회귀 점검 실패** (results %d/%d행 · summary %d/%d행 일치). "
+-                     "P_fix 실행하지 않음.\n" % (n_same, len(res1), n_sum_same, len(A1) * len(reg_methods)))
+-        sys.exit(2)
+-
+-    # ---- phase 2: P_fix
+-    res2 = run_batch(phase2, "phase2")
+-    results = res1 + res2
+-    sort_results(results)
+-    n_fail_attempts = sum(len(r[5]) for r in results)
+-    n_missing = sum(1 for r in results if r[4]["status"] != "ok")
++        log("HARNESS INVALID (0절): part A regression failed -- part A values must not be used; "
++            "part I shares the code path and is reported as unverified")
++
++    # ---- results.csv (all runs, first attempts; retry rows in retry_results.csv)
+     with open(os.path.join(out, "results.csv"), "w", newline="", encoding="utf-8") as fh:
+-        fh.write(csv_line(RES_COLS + X_COLS))
+-        for r in results:
+-            fh.write(results_line(cells, r))
+-    A_cells, set_of, summary, slines = summarise(cells, results, methods)
++        fh.write(csv_line(RES_COLS + X_COLS + E22_RCOLS))
++        for r in res:
++            fh.write(results_line(cells, r)[:-2] + "," + csv_line(e22_cols(cells, r)))
++    if retry_res or excluded_main:
++        with open(os.path.join(out, "attempt_failures.csv"), "w", newline="", encoding="utf-8") as fh:
++            w = csv.writer(fh)
++            w.writerow(["cell", "method", "seed", "status", "attempts", "classified_as"])
++            for r in excluded_main:
++                w.writerow([r[1], r[2], r[3], r[4]["status"], r[4]["attempts"],
++                            "first-attempt failure" + (" + retry ok" if r[4]["status"] == "ok" else "")])
++
++    # ---- summary.csv
++    A_cells, set_of, s13 = summarise_e013(cells, main_res, methods)
++    s22 = summarise_e022(cells, main_res, methods, set_of)
+     with open(os.path.join(out, "summary.csv"), "w", newline="", encoding="utf-8") as fh:
+-        fh.write(csv_line(E13_SCOLS))
++        fh.write(csv_line(E13_SCOLS + E22_SCOLS))
+         for c in A_cells:
+             for m in methods:
+-                fh.write(slines[(c, m)])
+-
+-    # ---- success criteria (02_설계.md 8절 P7-E013 행, E13-04)
+-    Delta = cfg["verdict"]["Delta"]
+-    runs = {(r[1], r[2], r[3]): r[4] for r in results}
+-    c1_cells = [c for c in A_cells if summary[(c, "P_fix")]["N1"] <= Delta]
+-    c1 = len(c1_cells) == len(A_cells)
+-    G = [c for c in A_cells if set_of[c] == "grid"]
+-    c2_rows = []
+-    for c in G:
+-        sp, sf = summary[(c, "P")], summary[(c, "P_fix")]
+-        eqN1 = sf["N1"] == sp["N1"]
+-        eqN2 = sf["N2"] == sp["N2"] and sf["N2_num"] == sp["N2_num"] and sf["N2_den"] == sp["N2_den"]
+-        eqN3 = sf["N3_full"] == sp["N3_full"]
+-        nd = 0
++                row = dict(s13[(c, m)])
++                row["part"] = "A" if set_of[c] == "outage" else "I"
++                e = s22.get((c, m), {})
++                a = acct.get((c, m), {"planned": 0, "ok1": 0, "fail1": 0, "retry_ok": 0})
++                e = dict(e)
++                e["planned_runs"] = a["planned"]; e["first_attempt_ok"] = a["ok1"]
++                e["first_attempt_failed"] = a["fail1"]; e["retry_ok"] = a["retry_ok"]; e["not_run"] = 0
++                fh.write(csv_line([row[k] for k in E13_SCOLS] + [e.get(k, "") for k in E22_SCOLS]))
++
++    # ---- internal check (not a registered regression): E022 combined window = E012 N2_out window for part A
++    ic = []
++    for r in main_res:
++        if r[0] == "outage":
++            w_ = r[4]["_e22_win"]
++            cp = cells[(r[0], r[1])]
++            if cp["W"] > 0:
++                ic.append(int(w_["combined_den"] == r[4]["_x_out_normal"] and w_["combined_err"] == r[4]["_x_out_err"]))
++    log("internal check: part A W>0 runs where E022 combined window counts = E012 out_normal/out_err: %d / %d"
++        % (sum(ic), len(ic)))
++
++    # ---- bootstrap comparisons (0절)
++    Bc = cfg["bootstrap"]
++    n = len(seeds)
++    sidx = {s: i for i, s in enumerate(seeds)}
++    C = boot_matrix(n, Bc["resamples"], Bc["seed"])
++    pl, ph = Bc["ci_low_pct"], Bc["ci_high_pct"]
++    eps2, eps3 = cfg["verdict"]["eps2"], cfg["verdict"]["eps3"]
++    runs = {(r[1], r[2], r[3]): r[4] for r in main_res}
++
++    def vec(cid, m, f):
++        v = np.zeros(n, dtype=np.int64)
+         for s in seeds:
+-            a, b = runs[(c, "P", s)], runs[(c, "P_fix", s)]
+-            if any(a.get(k) != b.get(k) for k in ("N1_run", "n1_events", "normal_err", "normal", "q_total",
+-                                                   "v_total", "calls", "held")):
+-                nd += 1
+-        c2_rows.append((c, sp["N1"], sf["N1"], sp["N2"], sf["N2"], sp["N3_full"], sf["N3_full"],
+-                        sp["held"], sf["held"], int(eqN1), int(eqN2), int(eqN3), nd))
+-    c2 = all(r[9] and r[10] and r[11] for r in c2_rows)
+-    d58 = runs.get(("D06", "P_fix", 58))
+-    d58p = runs.get(("D06", "P", 58))
+-    c3 = d58 is not None and d58["status"] == "ok" and d58["N1_run"] < Delta
+-    ok_all = c1 and c2 and c3 and reg_ok and n_missing == 0
+-
+-    with open(os.path.join(out, "criteria.csv"), "w", newline="", encoding="utf-8") as fh:
+-        w = csv.writer(fh)
+-        w.writerow(["criterion", "where", "value", "bound", "pass"])
+-        for c in A_cells:
+-            v = summary[(c, "P_fix")]["N1"]
+-            w.writerow(["C1 P_fix N1 <= Delta", c, v, Delta, int(v <= Delta)])
+-        for r in c2_rows:
+-            w.writerow(["C2 P_fix N1 = P N1", r[0], r[2], r[1], r[9]])
+-            w.writerow(["C2 P_fix N2 = P N2", r[0], r[4], r[3], r[10]])
+-            w.writerow(["C2 P_fix N3_full = P N3_full", r[0], r[6], r[5], r[11]])
+-        w.writerow(["C3 D06 seed 58 P_fix N1_run < Delta", "D06/seed58",
+-                    "" if d58 is None else d58.get("N1_run", ""), Delta, int(c3)])
+-        w.writerow(["regression P,e,e_rx byte-identical to E012", "results+summary", "PASS" if reg_ok else "FAIL",
+-                    "PASS", int(reg_ok)])
+-
+-    # ---- P_fix versus (e): differences per cell (report only, no verdict -- E13-05)
+-    cmp_rows = []
+-    with open(os.path.join(out, "compare_Pfix_vs_e.csv"), "w", newline="", encoding="utf-8") as fh:
+-        w = csv.writer(fh)
+-        w.writerow(["cell", "N1_Pfix", "N1_e", "N1_diff", "N2_Pfix", "N2_e", "N2_diff", "N3_Pfix", "N3_e",
+-                    "N3_diff", "N3_rel_diff", "held_Pfix", "held_e", "held_diff",
+-                    "N1_P", "N2_P", "N3_P", "held_P"])
+-        for c in A_cells:
+-            f, e, p = summary[(c, "P_fix")], summary[(c, "e")], summary[(c, "P")]
+-            row = [c, f["N1"], e["N1"], f["N1"] - e["N1"], f["N2"], e["N2"], f["N2"] - e["N2"],
+-                   f["N3_full"], e["N3_full"], f["N3_full"] - e["N3_full"], f["N3_full"] / e["N3_full"] - 1.0,
+-                   f["held"], e["held"], f["held"] - e["held"], p["N1"], p["N2"], p["N3_full"], p["held"]]
+-            cmp_rows.append(row)
+-            w.writerow(row)
+-
+-    vj = {"run_id": "P7-E013", "success": ok_all,
+-          "C1_PFix_N1_le_Delta_cells": len(c1_cells), "A_cells": len(A_cells), "C1": c1,
+-          "C1_fail_cells": [c for c in A_cells if c not in c1_cells],
+-          "C2_G_cells_equal_N1_N2_N3": sum(1 for r in c2_rows if r[9] and r[10] and r[11]), "C2": c2,
+-          "C2_runs_differing_reference": sum(r[12] for r in c2_rows),
+-          "C3_D06_seed58_N1_Pfix": None if d58 is None else d58.get("N1_run"),
+-          "C3_D06_seed58_N1_P": None if d58p is None else d58p.get("N1_run"), "C3": c3,
+-          "regression": "PASS" if reg_ok else "FAIL", "regression_results_rows": len(res1),
+-          "regression_results_rows_identical": n_same,
+-          "regression_summary_rows": len(A1) * len(reg_methods), "regression_summary_rows_identical": n_sum_same,
+-          "attempt_failures": n_fail_attempts, "missing_runs": n_missing, "runs": len(results)}
+-    with open(os.path.join(out, "verdict.json"), "w", encoding="utf-8") as fh:
+-        json.dump(vj, fh, ensure_ascii=False, indent=1)
+-    log("CRITERIA: C1 P_fix N1<=Delta %d/%d cells -> %s | C2 G-cells P_fix=P (N1,N2,N3) %d/%d -> %s | "
+-        "C3 D06 seed58 N1 P_fix %s (P %s) < %d -> %s | regression %s | success %s"
+-        % (len(c1_cells), len(A_cells), c1, vj["C2_G_cells_equal_N1_N2_N3"], len(G), c2,
+-           vj["C3_D06_seed58_N1_Pfix"], vj["C3_D06_seed58_N1_P"], Delta, c3, vj["regression"], ok_all))
+-    log("attempt failures %d, missing runs %d" % (n_fail_attempts, n_missing))
+-    write_report(cfg, cells, set_of, A_cells, methods, summary, c2_rows, cmp_rows, vj, out)
++            rr = runs.get((cid, m, s))
++            if rr is not None:
++                v[sidx[s]] = f(rr)
++        return v
+ 
++    def complete(cid, m):
++        return all((cid, m, s) in runs for s in seeds)
+ 
+-def write_report(cfg, cells, set_of, A_cells, methods, summary, c2_rows, cmp_rows, vj, out):
+-    """verdict.md generated from the computed values (no hand-written numbers)."""
+-    Delta = cfg["verdict"]["Delta"]
+-    L = []
+-    L.append("# P7-E013 판정 보고 (run.py가 생성 — 손으로 적은 수치 없음)\n")
+-    L.append("근거: `02_설계.md` 8절 P7-E013 행 성공 기준. 출처 파일: `summary.csv` · `criteria.csv` · "
+-             "`compare_Pfix_vs_e.csv` · `verdict.json` · `regression.csv`. 시드 %d–%d(%d개) 합산. N3 = N3_full(1000호출당). "
+-             "Δ = %d. 허용 오차 0.\n" % (min(cfg["seeds"]), max(cfg["seeds"]), len(cfg["seeds"]), Delta))
+-    L.append("## ① 성공 기준\n")
+-    L.append("- 종합: **%s**" % ("성공(세 기준 + 회귀 모두 충족)" if vj["success"] else "성공 아님"))
+-    L.append("- C1 P_fix 18칸 모두 N1 ≤ Δ: %s (%d / %d칸, 실패 칸 %s)"
+-             % ("충족" if vj["C1"] else "미충족", vj["C1_PFix_N1_le_Delta_cells"], vj["A_cells"],
+-                vj["C1_fail_cells"] or "없음"))
+-    L.append("- C2 G01–G16에서 P_fix와 P의 N1·N2·N3 같음: %s (%d / 16칸) · 참고: (N1_run·n1_events·normal_err·normal·"
+-             "q_total·v_total·calls·held 중 하나라도 다른 실행) %d건"
+-             % ("충족" if vj["C2"] else "미충족", vj["C2_G_cells_equal_N1_N2_N3"], vj["C2_runs_differing_reference"]))
+-    L.append("- C3 D06 시드 58 P_fix N1 < Δ: %s (P_fix %s · P %s)"
+-             % ("충족" if vj["C3"] else "미충족", vj["C3_D06_seed58_N1_Pfix"], vj["C3_D06_seed58_N1_P"]))
+-    L.append("- 회귀(P·(e)·(e-rx) 대 E012): %s — results %d행 중 %d행 · summary %d행 중 %d행 바이트 동일"
+-             % (vj["regression"], vj["regression_results_rows"], vj["regression_results_rows_identical"],
+-                vj["regression_summary_rows"], vj["regression_summary_rows_identical"]))
+-    L.append("- 실행 %d회 · 시도 실패 %d · 결측 %d\n" % (vj["runs"], vj["attempt_failures"], vj["missing_runs"]))
+-    L.append("## ② 18칸 × 방식 (N1 최댓값 · N2 · N3 · 보류 호출 수)\n")
+-    L.append("| 칸 | d,g,r,p_late,late×L | 방식 | N1 | N2 | N3 | 보류 |")
+-    L.append("|---|---|---|---|---|---|---|")
++    cmp_rows = []
++    hdr = ["comparison", "part", "cell", "g", "W_or_w", "P_iv", "metric", "x", "y", "x_value", "y_value", "diff",
++           "ci_lo", "ci_hi", "eps", "class", "resamples_dropped"]
++    x = cfg["compare_x"]
++    n2_metrics = [("N2_" + c, (lambda rr, c=c: rr["_e22_win"][c + "_err"]), (lambda rr, c=c: rr["_e22_win"][c + "_den"]))
++                  for c in CATS] + [("N2", lambda rr: rr["normal_err"], lambda rr: rr["normal"])]
+     for c in A_cells:
+         cp = cells[(set_of[c], c)]
++        part = "A" if set_of[c] == "outage" else "I"
++        for y in cfg["compare_y"]:
++            if not (complete(c, x) and complete(c, y)):
++                cmp_rows.append(["P_fix_vs_baseline", part, c, cp["g"], cp["W"], cp["P_iv"] or "", "all", x, y,
++                                 "", "", "", "", "", "", "정의 안 됨(결측 시드)", ""])
++                continue
++            for (mn, fn, fd) in n2_metrics:
++                nx, dx, ny, dy = vec(c, x, fn), vec(c, x, fd), vec(c, y, fn), vec(c, y, fd)
++                if dx.sum() == 0 or dy.sum() == 0:
++                    cmp_rows.append(["P_fix_vs_baseline", part, c, cp["g"], cp["W"], cp["P_iv"] or "", mn, x, y,
++                                     "", "", "", "", "", eps2, "정의 안 됨(분모 0)", ""])
++                    continue
++                xv, yv = nx.sum() / dx.sum(), ny.sum() / dy.sum()
++                lo, hi, drop = ratio_diff_ci(C, nx, dx, ny, dy, pl, ph)
++                cmp_rows.append(["P_fix_vs_baseline", part, c, cp["g"], cp["W"], cp["P_iv"] or "", mn, x, y,
++                                 xv, yv, xv - yv, lo, hi, eps2, classify(lo, hi, eps2), drop])
++            fq = lambda rr: rr["q_total"] + rr["v_total"]
++            fc = lambda rr: rr["calls"]
++            nx, dx, ny, dy = vec(c, x, fq), vec(c, x, fc), vec(c, y, fq), vec(c, y, fc)
++            xv, yv = 1000.0 * nx.sum() / dx.sum(), 1000.0 * ny.sum() / dy.sum()
++            if yv == 0:
++                cmp_rows.append(["P_fix_vs_baseline", part, c, cp["g"], cp["W"], cp["P_iv"] or "", "N3_full_rel", x, y,
++                                 xv, yv, xv - yv, "", "", eps3, "기준 0(절대 차만)", ""])
++            else:
++                lo, hi, drop = rel_ci(C, nx, dx, ny, dy, pl, ph)
++                cmp_rows.append(["P_fix_vs_baseline", part, c, cp["g"], cp["W"], cp["P_iv"] or "", "N3_full_rel", x, y,
++                                 xv, yv, xv / yv - 1.0, lo, hi, eps3, classify(lo, hi, eps3), drop])
++            n1x = max(runs[(c, x, s)]["N1_run"] for s in seeds)
++            n1y = max(runs[(c, y, s)]["N1_run"] for s in seeds)
++            cmp_rows.append(["P_fix_vs_baseline", part, c, cp["g"], cp["W"], cp["P_iv"] or "", "N1", x, y,
++                             n1x, n1y, n1x - n1y, "", "", "", "N1 결정적 최댓값(CI 없음)", ""])
++    # paired with the W = 0 cell of the same g, same seed, on the outage cell's windows
++    w0 = {cells[k]["g"]: k[1] for k in cells if cells[k]["iv_kind"] == "single" and cells[k]["W"] == 0}
++    for c in A_cells:
++        cp = cells[(set_of[c], c)]
++        if cp["iv_kind"] == "single" and cp["W"] == 0:
++            continue
++        part = "A" if set_of[c] == "outage" else "I"
++        c0 = w0[cp["g"]]
+         for m in methods:
+-            s = summary[(c, m)]
+-            L.append("| %s | %s,%s,%s,%s,%s | %s | %d | %r | %r | %d |"
+-                     % (c, cp["d"], cp["g"], cp["r"], cp["p_late"], cp["late_max_mult"], m, s["N1"], s["N2"],
+-                        s["N3_full"], s["held"]))
+-    L.append("\n## ③ G01–G16 P 대 P_fix (C2)\n")
+-    L.append("| 칸 | N1 P | N1 P_fix | N2 P | N2 P_fix | N3 P | N3 P_fix | 보류 P | 보류 P_fix | 같음 N1·N2·N3 | 다른 실행(참고) |")
+-    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+-    for r in c2_rows:
+-        L.append("| %s | %d | %d | %r | %r | %r | %r | %d | %d | %d·%d·%d | %d |" % r)
+-    L.append("\n## ④ P_fix 대 (e) 칸별 차이 (보고용, 판정 아님)\n")
+-    L.append("| 칸 | N1 P_fix | N1 (e) | N1 차 | N2 P_fix | N2 (e) | N2 차 | N3 P_fix | N3 (e) | N3 차 | N3 상대 차 | 보류 P_fix | 보류 (e) | 보류 차 |")
+-    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+-    for r in cmp_rows:
+-        L.append("| %s | %d | %d | %d | %r | %r | %r | %r | %r | %r | %r | %d | %d | %d |" % tuple(r[:14]))
+-    L.append("")
+-    with open(os.path.join(out, "verdict.md"), "w", encoding="utf-8", newline="\n") as fh:
+-        fh.write("\n".join(L) + "\n")
++            if not (complete(c, m) and complete(c0, m)):
++                cmp_rows.append(["vs_W0_same_windows", part, c, cp["g"], cp["W"], cp["P_iv"] or "", "all", m,
++                                 m + "@" + c0, "", "", "", "", "", "", "정의 안 됨(결측 시드)", ""])
++                continue
++            for cc in CATS:
++                nx = vec(c, m, lambda rr, cc=cc: rr["_e22_win"][cc + "_err"])
++                dx = vec(c, m, lambda rr, cc=cc: rr["_e22_win"][cc + "_den"])
++                ny = vec(c0, m, lambda rr, cc=cc, c=c: rr["_e22_pw"][c][cc + "_err"])
++                dy = vec(c0, m, lambda rr, cc=cc, c=c: rr["_e22_pw"][c][cc + "_den"])
++                if dx.sum() == 0 or dy.sum() == 0:
++                    cmp_rows.append(["vs_W0_same_windows", part, c, cp["g"], cp["W"], cp["P_iv"] or "", "N2_" + cc, m,
++                                     m + "@" + c0, "", "", "", "", "", eps2, "정의 안 됨(분모 0)", ""])
++                    continue
++                xv, yv = nx.sum() / dx.sum(), ny.sum() / dy.sum()
++                lo, hi, drop = ratio_diff_ci(C, nx, dx, ny, dy, pl, ph)
++                cmp_rows.append(["vs_W0_same_windows", part, c, cp["g"], cp["W"], cp["P_iv"] or "", "N2_" + cc, m,
++                                 m + "@" + c0, xv, yv, xv - yv, lo, hi, eps2, classify(lo, hi, eps2), drop])
++    with open(os.path.join(out, "compare.csv"), "w", newline="", encoding="utf-8") as fh:
++        w = csv.writer(fh)
++        w.writerow(hdr)
++        for rr in cmp_rows:
++            w.writerow(rr)
++    log("compare.csv rows %d (individual CIs, exploratory, no multiplicity correction -- 0절)" % len(cmp_rows))
++
++    # ---- expected properties (results, not harness checks -- 0절)
++    inv = []
++    Lpd = cfg["verdict"]["L_plus_d"]
++    for c in A_cells:
++        cp = cells[(set_of[c], c)]
++        is_w0 = cp["iv_kind"] == "single" and cp["W"] == 0
++        for m in methods:
++            s = s13[(c, m)]
++            if m in ("P", "P_fix"):
++                inv.append(["N1 < L+d" + (" (expected, W=0)" if is_w0 else " (reference)"), c, m, s["N1"], Lpd,
++                            int(s["N1"] < Lpd), int(is_w0)])
++            inv.append(["wrongful revocation blocks = 0" + (" (expected (e), W=0)" if (is_w0 and m == "e") else " (reference)"),
++                        c, m, s["wrongful_rev_blocks"], 0, int(s["wrongful_rev_blocks"] == 0), int(is_w0 and m == "e")])
++            inv.append(["N1 <= Delta (reference)", c, m, s["N1"], Delta, int(s["N1"] <= Delta), 0])
++    with open(os.path.join(out, "expected.csv"), "w", newline="", encoding="utf-8") as fh:
++        w = csv.writer(fh)
++        w.writerow(["property", "cell", "method", "value", "bound", "holds", "registered_expectation"])
++        for rr in inv:
++            w.writerow(rr)
++    reg_exp = [rr for rr in inv if rr[6] == 1]
++    log("expected properties (registered, W=0 cells): %d / %d hold; reference rows %d"
++        % (sum(rr[5] for rr in reg_exp), len(reg_exp), len(inv) - len(reg_exp)))
++    alarm = [(c, m, s13[(c, m)]["N1"]) for c in A_cells for m in ("P_fix",) if s13[(c, m)]["N1"] > Delta]
++    log("P_fix N1 > Delta cells: %s" % (alarm if alarm else "none"))
++
++    # ---- figure data
++    with open(os.path.join(out, "fig_outage_n2.csv"), "w", newline="", encoding="utf-8") as fh:
++        w = csv.writer(fh)
++        w.writerow(["part", "cell", "g", "W", "Piv", "method", "N2during", "N2recovery", "N2combined",
++                    "recmean", "recmax", "recmissing"])
++        for c in A_cells:
++            cp = cells[(set_of[c], c)]
++            for m in methods:
++                e = s22.get((c, m), {})
++                w.writerow(["A" if set_of[c] == "outage" else "I", c, cp["g"], cp["W"], cp["P_iv"] or 0, m,
++                            e.get("N2_during", ""), e.get("N2_recovery", ""), e.get("N2_combined", ""),
++                            e.get("rec_mean", ""), e.get("rec_max", ""), e.get("rec_missing_hosts", "")])
++
++    # ---- part C (chained, sim_e018): registration 6절 C; not run here if sim_e018 is absent
++    pc = os.path.normpath(os.path.join(here, cfg["partC"]["sim_e018"]))
++    if os.path.exists(pc):
++        log("part C: %s exists -- part C is run by run_partC.py (not this script)" % pc)
++    else:
++        log("part C: %s absent -> status %s (7,200 runs not run)" % (pc, cfg["partC"]["status_if_absent"]))
++
++    tot = {k: sum(a[k] for a in acct.values()) for k in ("planned", "ok1", "fail1", "retry_ok")}
++    log("ACCOUNTING parts A+I: planned %d, first-attempt ok %d, first-attempt failed %d, retry ok %d, not run 0; "
++        "part C planned 7200, status see above" % (tot["planned"], tot["ok1"], tot["fail1"], tot["retry_ok"]))
++    vj = {"run_id": "P7-E022", "regression_partA": "PASS" if reg_ok else "FAIL",
++          "regression_rows": len(new_seq), "regression_rows_identical": n_same,
++          "accounting_A_I": tot, "expected_registered_hold": sum(rr[5] for rr in reg_exp),
++          "expected_registered_total": len(reg_exp), "P_fix_N1_over_Delta": alarm,
++          "internal_check_combined_window": [sum(ic), len(ic)],
++          "partC": "exists" if os.path.exists(pc) else cfg["partC"]["status_if_absent"]}
++    with open(os.path.join(out, "status.json"), "w", encoding="utf-8") as fh:
++        json.dump(vj, fh, ensure_ascii=False, indent=1)
+ 
+ 
+ if __name__ == "__main__":

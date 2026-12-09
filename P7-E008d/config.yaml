@@ -1,0 +1,74 @@
+# P7-E008d configuration -- fault-injection diagnostic cells (user decision P7-25 = B).
+# Design: 연구/P7_MCP도구신선도/02_설계.md 8절 P7-E008d row (P7-25 = B) · 2절 H1 v1.3 note (P7-23 = A) ·
+# 7절 metrics, seeds, tolerance 0 · 8-1절 Delta = 360.
+# Base: P7-E008c (code/freshgate, run.py, jobs.py, precheck.py copied). P7-E008b / E008c / E011 folders are read only.
+# Cells (README E8d-01, fixed before any run): D06 / D16 = P7-E008b G06 / G16 with L, d, g, r unchanged, p_late 0.2,
+# and ONLY the late-response delay changed: delta = d + U[1, late_max_mult * L], late_max_mult = 2 (max d + 2L > Delta).
+# The same rule is in the implementation (code/freshgate/link.py) and in the simulator copies (sims/, patched copies
+# of P7-E011/sims; the originals are not modified).
+# Workload = B02 4절 values (same as P7-E008 / E008b / E008c). Format: JSON subset of YAML ('#' lines are comments).
+# Logical integer ticks only. No wall-clock value enters any decision, metric or verdict.
+{
+  "run_id": "P7-E008d",
+  "design_doc": "연구/P7_MCP도구신선도/02_설계.md",
+  "design_version": "v1.3 (2절 H1 v1.3 note, P7-23 = A; 8절 P7-E008d row, P7-25 = B)",
+  "base_run": "P7-E008c (code copied; README E8c-01..E8c-06 kept except where E8d-01..E8d-08 replace them)",
+  "seeds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],
+  "repeats_per_cell": 30,
+  "topology": {"servers": 5, "tools_per_server": 4, "hosts": 10},
+  "workload": {
+    "T": 6000,
+    "n_revocations": 4, "rev_lo": 300, "rev_hi": 5100,
+    "n_updates": 20, "upd_lo": 300, "upd_hi": 5700,
+    "f_lo": 0, "f_hi": 600
+  },
+  "consts": {"T": 6000, "Delta": 360, "rho": 30, "warm": 300},
+  "cells": {
+    "D06": {"L": 300, "d": 10, "g": 60, "r": 0,   "p_late": 0.2, "dist": "uniform", "late_max_mult": 2},
+    "D16": {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0.2, "dist": "uniform", "late_max_mult": 2}
+  },
+  "delay_violation_cells": ["D06", "D16"],
+  "diagnostic_cells": ["D06", "D16"],
+  "methods": ["P", "P_od", "P_q", "a", "b_plus", "c2", "d"],
+  "method_labels": {"P": "P", "P_od": "P_od", "P_q": "P_q", "a": "(a)", "b_plus": "(b+)", "c2": "(c2)", "d": "(d)"},
+  "gate_methods": ["P", "P_od", "P_q"],
+  "event_method": "P",
+  "n1_criterion_methods": ["P"],
+  "hold_criterion_methods": ["P"],
+  "modes": {
+    "direct":  {"what": "K1/K4/K5 in one process, no MCP messages, synthetic catalogue; (b+) with R-TUF clauses 1+2",
+                "methods": "all", "seeds": "all", "cells": ["D06", "D16"],
+                "servers": ["synthetic-0", "synthetic-1", "synthetic-2", "synthetic-3", "synthetic-4"]},
+    "proxy":   {"what": "K3 stdio proxy process + 5 synthetic stdio server processes + registry process; unmodified host ClientSession",
+                "methods": ["P", "P_od", "P_q"], "seeds": "all", "cells": ["D06", "D16"],
+                "servers": ["synthetic-0", "synthetic-1", "synthetic-2", "synthetic-3", "synthetic-4"]},
+    "sdk_ref": {"what": "K2 GatedClientSession + K6 shim/synthetic in-process MCP servers; official servers over stdio; K4 over httpx ASGI",
+                "methods": "all", "seeds": "all", "cells": ["D16"],
+                "servers": ["filesystem", "memory", "everything", "synthetic-3", "synthetic-4"]}
+  },
+  "mode_order": ["direct", "proxy", "sdk_ref"],
+  "env_dir": "../P7-E008/_env",
+  "simulators": {
+    "e004b": "sims/sim_e004b.py",
+    "e004b_sha256": "7cc07716dda2fc6c62706a809821777dd11aa2cc7e1ebdbe24b879bab2790a00",
+    "e004b_origin": "../P7-E011/sims/sim_e004b.py",
+    "e004b_origin_sha256": "e3d2bcdb0357519127577d86d36bb57dbb92ca17b0bad92453aef0d1cf06cdff",
+    "e006": "sims/sim_e006.py",
+    "e006_sha256": "da763a09ec3648143f42a5b5b721f1141c2b4fd71bf87a16d1895aa6b5fddb4c",
+    "e006_origin": "../P7-E011/sims/sim_e006.py",
+    "e006_origin_sha256": "4ea5fcab8f102d82472e3cd5d84f87d2d85036c1e1a21e7329c7975c89240fdc",
+    "patch": "2 lines per file: Sim.__init__ adds self.late_hi = cp['late_max_mult'] * cp['L']; Sim.delay late branch randint(1, self.L) -> randint(1, self.late_hi)",
+    "rtuf": true,
+    "use": {"P": "e004b", "P_od": "e004b", "a": "e004b", "b_plus": "e004b", "c2": "e004b", "d": "e004b", "P_q": "e006"}
+  },
+  "precheck": {"what": "simulator only (patched copies), method P, cells D06 + D16, seeds 1-30, before any implementation run (README E8d-03)",
+               "method": "P",
+               "rule": "sim catch-up range requests (catchup_queries, t >= warm, the only catch-up counter the simulator keeps) >= 1 AND sim REJECT_TIMEOUT calls (final REJECT, reason timeout, all ticks) >= 1, summed over both cells and 30 seeds; else stop, no implementation run"},
+  "success": {"verdict_agreement": 1.0, "count_diff": 0, "rtuf_reuse_diff": 0, "missing": 0,
+              "N1": "N1_max <= Delta (360) for method P in every mode (P7-23 = A: H1 applies to P only; P_od and P_q N1 recorded, not a criterion)",
+              "events": "method P: catch-up events >= 1 and REJECT_TIMEOUT events >= 1 (direct mode, all ticks)",
+              "hold": "method P: hold-length maximum <= Delta (360) in every mode"},
+  "parallelism": 1,
+  "tolerance": 0,
+  "data": "none (synthetic script from seeds; official servers run on a fresh temp sandbox made by run.py)"
+}

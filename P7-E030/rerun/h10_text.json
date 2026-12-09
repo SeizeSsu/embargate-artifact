@@ -1,0 +1,39 @@
+{
+  "RT1_pass": true,
+  "per_path": {
+    "J": {
+      "C_merged_M1_misMerge": 0,
+      "C_pairs": 91,
+      "H10_text_side": "holds",
+      "N12_merged_M1_misMerge": 0,
+      "N12_pairs": 2,
+      "N13_merged_M1_known_side_effect": 23,
+      "N13_pairs": 23,
+      "equiv_in_merged_M1": 181,
+      "equiv_in_pairs": 181,
+      "equiv_in_unmerged": 0,
+      "equiv_out_merged_M1": 0,
+      "equiv_out_pairs": 92,
+      "nfc_key_collision_rejects": 0,
+      "parse_or_S_reject_pairs": 0
+    },
+    "S": {
+      "C_merged_M1_misMerge": 0,
+      "C_pairs": 91,
+      "H10_text_side": "holds",
+      "N12_merged_M1_misMerge": 0,
+      "N12_pairs": 2,
+      "N13_merged_M1_known_side_effect": 23,
+      "N13_pairs": 23,
+      "equiv_in_merged_M1": 181,
+      "equiv_in_pairs": 181,
+      "equiv_in_unmerged": 0,
+      "equiv_out_merged_M1": 0,
+      "equiv_out_pairs": 92,
+      "nfc_key_collision_rejects": 0,
+      "parse_or_S_reject_pairs": 0
+    }
+  },
+  "rule": "H10 (text side, B08 3-1): reject if grade-C merged_M1 >= 1, or equiv_out (N08-N11) merged_M1 >= 1, or equiv_in (M12, M13, N01-N07) unmerged >= 1 (implementation error). E029 ND-c window part is judged in P7-E029.",
+  "run_id": "P7-E030"
+}

@@ -1,0 +1,17 @@
+config,cell,runs,calls,aux_match,aux_match_rate,aux_abs_d_N1_run,aux_abs_d_held,aux_abs_d_range,aux_abs_d_timeout
+openai_agents_cache_on,G15,35,3512,3255,0.926822,884,0,0,0
+openai_agents_cache_on,G16,35,3512,3255,0.926822,884,0,0,0
+openai_agents_cache_on,D06m2,34,3335,3080,0.923538,1689,0,0,0
+openai_agents_cache_on,D16m2,35,3401,3170,0.932079,3395,0,0,0
+openai_agents_default,G15,35,3512,3512,1.000000,0,0,0,0
+openai_agents_default,G16,35,3512,3512,1.000000,0,0,0,0
+openai_agents_default,D06m2,35,3437,3437,1.000000,0,0,0,0
+openai_agents_default,D16m2,35,3401,3401,1.000000,0,0,0,0
+langchain,G15,35,3512,3255,0.926822,884,0,0,0
+langchain,G16,35,3512,3255,0.926822,884,0,0,0
+langchain,D06m2,35,3437,3177,0.924353,1875,0,0,0
+langchain,D16m2,35,3401,3170,0.932079,3395,0,0,0
+pydantic_ai,G15,35,3512,3255,0.926822,884,0,0,0
+pydantic_ai,G16,35,3512,3255,0.926822,884,0,0,0
+pydantic_ai,D06m2,35,3437,3177,0.924353,1875,0,0,0
+pydantic_ai,D16m2,35,3401,3170,0.932079,3395,0,0,0

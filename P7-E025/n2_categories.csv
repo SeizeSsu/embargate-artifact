@@ -1,0 +1,9 @@
+category,source,status
+hold timeout (보류 시간 초과),normal_err_timeout,measured (E013)
+stale-certificate rejection (묵은 인증서 거부),normal_err_timeout,same event as hold timeout (P7-E015 code/freshgate/core.py 153-154: DEFER 'fresh' -> timeout; author classification)
+interference with normal update (정상 갱신 간섭),upd_err,measured (E013)
+decision-maker misjudgment (판정 주체 오판),-,not in model (측정 안 함)
+unreachable-registry rejection (불통 거부),-,P7-E022 (not in this run)
+block (차단),normal_err_block,column as is
+sibling (형제),sib_err,column as is; overlap with upd_err not confirmed (P7-E002 README I-14)
+wrongful revocation block,wrongful_rev_blocks,column as is
