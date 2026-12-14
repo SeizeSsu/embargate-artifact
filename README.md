@@ -4,7 +4,7 @@ Code, configurations, seeds, environment records, and result files for the paper
 
 > **EmbarGate: Propagating MCP Tool Revocations to Connected AI Agents** (submitted to IEEE Access).
 
-Archive DOI: to be added
+Archive DOI (all versions): [10.5281/zenodo.25173840](https://doi.org/10.5281/zenodo.25173840)
 
 ## What the paper is about
 
@@ -140,4 +140,4 @@ Not released: the per-run `parts/` folders of E33 and E37; the folders of the in
 
 ## Citation
 
-To be added after publication (paper DOI and archive DOI).
+Archive: Cho, M., Merlec, M. M., and In, H. P. EmbarGate artifact: code and data. Zenodo. https://doi.org/10.5281/zenodo.25173840. The paper citation will be added after publication.
