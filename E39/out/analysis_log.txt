@@ -1,0 +1,64 @@
+P7-E039 analysis start 2026-12-13T02:26:24 (wall clock, bookkeeping only)
+analyse39.py sha256 505776b520c48091443d232531382b24ab08c6f397e82886bdf60e82752a61b5 · config 3bc93502786bf71597a7f524b6423e2e01bb0779f84e122285293d46bd0e66aa
+check L' R-39-L chain/(e) values = E036 L_table.csv same key (10 columns)                                                      n      600 pass      600 ok 1 
+check L' R-39-L chain/(e) catch-up bytes and verifications = E036 L_catchup.csv same key                                       n      648 pass      648 ok 1 E036 rows 324
+check L' I-39-3 b(k) <= max(0, k-w), b(k) < k, b(k) a base epoch                                                               n 14400000 pass 14400000 ok 1 
+check L' I-39-4 stateful host (have = k-1) gets the delta only, no base after epoch 0                                          n 14400000 pass 14400000 ok 1 
+check determinism check L' second pass: L39_table.csv and L39_catchup.csv byte-identical                                                    n        1 pass        1 ok 1 sha256 31795df00a8c62d2 / 31795df00a8c62d2
+check R-39-S1 S' (e) re-run rows = E036 S/results.csv (e, |Rev_0| 0) same key, all 56 columns                                  n    19200 pass    19200 ok 1 
+check R-39-S2 S' (e) re-encoded bytes (periodic, hold, total), verified body bytes and requests = E036 (e) row, all 4 |Rev_0|  n    76800 pass    76800 ok 1 
+check I-39-1 S' f_T_M1: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                           n    19200 pass    19200 ok 1 
+check I-39-1 S' f_T_M4: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                           n    19200 pass    19200 ok 1 
+check I-39-1 S' f_T_M16: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                          n    19200 pass    19200 ok 1 
+check I-39-1 S' f_T_M64: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                          n    19200 pass    19200 ok 1 
+check I-39-1 S' f_T_M256: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                         n    19200 pass    19200 ok 1 
+check I-39-1 S' f_T_M1024: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                        n    19200 pass    19200 ok 1 
+check I-39-1 S' f_T_Minf: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                         n    19200 pass    19200 ok 1 
+check I-39-1 S' f_S_w4: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                           n    19200 pass    19200 ok 1 
+check I-39-1 S' f_S_w16: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                          n    19200 pass    19200 ok 1 
+check I-39-1 S' f_S_w64: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                          n    19200 pass    19200 ok 1 
+check I-39-1 S' f_S_w256: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                         n    19200 pass    19200 ok 1 
+check I-39-1 S' f_S_w1024: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                        n    19200 pass    19200 ok 1 
+check I-39-1 S' g: rebuilt (k_H, Rev) = (e) state after every response (runs with 0 violations)                                n    19200 pass    19200 ok 1 
+check S' request pairing (host, od, K) unique, every arrival matched                                                           n    19200 pass    19200 ok 1 
+check I-39-2 S' (f1)/(g1) requests = (e) requests per run and host (same request list re-encoded; structural)                  n    19200 pass    19200 ok 1 structural: one request list per run
+check determinism check S' seeds 1-20 second pass: results and re-run rows byte-identical                                                   n        1 pass        1 ok 1 sha256 bef82bdab87f9599 / bef82bdab87f9599
+check S' chain bytes_per1000 recomputed from E036 S/results.csv P_fix rows = E036 S/summary.csv                                n      384 pass      384 ok 1 
+check R-39-O O' (e) re-run rows = E036 O/results.csv same key, all 44 columns incl. log_sha256                                 n     4200 pass     4200 ok 1 
+check R-39-O O' (e) re-run host rows = E036 O/hosts.csv same key, all 38 columns                                               n    42000 pass    42000 ok 1 
+check R-39-O O' (e) re-encoded rec_bytes / join_bytes / state_bytes = E036 O/hosts_bytes_rev0.csv, all 4 |Rev_0|               n   168000 pass   168000 ok 1 
+check I-39-1 O' f_T_M1: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)            n     4200 pass     4200 ok 1 
+check I-39-1 O' f_T_M4: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)            n     4200 pass     4200 ok 1 
+check I-39-1 O' f_T_M16: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)           n     4200 pass     4200 ok 1 
+check I-39-1 O' f_T_M64: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)           n     4200 pass     4200 ok 1 
+check I-39-1 O' f_T_M256: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)          n     4200 pass     4200 ok 1 
+check I-39-1 O' f_T_M1024: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)         n     4200 pass     4200 ok 1 
+check I-39-1 O' f_T_Minf: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)          n     4200 pass     4200 ok 1 
+check I-39-1 O' f_S_w4: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)            n     4200 pass     4200 ok 1 
+check I-39-1 O' f_S_w16: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)           n     4200 pass     4200 ok 1 
+check I-39-1 O' f_S_w64: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)           n     4200 pass     4200 ok 1 
+check I-39-1 O' f_S_w256: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)          n     4200 pass     4200 ok 1 
+check I-39-1 O' f_S_w1024: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)         n     4200 pass     4200 ok 1 
+check I-39-1 O' g: rebuilt (k_H, Rev) = (e) gate state after every processed response (runs with 0 violations)                 n     4200 pass     4200 ok 1 
+check O' (e) gate set after each processed response = registry list of that number                                             n     4200 pass     4200 ok 1 
+check I-39-2 O' (f1)/(g1) requests = (e) requests per run and host (same request list re-encoded; structural)                  n     4200 pass     4200 ok 1 structural
+check determinism check O' seeds 1-20 second pass: hosts_reenc.csv byte-identical                                                           n        1 pass        1 ok 1 sha256 2b9983bebe738ded / 2b9983bebe738ded
+check determinism check O' seeds 1-20 second pass: runs_reenc.csv byte-identical                                                            n        1 pass        1 ok 1 sha256 0af7f143dccc9647 / 0af7f143dccc9647
+check determinism check O' seeds 1-20 second pass: rerun_e_results.csv byte-identical                                                       n        1 pass        1 ok 1 sha256 0bb43ef81813858d / 0bb43ef81813858d
+check V-1' L' totals (cum, sign, store, join, state, catch-up) real = additive                                                 n     2483 pass     2483 ok 1 
+check V-1' every real object length = e039enc additive length (signed and body)                                                n   288730 pass   288730 ok 1 
+check V-2' S' response bytes (real objects) = S' results.csv                                                                   n      120 pass      120 ok 1 
+check V-2' S' verified body bytes (real objects) = S' results.csv                                                              n      120 pass      120 ok 1 
+check V-2' rebuilt host state (parsed, verified real objects) = real (e) list set, every response                              n      120 pass      120 ok 1 
+check V-3' O' rec_bytes / join_bytes / state_bytes (real objects, pre-loaded registry) = O' re-encoding                        n      240 pass      240 ok 1 
+check V-3' real (e) list built here = the registry's signed CRL bytes                                                          n       12 pass       12 ok 1 
+check V-3' decision projection with real pre-loaded entries = O' |Rev_0| = 0 run (I-36-1 form)                                 n       12 pass       12 ok 1 
+check W witness: N1 = L + d - theta - 2 in every case                                                                          n       12 pass       12 ok 1 
+H22 H22    units   288 rejecting     0 -> 성립
+H23 H23_L  units    45 rejecting     0 -> 성립
+H23 H23_S  units   288 rejecting     0 -> 성립
+H24 H24_L  units    60 rejecting     0 -> 기각
+H24 H24_S  units   384 rejecting    14 -> 기각
+H25 H25_L  units    60 rejecting     0 -> 성립
+H25 H25_O  units    36 rejecting     0 -> 성립
+P7-E039 analysis end 2026-12-13T02:26:34

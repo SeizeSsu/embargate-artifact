@@ -1,0 +1,600 @@
+# E18 part I configuration (01_B06_사전등록.md v1.2 2절 부 I): E15 harness, direct mode only, 48 cells x {P_fix, e} x seeds 1-30.
+# Cells = E14 config late cells x late_max_mult {0.5, 1, 2, 4} + sync cells (names as in E14). Workload / consts / simulators = E15 config.
+# The sim_e014 comparison written by this harness is diagnostic only (B06 2절 N1); ../run.py compares with sim_e018 (E16 compare).
+# Format: JSON subset of YAML ('#' lines are comments). Logical integer ticks only.
+{
+ "run_id": "P7-E018 part I",
+ "design_doc": "02_설계.md",
+ "prereg": "01_B06_사전등록.md v1.2 (commit e04f33e1) 2절 부 I",
+ "base_run": "P7-E015 (run.py, code/freshgate, sims copied; E015 config values for workload / consts / simulators)",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+ ],
+ "topology": {
+  "servers": 5,
+  "tools_per_server": 4,
+  "hosts": 10
+ },
+ "workload": {
+  "T": 6000,
+  "n_revocations": 4,
+  "rev_lo": 300,
+  "rev_hi": 5100,
+  "n_updates": 20,
+  "upd_lo": 300,
+  "upd_hi": 5700,
+  "f_lo": 0,
+  "f_hi": 600
+ },
+ "consts": {
+  "T": 6000,
+  "Delta": 360,
+  "rho": 30,
+  "warm": 300
+ },
+ "cells": {
+  "G01": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 0,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G02m0.5": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "G02m1": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G02m2": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "G02m4": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 4
+  },
+  "G03": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 300,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G04m0.5": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "G04m1": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G04m2": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "G04m4": {
+   "L": 300,
+   "d": 10,
+   "g": 10,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 4
+  },
+  "G05": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G06m0.5": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "G06m1": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G06m2": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "G06m4": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 4
+  },
+  "G07": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 300,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G08m0.5": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "G08m1": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G08m2": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "G08m4": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 4
+  },
+  "G09": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 0,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G10m0.5": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "G10m1": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G10m2": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "G10m4": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 4
+  },
+  "G11": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 300,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G12m0.5": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "G12m1": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G12m2": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "G12m4": {
+   "L": 300,
+   "d": 60,
+   "g": 10,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 4
+  },
+  "G13": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 0,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G14m0.5": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "G14m1": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G14m2": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "G14m4": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 4
+  },
+  "G15": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G16m0.5": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "G16m1": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "G16m2": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "G16m4": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.05,
+   "dist": "uniform",
+   "late_max_mult": 4
+  },
+  "D06m0.5": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "D06m1": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "D06m2": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "D06m4": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 4
+  },
+  "D16m0.5": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 0.5
+  },
+  "D16m1": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "D16m2": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "D16m4": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 4
+  }
+ },
+ "methods": [
+  "P_fix",
+  "e"
+ ],
+ "modes": {
+  "direct": {
+   "what": "K1/K4/K5 in one process, no MCP messages, synthetic catalogue; P_fix and e (B06 2절 부 I)",
+   "methods": [
+    "P_fix",
+    "e"
+   ],
+   "seeds": "all",
+   "cells": [
+    "G01",
+    "G02m0.5",
+    "G02m1",
+    "G02m2",
+    "G02m4",
+    "G03",
+    "G04m0.5",
+    "G04m1",
+    "G04m2",
+    "G04m4",
+    "G05",
+    "G06m0.5",
+    "G06m1",
+    "G06m2",
+    "G06m4",
+    "G07",
+    "G08m0.5",
+    "G08m1",
+    "G08m2",
+    "G08m4",
+    "G09",
+    "G10m0.5",
+    "G10m1",
+    "G10m2",
+    "G10m4",
+    "G11",
+    "G12m0.5",
+    "G12m1",
+    "G12m2",
+    "G12m4",
+    "G13",
+    "G14m0.5",
+    "G14m1",
+    "G14m2",
+    "G14m4",
+    "G15",
+    "G16m0.5",
+    "G16m1",
+    "G16m2",
+    "G16m4",
+    "D06m0.5",
+    "D06m1",
+    "D06m2",
+    "D06m4",
+    "D16m0.5",
+    "D16m1",
+    "D16m2",
+    "D16m4"
+   ],
+   "servers": [
+    "synthetic-0",
+    "synthetic-1",
+    "synthetic-2",
+    "synthetic-3",
+    "synthetic-4"
+   ]
+  }
+ },
+ "mode_order": [
+  "direct"
+ ],
+ "env_dir": "../../E08/_env",
+ "simulators": {
+  "e004b": "sims/sim_e004b.py",
+  "e004b_sha256": "8d48aa3d7ace248d1a72fcda683ae62383ae493704e3da42b04f2cbc8e62f87c",
+  "e004b_origin": "../E08d/sims/sim_e004b.py (byte copy)",
+  "e006": "sims/sim_e006.py",
+  "e006_sha256": "30390b555d10ebc6cfb1254d7d22aa6c3a29e344945ba2baf1c227f39d047e16",
+  "e006_origin": "../E08d/sims/sim_e006.py (byte copy)",
+  "e014": "sims/sim_e014.py",
+  "e014_sha256": "976387c517bf961eb95ee241c93921b977227b0bc8587d90393cc743b4d459d0",
+  "e014_origin": "../E14/run.py (byte copy; only gen_workload and Sim are used)",
+  "rtuf": true,
+  "use": {
+   "P": "e004b",
+   "P_od": "e004b",
+   "a": "e004b",
+   "b_plus": "e004b",
+   "c2": "e004b",
+   "d": "e004b",
+   "P_q": "e006",
+   "P_fix": "e014",
+   "e": "e014",
+   "e_rx0": "e014"
+  },
+  "diagnostic": "direct-mode method P is also compared with the e014 simulator's P (README E15-07; not a criterion)"
+ },
+ "tolerance": 0,
+ "data": "none (synthetic script from seeds)"
+}

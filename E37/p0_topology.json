@@ -1,0 +1,213 @@
+{
+ "topology": {
+  "cores": [
+   {
+    "flags": 1,
+    "smt": true,
+    "efficiency_class": 1,
+    "groups": [
+     {
+      "mask": 3,
+      "group": 0
+     }
+    ],
+    "mask": 3,
+    "logical": [
+     0,
+     1
+    ]
+   },
+   {
+    "flags": 1,
+    "smt": true,
+    "efficiency_class": 1,
+    "groups": [
+     {
+      "mask": 12,
+      "group": 0
+     }
+    ],
+    "mask": 12,
+    "logical": [
+     2,
+     3
+    ]
+   },
+   {
+    "flags": 1,
+    "smt": true,
+    "efficiency_class": 1,
+    "groups": [
+     {
+      "mask": 48,
+      "group": 0
+     }
+    ],
+    "mask": 48,
+    "logical": [
+     4,
+     5
+    ]
+   },
+   {
+    "flags": 1,
+    "smt": true,
+    "efficiency_class": 1,
+    "groups": [
+     {
+      "mask": 192,
+      "group": 0
+     }
+    ],
+    "mask": 192,
+    "logical": [
+     6,
+     7
+    ]
+   },
+   {
+    "flags": 1,
+    "smt": true,
+    "efficiency_class": 1,
+    "groups": [
+     {
+      "mask": 768,
+      "group": 0
+     }
+    ],
+    "mask": 768,
+    "logical": [
+     8,
+     9
+    ]
+   },
+   {
+    "flags": 1,
+    "smt": true,
+    "efficiency_class": 1,
+    "groups": [
+     {
+      "mask": 3072,
+      "group": 0
+     }
+    ],
+    "mask": 3072,
+    "logical": [
+     10,
+     11
+    ]
+   },
+   {
+    "flags": 0,
+    "smt": false,
+    "efficiency_class": 0,
+    "groups": [
+     {
+      "mask": 4096,
+      "group": 0
+     }
+    ],
+    "mask": 4096,
+    "logical": [
+     12
+    ]
+   },
+   {
+    "flags": 0,
+    "smt": false,
+    "efficiency_class": 0,
+    "groups": [
+     {
+      "mask": 8192,
+      "group": 0
+     }
+    ],
+    "mask": 8192,
+    "logical": [
+     13
+    ]
+   },
+   {
+    "flags": 0,
+    "smt": false,
+    "efficiency_class": 0,
+    "groups": [
+     {
+      "mask": 16384,
+      "group": 0
+     }
+    ],
+    "mask": 16384,
+    "logical": [
+     14
+    ]
+   },
+   {
+    "flags": 0,
+    "smt": false,
+    "efficiency_class": 0,
+    "groups": [
+     {
+      "mask": 32768,
+      "group": 0
+     }
+    ],
+    "mask": 32768,
+    "logical": [
+     15
+    ]
+   }
+  ],
+  "n_cores": 10,
+  "n_logical": 16,
+  "groups": [
+   0
+  ]
+ },
+ "plan": {
+  "p_first": [
+   "0x1",
+   "0x4",
+   "0x10",
+   "0x40",
+   "0x100",
+   "0x400"
+  ],
+  "p_full": [
+   "0x3",
+   "0xc",
+   "0x30",
+   "0xc0",
+   "0x300",
+   "0xc00"
+  ],
+  "e_mask": "0xf000",
+  "n_p": 6,
+  "n_e": 4,
+  "E038": {
+   "client": "0x4",
+   "proxy": "0x10",
+   "server": "0x40",
+   "net": "0x100",
+   "runpy": "0xf000",
+   "empty": [
+    "0x1",
+    "0x400"
+   ]
+  },
+  "E037": {
+   "client": "0x4",
+   "proxy": "0xfc0",
+   "server": "0xf000",
+   "net": "0x10",
+   "runpy": "0xf000",
+   "empty": [
+    "0x1"
+   ]
+  },
+  "P0_3": {
+   "timer": "0x4",
+   "runpy": "0xf000"
+  }
+ }
+}

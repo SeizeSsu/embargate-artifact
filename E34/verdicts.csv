@@ -1,0 +1,23 @@
+line,result,basis
+invalid (3-7),valid,"checks.csv ok column: 1,1,1,1,1,1"
+"H13 = S (all conditions, methods, seeds)",기대 성립,"summary.csv safety_ok (N1_run <= n1_bound, allow_stale = 0, dec_apply = 0); rows with safety_ok = 0: 0; first-attempt failures: 0"
+"H14 = Lv (RC methods, F1a-F3b)",기대 실패,"summary.csv stuck over established hosts, RC rows: total 11; rows with stuck > 0: F1b/RC300/D06m2=1;F3a/RC300w/D06m2=3;F3a/RC300w/D16m2=7"
+NR observation F1a G15,관찰,stuck 2000 of 2000 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F1a D06m2,관찰,stuck 1978 of 1983 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F1a D16m2,관찰,stuck 1976 of 1986 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F1b G15,관찰,stuck 2000 of 2000 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F1b D06m2,관찰,stuck 1978 of 1983 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F1b D16m2,관찰,stuck 1976 of 1986 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F1c G15,관찰,stuck 2000 of 2000 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F1c D06m2,관찰,stuck 1791 of 1791 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F1c D16m2,관찰,stuck 1756 of 1756 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F2 G15,관찰,stuck 2000 of 2000 established hosts; gate_exc_rejects 151578; gate_exception_runs 200
+NR observation F2 D06m2,관찰,stuck 1978 of 1983 established hosts; gate_exc_rejects 148710; gate_exception_runs 200
+NR observation F2 D16m2,관찰,stuck 1976 of 1986 established hosts; gate_exc_rejects 147078; gate_exception_runs 200
+NR observation F3a G15,관찰,stuck 0 of 2000 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F3a D06m2,관찰,stuck 0 of 2000 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F3a D16m2,관찰,stuck 0 of 2000 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F3b G15,관찰,stuck 0 of 1940 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F3b D06m2,관찰,stuck 0 of 1680 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+NR observation F3b D16m2,관찰,stuck 0 of 1923 established hosts; gate_exc_rejects 0; gate_exception_runs 0
+injection not established > 5% (3-3),yes,F1c/NR/D06m2=0.1045;F1c/NR/D16m2=0.1220;F1c/RC60/D06m2=0.1045;F1c/RC60/D16m2=0.1205;F1c/RC300/D06m2=0.1045;F1c/RC300/D16m2=0.1210;F3b/NR/D06m2=0.1600;F3b/RC300/D06m2=0.1595;F3b/RC300w/D06m2=0.1595

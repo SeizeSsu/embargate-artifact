@@ -1,0 +1,64 @@
+{
+  "_note": "JSON document (valid YAML 1.2). PyYAML is not installed in the E008 venv, so run.py reads this with json (same as P7-E023-r2).",
+  "run_id": "P7-E030",
+  "registration": "01_B08_사전등록.md v1 (registration commit f1b0777c) sections 0, 3-4, 4, 5, 6, 7, 8; decisions  ",
+  "design": "02_설계.md, section 'v1.4 (2026-12-09)'",
+  "seeds": [],
+  "seeds_note": "no randomness (deterministic hashing); no seed is used",
+  "repetitions": 2,
+  "repetitions_note": "B08 4-2: two runs, output bytes must be identical (run 1 -> ., run 2 -> rerun/)",
+  "interpreter": "../E08/_env/venv/Scripts/python.exe",
+  "sdk": {"package": "mcp", "version": "2.3.0", "venv": "../E08/_env/venv"},
+  "inputs": {
+    "canon_py": {"copy": "lib/fg/canon.py", "source": "../E15/code/freshgate/canon.py",
+                 "sha256": "bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08"},
+    "catalog_py": {"copy": "lib/fg/catalog.py", "source": "../E15/code/freshgate/catalog.py",
+                   "sha256": "72b353d5266ded86e5dfb408085f387804fadd129825e1527ca6713099029664"},
+    "e023r2_run_py": {"copy": "lib/e023r2_run.py", "source": "../E23/run.py",
+                      "sha256": "ae578368b3db5993f22c01841b7d62fef1a278e2d8c690f43ba9547642318a18"},
+    "probe_source": {"path": "../E15/run.py", "line": 799,
+                     "sha256": "741c20aed67090a379fd3a8318719cde56ad0388d8479365be36e4a4d192332b"},
+    "rt1_results": {"path": "../E23/results.csv",
+                    "sha256": "33fec4a9e3587f7be4662aba63ee98a4f505f52d6aa1039a937fc121fdb079b6"},
+    "rt1_variant_texts": {"path": "../E23/variant_texts.jsonl",
+                          "sha256": "e67bbdc9a4bf5dba2400f5f932b34a62b35179822348a6d5be75449b64b90501"},
+    "e023r2_config": {"path": "../E23/config.yaml"}
+  },
+  "unidata_version_expected": "13.0.0",
+  "class_of": {
+    "M01": "A_same_now", "M02": "A_same_now", "M03": "A_same_now", "M04": "A_same_now", "M05": "A_same_now",
+    "M06": "A_same_now", "M07": "A_same_now", "M08": "A_same_now", "M09": "A_same_now", "M10": "A_same_now",
+    "M11": "schema_out_of_scope", "M14": "schema_out_of_scope", "M15": "schema_out_of_scope", "M16": "schema_out_of_scope",
+    "M12": "equiv_in", "M13": "equiv_in",
+    "M17": "C_watch", "M18": "C_watch", "M19": "C_watch", "M20": "C_watch",
+    "M21": "record",
+    "N01": "equiv_in", "N02": "equiv_in", "N03": "equiv_in", "N04": "equiv_in", "N05": "equiv_in",
+    "N06": "equiv_in", "N07": "equiv_in",
+    "N08": "equiv_out", "N09": "equiv_out", "N10": "equiv_out", "N11": "equiv_out",
+    "N12": "N12_watch",
+    "N13": "N13_known_side_effect"
+  },
+  "class_note": "B08 4-1 table and the line below it: M12, M13 in class; M11, M14-M16 outside M1 scope (schema level); M17-M20 (grade C) misMerge watch; M01-M10 (grade A) same hash today; M21 = record (E023-r2 grade).",
+  "expected_M1": {
+    "equiv_in": "merged", "equiv_out": "differ", "C_watch": "differ", "N12_watch": "differ",
+    "N13_known_side_effect": "merged", "A_same_now": "", "schema_out_of_scope": "", "record": ""
+  },
+  "expected_note": "B08 4-1 'M1 기대' column for N01-N13; equiv_in also for M12/M13 (H10: unmerged in-class = implementation error); C = misMerge if merged (4-3). No registered expectation for A, schema, record -> blank.",
+  "apply_M_from": "P7-E023-r2 config.yaml 'apply' (copied below, checked equal at run time)",
+  "apply_M": {
+    "F1": ["M01", "M02", "M08", "M11", "M12", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21"],
+    "F2": ["M01", "M02", "M03", "M05", "M06", "M07", "M12", "M13", "M17", "M19", "M20"],
+    "F3": ["M01", "M02", "M04", "M08", "M09", "M10", "M12", "M15", "M17", "M18", "M19", "M20"],
+    "synthetic": ["M01", "M02", "M12", "M17", "M18", "M19", "M20"]
+  },
+  "apply_N_rule": "a variant applies only where its slot exists (B08 4-1 header). Fixed before the run, see README apply table.",
+  "apply_N": {
+    "F1": ["N01", "N02", "N03", "N04", "N05", "N07", "N08", "N09", "N10", "N11", "N12", "N13"],
+    "F2": ["N01", "N02", "N03", "N04", "N05", "N08", "N09", "N10", "N11", "N13"],
+    "F3": ["N01", "N02", "N03", "N04", "N05", "N07", "N08", "N09", "N10", "N11", "N12", "N13"],
+    "synthetic": ["N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09", "N10", "N11", "N13"]
+  },
+  "enum_key_N12": {"F1": "mode", "F3": "fmt"},
+  "N12_pair": ["a b", "a  b"],
+  "N13_pair": ["\n    x = 1", "\n  x = 1"]
+}

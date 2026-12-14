@@ -1,0 +1,56 @@
+section,item,value,source
+clock,clock_info,"{""perf_counter"": {""implementation"": ""QueryPerformanceCounter()"", ""resolution"": 1e-07, ""monotonic"": true, ""adjustable"": false}, ""monotonic"": {""implementation"": ""GetTickCount64()"", ""resolution"": 0.015625, ""monotonic"": true, ""adjustable"": false}, ""time"": {""implementation"": ""GetSystemTimeAsFileTime()"", ""resolution"": 0.015625, ""monotonic"": false, ""adjustable"": true}}",p0_timer.json
+clock,timeGetDevCaps,"{""rc"": 0, ""period_min_ms"": 1, ""period_max_ms"": 1000000}",p0_timer.json
+clock,"perf_counter_ns read cost (mean ns, min non-zero step ns)","[54.5444, 100]",p0_timer.json
+clock,timer resolution before / end (100 ns),"[{""status"": 0, ""coarsest_100ns"": 156250, ""finest_100ns"": 5000, ""current_100ns"": 10000}, {""status"": 0, ""coarsest_100ns"": 156250, ""finest_100ns"": 5000, ""current_100ns"": 10000}]",p0_timer.json
+P0-3 default,timer resolution (100 ns),"{""status"": 0, ""coarsest_100ns"": 156250, ""finest_100ns"": 5000, ""current_100ns"": 10000}",p0_timer.json
+P0-3 default,"asyncio.sleep 0 ms lateness p50/p99/max/min ms, early","[0.003, 0.004, 0.0704, 0.0028, 0]",p0_timer.json
+P0-3 default,"asyncio.sleep 5 ms lateness p50/p99/max/min ms, early","[10.0742, 13.4097, 14.4204, 5.8494, 0]",p0_timer.json
+P0-3 default,"asyncio.sleep 50 ms lateness p50/p99/max/min ms, early","[10.594, 14.7298, 14.8398, 6.3098, 0]",p0_timer.json
+P0-3 default,"asyncio.sleep 300 ms lateness p50/p99/max/min ms, early","[3.1156, 15.6864, 16.3194, 1.2134, 0]",p0_timer.json
+P0-3 default,"wait_until 5 ms period x200 lateness p50/p99/max ms, early","[3.6901, 12.4521, 15.588, 0]",p0_timer.json
+P0-3 default,"cross-process max |diff| ms, all inside","[116.9889, 1]",p0_timer.json
+P0-3 period1,timer resolution (100 ns),"{""status"": 0, ""coarsest_100ns"": 156250, ""finest_100ns"": 5000, ""current_100ns"": 10000}",p0_timer.json
+P0-3 period1,"asyncio.sleep 0 ms lateness p50/p99/max/min ms, early","[0.0028, 0.0062, 0.0466, 0.0026, 0]",p0_timer.json
+P0-3 period1,"asyncio.sleep 5 ms lateness p50/p99/max/min ms, early","[1.4911, 3.8046, 4.2252, 0.2161, 0]",p0_timer.json
+P0-3 period1,"asyncio.sleep 50 ms lateness p50/p99/max/min ms, early","[1.4631, 4.2629, 6.6741, 0.2431, 0]",p0_timer.json
+P0-3 period1,"asyncio.sleep 300 ms lateness p50/p99/max/min ms, early","[1.4946, 4.2015, 5.4682, 0.5431, 0]",p0_timer.json
+P0-3 period1,"wait_until 5 ms period x200 lateness p50/p99/max ms, early","[0.0016, 0.6096, 1.6092, 0]",p0_timer.json
+P0-3 period1,"cross-process max |diff| ms, all inside","[104.01125, 1]",p0_timer.json
+kappa rule (V1-4),S1 / S2 / chosen kappa,"{""S1"": {""cell"": ""G15"", ""seed"": 1, ""n_hosts"": 10, ""attempt"": 1, ""pass"": false, ""reasons"": [""L_ev p99 9.717 ms > kappa/2 2.500 ms"", ""L_net p99 9.180 ms > kappa/2 2.500 ms"", ""L_drv p99 10.411 ms > kappa/2 2.500 ms""], ""pinrun_lines"": 63, ""expected_processes"": 63, ""mask_match"": 63, ""tbp_rc0"": 63, ""masks_seen"": [""driver=0x4"", ""proxy=0xfc0"", ""regist=0x10"", ""relay=0x10"", ""server=0xf000""], ""startup_s"": ""30.68"", ""wall_seconds"": ""64.6"", ""L_ev"": {""n"": 193, ""p50_ms"": 0.6896, ""p99_ms"": 9.7174, ""max_ms"": 10.0352}, ""L_net"": {""n"": 191, ""p50_ms"": 0.0035, ""p99_ms"": 9.1804, ""max_ms"": 10.3282}, ""L_drv"": {""n"": 972, ""p50_ms"": 0.0032, ""p99_ms"": 10.4106, ""max_ms"": 22.8512}, ""drv_prev_list_busy"": 23}, ""S2"": {""cell"": ""D06m2"", ""seed"": 1, ""n_hosts"": 10, ""attempt"": 1, ""pass"": false, ""reasons"": [""L_ev p99 11.017 ms > kappa/2 2.500 ms"", ""L_net p99 8.579 ms > kappa/2 2.500 ms"", ""L_drv p99 11.849 ms > kappa/2 2.500 ms""], ""pinrun_lines"": 63, ""expected_processes"": 63, ""mask_match"": 63, ""tbp_rc0"": 63, ""masks_seen"": [""driver=0x4"", ""proxy=0xfc0"", ""regist=0x10"", ""relay=0x10"", ""server=0xf000""], ""startup_s"": ""29.44"", ""wall_seconds"": ""63.4"", ""L_ev"": {""n"": 264, ""p50_ms"": 0.3605, ""p99_ms"": 11.0165, ""max_ms"": 12.0563}, ""L_net"": {""n"": 226, ""p50_ms"": 0.0051, ""p99_ms"": 8.5786, ""max_ms"": 12.6683}, ""L_drv"": {""n"": 972, ""p50_ms"": 0.0032, ""p99_ms"": 11.8489, ""max_ms"": 17.6369}, ""drv_prev_list_busy"": 30}, ""kappa_ms"": 10.0}",kappa_decision.json
+kappa rule (V1-4),kappa used in analysis (ms),10.0,<home>\p7_b11_local\P7-E037\kappa_decision.json
+processes,timeBeginPeriod rc counts (all pinrun lines of all runs),"{""0"": 2574}",parts/*/stderr.txt
+runs,invalid-timer first-attempt runs / first-attempt runs,"[78, 78]",lateness_runs.csv
+lateness D06m2 N1,L_drv n p50 p90 p99 p99.9 max (ms),"[832, ""0.0027"", ""5.2465"", ""10.6694"", ""21.4094"", ""21.4094""]",parts/*/run.json.gz
+lateness D06m2 N1,L_ev n p50 p90 p99 p99.9 max (ms),"[232, ""0.0024"", ""4.4719"", ""8.3587"", ""8.6472"", ""8.6472""]",parts/*/run.json.gz
+lateness D06m2 N1,L_net n p50 p90 p99 p99.9 max (ms),"[197, ""0.0019"", ""0.0098"", ""5.3294"", ""8.5998"", ""8.5998""]",parts/*/run.json.gz
+lateness D06m2 N4,L_drv n p50 p90 p99 p99.9 max (ms),"[3397, ""0.0028"", ""5.4326"", ""11.1340"", ""14.5168"", ""29.3549""]",parts/*/run.json.gz
+lateness D06m2 N4,L_ev n p50 p90 p99 p99.9 max (ms),"[883, ""0.0029"", ""5.2066"", ""10.1301"", ""12.7200"", ""12.7200""]",parts/*/run.json.gz
+lateness D06m2 N4,L_net n p50 p90 p99 p99.9 max (ms),"[810, ""0.0026"", ""3.5672"", ""10.2955"", ""13.7786"", ""13.7786""]",parts/*/run.json.gz
+lateness D06m2 N10,L_drv n p50 p90 p99 p99.9 max (ms),"[8515, ""0.0031"", ""5.0664"", ""12.0466"", ""16.3448"", ""27.2761""]",parts/*/run.json.gz
+lateness D06m2 N10,L_ev n p50 p90 p99 p99.9 max (ms),"[2215, ""0.3588"", ""5.6120"", ""10.3154"", ""12.0525"", ""13.0321""]",parts/*/run.json.gz
+lateness D06m2 N10,L_net n p50 p90 p99 p99.9 max (ms),"[2024, ""0.0035"", ""5.1074"", ""10.4028"", ""12.7919"", ""14.4132""]",parts/*/run.json.gz
+lateness D16m2 N1,L_drv n p50 p90 p99 p99.9 max (ms),"[733, ""0.0027"", ""5.2927"", ""10.6346"", ""13.0622"", ""13.0622""]",parts/*/run.json.gz
+lateness D16m2 N1,L_ev n p50 p90 p99 p99.9 max (ms),"[212, ""0.0023"", ""4.9302"", ""9.6130"", ""10.8241"", ""10.8241""]",parts/*/run.json.gz
+lateness D16m2 N1,L_net n p50 p90 p99 p99.9 max (ms),"[175, ""0.0018"", ""0.0035"", ""8.1189"", ""9.6332"", ""9.6332""]",parts/*/run.json.gz
+lateness D16m2 N4,L_drv n p50 p90 p99 p99.9 max (ms),"[3015, ""0.0027"", ""5.5425"", ""11.7632"", ""14.4069"", ""29.9802""]",parts/*/run.json.gz
+lateness D16m2 N4,L_ev n p50 p90 p99 p99.9 max (ms),"[837, ""0.0029"", ""6.7343"", ""11.2533"", ""12.5317"", ""12.5317""]",parts/*/run.json.gz
+lateness D16m2 N4,L_net n p50 p90 p99 p99.9 max (ms),"[722, ""0.0025"", ""5.0432"", ""8.9760"", ""11.9707"", ""11.9707""]",parts/*/run.json.gz
+lateness D16m2 N10,L_drv n p50 p90 p99 p99.9 max (ms),"[7598, ""0.0030"", ""4.7458"", ""11.6908"", ""14.9722"", ""36.8686""]",parts/*/run.json.gz
+lateness D16m2 N10,L_ev n p50 p90 p99 p99.9 max (ms),"[2101, ""0.3414"", ""5.9041"", ""10.4300"", ""12.4519"", ""13.1715""]",parts/*/run.json.gz
+lateness D16m2 N10,L_net n p50 p90 p99 p99.9 max (ms),"[1809, ""0.0028"", ""5.2734"", ""10.0587"", ""12.4465"", ""15.5561""]",parts/*/run.json.gz
+lateness G15 N1,L_drv n p50 p90 p99 p99.9 max (ms),"[832, ""0.0027"", ""5.2569"", ""10.5989"", ""15.0189"", ""15.0189""]",parts/*/run.json.gz
+lateness G15 N1,L_ev n p50 p90 p99 p99.9 max (ms),"[175, ""0.0021"", ""3.0305"", ""9.2440"", ""9.3614"", ""9.3614""]",parts/*/run.json.gz
+lateness G15 N1,L_net n p50 p90 p99 p99.9 max (ms),"[171, ""0.0017"", ""0.0031"", ""1.4498"", ""1.9784"", ""1.9784""]",parts/*/run.json.gz
+lateness G15 N4,L_drv n p50 p90 p99 p99.9 max (ms),"[3397, ""0.0028"", ""5.0355"", ""11.2747"", ""15.6763"", ""31.7155""]",parts/*/run.json.gz
+lateness G15 N4,L_ev n p50 p90 p99 p99.9 max (ms),"[698, ""0.1573"", ""7.3830"", ""11.5632"", ""12.6801"", ""12.6801""]",parts/*/run.json.gz
+lateness G15 N4,L_net n p50 p90 p99 p99.9 max (ms),"[685, ""0.0025"", ""5.1676"", ""9.5436"", ""11.2770"", ""11.2770""]",parts/*/run.json.gz
+lateness G15 N10,L_drv n p50 p90 p99 p99.9 max (ms),"[8515, ""0.0031"", ""5.0288"", ""11.9228"", ""15.5015"", ""38.0382""]",parts/*/run.json.gz
+lateness G15 N10,L_ev n p50 p90 p99 p99.9 max (ms),"[1787, ""0.4001"", ""4.0597"", ""10.2428"", ""11.8478"", ""12.5315""]",parts/*/run.json.gz
+lateness G15 N10,L_net n p50 p90 p99 p99.9 max (ms),"[1713, ""0.0026"", ""3.8904"", ""10.2067"", ""15.2830"", ""15.7759""]",parts/*/run.json.gz
+environment P0,cpu_model / build / power plan,"[""13th Gen Intel(R) Core(TM) i5-13400"", 26100, 10248, ""전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능)""]",p0_env_v11.json
+environment P0,timer resolution (100 ns),"{""status"": 0, ""coarsest_100ns"": 156250, ""finest_100ns"": 5000, ""current_100ns"": 10000}",p0_env_v11.json
+environment BEFORE,cpu_model / build / power plan,"[""13th Gen Intel(R) Core(TM) i5-13400"", 26100, 10248, ""전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능)""]",env_v11.jsonl
+environment BEFORE,timer resolution (100 ns),"{""status"": 0, ""coarsest_100ns"": 156250, ""finest_100ns"": 5000, ""current_100ns"": 10000}",env_v11.jsonl
+environment AFTER,cpu_model / build / power plan,"[""13th Gen Intel(R) Core(TM) i5-13400"", 26100, 10248, ""전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능)""]",env_v11.jsonl
+environment AFTER,timer resolution (100 ns),"{""status"": 0, ""coarsest_100ns"": 156250, ""finest_100ns"": 5000, ""current_100ns"": 10000}",env_v11.jsonl

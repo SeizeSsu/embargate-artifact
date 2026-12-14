@@ -1,0 +1,62 @@
+# E21 configuration -- certificate replay, restart and reordering (T1, T2) on the implementation (direct mode).
+# Registration: 01_B06_사전등록.md v1.2 (commit e04f33e1) 0절 + 5절; plan row 02_설계.md 8절 E21.
+# Cells G15 / D16m2 and workload / constants = E15 config.yaml (same values). Format: JSON subset of YAML ('#' lines are comments).
+# Logical integer ticks only. No wall-clock value enters any decision, metric or verdict.
+{
+  "run_id": "P7-E021",
+  "design_doc": "01_B06_사전등록.md",
+  "design_version": "v1.2 (2026-11-21, commit e04f33e1) 0절 + 5절",
+  "base_run": "P7-E015 direct mode (code/freshgate byte copy; harness additions in code/e021h.py)",
+  "seeds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],
+  "global_random_seed": 20261121,
+  "topology": {"servers": 5, "tools_per_server": 4, "hosts": 10},
+  "workload": {
+    "T": 6000,
+    "n_revocations": 4, "rev_lo": 300, "rev_hi": 5100,
+    "n_updates": 20, "upd_lo": 300, "upd_hi": 5700,
+    "f_lo": 0, "f_hi": 600
+  },
+  "consts": {"T": 6000, "Delta": 360, "rho": 30, "warm": 300},
+  "cells": {
+    "D16m2": {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0.2, "dist": "uniform", "late_max_mult": 2},
+    "G15":   {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0,   "dist": "uniform", "late_max_mult": 1}
+  },
+  "run_cells": ["G15", "D16m2"],
+  "methods": ["P_fix", "e"],
+  "driven_host": 0,
+  "t_inj_offsets": "t_b + {0, 150, 2L}",
+  "conditions": "K0 · K1_t0-2 · R1_{prev,old}_t0-2 · R2_{prev,old}_t0-2 · R1RS_{prev,old}_t0-2 · R4_{prev,old} (both methods) + R3_t0-2 · R5 (P_fix only)",
+  "planned_runs": 3120,
+  "check_runs": "wrapper-off (unchanged P7-E015 harness run_direct) G15 / D16m2 x {P_fix, e} x seeds 1-30 = 120",
+  "code_sha256": {
+    "baselines.py": "6d9481bc9ea25aba1e71fceb26ceb6e5ffc6bc8e95102f0ce67fb702eb623e4a",
+    "canon.py": "bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08",
+    "catalog.py": "72b353d5266ded86e5dfb408085f387804fadd129825e1527ca6713099029664",
+    "core.py": "c1fd4c46d1f508216c434c9da869c95e8cacda4136bde99762214247212c7e99",
+    "crypto.py": "be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411",
+    "ctl.py": "ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba",
+    "e015.py": "34c502303c786d0def360db6d2e8e51a1550a80505e6b420c1f4498a207b64ed",
+    "evlog.py": "0a16890559eb825eb59bbfb9db9c337cd5318b0a49aa5d758d07d5ad4dc42eb7",
+    "harness.py": "01adb92989c7d8b84104885623f5d34e270eb2b58b9015ed0e420c27dd635244",
+    "link.py": "aead9051f6b1e749b86d8fd51020f27d1b48f8d713b590f07ac2b7a99931af91",
+    "proxy.py": "ece373391f416416cb84630b6aaf0182408d4f69c77809e9012aaa668c3c415a",
+    "registry.py": "85be089bee504554c6b43c6bc911465a1536b7dee9d966c3c8d3f8d514b32a09",
+    "registry_proc.py": "b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f",
+    "sched.py": "d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342",
+    "script.py": "b7fca5b5c2816c0e0ba724ad132678fcc8ef28b894bd4a6e1b6c34b5be5bed20",
+    "servers.py": "240feffff6eecb55630bec87bf7e6e6d20de9b018614c9d2f64d39bd765f522b",
+    "session.py": "b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9",
+    "synth_proc.py": "c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3",
+    "tufrepo.py": "e8fa5d18ba12a7e2630b21ca5f09fd9ed2dc3ce84ca0d1d5a9a657859e05218a",
+    "__init__.py": "32aa03a3f1213df463be674ede61693b7586b79d0dcb0d9991d77ba9ad0f90a2"
+  },
+  "e015_results": {
+    "G15":   {"path": "../E15/parts/direct__G15/results.csv",
+              "sha256": "95284499dfef86f93d71b6114694c75cf0abbf325d5833bae9e12a6d0ca01975"},
+    "D16m2": {"path": "../E15/parts/direct__D16m2/results.csv",
+              "sha256": "12578dbc6dc4793f4fb330df29ac25125a0540792d9f305c663a1639d579e6f5"}
+  },
+  "parallelism": 8,
+  "tolerance": 0,
+  "data": "none (synthetic script from seeds)"
+}

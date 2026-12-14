@@ -1,0 +1,98 @@
+[jobs 2026-11-21T14:14:37] python ../P7-E008\_env\venv\Scripts\python.exe; jobs to run 48 of 48; parallelism (worker processes) = 10
+[jobs 2026-11-21T14:14:38] start direct__G01
+[jobs 2026-11-21T14:14:38] start direct__G02m0.5
+[jobs 2026-11-21T14:14:38] start direct__G02m1
+[jobs 2026-11-21T14:14:38] start direct__G02m2
+[jobs 2026-11-21T14:14:38] start direct__G02m4
+[jobs 2026-11-21T14:14:38] start direct__G03
+[jobs 2026-11-21T14:14:38] start direct__G04m0.5
+[jobs 2026-11-21T14:14:38] start direct__G04m1
+[jobs 2026-11-21T14:14:38] start direct__G04m2
+[jobs 2026-11-21T14:14:38] start direct__G04m4
+[jobs 2026-11-21T14:15:02] end direct__G01 rc 0
+[jobs 2026-11-21T14:15:02] end direct__G02m0.5 rc 0
+[jobs 2026-11-21T14:15:02] end direct__G02m1 rc 0
+[jobs 2026-11-21T14:15:02] end direct__G02m2 rc 0
+[jobs 2026-11-21T14:15:02] end direct__G02m4 rc 0
+[jobs 2026-11-21T14:15:02] end direct__G03 rc 0
+[jobs 2026-11-21T14:15:02] end direct__G04m0.5 rc 0
+[jobs 2026-11-21T14:15:02] end direct__G04m1 rc 0
+[jobs 2026-11-21T14:15:02] end direct__G04m2 rc 0
+[jobs 2026-11-21T14:15:02] end direct__G04m4 rc 0
+[jobs 2026-11-21T14:15:04] start direct__G05
+[jobs 2026-11-21T14:15:04] start direct__G06m0.5
+[jobs 2026-11-21T14:15:04] start direct__G06m1
+[jobs 2026-11-21T14:15:04] start direct__G06m2
+[jobs 2026-11-21T14:15:04] start direct__G06m4
+[jobs 2026-11-21T14:15:04] start direct__G07
+[jobs 2026-11-21T14:15:04] start direct__G08m0.5
+[jobs 2026-11-21T14:15:04] start direct__G08m1
+[jobs 2026-11-21T14:15:04] start direct__G08m2
+[jobs 2026-11-21T14:15:04] start direct__G08m4
+[jobs 2026-11-21T14:15:14] end direct__G05 rc 0
+[jobs 2026-11-21T14:15:14] end direct__G07 rc 0
+[jobs 2026-11-21T14:15:16] start direct__G09
+[jobs 2026-11-21T14:15:16] start direct__G10m0.5
+[jobs 2026-11-21T14:15:16] end direct__G06m0.5 rc 0
+[jobs 2026-11-21T14:15:16] end direct__G06m1 rc 0
+[jobs 2026-11-21T14:15:16] end direct__G06m2 rc 0
+[jobs 2026-11-21T14:15:16] end direct__G06m4 rc 0
+[jobs 2026-11-21T14:15:16] end direct__G08m0.5 rc 0
+[jobs 2026-11-21T14:15:16] end direct__G08m1 rc 0
+[jobs 2026-11-21T14:15:16] end direct__G08m2 rc 0
+[jobs 2026-11-21T14:15:16] end direct__G08m4 rc 0
+[jobs 2026-11-21T14:15:18] start direct__G10m1
+[jobs 2026-11-21T14:15:18] start direct__G10m2
+[jobs 2026-11-21T14:15:18] start direct__G10m4
+[jobs 2026-11-21T14:15:18] start direct__G11
+[jobs 2026-11-21T14:15:18] start direct__G12m0.5
+[jobs 2026-11-21T14:15:18] start direct__G12m1
+[jobs 2026-11-21T14:15:18] start direct__G12m2
+[jobs 2026-11-21T14:15:18] start direct__G12m4
+[jobs 2026-11-21T14:15:44] end direct__G09 rc 0
+[jobs 2026-11-21T14:15:44] end direct__G10m0.5 rc 0
+[jobs 2026-11-21T14:15:46] start direct__G13
+[jobs 2026-11-21T14:15:46] start direct__G14m0.5
+[jobs 2026-11-21T14:15:46] end direct__G10m1 rc 0
+[jobs 2026-11-21T14:15:46] end direct__G10m2 rc 0
+[jobs 2026-11-21T14:15:46] end direct__G10m4 rc 0
+[jobs 2026-11-21T14:15:46] end direct__G11 rc 0
+[jobs 2026-11-21T14:15:46] end direct__G12m0.5 rc 0
+[jobs 2026-11-21T14:15:46] end direct__G12m1 rc 0
+[jobs 2026-11-21T14:15:46] end direct__G12m2 rc 0
+[jobs 2026-11-21T14:15:46] end direct__G12m4 rc 0
+[jobs 2026-11-21T14:15:48] start direct__G14m1
+[jobs 2026-11-21T14:15:48] start direct__G14m2
+[jobs 2026-11-21T14:15:48] start direct__G14m4
+[jobs 2026-11-21T14:15:49] start direct__G15
+[jobs 2026-11-21T14:15:49] start direct__G16m0.5
+[jobs 2026-11-21T14:15:49] start direct__G16m1
+[jobs 2026-11-21T14:15:49] start direct__G16m2
+[jobs 2026-11-21T14:15:49] start direct__G16m4
+[jobs 2026-11-21T14:15:57] end direct__G13 rc 0
+[jobs 2026-11-21T14:15:57] end direct__G14m0.5 rc 0
+[jobs 2026-11-21T14:15:59] start direct__D06m0.5
+[jobs 2026-11-21T14:15:59] start direct__D06m1
+[jobs 2026-11-21T14:16:01] end direct__G14m1 rc 0
+[jobs 2026-11-21T14:16:01] end direct__G14m2 rc 0
+[jobs 2026-11-21T14:16:01] end direct__G14m4 rc 0
+[jobs 2026-11-21T14:16:01] end direct__G15 rc 0
+[jobs 2026-11-21T14:16:01] end direct__G16m0.5 rc 0
+[jobs 2026-11-21T14:16:01] end direct__G16m1 rc 0
+[jobs 2026-11-21T14:16:01] end direct__G16m2 rc 0
+[jobs 2026-11-21T14:16:01] end direct__G16m4 rc 0
+[jobs 2026-11-21T14:16:03] start direct__D06m2
+[jobs 2026-11-21T14:16:03] start direct__D06m4
+[jobs 2026-11-21T14:16:03] start direct__D16m0.5
+[jobs 2026-11-21T14:16:03] start direct__D16m1
+[jobs 2026-11-21T14:16:03] start direct__D16m2
+[jobs 2026-11-21T14:16:03] start direct__D16m4
+[jobs 2026-11-21T14:16:07] end direct__D06m0.5 rc 0
+[jobs 2026-11-21T14:16:07] end direct__D06m1 rc 0
+[jobs 2026-11-21T14:16:11] end direct__D06m2 rc 0
+[jobs 2026-11-21T14:16:11] end direct__D16m0.5 rc 0
+[jobs 2026-11-21T14:16:11] end direct__D16m1 rc 0
+[jobs 2026-11-21T14:16:11] end direct__D16m2 rc 0
+[jobs 2026-11-21T14:16:11] end direct__D16m4 rc 0
+[jobs 2026-11-21T14:16:13] end direct__D06m4 rc 0
+[jobs 2026-11-21T14:16:15] all jobs finished (P7-E018: no aggregate step; ../run.py compares)

@@ -1,0 +1,25 @@
+﻿diff --git "a/..\P7-E023/run.py" "b/..\P7-E023-r2/run.py"
+index a1ba543b..b2131970 100644
+--- "a/..\P7-E023/run.py"	
++++ "b/..\P7-E023-r2/run.py"	
+@@ -23,6 +23,7 @@ import json
+ import os
+ import sys
+ import traceback
++import unicodedata              # P7-E023-r2 
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.join(HERE, "lib"))
+@@ -120,8 +121,10 @@ def build(vid, did, d):
+     if vid == "M12":            # description + one trailing space
+         e["description"] = e["description"] + " "
+         return base, dump(e), extra
+-    if vid == "M13":            # F2 description NFC <-> NFD (U+0065 U+0301 for e-acute)
+-        e["description"] = replace_once(e["description"], "é", "é")
++    if vid == "M13":            # F2 description NFC <-> NFD (P7-E023-r2, : whole description NFD)
++        e["description"] = unicodedata.normalize("NFD", e["description"])            # P7-E023-r2 
++        if not unicodedata.is_normalized("NFD", e["description"]):                   # P7-E023-r2 
++            raise RuntimeError("M13: right description is not NFD")                  # P7-E023-r2 
+         return base, dump(e), extra
+     if vid == "M14":            # F1 required order
+         e["inputSchema"]["required"] = list(reversed(e["inputSchema"]["required"]))

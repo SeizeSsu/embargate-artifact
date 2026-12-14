@@ -1,0 +1,2 @@
+verdict valid K-T4 ratio 1.030051336691205 kt3 fails 0
+exit=0

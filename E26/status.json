@@ -1,0 +1,50 @@
+{
+ "run_id": "P7-E026",
+ "state": "complete",
+ "regression": {
+  "R1_E005_uniform_C00_C09_C10_P": {
+   "rows": 300,
+   "expected": 300,
+   "results_identical": 300,
+   "extra_identical": 300,
+   "block_sha256_ref": "875af6b6eefac552eefceae071b1fd08054f50dc5461e89de24d829098334811",
+   "block_sha256_E026": "875af6b6eefac552eefceae071b1fd08054f50dc5461e89de24d829098334811",
+   "extra_sha256_ref": "b15c0f1ae1dfcf3187c6f355dcb4d5914bac257e435f8a74c337dab11934e79a",
+   "extra_sha256_E026": "b15c0f1ae1dfcf3187c6f355dcb4d5914bac257e435f8a74c337dab11934e79a",
+   "pass": true
+  },
+  "R2_sigma0_G15f_P_vs_E005_C00": {
+   "rows": 100,
+   "expected": 100,
+   "results_identical": 100,
+   "extra_identical": 100,
+   "block_sha256_ref": "1cf971876d2772299733d373b2f7816d64eeba3ac1a6ed5b82f484f3ff7e9f94",
+   "block_sha256_E026": "1cf971876d2772299733d373b2f7816d64eeba3ac1a6ed5b82f484f3ff7e9f94",
+   "extra_sha256_ref": "08edc6ec2a8932ade05c20e89e3a12ee382d5e9ad46686429734ab35a65586eb",
+   "extra_sha256_E026": "08edc6ec2a8932ade05c20e89e3a12ee382d5e9ad46686429734ab35a65586eb",
+   "pass": true
+  },
+  "R3_sigma0_G15f_Pfix_vs_E017_S10": {
+   "rows": 200,
+   "expected": 200,
+   "results_identical": 200,
+   "extra_identical": 200,
+   "block_sha256_ref": "0a472d8f6b57e562942a45e6caaab112d4abae14e18eef0152319bd5d95f2189",
+   "block_sha256_E026": "0a472d8f6b57e562942a45e6caaab112d4abae14e18eef0152319bd5d95f2189",
+   "extra_sha256_ref": "034f3e67603b333757f67167d21753dccc1f4321286a2072beb3902a669c6909",
+   "extra_sha256_E026": "034f3e67603b333757f67167d21753dccc1f4321286a2072beb3902a669c6909",
+   "pass": true
+  }
+ },
+ "regression_runs": 300,
+ "regression_attempt_failures": 0,
+ "runs_planned": 6000,
+ "runs_first_attempt_ok": 6000,
+ "first_attempt_fail": 0,
+ "retry_ok": 0,
+ "missing": 0,
+ "attempt_errors": 0,
+ "excluded": 0,
+ "bound_contrast_rows": 20,
+ "bound_exceeded_rows": []
+}

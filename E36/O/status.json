@@ -1,0 +1,56 @@
+{
+ "H16": "성립",
+ "H17": "성립",
+ "accounting": {
+  "first_fail": 0,
+  "first_ok": 10200,
+  "gate_exception_runs": 0,
+  "planned": 10200,
+  "retry_rows": 0
+ },
+ "checks": [
+  {
+   "check": "결정성 점검 part O seeds 1-20 second pass: results + hosts rows byte-identical (sha256 3c2082353a193726 / 3c2082353a193726)",
+   "n": 1,
+   "note": "",
+   "ok": 1,
+   "pass": 1
+  },
+  {
+   "check": "R-36-O1 K0 chain (RC300) log sha256 = E034 results.csv RC300 K0 same (cell, seed)",
+   "n": 600,
+   "note": "",
+   "ok": 1,
+   "pass": 600
+  },
+  {
+   "check": "R-36-O2 K0 (e) log sha256 = E018 implementation direct (e) same (cell, seed), seeds 1-30",
+   "n": 90,
+   "note": "",
+   "ok": 1,
+   "pass": 90
+  },
+  {
+   "check": "I-36-6 pre-loaded hashes vs workload definition hashes: collisions 0 over (cell, seed, rev0)",
+   "n": 2400,
+   "note": "collisions 0",
+   "ok": 1,
+   "pass": 2400
+  },
+  {
+   "check": "O-reenc-0 re-encoding at rev0 = 0 reproduces the measured rec_bytes, join_bytes, state_bytes, ckpt_bytes",
+   "n": 102000,
+   "note": "",
+   "ok": 1,
+   "pass": 102000
+  },
+  {
+   "check": "accounting: first-attempt completed = planned",
+   "n": 10200,
+   "note": "",
+   "ok": 1,
+   "pass": 10200
+  }
+ ],
+ "valid": true
+}

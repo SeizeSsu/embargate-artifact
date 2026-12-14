@@ -1,0 +1,136 @@
+diff --git a/P7-E014/run.py b/P7-E018/sims/cum_e018.py
+index 7a45ecd7..ccf5974a 100644
+--- a/P7-E014/run.py
++++ b/P7-E018/sims/cum_e018.py
+@@ -1,6 +1,10 @@
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+-"""P7-E014 (B05): MCPS CRL cache-age readings (pre-registration 01_B05_사전등록.md, registered 14729e4c;
++"""P7-E018 cum_e018: byte copy of P7-E014/run.py (sha256 4c687601aa8f...) + CRN option only (B06 0절; off = original
++path) + observer subclass CumObsSim (no behaviour change); lines tagged "P7-E018" (01_B06_사전등록.md v1.2 2절 N2).
++The E014 driver below is not run by P7-E018 (run.py imports gen_workload / Sim / CumObsSim / cells / row helpers).
++--- original E014 docstring ---
++P7-E014 (B05): MCPS CRL cache-age readings (pre-registration 01_B05_사전등록.md, registered 14729e4c;
+ design 02_설계.md 8절 P7-E014 row). Copy of 실험/P7-E013/run.py
+ (sha256 1e617a22bbb9956b16a9af91f4df8bd2832ac9b1992e2d0ee0fee81bdcffbf4c) with
+   (가) new method branches (E14-01..): e_rx0 (R1-off), e_rq (R2-on), e_rq0 (R2-off), e_ua (R3), e_nc (R0, reference)
+@@ -208,6 +212,9 @@ class Sim:
+         if _lh != int(_lh):                               # E014 (나): stop if not an integer
+             raise ValueError("late_max_mult * L is not an integer: %r" % (_lh,))
+         self.late_hi = int(_lh)                           # E014 (나)
++        self.crn = bool(cp.get("crn", False))             # P7-E018 (B06 0절): common delay table; False = original path
++        self.crn_seed = seed                              # P7-E018
++        self.crn_n = {}                                   # P7-E018: (host, c) -> next label index j
+         self.ua = {}                                      # E014 (e_ua): k -> updated_at of CRL_k
+         self.n_base_same_k = 0                            # E014: basis changed by same-number re-receipt (e_rx, e_rq)
+         self.t_o = cp["t_o"]; self.W = cp["W"]           # E012 (E12-09): outage [t_o, t_o + W); t_o None = none
+@@ -287,7 +294,32 @@ class Sim:
+         heapq.heappush(self.heap, (t, pri, self.seq, kind, args))
+         self.seq += 1
+ 
+-    def delay(self, h):
++    def _lab(self, h, c, now):                                           # P7-E018 (B06 0절): CRN label (c, j)
++        if c in (1, 4):                                                   # P7-E018: periodic request, j = epoch k
++            if now % self.L:                                              # P7-E018
++                raise RuntimeError("CRN: periodic request off the kL schedule")   # P7-E018
++            return (c, now // self.L)                                     # P7-E018
++        j = self.crn_n.get((h, c), 0)                                     # P7-E018: per-host order of c, from 0
++        self.crn_n[(h, c)] = j + 1                                        # P7-E018
++        return (c, j)                                                     # P7-E018
++
++    def _crn_delay(self, h, lab):                                         # P7-E018 (B06 0절): delay from the label
++        if lab is None:                                                   # P7-E018: unlabelled request kind
++            raise RuntimeError("CRN: request kind without a label")       # P7-E018
++        c, j = lab                                                        # P7-E018
++        if j >= 10 ** 4:                                                  # P7-E018: key-collision guard -> stop
++            raise RuntimeError("CRN: label index j >= 10^4 (host %d, c %d)" % (h, c))   # P7-E018
++        rng = random.Random(self.crn_seed * 10 ** 7 + h * 10 ** 5 + c * 10 ** 4 + j)   # P7-E018
++        u = rng.random()                                                  # P7-E018: same draw as link.draw_delay
++        if u < self.p_late:                                               # P7-E018
++            return self.d + rng.randint(1, self.late_hi)                  # P7-E018
++        if self.dist == "worst":                                          # P7-E018 (as the sequential path)
++            return self.d                                                 # P7-E018
++        return rng.randint(0, self.d)                                     # P7-E018
++
++    def delay(self, h, lab=None):                                         # P7-E018: + lab (used only with CRN on)
++        if self.crn:                                                      # P7-E018: CRN on -> labelled draw
++            return self._crn_delay(h, lab)                                # P7-E018
+         rng = self.drng[h]
+         u = rng.random()
+         if u < self.p_late:
+@@ -410,7 +442,7 @@ class Sim:
+                     self.push(now + self.rho, PRI_SEND, "lost", h, chan)
+                 return
+             k = self.cert_latest
+-            self.push(now + self.delay(h), PRI_ARRIVE, "arr_cert", h, od, k, self.certs[k])
++            self.push(now + self.delay(h, self._lab(h, 2 if od else 1, now) if self.crn else None), PRI_ARRIVE, "arr_cert", h, od, k, self.certs[k])   # P7-E018: CRN label
+         elif chan == "ecrl":
+             # E012 (e) family: response = latest CRL issued by R at the send time
+             self.q("q_crl", now)
+@@ -420,9 +452,9 @@ class Sim:
+                 return
+             k = self.ecrl_latest
+             if self.m in NEW_E:          # E014: the response also carries its request (= generation) time (E12-01)
+-                self.push(now + self.delay(h), PRI_ARRIVE, "arr_ecrl", h, od, k, self.ecrls[k], now)
++                self.push(now + self.delay(h, self._lab(h, 5 if od else 4, now) if self.crn else None), PRI_ARRIVE, "arr_ecrl", h, od, k, self.ecrls[k], now)   # P7-E018: CRN label
+             else:
+-                self.push(now + self.delay(h), PRI_ARRIVE, "arr_ecrl", h, od, k, self.ecrls[k])
++                self.push(now + self.delay(h, self._lab(h, 5 if od else 4, now) if self.crn else None), PRI_ARRIVE, "arr_ecrl", h, od, k, self.ecrls[k])   # P7-E018: CRN label
+         elif chan == "tuf":
+             self.q("q_ts", now)
+             content = (self.ts_ver, self.ts_sign, self.targets_ver, frozenset(self.targets))
+@@ -952,6 +984,54 @@ class Sim:
+         raise ValueError(m)
+ 
+ 
++# P7-E018: observer subclass (B06 2절; no behaviour change)
++class CumObsSim(Sim):
++    """P7-E018 observer only (B06 2절 지표): registry requests (host, kind c, send tick, logical response bytes).
++    No behaviour change. Cumulative-certificate body = the author's comparison encoding (B06 2절 부 C):
++    cert {k, L, d, seq, revoked} + sig, revoked = sorted definition hashes of all revocations so far;
++    CRL {k, issued, expires, revoked} + sig as in the implementation. Hash = 64 chars, sig = 88 chars."""
++    cbytes = None
++    HASH = "0" * 64
++    SIG = "A" * 88
++
++    def __init__(self, *a, **k):
++        Sim.__init__(self, *a, **k)
++        self.x_req = []
++        self.x_arr = [[] for _ in range(N_HOSTS)]
++        self._bl = {}
++
++    def _len(self, key):
++        if self.cbytes is None:
++            return None
++        b = self._bl.get(key)
++        if b is None:
++            k = key[1]
++            if key[0] == "c":
++                n = len(self.certs[k])
++                obj = {"body": {"k": k, "L": self.L, "d": self.d, "seq": n, "revoked": [self.HASH] * n}, "sig": self.SIG}
++            else:
++                obj = {"body": {"k": k, "issued": k * self.L, "expires": k * self.L + self.L + self.d,
++                                "revoked": [self.HASH] * len(self.ecrls[k])}, "sig": self.SIG}
++            b = len(self.cbytes(obj))
++            self._bl[key] = b
++        return b
++
++    def send(self, h, chan, now, od):
++        if chan == "cert":
++            self.x_req.append((h, 2 if od else 1, now, self._len(("c", self.cert_latest))))
++        elif chan == "ecrl":
++            self.x_req.append((h, 5 if od else 4, now, self._len(("e", self.ecrl_latest))))
++        else:
++            self.x_req.append((h, 0, now, None))
++        Sim.send(self, h, chan, now, od)
++
++    def arr_cert(self, now, h, od, k, clist):
++        self.x_arr[h].append((now, "cert", k, self.H[h].k))
++        Sim.arr_cert(self, now, h, od, k, clist)
++
++    def arr_ecrl(self, now, h, od, k, clist, sent=None):
++        self.x_arr[h].append((now, "ecrl", k, self.H[h].ek))
++        Sim.arr_ecrl(self, now, h, od, k, clist, sent)
+ 
+ 
+ # ------------------------------------------------------------------ driver (E012)

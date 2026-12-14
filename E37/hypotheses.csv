@@ -1,0 +1,32 @@
+hyp,variant,cell,n_hosts,seeds,point,lo,hi,threshold,verdict
+H18,all,all,all,8,0,,,"N1_ms < (B+1)*kappa, N1_tick <= B, allow_stale 0",not rejected
+H19,valid,G15,1,0,,,,0.010000,no data
+H19,all,G15,1,9,0.000000,0.000000,0.000000,0.010000,not rejected
+H19,valid,G15,4,0,,,,0.010000,no data
+H19,all,G15,4,9,0.000000,0.000000,0.000000,0.010000,not rejected
+H19,valid,G15,10,0,,,,0.010000,no data
+H19,all,G15,10,9,0.000000,0.000000,0.000000,0.010000,not rejected
+H20,valid,G15,10 vs 1,0,,,,0.010000,no data
+H20,all,G15,10 vs 1,9,0.000000,0.000000,0.000000,0.010000,not rejected
+H20_N4,valid,G15,4 vs 1,0,,,,0.010000,report only
+H20_N4,all,G15,4 vs 1,9,0.000000,0.000000,0.000000,0.010000,report only
+H19,valid,D06m2,1,0,,,,0.010000,no data
+H19,all,D06m2,1,9,0.000000,0.000000,0.000000,0.010000,not rejected
+H19,valid,D06m2,4,0,,,,0.010000,no data
+H19,all,D06m2,4,9,0.000000,0.000000,0.000000,0.010000,not rejected
+H19,valid,D06m2,10,0,,,,0.010000,no data
+H19,all,D06m2,10,9,0.000118,-0.000001,0.000358,0.010000,not rejected
+H20,valid,D06m2,10 vs 1,0,,,,0.010000,no data
+H20,all,D06m2,10 vs 1,9,0.000000,0.000000,0.000000,0.010000,not rejected
+H20_N4,valid,D06m2,4 vs 1,0,,,,0.010000,report only
+H20_N4,all,D06m2,4 vs 1,9,0.000000,0.000000,0.000000,0.010000,report only
+H19,valid,D16m2,1,0,,,,0.010000,no data
+H19,all,D16m2,1,8,0.000000,0.000000,0.000000,0.010000,not rejected
+H19,valid,D16m2,4,0,,,,0.010000,no data
+H19,all,D16m2,4,8,0.000000,0.000000,0.000000,0.010000,not rejected
+H19,valid,D16m2,10,0,,,,0.010000,no data
+H19,all,D16m2,10,8,-0.000002,-0.000004,-0.000000,0.010000,not rejected
+H20,valid,D16m2,10 vs 1,0,,,,0.010000,no data
+H20,all,D16m2,10 vs 1,8,0.000000,0.000000,0.000000,0.010000,not rejected
+H20_N4,valid,D16m2,4 vs 1,0,,,,0.010000,report only
+H20_N4,all,D16m2,4 vs 1,8,0.000000,0.000000,0.000000,0.010000,report only

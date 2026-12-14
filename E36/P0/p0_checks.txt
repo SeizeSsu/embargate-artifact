@@ -1,0 +1,16 @@
+P0-1 sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 (expected ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660)
+P0-3 additive JCS array length: len(enc([a1..an])) = 2 + sum len(enc(ai)) + (n-1); object field the same at the key
+  n=0 array of entries: 2 vs 2 ; object with hash array: 28 vs 28
+  n=1 array of entries: 120 vs 120 ; object with hash array: 94 vs 94
+  n=2 array of entries: 239 vs 239 ; object with hash array: 161 vs 161
+  n=3 array of entries: 358 vs 358 ; object with hash array: 228 vs 228
+  n=4 array of entries: 477 vs 477 ; object with hash array: 295 vs 295
+  n=5 array of entries: 596 vs 596 ; object with hash array: 362 vs 362
+  n=6 array of entries: 715 vs 715 ; object with hash array: 429 vs 429
+  n=7 array of entries: 834 vs 834 ; object with hash array: 496 vs 496
+P0-3 result: 16/16 equal
+P0-2 registry cert 0 with 3 pre-loaded entries (dlog keys): ['kind', 'seq', 't_judged', 'target'] ; seq field 3 ; kind REVOKE_DEF
+P0-2 signature string length 88
+P0-7 E018 cells48 (48): G01,G02m0.5,G02m1,G02m2,G02m4,G03,G04m0.5,G04m1,G04m2,G04m4,G05,G06m0.5,G06m1,G06m2,G06m4,G07,G08m0.5,G08m1,G08m2,G08m4,G09,G10m0.5,G10m1,G10m2,G10m4,G11,G12m0.5,G12m1,G12m2,G12m4,G13,G14m0.5,G14m1,G14m2,G14m4,G15,G16m0.5,G16m1,G16m2,G16m4,D06m0.5,D06m1,D06m2,D06m4,D16m0.5,D16m1,D16m2,D16m4
+P0-7 E018 consts {"Delta": 360, "T": 6000, "rho": 30, "warm": 300} workload {"T": 6000, "f_hi": 600, "f_lo": 0, "n_revocations": 4, "n_updates": 20, "rev_hi": 5100, "rev_lo": 300, "upd_hi": 5700, "upd_lo": 300} methods48 ['P_fix', 'e']
+P0-7 E014 L 300 late_cells {"G02": [10, 10, 0, 0.05], "G04": [10, 10, 300, 0.05], "G06": [10, 60, 0, 0.05], "G08": [10, 60, 300, 0.05], "G10": [60, 10, 0, 0.05], "G12": [60, 10, 300, 0.05], "G14": [60, 60, 0, 0.05], "G16": [60, 60, 300, 0.05], "D06": [10, 60, 0, 0.2], "D16": [60, 60, 300, 0.2]} sync_cells {"G01": [10, 10, 0, 0], "G03": [10, 10, 300, 0], "G05": [10, 60, 0, 0], "G07": [10, 60, 300, 0], "G09": [60, 10, 0, 0], "G11": [60, 10, 300, 0], "G13": [60, 60, 0, 0], "G15": [60, 60, 300, 0]} late_max_mult [0.5, 1, 2, 4] warmup_end 300 rho 30 Delta 360

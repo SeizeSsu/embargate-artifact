@@ -1,0 +1,5 @@
+part,planned,first_ok,failed,retried,missing,excluded,not_run,note
+L',12,12,0,0,0,0,0,"jobs (lambda x |Rev_0|); 900 table rows, 4860 catch-up rows"
+S',19200,19200,0,0,0,0,0,re-encoded rows 76800 (x 4 |Rev_0|)
+O',4200,4200,0,0,0,0,0,host rows 42000; injection not established (excluded from O' summaries as in E036 ER36-5): 440
+W,12,12,0,0,0,0,0,

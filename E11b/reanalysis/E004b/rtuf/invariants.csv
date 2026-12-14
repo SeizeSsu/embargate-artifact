@@ -1,0 +1,183 @@
+check,where,value,bound,pass
+P N1 < L+d (sync cell),S01,348,360,1
+P_od N1 < L+d (sync cell),S01,358,360,1
+(a) N1 <= d,S01,59,60,1
+wrongful revocation blocks = 0,S01/P,0,0,1
+wrongful revocation blocks = 0,S01/P_od,0,0,1
+wrongful revocation blocks = 0,S01/a,0,0,1
+wrongful revocation blocks = 0,S01/a_cache,0,0,1
+wrongful revocation blocks = 0,S01/b_plus,0,0,1
+wrongful revocation blocks = 0,S01/c2,0,0,1
+P N1 < L+d (sync cell),S02,348,360,1
+P_od N1 < L+d (sync cell),S02,358,360,1
+(a) N1 <= d,S02,59,60,1
+wrongful revocation blocks = 0,S02/P,0,0,1
+wrongful revocation blocks = 0,S02/P_od,0,0,1
+wrongful revocation blocks = 0,S02/a,0,0,1
+wrongful revocation blocks = 0,S02/a_cache,0,0,1
+wrongful revocation blocks = 0,S02/b_plus,0,0,1
+wrongful revocation blocks = 0,S02/c2,0,0,1
+P N1 < L+d (sync cell),S03,343,360,1
+P_od N1 < L+d (sync cell),S03,350,360,1
+(a) N1 <= d,S03,59,60,1
+wrongful revocation blocks = 0,S03/P,0,0,1
+wrongful revocation blocks = 0,S03/P_od,0,0,1
+wrongful revocation blocks = 0,S03/a,0,0,1
+wrongful revocation blocks = 0,S03/a_cache,0,0,1
+wrongful revocation blocks = 0,S03/b_plus,0,0,1
+wrongful revocation blocks = 0,S03/c2,0,0,1
+P N1 < L+d (sync cell),S04,343,360,1
+P_od N1 < L+d (sync cell),S04,350,360,1
+(a) N1 <= d,S04,59,60,1
+wrongful revocation blocks = 0,S04/P,0,0,1
+wrongful revocation blocks = 0,S04/P_od,0,0,1
+wrongful revocation blocks = 0,S04/a,0,0,1
+wrongful revocation blocks = 0,S04/a_cache,0,0,1
+wrongful revocation blocks = 0,S04/b_plus,0,0,1
+wrongful revocation blocks = 0,S04/c2,0,0,1
+P N1 < L+d (sync cell),S05,332,360,1
+P_od N1 < L+d (sync cell),S05,349,360,1
+(a) N1 <= d,S05,58,60,1
+wrongful revocation blocks = 0,S05/P,0,0,1
+wrongful revocation blocks = 0,S05/P_od,0,0,1
+wrongful revocation blocks = 0,S05/a,0,0,1
+wrongful revocation blocks = 0,S05/a_cache,0,0,1
+wrongful revocation blocks = 0,S05/b_plus,0,0,1
+wrongful revocation blocks = 0,S05/c2,0,0,1
+P N1 < L+d (sync cell),S06,332,360,1
+P_od N1 < L+d (sync cell),S06,349,360,1
+(a) N1 <= d,S06,58,60,1
+wrongful revocation blocks = 0,S06/P,0,0,1
+wrongful revocation blocks = 0,S06/P_od,0,0,1
+wrongful revocation blocks = 0,S06/a,0,0,1
+wrongful revocation blocks = 0,S06/a_cache,0,0,1
+wrongful revocation blocks = 0,S06/b_plus,0,0,1
+wrongful revocation blocks = 0,S06/c2,0,0,1
+P N1 < L+d (sync cell),S07,312,360,1
+P_od N1 < L+d (sync cell),S07,348,360,1
+(a) N1 <= d,S07,56,60,1
+wrongful revocation blocks = 0,S07/P,0,0,1
+wrongful revocation blocks = 0,S07/P_od,0,0,1
+wrongful revocation blocks = 0,S07/a,0,0,1
+wrongful revocation blocks = 0,S07/a_cache,0,0,1
+wrongful revocation blocks = 0,S07/b_plus,0,0,1
+wrongful revocation blocks = 0,S07/c2,0,0,1
+P N1 < L+d (sync cell),S08,312,360,1
+P_od N1 < L+d (sync cell),S08,348,360,1
+(a) N1 <= d,S08,56,60,1
+wrongful revocation blocks = 0,S08/P,0,0,1
+wrongful revocation blocks = 0,S08/P_od,0,0,1
+wrongful revocation blocks = 0,S08/a,0,0,1
+wrongful revocation blocks = 0,S08/a_cache,0,0,1
+wrongful revocation blocks = 0,S08/b_plus,0,0,1
+wrongful revocation blocks = 0,S08/c2,0,0,1
+P N1 < L+d (sync cell),S09,315,360,1
+P_od N1 < L+d (sync cell),S09,331,360,1
+(a) N1 <= d,S09,58,60,1
+wrongful revocation blocks = 0,S09/P,0,0,1
+wrongful revocation blocks = 0,S09/P_od,0,0,1
+wrongful revocation blocks = 0,S09/a,0,0,1
+wrongful revocation blocks = 0,S09/a_cache,0,0,1
+wrongful revocation blocks = 0,S09/b_plus,0,0,1
+wrongful revocation blocks = 0,S09/c2,0,0,1
+P N1 < L+d (sync cell),S10,315,360,1
+P_od N1 < L+d (sync cell),S10,331,360,1
+(a) N1 <= d,S10,58,60,1
+wrongful revocation blocks = 0,S10/P,0,0,1
+wrongful revocation blocks = 0,S10/P_od,0,0,1
+wrongful revocation blocks = 0,S10/a,0,0,1
+wrongful revocation blocks = 0,S10/a_cache,0,0,1
+wrongful revocation blocks = 0,S10/b_plus,0,0,1
+wrongful revocation blocks = 0,S10/c2,0,0,1
+P N1 < L+d (sync cell),S11,295,360,1
+P_od N1 < L+d (sync cell),S11,339,360,1
+(a) N1 <= d,S11,56,60,1
+wrongful revocation blocks = 0,S11/P,0,0,1
+wrongful revocation blocks = 0,S11/P_od,0,0,1
+wrongful revocation blocks = 0,S11/a,0,0,1
+wrongful revocation blocks = 0,S11/a_cache,0,0,1
+wrongful revocation blocks = 0,S11/b_plus,0,0,1
+wrongful revocation blocks = 0,S11/c2,0,0,1
+P N1 < L+d (sync cell),S12,295,360,1
+P_od N1 < L+d (sync cell),S12,339,360,1
+(a) N1 <= d,S12,56,60,1
+wrongful revocation blocks = 0,S12/P,0,0,1
+wrongful revocation blocks = 0,S12/P_od,0,0,1
+wrongful revocation blocks = 0,S12/a,0,0,1
+wrongful revocation blocks = 0,S12/a_cache,0,0,1
+wrongful revocation blocks = 0,S12/b_plus,0,0,1
+wrongful revocation blocks = 0,S12/c2,0,0,1
+P N1 < L+d (sync cell),S13,289,360,1
+P_od N1 < L+d (sync cell),S13,324,360,1
+(a) N1 <= d,S13,48,60,1
+wrongful revocation blocks = 0,S13/P,0,0,1
+wrongful revocation blocks = 0,S13/P_od,0,0,1
+wrongful revocation blocks = 0,S13/a,0,0,1
+wrongful revocation blocks = 0,S13/a_cache,0,0,1
+wrongful revocation blocks = 0,S13/b_plus,0,0,1
+wrongful revocation blocks = 0,S13/c2,0,0,1
+P N1 < L+d (sync cell),S14,289,360,1
+P_od N1 < L+d (sync cell),S14,324,360,1
+(a) N1 <= d,S14,48,60,1
+wrongful revocation blocks = 0,S14/P,0,0,1
+wrongful revocation blocks = 0,S14/P_od,0,0,1
+wrongful revocation blocks = 0,S14/a,0,0,1
+wrongful revocation blocks = 0,S14/a_cache,0,0,1
+wrongful revocation blocks = 0,S14/b_plus,0,0,1
+wrongful revocation blocks = 0,S14/c2,0,0,1
+P N1 < L+d (sync cell),S15,284,360,1
+P_od N1 < L+d (sync cell),S15,313,360,1
+(a) N1 <= d,S15,46,60,1
+wrongful revocation blocks = 0,S15/P,0,0,1
+wrongful revocation blocks = 0,S15/P_od,0,0,1
+wrongful revocation blocks = 0,S15/a,0,0,1
+wrongful revocation blocks = 0,S15/a_cache,0,0,1
+wrongful revocation blocks = 0,S15/b_plus,0,0,1
+wrongful revocation blocks = 0,S15/c2,0,0,1
+P N1 < L+d (sync cell),S16,284,360,1
+P_od N1 < L+d (sync cell),S16,313,360,1
+(a) N1 <= d,S16,46,60,1
+wrongful revocation blocks = 0,S16/P,0,0,1
+wrongful revocation blocks = 0,S16/P_od,0,0,1
+wrongful revocation blocks = 0,S16/a,0,0,1
+wrongful revocation blocks = 0,S16/a_cache,0,0,1
+wrongful revocation blocks = 0,S16/b_plus,0,0,1
+wrongful revocation blocks = 0,S16/c2,0,0,1
+P N1 < L+d (sync cell),S17,301,360,1
+P_od N1 < L+d (sync cell),S17,253,360,1
+(a) N1 <= d,S17,35,60,1
+wrongful revocation blocks = 0,S17/P,0,0,1
+wrongful revocation blocks = 0,S17/P_od,0,0,1
+wrongful revocation blocks = 0,S17/a,0,0,1
+wrongful revocation blocks = 0,S17/a_cache,0,0,1
+wrongful revocation blocks = 0,S17/b_plus,0,0,1
+wrongful revocation blocks = 0,S17/c2,0,0,1
+P N1 < L+d (sync cell),S18,301,360,1
+P_od N1 < L+d (sync cell),S18,253,360,1
+(a) N1 <= d,S18,35,60,1
+wrongful revocation blocks = 0,S18/P,0,0,1
+wrongful revocation blocks = 0,S18/P_od,0,0,1
+wrongful revocation blocks = 0,S18/a,0,0,1
+wrongful revocation blocks = 0,S18/a_cache,0,0,1
+wrongful revocation blocks = 0,S18/b_plus,0,0,1
+wrongful revocation blocks = 0,S18/c2,0,0,1
+P N1 < L+d (sync cell),S19,301,360,1
+P_od N1 < L+d (sync cell),S19,247,360,1
+(a) N1 <= d,S19,37,60,1
+wrongful revocation blocks = 0,S19/P,0,0,1
+wrongful revocation blocks = 0,S19/P_od,0,0,1
+wrongful revocation blocks = 0,S19/a,0,0,1
+wrongful revocation blocks = 0,S19/a_cache,0,0,1
+wrongful revocation blocks = 0,S19/b_plus,0,0,1
+wrongful revocation blocks = 0,S19/c2,0,0,1
+P N1 < L+d (sync cell),S20,301,360,1
+P_od N1 < L+d (sync cell),S20,247,360,1
+(a) N1 <= d,S20,37,60,1
+wrongful revocation blocks = 0,S20/P,0,0,1
+wrongful revocation blocks = 0,S20/P_od,0,0,1
+wrongful revocation blocks = 0,S20/a,0,0,1
+wrongful revocation blocks = 0,S20/a_cache,0,0,1
+wrongful revocation blocks = 0,S20/b_plus,0,0,1
+wrongful revocation blocks = 0,S20/c2,0,0,1
+regression vs E003 byte-identical,"g10,g60 x r0,r300",PASS,PASS,1
+regression vs E004 byte-identical (methods other than P_od),all 20 cells,PASS,PASS,1

@@ -1,8 +1,0 @@
-374c374
-<             while k * L < T:
----
->             while k * L < T + L:                                          # P7-E032 (B08a D-1)
-379c379
-<             while k * L < T:
----
->             while k * L < T + L:                                          # P7-E032 (B08a D-1)

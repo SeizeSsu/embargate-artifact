@@ -1,0 +1,78 @@
+2026-12-11 21:19:40 START P7-E038 SMOKE python=3.10.11 stop_at=2026-12-11 23:50
+2026-12-11 21:19:40 P0-10 topology: {"p_first": ["0x1", "0x4", "0x10", "0x40", "0x100", "0x400"], "p_full": ["0x3", "0xc", "0x30", "0xc0", "0x300", "0xc00"], "e_mask": "0xf000"}
+2026-12-11 21:19:40 core masks (V4): {"client": "0x4", "proxy": "0x10", "server": "0x40", "net": "0x100", "runpy": "0xf000", "empty": ["0x1", "0x400"]}; run.py self: {"pinrun": 1, "tag": "run.py", "pid": 32064, "ppid": 10852, "mask_req": "0xf000", "aff_set_ok": true, "aff_err": 0, "mask_proc": "0xf000", "mask_sys": "0xffff", "mask_match": true, "tbp_rc": 0, "tbp_period": 1, "pt_ok": true, "pt_err": 0, "ns": 73111740439400}
+2026-12-11 21:19:40 sha256 370e325aec65c29a4279bd50c19eb7255c408376ad347be868335730cb1c9f5a run.py
+2026-12-11 21:19:40 sha256 d2361a0cdf48e0c984401925e23c7c66726f846ed7c3ecd17289eb911047f94d config.yaml
+2026-12-11 21:19:40 PRE sha256 678d155349cd6aa21c81d6e87848b0eacc0ee849c71235616e6916a6559e6084 same code/e035proxy.py
+2026-12-11 21:19:40 PRE sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e same code/freshgate/__init__.py
+2026-12-11 21:19:40 PRE sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 same code/freshgate/baselines.py
+2026-12-11 21:19:40 PRE sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 same code/freshgate/canon.py
+2026-12-11 21:19:40 PRE sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b same code/freshgate/catalog.py
+2026-12-11 21:19:40 PRE sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b same code/freshgate/core.py
+2026-12-11 21:19:40 PRE sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 same code/freshgate/crypto.py
+2026-12-11 21:19:40 PRE sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba same code/freshgate/ctl.py
+2026-12-11 21:19:40 PRE sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 same code/freshgate/e015.py
+2026-12-11 21:19:40 PRE sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 same code/freshgate/evlog.py
+2026-12-11 21:19:40 PRE sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 same code/freshgate/harness.py
+2026-12-11 21:19:40 PRE sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c same code/freshgate/link.py
+2026-12-11 21:19:40 PRE sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 same code/freshgate/proxy.py
+2026-12-11 21:19:40 PRE sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 same code/freshgate/registry.py
+2026-12-11 21:19:40 PRE sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f same code/freshgate/registry_proc.py
+2026-12-11 21:19:40 PRE sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 same code/freshgate/sched.py
+2026-12-11 21:19:40 PRE sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 same code/freshgate/script.py
+2026-12-11 21:19:40 PRE sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 same code/freshgate/servers.py
+2026-12-11 21:19:40 PRE sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 same code/freshgate/session.py
+2026-12-11 21:19:40 PRE sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 same code/freshgate/synth_proc.py
+2026-12-11 21:19:40 PRE sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 same code/freshgate/tufrepo.py
+2026-12-11 21:19:40 PRE sha256 21cb30a5e41c65dc5d2bf8592e5eafe822d9ecafd1d9b828ebb2e5da47e339c8 new code/e038block.py (config: same)
+2026-12-11 21:19:40 PRE sha256 6962b680ecd1994ab93d4f71d8edd930f29f4577062d3faa9c557b96e73fc951 new code/e037rt.py (config: same)
+2026-12-11 21:19:40 PRE sha256 b7e5427602dd611d9b16586b2aa8528d3e2cf7259ad0b0644ed5d1fe065048ce new code/e037net.py (config: same)
+2026-12-11 21:19:40 PRE sha256 1e4f72fc6700c31a7cb39cba980167d8139c6cdf6f4f8b11ab19e8fb06a5074b new code/e037proxy.py (config: same)
+2026-12-11 21:19:40 PRE sha256 a4693f0cf4281ba479629003d3de3cc50f5f6dc840aabd0fd89d78c23f6c798c new code/pinrun.py (config: same)
+2026-12-11 21:19:40 PRE sha256 370e325aec65c29a4279bd50c19eb7255c408376ad347be868335730cb1c9f5a new run.py (config: same)
+2026-12-11 21:19:40 PRE sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e new env_capture.ps1 (config: same)
+2026-12-11 21:19:40 kappa decision <home>\p7_b11_local\P7-E037\kappa_decision.json: kappa_ms=10.0 (sha256 b46014997c4bdac5fde4565ee09e5c1508344fec10debd7e3418beeb7b9c321b)
+2026-12-11 21:19:44 env BEFORE captured (rc=0); cpu=13th Gen Intel(R) Core(TM) i5-13400 build=26100 power=전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능) timer={'status': 0, 'coarsest_100ns': 156250, 'finest_100ns': 5000, 'current_100ns': 10000}
+2026-12-11 21:19:53 block b00_D_C04_a1 n=200 err=0 p50=2349.900us p99=7072.900us thr=1531.8/s load_mean=25.9 (2.6s) leftover=0
+2026-12-11 21:20:08 block b01_PT_C04_a1 n=200 err=0 p50=4019.100us p99=10291.700us thr=817.2/s load_mean=20.9 (8.9s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:20:23 block b02_PG_C04_a1 n=200 err=0 p50=3838.200us p99=8416.800us thr=901.7/s load_mean=19.1 (8.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 200} defer=0
+2026-12-11 21:20:39 block b03_PGR_C04_a1 n=200 err=0 p50=3855.800us p99=10205.500us thr=907.8/s load_mean=19.1 (9.9s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 200} defer=0
+2026-12-11 21:20:39 closed loop done in 0.9 min; not run 0
+2026-12-11 21:20:50 block b100_D_L1_a1 n=185 err=0 p50=1508.583us p99=7040.505us thr=-/s load_mean=19.2 (5.4s) leftover=0 sent=185 unanswered=0 max_out=3 saturated=0
+2026-12-11 21:21:08 block b101_PT_L1_a1 n=185 err=0 p50=2958.320us p99=9255.268us thr=-/s load_mean=19.7 (11.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=185 unanswered=0 max_out=3 saturated=0
+2026-12-11 21:21:26 block b102_PG_L1_a1 n=185 err=0 p50=3115.414us p99=8728.294us thr=-/s load_mean=21.0 (11.4s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 185} defer=0 sent=185 unanswered=0 max_out=4 saturated=0
+2026-12-11 21:21:45 block b103_PGR_L1_a1 n=185 err=0 p50=3185.564us p99=11493.028us thr=-/s load_mean=17.8 (12.7s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 185} defer=0 sent=185 unanswered=0 max_out=10 saturated=0
+2026-12-11 21:21:45 open loop done in 1.1 min; not run 0
+2026-12-11 21:21:45 POST sha256 678d155349cd6aa21c81d6e87848b0eacc0ee849c71235616e6916a6559e6084 same code/e035proxy.py
+2026-12-11 21:21:45 POST sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e same code/freshgate/__init__.py
+2026-12-11 21:21:45 POST sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 same code/freshgate/baselines.py
+2026-12-11 21:21:45 POST sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 same code/freshgate/canon.py
+2026-12-11 21:21:45 POST sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b same code/freshgate/catalog.py
+2026-12-11 21:21:45 POST sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b same code/freshgate/core.py
+2026-12-11 21:21:45 POST sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 same code/freshgate/crypto.py
+2026-12-11 21:21:45 POST sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba same code/freshgate/ctl.py
+2026-12-11 21:21:45 POST sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 same code/freshgate/e015.py
+2026-12-11 21:21:45 POST sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 same code/freshgate/evlog.py
+2026-12-11 21:21:45 POST sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 same code/freshgate/harness.py
+2026-12-11 21:21:45 POST sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c same code/freshgate/link.py
+2026-12-11 21:21:45 POST sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 same code/freshgate/proxy.py
+2026-12-11 21:21:45 POST sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 same code/freshgate/registry.py
+2026-12-11 21:21:45 POST sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f same code/freshgate/registry_proc.py
+2026-12-11 21:21:45 POST sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 same code/freshgate/sched.py
+2026-12-11 21:21:45 POST sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 same code/freshgate/script.py
+2026-12-11 21:21:45 POST sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 same code/freshgate/servers.py
+2026-12-11 21:21:45 POST sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 same code/freshgate/session.py
+2026-12-11 21:21:45 POST sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 same code/freshgate/synth_proc.py
+2026-12-11 21:21:45 POST sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 same code/freshgate/tufrepo.py
+2026-12-11 21:21:45 POST sha256 21cb30a5e41c65dc5d2bf8592e5eafe822d9ecafd1d9b828ebb2e5da47e339c8 new code/e038block.py (config: same)
+2026-12-11 21:21:45 POST sha256 6962b680ecd1994ab93d4f71d8edd930f29f4577062d3faa9c557b96e73fc951 new code/e037rt.py (config: same)
+2026-12-11 21:21:45 POST sha256 b7e5427602dd611d9b16586b2aa8528d3e2cf7259ad0b0644ed5d1fe065048ce new code/e037net.py (config: same)
+2026-12-11 21:21:45 POST sha256 1e4f72fc6700c31a7cb39cba980167d8139c6cdf6f4f8b11ab19e8fb06a5074b new code/e037proxy.py (config: same)
+2026-12-11 21:21:45 POST sha256 a4693f0cf4281ba479629003d3de3cc50f5f6dc840aabd0fd89d78c23f6c798c new code/pinrun.py (config: same)
+2026-12-11 21:21:45 POST sha256 370e325aec65c29a4279bd50c19eb7255c408376ad347be868335730cb1c9f5a new run.py (config: same)
+2026-12-11 21:21:45 POST sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e new env_capture.ps1 (config: same)
+2026-12-11 21:21:45 fixed files after the run: same
+2026-12-11 21:21:49 env AFTER captured (rc=0); cpu=13th Gen Intel(R) Core(TM) i5-13400 build=26100 power=전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능) timer={'status': 0, 'coarsest_100ns': 156250, 'finest_100ns': 5000, 'current_100ns': 10000}
+2026-12-11 21:21:49 measurement status: ['done', 'done']
+2026-12-11 21:21:52 aggregation written: results.csv blocks.csv summary.csv overhead.csv hypotheses.csv table_S11d_open_loop.csv lateness_blocks.csv lateness_summary.csv dependence.csv dependence_summary.csv; timeBeginPeriod rc counts {'0': 30}; H21 valid no data | H21 all no data | H21-open valid partly not decidable | H21-open all partly not decidable
+2026-12-11 21:21:52 END ['done', 'done']

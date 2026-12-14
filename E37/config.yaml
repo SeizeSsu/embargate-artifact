@@ -1,0 +1,92 @@
+# E37 configuration -- wall-clock freshness window, concurrent hosts sharing one registry, emulated delay.
+# Registration: 01_B11_사전등록.md v1 (2026-12-11, commit ac64f48a) 0절 + 3-1절 + 4-1절 + 5절 + 6절.
+# Decisions  (kappa 5 ms) = A,  (asyncio loopback relay) = A, ,  (P_fix only) = A,
+#  (no continuation on another day) = A.
+# v1.1 (2026-12-11, commit 8eac9195, section "v1.1 개정" V0-V12): decisions  (user) = A,  (kappa rule V1-4),
+# ,  (per-process power throttling off). kappa_ns below is the base value; the runs use
+# kappa_decision.json written by the P0 phase (V1-4).
+# Format: JSON subset of YAML ('#' lines are comments).
+{
+  "run_id": "P7-E037",
+  "prereg": "01_B11_사전등록.md",
+  "prereg_version": "v1.1 (2026-12-11, commit 8eac9195; v1 ac64f48a); design 02_설계.md v1.7 (appendix Z of the registration)",
+  "method": "P_fix",
+  "cell_order": ["G15", "D06m2", "D16m2"],
+  "cells": {
+    "G15":   {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0,   "dist": "uniform", "late_max_mult": 1},
+    "D06m2": {"L": 300, "d": 10, "g": 60, "r": 0,   "p_late": 0.2, "dist": "uniform", "late_max_mult": 2},
+    "D16m2": {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0.2, "dist": "uniform", "late_max_mult": 2}
+  },
+  "cell_source": "E19/config.yaml cells (checked there against P7-E014 config by check_cells; P0-6)",
+  "bounds": {"G15": 358, "D06m2": 308, "D16m2": 358},
+  "bounds_source": "manuscript sections/03_model.tex proposition p7:prop:bound (lines 124-135): L + d - 2 with synchronized clocks (P0-4)",
+  "consts": {"T": 6000, "Delta": 360, "rho": 30, "warm": 300},
+  "workload": {
+    "T": 6000,
+    "n_revocations": 4, "rev_lo": 300, "rev_hi": 5100,
+    "n_updates": 20, "upd_lo": 300, "upd_hi": 5700,
+    "f_lo": 0, "f_hi": 600
+  },
+  "n_hosts": [1, 4, 10],
+  "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "repro_seeds": [1, 2],
+  "order_rule": "for seed in seeds: for cell in cell_order: for N in n_hosts (seed-first, 5-3절)",
+  "kappa_ms": 5,
+  "kappa_ns": 5000000,
+  "t0_margin_ms": 500,
+  "ready_timeout_s": 120,
+  "end_grace_s": 3,
+  "run_timeout_s": 300,
+  "stop_at": "23:50",
+  "stop_rule": "no run (first attempt or retry) starts at or after stop_at local time (KST); a running run is left to finish",
+  "retry_rule": "execution error (driver failure, undecided call, exception in the gate path or a call) -> one retry with the same input at the end of the same seed; first attempt = main value, retry = auxiliary",
+  "min_seeds": 6,
+  "eps2": 0.01,
+  "eps3": 0.10,
+  "bootstrap": {"replicates": 10000, "seed": 20261211, "unit": "seed (paired)", "ci": [2.5, 97.5],
+                "rule": "a fresh random.Random(20261211) per comparison; per replicate draw n seeds with replacement (rng.randrange(n)); statistic = ratio of sums difference; nearest rank 250 / 9750 of the sorted replicates"},
+  "python": "<home>/p7_e019_local/venv/Scripts/python.exe",
+  "python_note": "P7-E008 venv recreated for the P7-E019 local copy ; freeze = E08/env/pip_freeze_venv.txt (P0-5)",
+  "kappa_rule": {"S1": ["G15", 1, 10], "S2": ["D06m2", 1, 10], "base_kappa_ns": 5000000, "fallback_kappa_ns": 10000000,
+                 "scratch_dir": "../_scratch_kappa_smoke",
+                 "rule": "v1.1 V1-4: S1 (G15 seed 1 N 10, full length, kappa 5 ms): L_ev, L_net, L_drv p99 in the judgment window all <= kappa/2 -> kappa 5 ms; else S2 (D06m2 seed 1 N 10) the same; pass -> 5 ms; else 10 ms (E037 and E038 PGR). Only lateness is computed; raw data stay in scratch_dir"},
+  "timer_rule": {"component_p99": "kappa/2 (L_ev, L_net, L_drv; scheduled tick in [warm, T])", "tbp": "any process with timeBeginPeriod rc != 0 -> invalid-timer", "spin_ns": 3000000},
+  "simulator": {"file": "sims/sim_e018.py", "sha256": "87755abba4fc7f27c26c12aedaaec12fd111f16f8926554db2eaa594c62cd195",
+                "source": "E18/sims/sim_e018.py (byte copy)"},
+  "inputs": {
+    "freeze": "inputs/pip_freeze_venv_E008.txt",
+    "e015_g15_pfix_log": "inputs/G15_P_fix.jsonl.gz",
+    "e015_g15_pfix_log_source": "E15/parts/proxy__G15__P_fix/logs/G15_P_fix.jsonl.gz (byte copy)"
+  },
+  "fixed_sha256": {
+    "code/freshgate/__init__.py": "32aa03a3f1213df463be674ede61693b7586b79d0dcb0d9991d77ba9ad0f90a2",
+    "code/freshgate/baselines.py": "6d9481bc9ea25aba1e71fceb26ceb6e5ffc6bc8e95102f0ce67fb702eb623e4a",
+    "code/freshgate/canon.py": "bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08",
+    "code/freshgate/catalog.py": "72b353d5266ded86e5dfb408085f387804fadd129825e1527ca6713099029664",
+    "code/freshgate/core.py": "c1fd4c46d1f508216c434c9da869c95e8cacda4136bde99762214247212c7e99",
+    "code/freshgate/crypto.py": "be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411",
+    "code/freshgate/ctl.py": "ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba",
+    "code/freshgate/e015.py": "34c502303c786d0def360db6d2e8e51a1550a80505e6b420c1f4498a207b64ed",
+    "code/freshgate/evlog.py": "0a16890559eb825eb59bbfb9db9c337cd5318b0a49aa5d758d07d5ad4dc42eb7",
+    "code/freshgate/harness.py": "01adb92989c7d8b84104885623f5d34e270eb2b58b9015ed0e420c27dd635244",
+    "code/freshgate/link.py": "aead9051f6b1e749b86d8fd51020f27d1b48f8d713b590f07ac2b7a99931af91",
+    "code/freshgate/proxy.py": "df562a72a3a3066bfd18af6227b9ab780f423729617c487e558e0ea137923a5a",
+    "code/freshgate/registry.py": "85be089bee504554c6b43c6bc911465a1536b7dee9d966c3c8d3f8d514b32a09",
+    "code/freshgate/registry_proc.py": "b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f",
+    "code/freshgate/sched.py": "d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342",
+    "code/freshgate/script.py": "b7fca5b5c2816c0e0ba724ad132678fcc8ef28b894bd4a6e1b6c34b5be5bed20",
+    "code/freshgate/servers.py": "240feffff6eecb55630bec87bf7e6e6d20de9b018614c9d2f64d39bd765f522b",
+    "code/freshgate/session.py": "b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9",
+    "code/freshgate/synth_proc.py": "c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3",
+    "code/freshgate/tufrepo.py": "e8fa5d18ba12a7e2630b21ca5f09fd9ed2dc3ce84ca0d1d5a9a657859e05218a",
+    "sims/sim_e018.py": "87755abba4fc7f27c26c12aedaaec12fd111f16f8926554db2eaa594c62cd195",
+    "inputs/G15_P_fix.jsonl.gz": "97c78a18e21588dc42cb3be0c7e9f42678d57ac372c52ec17f0dd4ed30f1cad6"
+  },
+  "fixed_note": "I-37-1 byte-invariant set (0절 13 files) is a subset of this list; all 20 freshgate files are checked against the P7-E035 copy table (local_copy_sha256.txt of P7-E035)",
+  "new_files_sha256": {"code/e037rt.py": "88e41bb8aa8ecc32ada154d0417b930221b6619908b821295e3650c98e3f002e", "code/e037net.py": "c602745cda86137fb63347aa935fb7a116881eaf8ffbb16d0a8b1f3e7eeb456a", "code/e037proxy.py": "fb9bbc90f0532c6c07321f47217e7e41351e3a5f8ee59f76d5f23188b55f9e62", "code/e037drive.py": "25d4568008ca02b04335581fbc4c245490b294ee5d4c30ce6d77d2b49e2f6dcf", "code/p0_timer.py": "ec399529d2b1979c6c94b2b79afb4a4f4a787bec1f8f2b34fdc5002edd4546a2", "code/pinrun.py": "e7b3c31b0ebbeaba031e7abfb6b499823ec1d767719845ef7e687e64909f4a02", "run.py": "44268f28d1d22263d180efd94cf25e85fccf9934325246609b6c555dc0f3cd21", "analyze.py": "a8680df977b575aa1af6254020666243839b5b27082b7f80e489ff87408eaf99", "env_capture.ps1": "7783f89d59e3ae7bde15af9a867583bc8581c0e7815dfcc6fe27757ec0efca5a", "stage_local.py": "74d73641f7905431e1914623ae7615187d7902504bc7f319fd6a7f7447e7f866"},
+  "new_files": ["code/e037rt.py", "code/e037net.py", "code/e037proxy.py", "code/e037drive.py", "code/p0_timer.py",
+                "code/pinrun.py", "run.py", "analyze.py", "env_capture.ps1", "stage_local.py"],
+  "local_copy": "<home>/p7_b11_local/P7-E037 (outside the synced folder, 0절 환경)",
+  "resource": {"design_estimate": "75-85 min for 108 runs [추정] (5-3절)", "per_run_timeout_s": 300},
+  "data": "none (synthetic script from seeds)"
+}

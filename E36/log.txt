@@ -1,0 +1,328 @@
+===== out/P0/p0_checks.txt =====
+P0-1 sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 (expected ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660)
+P0-3 additive JCS array length: len(enc([a1..an])) = 2 + sum len(enc(ai)) + (n-1); object field the same at the key
+  n=0 array of entries: 2 vs 2 ; object with hash array: 28 vs 28
+  n=1 array of entries: 120 vs 120 ; object with hash array: 94 vs 94
+  n=2 array of entries: 239 vs 239 ; object with hash array: 161 vs 161
+  n=3 array of entries: 358 vs 358 ; object with hash array: 228 vs 228
+  n=4 array of entries: 477 vs 477 ; object with hash array: 295 vs 295
+  n=5 array of entries: 596 vs 596 ; object with hash array: 362 vs 362
+  n=6 array of entries: 715 vs 715 ; object with hash array: 429 vs 429
+  n=7 array of entries: 834 vs 834 ; object with hash array: 496 vs 496
+P0-3 result: 16/16 equal
+P0-2 registry cert 0 with 3 pre-loaded entries (dlog keys): ['kind', 'seq', 't_judged', 'target'] ; seq field 3 ; kind REVOKE_DEF
+P0-2 signature string length 88
+P0-7 E018 cells48 (48): G01,G02m0.5,G02m1,G02m2,G02m4,G03,G04m0.5,G04m1,G04m2,G04m4,G05,G06m0.5,G06m1,G06m2,G06m4,G07,G08m0.5,G08m1,G08m2,G08m4,G09,G10m0.5,G10m1,G10m2,G10m4,G11,G12m0.5,G12m1,G12m2,G12m4,G13,G14m0.5,G14m1,G14m2,G14m4,G15,G16m0.5,G16m1,G16m2,G16m4,D06m0.5,D06m1,D06m2,D06m4,D16m0.5,D16m1,D16m2,D16m4
+P0-7 E018 consts {"Delta": 360, "T": 6000, "rho": 30, "warm": 300} workload {"T": 6000, "f_hi": 600, "f_lo": 0, "n_revocations": 4, "n_updates": 20, "rev_hi": 5100, "rev_lo": 300, "upd_hi": 5700, "upd_lo": 300} methods48 ['P_fix', 'e']
+P0-7 E014 L 300 late_cells {"G02": [10, 10, 0, 0.05], "G04": [10, 10, 300, 0.05], "G06": [10, 60, 0, 0.05], "G08": [10, 60, 300, 0.05], "G10": [60, 10, 0, 0.05], "G12": [60, 10, 300, 0.05], "G14": [60, 60, 0, 0.05], "G16": [60, 60, 300, 0.05], "D06": [10, 60, 0, 0.2], "D16": [60, 60, 300, 0.2]} sync_cells {"G01": [10, 10, 0, 0], "G03": [10, 10, 300, 0], "G05": [10, 60, 0, 0], "G07": [10, 60, 300, 0], "G09": [60, 10, 0, 0], "G11": [60, 10, 300, 0], "G13": [60, 60, 0, 0], "G15": [60, 60, 300, 0]} late_max_mult [0.5, 1, 2, 4] warmup_end 300 rho 30 Delta 360
+===== out/L/log.txt =====
+P7-E036 part L start 2026-12-11T01:55:32 (wall clock, bookkeeping only)
+python 3.10.11 · run_l.py sha256 86a23088b0047d45c48f6937a3c72250b221425293256ed96eb8ca3201616481 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+freshgate __init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e ok
+freshgate baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 ok
+freshgate canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 ok
+freshgate catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b ok
+freshgate core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b ok
+freshgate crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 ok
+freshgate e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 ok
+freshgate evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 ok
+freshgate harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 ok
+freshgate link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c ok
+freshgate registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 ok
+freshgate sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 ok
+freshgate script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 ok
+done lambda 0.2 rev0 0: rows 5 catch-up rows 27  (28 s)
+done lambda 0.2 rev0 1000: rows 5 catch-up rows 27  (28 s)
+done lambda 0.2 rev0 10000: rows 5 catch-up rows 27  (32 s)
+done lambda 1 rev0 0: rows 5 catch-up rows 27  (34 s)
+done lambda 1 rev0 1000: rows 5 catch-up rows 27  (35 s)
+done lambda 1 rev0 10000: rows 5 catch-up rows 27  (37 s)
+done lambda 0.2 rev0 100000: rows 5 catch-up rows 27  (61 s)
+done lambda 1 rev0 100000: rows 5 catch-up rows 27  (66 s)
+done lambda 10 rev0 0: rows 5 catch-up rows 27  (85 s)
+done lambda 10 rev0 1000: rows 5 catch-up rows 27  (87 s)
+done lambda 10 rev0 10000: rows 5 catch-up rows 27  (88 s)
+done lambda 10 rev0 100000: rows 5 catch-up rows 27  (109 s)
+check L-chk-1 cert bytes = Registry._sign_event          n    360 pass    360 ok 1
+check L-chk-2 CRL bytes = Registry._sign_event           n    360 pass    360 ok 1
+check L-chk-3 range bytes = Registry.handle              n    348 pass    348 ok 1
+check L-chk-4 additive list length = full list           n     60 pass     60 ok 1
+check L-chk-5 additive range length = full range         n     36 pass     36 ok 1
+check L-chk-6 additive deny in state = full state        n     60 pass     60 ok 1
+rows 60 catch-up rows 324 K* rows 12
+P7-E036 part L end 2026-12-11T01:57:22 (elapsed 109 s, bookkeeping)
+===== out/L_pass2_d36/log.txt =====
+P7-E036 part L start 2026-12-11T01:58:26 (wall clock, bookkeeping only)
+python 3.10.11 · run_l.py sha256 86a23088b0047d45c48f6937a3c72250b221425293256ed96eb8ca3201616481 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+freshgate __init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e ok
+freshgate baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 ok
+freshgate canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 ok
+freshgate catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b ok
+freshgate core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b ok
+freshgate crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 ok
+freshgate e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 ok
+freshgate evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 ok
+freshgate harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 ok
+freshgate link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c ok
+freshgate registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 ok
+freshgate sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 ok
+freshgate script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 ok
+done lambda 0.2 rev0 0: rows 5 catch-up rows 27  (27 s)
+done lambda 0.2 rev0 1000: rows 5 catch-up rows 27  (27 s)
+done lambda 0.2 rev0 10000: rows 5 catch-up rows 27  (30 s)
+done lambda 1 rev0 0: rows 5 catch-up rows 27  (32 s)
+done lambda 1 rev0 1000: rows 5 catch-up rows 27  (32 s)
+done lambda 1 rev0 10000: rows 5 catch-up rows 27  (58 s)
+done lambda 0.2 rev0 100000: rows 5 catch-up rows 27  (61 s)
+done lambda 1 rev0 100000: rows 5 catch-up rows 27  (90 s)
+done lambda 10 rev0 0: rows 5 catch-up rows 27  (116 s)
+done lambda 10 rev0 1000: rows 5 catch-up rows 27  (117 s)
+done lambda 10 rev0 10000: rows 5 catch-up rows 27  (121 s)
+done lambda 10 rev0 100000: rows 5 catch-up rows 27  (162 s)
+check L-chk-1 cert bytes = Registry._sign_event          n    360 pass    360 ok 1
+check L-chk-2 CRL bytes = Registry._sign_event           n    360 pass    360 ok 1
+check L-chk-3 range bytes = Registry.handle              n    348 pass    348 ok 1
+check L-chk-4 additive list length = full list           n     60 pass     60 ok 1
+check L-chk-5 additive range length = full range         n     36 pass     36 ok 1
+check L-chk-6 additive deny in state = full state        n     60 pass     60 ok 1
+rows 60 catch-up rows 324 K* rows 12
+P7-E036 part L end 2026-12-11T02:01:07 (elapsed 162 s, bookkeeping)
+===== out/S/log.txt =====
+P7-E036 part S start 2026-12-11T02:01:54 (wall clock, bookkeeping only)
+python 3.10.11 numpy 2.2.6 · run_s.py sha256 6300cf594e409f95d28db387bd463243c94a760384d34916060474a83744433b · sim_e036.py sha256 e72adf289362a2f22dcd6de75b8c844653b760dfda6df8027158e613439b7eb2 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+file canon ../ref/E018/code/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 ok
+file cum_e018 ../ref/E018/sims/cum_e018.py sha256 d711445168760e7a98473410c68f50b38df99ed44b4adb26e999796946c722f5 ok
+file e014_config ../ref/E014/config.yaml sha256 dd930ad4e67679d9b2ee26c27d84cc55f26ee379b1c03a35b376237866a9c356 ok
+file e018_config ../ref/E018/config.yaml sha256 d40969c341f5272438560337a35ff23717de082efae7dc78dfced99756bed314 ok
+file e018_results ../ref/E018/results.csv sha256 cbbd8dff400f6fd13c1dbfca4e851da1a71e9db78a66803098d843cd4e89402b ok
+file e018_run ../ref/E018/run.py sha256 6ee7e61e520ee13e80a5eac73d9a450719e5de68a98a5d4d1e4005dbaf8f29bb ok
+file sim_e018 ../ref/E018/sims/sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 ok
+pass 1: 16/192 tasks (159 s)
+pass 1: 32/192 tasks (242 s)
+pass 1: 48/192 tasks (290 s)
+pass 1: 64/192 tasks (319 s)
+pass 1: 80/192 tasks (352 s)
+pass 1: 96/192 tasks (470 s)
+pass 1: 112/192 tasks (544 s)
+pass 1: 128/192 tasks (589 s)
+pass 1: 144/192 tasks (617 s)
+pass 1: 160/192 tasks (650 s)
+pass 1: 176/192 tasks (693 s)
+pass 1: 192/192 tasks (720 s)
+pass 2 (결정성 점검, seeds 1-20): 192 tasks (784 s)
+results.csv rows 153600 · results_pass2_d36.csv rows 15360
+check R-36-S rev0=0 rows = E018 results.csv S(seq)/X(chain,crn) same key, all columns except part                    n   38400 pass   38400 ok 1 
+check I-36-1 rev0>0 rows = rev0=0 row on all decision/request/time columns (42 columns)                              n  115200 pass  115200 ok 1 
+check I-36-2 bytes(rev0) per response kind = prediction from the rev0=0 run's keys + 4-1 table                       n  115200 pass  115200 ok 1 
+check I-36-3 N1_run <= L + d - 2 (theta = 0) every run                                                               n  153600 pass  153600 ok 1 
+check obs ver_n_warm = v_total (verified-body counter aligned with Sim.ver)                                          n  153600 pass  153600 ok 1 
+check 결정성 점검 part S seeds 1-20 second pass: rows byte-identical (sha256 0bf7131f530aaa66 / 0bf7131f530aaa66)           n       1 pass       1 ok 1 
+check accounting: first-attempt ok = planned                                                                         n  153600 pass  153600 ok 1 
+accounting {'planned': 153600, 'first_ok': 153600, 'first_fail': 0, 'retry_ok': 0, 'retry_fail': 0}
+fig seq rev0      0 chain 8623.7-61744.5  e 10692.2-73263.3  ratio 0.805806-0.848385 (48 cells)
+fig seq rev0   1000 chain 8751.0-95295.4  e 2359565.4-16142206.6  ratio 0.003707-0.005948 (48 cells)
+fig seq rev0  10000 chain 8793.4-392900.5  e 23499482.4-160763090.6  ratio 0.000374-0.002462 (48 cells)
+fig seq rev0 100000 chain 8835.8-3390591.7  e 234898652.6-1606971931.4  ratio 0.000038-0.002126 (48 cells)
+fig crn rev0      0 chain 8623.7-61716.1  e 10692.2-73075.3  ratio 0.803093-0.846836 (48 cells)
+fig crn rev0   1000 chain 8751.0-94075.9  e 2359565.4-16101822.8  ratio 0.003694-0.005856 (48 cells)
+fig crn rev0  10000 chain 8793.4-380022.5  e 23499482.4-160360946.6  ratio 0.000373-0.002375 (48 cells)
+fig crn rev0 100000 chain 8835.8-3260169.4  e 234898652.6-1602952184.4  ratio 0.000037-0.002039 (48 cells)
+verdict invalid (5절): valid (checks.csv ok column: 1,1,1,1,1,1,1)
+verdict H15 ratio_bytes <= 0.1 in every (cell, rev0 >= 10^3, delay model): 성립 (ratio.csv ratio_bytes over 288 (cell, delay, rev0>0) rows: min 0.000037 max 0.005948; rows > 0.1: none; seed-level max (report only) 0.020507)
+verdict pair seq N2: chain point > e: 26/48 cells (max N2_diff 0.009806; class 높다 0; pair_ci.csv rev0 0)
+verdict pair seq requests: chain point > e: 26/48 cells (max req_rel 0.026250; class 높다 0)
+verdict pair seq N3: chain point > e: 26/48 cells (max N3_rel 0.026753; class 높다 0)
+verdict  seq rev0 = 0: chain bytes > e: 0/48 cells (ratio.csv rev0 0 ratio_bytes min 0.805806 max 0.848385)
+verdict pair crn N2: chain point > e: 18/48 cells (max N2_diff 0.011377; class 높다 0; pair_ci.csv rev0 0)
+verdict pair crn requests: chain point > e: 12/48 cells (max req_rel 0.023624; class 높다 0)
+verdict pair crn N3: chain point > e: 10/48 cells (max N3_rel 0.024032; class 높다 0)
+verdict  crn rev0 = 0: chain bytes > e: 0/48 cells (ratio.csv rev0 0 ratio_bytes min 0.803093 max 0.846836)
+P7-E036 part S end 2026-12-11T02:15:18 (elapsed 804 s, bookkeeping)
+===== out/O/log.txt =====
+P7-E036 part O start 2026-12-11T02:15:46 (wall clock, bookkeeping only)
+python 3.10.11 · run_o.py sha256 78b693beb4db2bfeadff9ee71c1b3ca0d994be7fe0fafe4cc198a1c395772aa4 · e036h.py sha256 c63cdf27a99f3bc1d1fb5078039d86590ff754f0d5e3b66a46576f8a03219f22 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+E034 run.py sha256 046fd48ed6ce8cd17ac15418829baf9e83d444ddb59e2993a807380934e3dfd8 ok
+E034 config.yaml sha256 ff0137869ba71240cf31bc776885de4e70241762ec86de71c98216f43c2cb3dc ok
+E034 results.csv sha256 fa1b2299a0f5cf13723462308409bbbd197fc425c0e748907c51db6f556c6092 ok
+E034 code/e034h.py sha256 0338bf45dcdd3f099c8ff0b03cebac1adc510eabf2e4ae8221c3e8110a49a74d ok
+E034 code/e021h.py sha256 907bd32cf47a94f44071c9f7325456ffe4a51920476033599afd479fa9800910 ok
+freshgate (E034 copy) 13 files sha256 ok
+pass 1: 20/348 jobs (20 s)
+pass 1: 40/348 jobs (38 s)
+pass 1: 60/348 jobs (47 s)
+pass 1: 80/348 jobs (67 s)
+pass 1: 100/348 jobs (82 s)
+pass 1: 120/348 jobs (98 s)
+pass 1: 140/348 jobs (117 s)
+pass 1: 160/348 jobs (146 s)
+pass 1: 180/348 jobs (155 s)
+pass 1: 200/348 jobs (171 s)
+pass 1: 220/348 jobs (185 s)
+pass 1: 240/348 jobs (197 s)
+pass 1: 260/348 jobs (211 s)
+pass 1: 280/348 jobs (221 s)
+pass 1: 300/348 jobs (232 s)
+pass 1: 320/348 jobs (246 s)
+pass 1: 340/348 jobs (258 s)
+pass 1: 348/348 jobs (261 s)
+pass 2 (결정성 점검, seeds 1-20): 60 jobs (286 s)
+re-encoding tables: 600 (cell, seed) (1290 s)
+check 결정성 점검 part O seeds 1-20 second pass: results + hosts rows byte-identical (sha256 3c2082353a193726 / 3c2082353a193726) n       1 pass       1 ok 1 
+check R-36-O1 K0 chain (RC300) log sha256 = E034 results.csv RC300 K0 same (cell, seed)                              n     600 pass     600 ok 1 
+check R-36-O2 K0 (e) log sha256 = E018 implementation direct (e) same (cell, seed), seeds 1-30                       n      90 pass      90 ok 1 
+check I-36-6 pre-loaded hashes vs workload definition hashes: collisions 0 over (cell, seed, rev0)                   n    2400 pass    2400 ok 1 collisions 0
+check O-reenc-0 re-encoding at rev0 = 0 reproduces the measured rec_bytes, join_bytes, state_bytes, ckpt_bytes       n  102000 pass  102000 ok 1 
+check accounting: first-attempt completed = planned                                                                  n   10200 pass   10200 ok 1 
+accounting {'planned': 10200, 'first_ok': 10200, 'first_fail': 0, 'gate_exception_runs': 0, 'retry_rows': 0}
+verdict invalid (5절): valid (checks.csv ok column: 1,1,1,1,1,1)
+verdict H16 max chain rec_bytes < min (e) rec_bytes, 27 groups (O1/O4/O12 x 3 cells x rev0 10^3-10^5): 성립 (hosts_bytes_rev0.csv established hosts: O1/G15/1000: chain max 1397 < e min 67153 | O1/G15/10000: chain max 1405 < e min 670153 | O1/G15/100000: chain max 1413 < e min 6700153 | O1/D06m2/1000: chain max 3593 < e min 67153 | O1/D06m2/10000: chain max 3612 < e min 670153 | O1/D06m2/100000: chain max 3631 < e min 6700153 | O1/D16m2/1000: chain max 3806 < e min 67153 | O1/D16m2/10000: chain max 3826 < e min 670153 | O1/D16m2/100000: chain max 3846 < e min 6700153 | O4/G15/1000: chain max 1976 < e min 67154 | O4/G15/10000: chain max 1987 < e min 670154 | O4/G15/100000: chain max 1998 < e min 6700154 | O4/D06m2/1000: chain max 5475 < e min 67154 | O4/D06m2/10000: chain max 5502 < e min 670154 | O4/D06m2/100000: chain max 5529 < e min 6700154 | O4/D16m2/1000: chain max 7941 < e min 67154 | O4/D16m2/10000: chain max 7981 < e min 670154 | O4/D16m2/100000: chain max 8021 < e min 6700154 | O12/G15/1000: chain max 4025 < e min 67222 | O12/G15/10000: chain max 4046 < e min 670222 | O12/G15/100000: chain max 4067 < e min 6700222 | O12/D06m2/1000: chain max 11732 < e min 67222 | O12/D06m2/10000: chain max 11789 < e min 670222 | O12/D06m2/100000: chain max 11846 < e min 6700222 | O12/D16m2/1000: chain max 11295 < e min 67222 | O12/D16m2/10000: chain max 11351 < e min 670222 | O12/D16m2/100000: chain max 11407 < e min 6700222)
+verdict H17 N1_run <= bound, allow_stale = 0, dec_apply = 0 (judged runs, all conditions / methods): 성립 (results.csv judged runs 10200, violations 0 (all completed runs: 0 violations): none)
+verdict injection not established > 5% (3-3): yes (O1/chain/D16m2=146/2000;O1/e/D16m2=149/2000;C1/chain/D16m2=146/2000;C1/e/D16m2=149/2000;W1/chainw/D16m2=146/2000)
+P7-E036 part O end 2026-12-11T02:37:24 (elapsed 1298 s, bookkeeping)
+===== out/V/log_vs.txt =====
+P7-E036 part V mode vs start 2026-12-11T02:37:34 (wall clock, bookkeeping only)
+python 3.10.11 · run_v.py sha256 260509ff090cce02c4bc5e69bee3aa1ed7a8c365656ff46e368814b572759ca8 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+E018 implementation freshgate copy: 13 files sha256 ok (link.py = E018 observer copy)
+V-S G15 P_fix seed 5 rev0 100000 ok (68 s)
+V-S D06m2 P_fix seed 1 rev0 100000 ok (71 s)
+V-S G15 P_fix seed 4 rev0 100000 ok (72 s)
+V-S G15 P_fix seed 1 rev0 100000 ok (72 s)
+V-S D06m2 P_fix seed 2 rev0 100000 ok (75 s)
+V-S G15 P_fix seed 2 rev0 100000 ok (76 s)
+V-S G15 P_fix seed 3 rev0 100000 ok (76 s)
+V-S D06m2 P_fix seed 4 rev0 100000 ok (137 s)
+V-S D06m2 P_fix seed 3 rev0 100000 ok (144 s)
+V-S D06m2 P_fix seed 5 rev0 100000 ok (155 s)
+V-S G15 e seed 4 rev0 100000 ok (171 s)
+V-S G15 e seed 2 rev0 100000 ok (173 s)
+V-S G15 e seed 5 rev0 100000 ok (173 s)
+V-S G15 e seed 3 rev0 100000 ok (173 s)
+V-S G15 e seed 1 rev0 100000 ok (173 s)
+V-S D16m2 P_fix seed 1 rev0 100000 ok (221 s)
+V-S D16m2 P_fix seed 2 rev0 100000 ok (234 s)
+V-S D16m2 P_fix seed 4 rev0 100000 ok (246 s)
+V-S D16m2 P_fix seed 3 rev0 100000 ok (260 s)
+V-S D16m2 P_fix seed 5 rev0 100000 ok (260 s)
+V-S D06m2 e seed 4 rev0 100000 ok (264 s)
+V-S G15 P_fix seed 1 rev0 10000 ok (267 s)
+V-S G15 P_fix seed 2 rev0 10000 ok (268 s)
+V-S D06m2 e seed 1 rev0 100000 ok (268 s)
+V-S G15 P_fix seed 3 rev0 10000 ok (271 s)
+V-S G15 P_fix seed 4 rev0 10000 ok (274 s)
+V-S G15 P_fix seed 5 rev0 10000 ok (275 s)
+V-S D06m2 e seed 3 rev0 100000 ok (277 s)
+V-S D06m2 e seed 2 rev0 100000 ok (280 s)
+V-S G15 e seed 1 rev0 10000 ok (284 s)
+V-S D06m2 P_fix seed 1 rev0 10000 ok (287 s)
+V-S G15 e seed 2 rev0 10000 ok (287 s)
+V-S G15 e seed 3 rev0 10000 ok (289 s)
+V-S G15 e seed 4 rev0 10000 ok (290 s)
+V-S D06m2 P_fix seed 2 rev0 10000 ok (291 s)
+V-S G15 e seed 5 rev0 10000 ok (292 s)
+V-S D06m2 P_fix seed 4 rev0 10000 ok (294 s)
+V-S D06m2 P_fix seed 3 rev0 10000 ok (295 s)
+V-S D06m2 P_fix seed 5 rev0 10000 ok (298 s)
+V-S D16m2 P_fix seed 1 rev0 10000 ok (305 s)
+V-S D06m2 e seed 1 rev0 10000 ok (309 s)
+V-S D06m2 e seed 2 rev0 10000 ok (309 s)
+V-S D06m2 e seed 3 rev0 10000 ok (310 s)
+V-S D06m2 e seed 4 rev0 10000 ok (311 s)
+V-S D06m2 e seed 5 rev0 10000 ok (313 s)
+V-S D16m2 P_fix seed 2 rev0 10000 ok (313 s)
+V-S D16m2 P_fix seed 4 rev0 10000 ok (317 s)
+V-S D16m2 P_fix seed 3 rev0 10000 ok (317 s)
+V-S D16m2 P_fix seed 5 rev0 10000 ok (319 s)
+V-S G15 P_fix seed 1 rev0 1000 ok (320 s)
+V-S G15 P_fix seed 2 rev0 1000 ok (321 s)
+V-S G15 P_fix seed 3 rev0 1000 ok (322 s)
+V-S G15 P_fix seed 4 rev0 1000 ok (322 s)
+V-S G15 P_fix seed 5 rev0 1000 ok (323 s)
+V-S G15 e seed 1 rev0 1000 ok (325 s)
+V-S G15 e seed 2 rev0 1000 ok (326 s)
+V-S G15 e seed 3 rev0 1000 ok (328 s)
+V-S D16m2 e seed 1 rev0 10000 ok (329 s)
+V-S G15 e seed 4 rev0 1000 ok (330 s)
+V-S D16m2 e seed 2 rev0 10000 ok (330 s)
+V-S D06m2 P_fix seed 1 rev0 1000 ok (331 s)
+V-S G15 e seed 5 rev0 1000 ok (331 s)
+V-S D06m2 P_fix seed 2 rev0 1000 ok (331 s)
+V-S D06m2 P_fix seed 4 rev0 1000 ok (331 s)
+V-S D06m2 P_fix seed 3 rev0 1000 ok (331 s)
+V-S D16m2 e seed 3 rev0 10000 ok (332 s)
+V-S D06m2 P_fix seed 5 rev0 1000 ok (332 s)
+V-S D06m2 e seed 5 rev0 100000 ok (333 s)
+V-S D06m2 e seed 1 rev0 1000 ok (333 s)
+V-S D06m2 e seed 2 rev0 1000 ok (333 s)
+V-S D06m2 e seed 3 rev0 1000 ok (334 s)
+V-S D06m2 e seed 4 rev0 1000 ok (334 s)
+V-S D16m2 P_fix seed 1 rev0 1000 ok (334 s)
+V-S D16m2 P_fix seed 2 rev0 1000 ok (334 s)
+V-S D06m2 e seed 5 rev0 1000 ok (334 s)
+V-S D16m2 P_fix seed 3 rev0 1000 ok (335 s)
+V-S D16m2 P_fix seed 4 rev0 1000 ok (335 s)
+V-S D16m2 P_fix seed 5 rev0 1000 ok (335 s)
+V-S D16m2 e seed 4 rev0 10000 ok (335 s)
+V-S D16m2 e seed 5 rev0 10000 ok (336 s)
+V-S D16m2 e seed 1 rev0 1000 ok (336 s)
+V-S D16m2 e seed 2 rev0 1000 ok (336 s)
+V-S D16m2 e seed 3 rev0 1000 ok (336 s)
+V-S D16m2 e seed 4 rev0 1000 ok (337 s)
+V-S D16m2 e seed 5 rev0 1000 ok (337 s)
+V-S D16m2 e seed 2 rev0 100000 ok (351 s)
+V-S D16m2 e seed 1 rev0 100000 ok (357 s)
+V-S D16m2 e seed 3 rev0 100000 ok (383 s)
+V-S D16m2 e seed 4 rev0 100000 ok (387 s)
+V-S D16m2 e seed 5 rev0 100000 ok (392 s)
+P7-E036 part V mode vs end 2026-12-11T02:44:07 (elapsed 392 s, bookkeeping)
+===== out/V/log_vo.txt =====
+P7-E036 part V mode vo start 2026-12-11T02:44:07 (wall clock, bookkeeping only)
+python 3.10.11 · run_v.py sha256 260509ff090cce02c4bc5e69bee3aa1ed7a8c365656ff46e368814b572759ca8 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+V-O O4 chain seed 1 rev0 100000 ok (101 s)
+V-O O4 chain seed 2 rev0 100000 ok (105 s)
+V-O O4 e seed 3 rev0 100000 ok (111 s)
+V-O O4 e seed 2 rev0 100000 ok (111 s)
+V-O O4 e seed 1 rev0 100000 ok (112 s)
+V-O O4 chain seed 3 rev0 100000 ok (115 s)
+V-O O4 chain seed 1 rev0 10000 ok (122 s)
+V-O O4 chain seed 2 rev0 10000 ok (123 s)
+V-O O4 chain seed 3 rev0 10000 ok (127 s)
+V-O C4 e seed 2 rev0 100000 ok (129 s)
+V-O C4 e seed 3 rev0 100000 ok (131 s)
+V-O O4 e seed 1 rev0 10000 ok (132 s)
+V-O O4 e seed 2 rev0 10000 ok (133 s)
+V-O C4 e seed 1 rev0 100000 ok (135 s)
+V-O O4 e seed 3 rev0 10000 ok (137 s)
+V-O C4 e seed 1 rev0 10000 ok (146 s)
+V-O C4 e seed 2 rev0 10000 ok (147 s)
+V-O C4 e seed 3 rev0 10000 ok (149 s)
+V-O C4 chain seed 1 rev0 10000 ok (151 s)
+V-O C4 chain seed 2 rev0 10000 ok (153 s)
+V-O C4 chain seed 3 rev0 10000 ok (155 s)
+V-O W4 chainw seed 1 rev0 10000 ok (157 s)
+V-O W4 chainw seed 2 rev0 10000 ok (159 s)
+V-O W4 chainw seed 3 rev0 10000 ok (161 s)
+V-O C4 chain seed 1 rev0 100000 ok (196 s)
+V-O C4 chain seed 2 rev0 100000 ok (198 s)
+V-O W4 chainw seed 1 rev0 100000 ok (200 s)
+V-O C4 chain seed 3 rev0 100000 ok (204 s)
+V-O W4 chainw seed 2 rev0 100000 ok (205 s)
+V-O W4 chainw seed 3 rev0 100000 ok (212 s)
+P7-E036 part V mode vo end 2026-12-11T02:47:39 (elapsed 212 s, bookkeeping)
+===== out/V/log_cmp.txt =====
+P7-E036 part V mode cmp start 2026-12-11T02:47:39 (wall clock, bookkeeping only)
+python 3.10.11 · run_v.py sha256 260509ff090cce02c4bc5e69bee3aa1ed7a8c365656ff46e368814b572759ca8 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+check V-1 V-S bytes and requests per response kind = part S (seq) same (cell, method, seed, rev0)               n   90 pass   90 ok 1 
+check V-1b V-S verified body bytes = part S ver_bytes_warm (observation column)                                 n   90 pass   90 ok 1 
+check V-2 / I-36-1 V-S decision projection sha256 = P7-E018 implementation log (rev0 = 0) same key              n   90 pass   90 ok 1 
+check V-2b V-S whole event-log sha256 = P7-E018 implementation log (rev0 = 0) same key (stronger form)          n   90 pass   90 ok 1 
+check I-36-6 V-S pre-loaded hash collisions = 0                                                                 n   90 pass   90 ok 1 
+check V-3 V-O per (run, host) rec_bytes, join_bytes, state_bytes = part O re-encoded value                      n  300 pass  300 ok 1 
+check V-3b V-O per (run, host) ckpt_bytes = part O re-encoded value (observation, not in V-3)                   n  300 pass  300 ok 1 
+check I-36-1 V-O decision projection sha256 = part O rev0 = 0 run same key                                      n   30 pass   30 ok 1 
+check I-36-1b V-O whole event-log sha256 = part O rev0 = 0 run same key                                         n   30 pass   30 ok 1 
+check accounting V-S first-attempt ok = planned                                                                 n   90 pass   90 ok 1 
+check accounting V-O first-attempt completed = planned                                                          n   30 pass   30 ok 1 
+verdict V-1 (S shortcut bytes): 일치
+verdict V-2 / I-36-1 (V): 일치
+verdict V-3 (O re-encoded bytes): 일치
+P7-E036 part V mode cmp end 2026-12-11T02:47:42 (elapsed 3 s, bookkeeping)

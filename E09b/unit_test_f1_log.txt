@@ -1,0 +1,16 @@
+PASS T1 meta=None numbers 0..12 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+PASS T2 meta without the key [0, 1, 2]
+PASS T3 key equal present=13 mismatch=0
+PASS T4 key differs -> own index, mismatch counted idx=[0, 1, 2, 3] mismatch=2
+PASS T5 key string/non-int mismatch=2
+PASS T6 mixed present=2 mismatch=1
+PASS T7 reset restarts at 0 
+PASS T8 config/implementation bad=[] plan=480
+PASS T9 E009 replay: self index == injected key runs=611 calls=7943 runs_with_mismatch=0
+RESULT PASS (0 failed)
+parse ok run.py
+parse ok code/e009/shim.py
+parse ok code/e009/drive_one.py
+parse ok code/e009/direct_server.py
+parse ok code/freshgate/proxy.py
+import direct_server ok freshgate.proxy

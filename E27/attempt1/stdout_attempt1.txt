@@ -1,0 +1,162 @@
+2026-11-24 17:32:05 P7-E027 start; out=attempt1; cwd=<home>\p7_e027_local\P7-E027; argv=['run.py', '--config', 'config.yaml', '--out', 'attempt1']
+2026-11-24 17:32:05 env {"python": "..\P7-E008\\_env\\venv\\Scripts\\python.exe", "version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]", "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=1, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, int_max_str_digits=-1)", "PYTHONHASHSEED": "20261124", "platform": "Windows-10-10.0.26100-SP0", "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel", "pid": 39564, "cryptography": "50.0.2", "openssl": "OpenSSL 4.0.3 29 Sep 2026", "clock_perf_counter": {"implementation": "QueryPerformanceCounter()", "monotonic": true, "adjustable": false, "resolution": 1e-07}, "clock_monotonic": {"implementation": "GetTickCount64()", "monotonic": true, "adjustable": false, "resolution": 0.015625}, "clock_process_time": {"implementation": "GetProcessTimes()", "monotonic": true, "adjustable": false, "resolution": 1e-07}, "clock_time": {"implementation": "GetSystemTimeAsFileTime()", "monotonic": false, "adjustable": true, "resolution": 0.015625}}
+2026-11-24 17:32:05 K-T7 start pass=True bad=[]
+2026-11-24 17:32:05 cpu sets: [{"id": 256, "group": 0, "lp": 0, "core": 0, "llc": 0, "numa": 0, "eff": 1}, {"id": 257, "group": 0, "lp": 1, "core": 0, "llc": 0, "numa": 0, "eff": 1}, {"id": 258, "group": 0, "lp": 2, "core": 2, "llc": 0, "numa": 0, "eff": 1}, {"id": 259, "group": 0, "lp": 3, "core": 2, "llc": 0, "numa": 0, "eff": 1}, {"id": 260, "group": 0, "lp": 4, "core": 4, "llc": 0, "numa": 0, "eff": 1}, {"id": 261, "group": 0, "lp": 5, "core": 4, "llc": 0, "numa": 0, "eff": 1}, {"id": 262, "group": 0, "lp": 6, "core": 6, "llc": 0, "numa": 0, "eff": 1}, {"id": 263, "group": 0, "lp": 7, "core": 6, "llc": 0, "numa": 0, "eff": 1}, {"id": 264, "group": 0, "lp": 8, "core": 8, "llc": 0, "numa": 0, "eff": 1}, {"id": 265, "group": 0, "lp": 9, "core": 8, "llc": 0, "numa": 0, "eff": 1}, {"id": 266, "group": 0, "lp": 10, "core": 10, "llc": 0, "numa": 0, "eff": 1}, {"id": 267, "group": 0, "lp": 11, "core": 10, "llc": 0, "numa": 0, "eff": 1}, {"id": 268, "group": 0, "lp": 12, "core": 12, "llc": 0, "numa": 0, "eff": 0}, {"id": 269, "group": 0, "lp": 13, "core": 13, "llc": 0, "numa": 0, "eff": 0}, {"id": 270, "group": 0, "lp": 14, "core": 14, "llc": 0, "numa": 0, "eff": 0}, {"id": 271, "group": 0, "lp": 15, "core": 15, "llc": 0, "numa": 0, "eff": 0}]
+2026-11-24 17:32:05 pinned to logical CPU 0 mask 0x1; read 0x1 (system 0xffff) K-T5 start pass=True
+2026-11-24 17:32:06 clock checks {"reads": 1000000, "decreases": 0, "min_nonzero_increment_ns": 100, "consecutive_diff_p50_ns": 0, "consecutive_diff_max_ns": 310300} K-T1=True K-T2=True
+2026-11-24 17:32:06 (g) bytes written: 18 rows
+2026-11-24 17:32:07 control K1 n=4096 median_batch_ns/op=1038.501 gc_ok=True
+2026-11-24 17:32:08 [  1/139] a1|def|S09|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 0.9s
+2026-11-24 17:32:09   built deny set |R|=1000000 in 0.96 s; memory {'working_set': 198594560, 'peak_working_set': 198594560, 'pagefile': 187543552, 'peak_pagefile': 187543552}
+2026-11-24 17:32:10 [  2/139] d-log|R|1000000|REJECT mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 1.7s
+2026-11-24 17:32:10   built deny set |R|=4 in 0.00 s; memory {'working_set': 199634944, 'peak_working_set': 199634944, 'pagefile': 187613184, 'peak_pagefile': 187613184}
+2026-11-24 17:32:13 [  3/139] f|m|8|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 2.9s
+2026-11-24 17:32:13 [  4/139] c1|q|1|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.3s
+2026-11-24 17:32:13 [  5/139] c1|q|16|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:32:13   built deny set |R|=100000 in 0.09 s; memory {'working_set': 216768512, 'peak_working_set': 216768512, 'pagefile': 205062144, 'peak_pagefile': 205090816}
+2026-11-24 17:32:14 [  6/139] d|R|100000|REJECT mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:32:15 [  7/139] d|R|1000000|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:32:15 [  8/139] d-log|R|1000000|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.7s
+2026-11-24 17:32:16 [  9/139] c2|q|16|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:32:16   built deny set |R|=100 in 0.00 s; memory {'working_set': 217444352, 'peak_working_set': 217444352, 'pagefile': 206110720, 'peak_pagefile': 206110720}
+2026-11-24 17:32:16 [ 10/139] d|R|100|REJECT mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:32:16   built deny set |R|=10000 in 0.01 s; memory {'working_set': 218275840, 'peak_working_set': 218275840, 'pagefile': 207163392, 'peak_pagefile': 207163392}
+2026-11-24 17:32:17 [ 11/139] b|R|10000|miss mode=batch n_per_batch=65536 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:32:18 [ 12/139] d|R|1000000|REJECT mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:32:19 [ 13/139] c2|q|64|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 1.5s
+2026-11-24 17:32:28 [ 14/139] a2|p|1024|- mode=batch n_per_batch=1 n=201 kc1=True/True gc_ok=True 8.7s
+2026-11-24 17:32:39 [ 15/139] e1|q|256|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 11.3s
+2026-11-24 17:32:40 [ 16/139] a1|def|S11|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:32:40 [ 17/139] a1|def|F2|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 0.9s
+2026-11-24 17:32:40   built deny set |R|=0 in 0.00 s; memory {'working_set': 219676672, 'peak_working_set': 220258304, 'pagefile': 208580608, 'peak_pagefile': 209002496}
+2026-11-24 17:32:41 [ 18/139] d0|R|0|DEFER mode=batch n_per_batch=16384 n=201 kc1=True/True gc_ok=True 0.8s
+2026-11-24 17:32:41   built deny set |R|=1000 in 0.00 s; memory {'working_set': 219697152, 'peak_working_set': 220258304, 'pagefile': 208580608, 'peak_pagefile': 209002496}
+2026-11-24 17:32:42 [ 19/139] d0|R|1000|REJECT mode=batch n_per_batch=16384 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:32:45 [ 20/139] c3|R|1000|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 3.1s
+2026-11-24 17:32:57 [ 21/139] f|m|32|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 11.9s
+2026-11-24 17:32:58 [ 22/139] e1|q|4|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:32:58 [ 23/139] e4|R|10|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.3s
+2026-11-24 17:32:58 [ 24/139] e3|H|1|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:32:59 [ 25/139] a1|def|S05|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:32:59 [ 26/139] e3|H|10|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:33:00 [ 27/139] a1|def|S01|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:33:01 [ 28/139] b|R|100|miss mode=batch n_per_batch=131072 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:33:02 [ 29/139] e4|R|0|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.3s
+2026-11-24 17:33:02 [ 30/139] e2|R|1000|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:33:02 [ 31/139] e2|R|1000000|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:33:03 [ 32/139] d|R|1000|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:33:04 [ 33/139] c3|R|100|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:33:04 [ 34/139] a1|def|S19|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:33:05 [ 35/139] d0|R|100|DEFER mode=batch n_per_batch=16384 n=201 kc1=True/True gc_ok=True 0.8s
+2026-11-24 17:33:06 [ 36/139] e2|R|100|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:33:07 [ 37/139] a1|def|S13|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:33:07 [ 38/139] b|R|1000000|miss mode=batch n_per_batch=65536 n=201 kc1=True/True gc_ok=True 0.7s
+2026-11-24 17:33:08 [ 39/139] c3|R|1|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.3s
+2026-11-24 17:33:08   built deny set |R|=10 in 0.00 s; memory {'working_set': 219631616, 'peak_working_set': 223264768, 'pagefile': 208248832, 'peak_pagefile': 212533248}
+2026-11-24 17:33:08 [ 40/139] d0|R|10|DEFER mode=batch n_per_batch=16384 n=201 kc1=True/True gc_ok=True 0.8s
+2026-11-24 17:33:09 [ 41/139] d|R|100|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:33:09 [ 42/139] a1|def|S07|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:33:10 [ 43/139] c1|q|4|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:34:16 [ 44/139] e4|R|100000|- mode=single n_per_batch=1 n=201 kc1=True/True gc_ok=True 66.5s
+2026-11-24 17:34:18 [ 45/139] f|m|4|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 1.4s
+2026-11-24 17:34:19 [ 46/139] a1|def|S10|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 1.1s
+2026-11-24 17:34:19 [ 47/139] d0|R|1000000|ALLOW mode=batch n_per_batch=512 n=201 kc1=True/True gc_ok=True 0.2s
+2026-11-24 17:34:19   built deny set |R|=1 in 0.00 s; memory {'working_set': 219844608, 'peak_working_set': 278380544, 'pagefile': 208265216, 'peak_pagefile': 266862592}
+2026-11-24 17:34:19 [ 48/139] e2|R|1|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:34:20 [ 49/139] d0|R|100|ALLOW mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:21 [ 50/139] d0|R|1|DEFER mode=batch n_per_batch=16384 n=201 kc1=True/True gc_ok=True 0.8s
+2026-11-24 17:34:21 [ 51/139] c3|R|10|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.3s
+2026-11-24 17:34:23 [ 52/139] e3|H|1000|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 2.1s
+2026-11-24 17:34:24 [ 53/139] d0|R|0|ALLOW mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:27 [ 54/139] a3|n_T|80|- mode=batch n_per_batch=1 n=201 kc1=True/True gc_ok=True 3.3s
+2026-11-24 17:34:28 [ 55/139] a1|def|F3|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.9s
+2026-11-24 17:34:28 [ 56/139] c2|q|4|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.2s
+2026-11-24 17:34:29 [ 57/139] a1|def|S03|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:33 [ 58/139] a3|n_T|100|- mode=batch n_per_batch=1 n=201 kc1=True/True gc_ok=True 4.1s
+2026-11-24 17:34:33 [ 59/139] e3|H|0|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:34:36 [ 60/139] a2|p|256|- mode=batch n_per_batch=2 n=201 kc1=True/True gc_ok=True 2.7s
+2026-11-24 17:34:37 [ 61/139] d|R|10000|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:43 [ 62/139] c1|q|256|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 6.0s
+2026-11-24 17:34:43 [ 63/139] c3|R|0|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.3s
+2026-11-24 17:34:44 [ 64/139] a1|def|S18|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:34:45 [ 65/139] d0|R|10|ALLOW mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:50 [ 66/139] c3|R|10000|- mode=single n_per_batch=1 n=201 kc1=True/True gc_ok=True 5.5s
+2026-11-24 17:34:51 [ 67/139] d|R|1|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:51 [ 68/139] d0|R|1|ALLOW mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:52 [ 69/139] d0|R|10000|ALLOW mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:52 control K2 n=2048 median_batch_ns/op=1008.203 gc_ok=True
+2026-11-24 17:34:53 [ 70/139] a2|p|16|- mode=batch n_per_batch=16 n=201 kc1=True/True gc_ok=True 0.7s
+2026-11-24 17:34:54 [ 71/139] a1|def|S12|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:54 [ 72/139] a2|p|1|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:55 [ 73/139] a2|p|4|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.9s
+2026-11-24 17:34:56 [ 74/139] b|R|1000|hit mode=batch n_per_batch=65536 n=201 kc1=True/True gc_ok=True 0.7s
+2026-11-24 17:34:57 [ 75/139] a2|p|64|- mode=batch n_per_batch=8 n=201 kc1=True/True gc_ok=True 1.4s
+2026-11-24 17:34:58 [ 76/139] d0|R|10|REJECT mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:58 [ 77/139] d0|R|100000|ALLOW mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:34:59 [ 78/139] d|R|1000|REJECT mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:35:00 [ 79/139] d0|R|1000|DEFER mode=batch n_per_batch=16384 n=201 kc1=True/True gc_ok=True 0.8s
+2026-11-24 17:35:00 [ 80/139] d0|R|1|REJECT mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:35:01 [ 81/139] d0|R|1000|ALLOW mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:35:01 [ 82/139] d0|R|100000|REJECT mode=batch n_per_batch=4096 n=201 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:35:02 [ 83/139] b|R|10|hit mode=batch n_per_batch=131072 n=201 kc1=True/True gc_ok=True 1.2s
+2026-11-24 17:35:03 [ 84/139] d-log|R|4|REJECT mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.7s
+2026-11-24 17:35:03 [ 85/139] e4|R|1|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.3s
+2026-11-24 17:35:04 [ 86/139] a1|def|S02|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:35:05 [ 87/139] b|R|100|hit mode=batch n_per_batch=131072 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:35:05 [ 88/139] e2|R|10|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:35:06 [ 89/139] b|R|10000|hit mode=batch n_per_batch=65536 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:35:06 [ 90/139] d0|R|10000|DEFER mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:35:07 [ 91/139] a1|def|S14|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:35:08 [ 92/139] d|R|1|REJECT mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:35:09 [ 93/139] b|R|1000000|hit mode=batch n_per_batch=65536 n=201 kc1=True/True gc_ok=True 0.8s
+2026-11-24 17:35:10 [ 94/139] b|R|1|hit mode=batch n_per_batch=131072 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:35:10 [ 95/139] c2|q|1|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.2s
+2026-11-24 17:35:11 [ 96/139] d-log|R|4|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.7s
+2026-11-24 17:35:11 [ 97/139] e1|q|1|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:36:30 [ 98/139] a3|n_T|2000|- mode=batch n_per_batch=1 n=201 kc1=True/True gc_ok=True 79.5s
+2026-11-24 17:36:32 [ 99/139] a3|n_T|20|- mode=batch n_per_batch=4 n=201 kc1=True/True gc_ok=True 1.3s
+2026-11-24 17:36:38 [100/139] e4|R|10000|- mode=single n_per_batch=1 n=201 kc1=True/True gc_ok=True 6.0s
+2026-11-24 17:36:39 [101/139] c1|q|64|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 1.6s
+2026-11-24 17:36:40 [102/139] d0|R|1000000|DEFER mode=batch n_per_batch=16384 n=201 kc1=True/True gc_ok=True 0.8s
+2026-11-24 17:36:41 [103/139] f|m|2|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:36:41 [104/139] a1|def|S17|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:36:42 [105/139] d|R|100000|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:36:42 [106/139] e1|q|0|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.3s
+2026-11-24 17:36:43 [107/139] d0|R|100000|DEFER mode=batch n_per_batch=16384 n=201 kc1=True/True gc_ok=True 0.8s
+2026-11-24 17:36:43 [108/139] e4|R|100|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:36:44 [109/139] a1|def|S06|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:37:00 [110/139] a3|n_T|400|- mode=batch n_per_batch=1 n=201 kc1=True/True gc_ok=True 15.7s
+2026-11-24 17:37:00 [111/139] d|R|10|REJECT mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:37:01 [112/139] b|R|100000|miss mode=batch n_per_batch=32768 n=201 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:37:01 [113/139] d0|R|1000000|REJECT mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:37:02 [114/139] c1|q|0|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.3s
+2026-11-24 17:37:08 [115/139] c2|q|256|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 6.0s
+2026-11-24 17:37:08 [116/139] c2|q|0|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.1s
+2026-11-24 17:37:09 [117/139] a1|def|S00|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:37:12 [118/139] e4|R|1000|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 3.6s
+2026-11-24 17:37:13 [119/139] b|R|10|miss mode=batch n_per_batch=131072 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:37:14 [120/139] d0|R|100|REJECT mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:37:14 [121/139] d|R|10000|REJECT mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:37:15 [122/139] a1|def|S15|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:37:15 [123/139] e2|R|100000|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:37:16 [124/139] a1|def|S04|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:37:19 [125/139] e1|q|64|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 3.4s
+2026-11-24 17:37:20 [126/139] d|R|0|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.7s
+2026-11-24 17:37:21 [127/139] d|R|10|ALLOW mode=batch n_per_batch=2048 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:37:27 [128/139] f|m|16|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 6.3s
+2026-11-24 17:37:28 [129/139] a1|def|S16|- mode=batch n_per_batch=64 n=201 kc1=True/True gc_ok=True 0.5s
+2026-11-24 17:37:28 [130/139] d0|R|10000|REJECT mode=batch n_per_batch=8192 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:38:26 [131/139] c3|R|100000|- mode=single n_per_batch=1 n=201 kc1=True/True gc_ok=True 58.2s
+2026-11-24 17:38:27 [132/139] e1|q|16|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:38:28 [133/139] b|R|1000|miss mode=batch n_per_batch=65536 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:38:28 [134/139] e3|H|100|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:38:29 [135/139] e2|R|10000|- mode=single n_per_batch=1 n=2001 kc1=True/True gc_ok=True 0.4s
+2026-11-24 17:38:30 [136/139] b|R|1|miss mode=batch n_per_batch=131072 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:38:31 [137/139] a1|def|S08|- mode=batch n_per_batch=128 n=201 kc1=True/True gc_ok=True 1.0s
+2026-11-24 17:38:31 [138/139] a1|def|F1|- mode=batch n_per_batch=32 n=201 kc1=True/True gc_ok=True 0.6s
+2026-11-24 17:38:32 [139/139] b|R|100000|hit mode=batch n_per_batch=65536 n=201 kc1=True/True gc_ok=True 0.7s
+2026-11-24 17:38:33 control K3 n=2048 median_batch_ns/op=1009.180 gc_ok=True
+2026-11-24 17:38:33 all items done in 385.6 s
+2026-11-24 17:38:33 K-T5 end pass=True; K-T7 end pass=True; memory {'working_set': 225542144, 'peak_working_set': 278380544, 'pagefile': 214040576, 'peak_pagefile': 266862592}
+2026-11-24 17:38:33 P7-E027 end status=completed
+exit=0

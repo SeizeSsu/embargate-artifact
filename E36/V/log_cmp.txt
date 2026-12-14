@@ -1,0 +1,17 @@
+P7-E036 part V mode cmp start 2026-12-11T02:47:39 (wall clock, bookkeeping only)
+python 3.10.11 · run_v.py sha256 260509ff090cce02c4bc5e69bee3aa1ed7a8c365656ff46e368814b572759ca8 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+check V-1 V-S bytes and requests per response kind = part S (seq) same (cell, method, seed, rev0)               n   90 pass   90 ok 1 
+check V-1b V-S verified body bytes = part S ver_bytes_warm (observation column)                                 n   90 pass   90 ok 1 
+check V-2 / I-36-1 V-S decision projection sha256 = P7-E018 implementation log (rev0 = 0) same key              n   90 pass   90 ok 1 
+check V-2b V-S whole event-log sha256 = P7-E018 implementation log (rev0 = 0) same key (stronger form)          n   90 pass   90 ok 1 
+check I-36-6 V-S pre-loaded hash collisions = 0                                                                 n   90 pass   90 ok 1 
+check V-3 V-O per (run, host) rec_bytes, join_bytes, state_bytes = part O re-encoded value                      n  300 pass  300 ok 1 
+check V-3b V-O per (run, host) ckpt_bytes = part O re-encoded value (observation, not in V-3)                   n  300 pass  300 ok 1 
+check I-36-1 V-O decision projection sha256 = part O rev0 = 0 run same key                                      n   30 pass   30 ok 1 
+check I-36-1b V-O whole event-log sha256 = part O rev0 = 0 run same key                                         n   30 pass   30 ok 1 
+check accounting V-S first-attempt ok = planned                                                                 n   90 pass   90 ok 1 
+check accounting V-O first-attempt completed = planned                                                          n   30 pass   30 ok 1 
+verdict V-1 (S shortcut bytes): 일치
+verdict V-2 / I-36-1 (V): 일치
+verdict V-3 (O re-encoded bytes): 일치
+P7-E036 part V mode cmp end 2026-12-11T02:47:42 (elapsed 3 s, bookkeeping)

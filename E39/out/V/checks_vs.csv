@@ -1,0 +1,4 @@
+check,n,pass,ok
+V-2' S' response bytes (real objects) = S' results.csv,120,120,1
+V-2' S' verified body bytes (real objects) = S' results.csv,120,120,1
+"V-2' rebuilt host state (parsed, verified real objects) = real (e) list set, every response",120,120,1

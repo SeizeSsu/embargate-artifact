@@ -1,0 +1,222 @@
+﻿P7-E021 start 2026-11-21T16:24:46.210474+09:00 (wall-clock for the record only)
+input ../P7-E015/parts/direct__G15/results.csv sha256 95284499dfef86f93d71b6114694c75cf0abbf325d5833bae9e12a6d0ca01975 (config 95284499dfef86f93d71b6114694c75cf0abbf325d5833bae9e12a6d0ca01975) OK
+input ../P7-E015/parts/direct__D16m2/results.csv sha256 12578dbc6dc4793f4fb330df29ac25125a0540792d9f305c663a1639d579e6f5 (config 12578dbc6dc4793f4fb330df29ac25125a0540792d9f305c663a1639d579e6f5) OK
+code/freshgate files checked against config: 20, mismatched: none
+e021h.py sha256 907bd32cf47a94f44071c9f7325456ffe4a51920476033599afd479fa9800910 · run.py sha256 4fb38e10c4c5f2721c2a313c0de9144c5125ef66260a3941337418107cec4a67
+jobs 108 (condition jobs 104 + wrapper-off check jobs 4), seeds 1-30, parallel 8
+done R1_old_t0__G15__P_fix        runs 30  first-fail 0  gate-exception runs 0
+done K0__G15__P_fix               runs 30  first-fail 0  gate-exception runs 0
+done K1_t1__G15__P_fix            runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t2__G15__P_fix       runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t0__G15__P_fix       runs 30  first-fail 0  gate-exception runs 0
+done K1_t0__G15__P_fix            runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t1__G15__P_fix       runs 30  first-fail 0  gate-exception runs 0
+done K1_t2__G15__P_fix            runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t1__G15__P_fix        runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t2__G15__P_fix        runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t0__G15__P_fix       runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t0__G15__P_fix        runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t2__G15__P_fix       runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t1__G15__P_fix       runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t1__G15__P_fix        runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t2__G15__P_fix        runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t0__G15__P_fix     runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t1__G15__P_fix     runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t0__G15__P_fix      runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t2__G15__P_fix      runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t2__G15__P_fix     runs 30  first-fail 0  gate-exception runs 0
+done R4_prev__G15__P_fix          runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t1__G15__P_fix      runs 30  first-fail 0  gate-exception runs 0
+done R4_old__G15__P_fix           runs 30  first-fail 0  gate-exception runs 0
+done K0__G15__e                   runs 30  first-fail 0  gate-exception runs 0
+done K1_t0__G15__e                runs 30  first-fail 0  gate-exception runs 0
+done K1_t1__G15__e                runs 30  first-fail 0  gate-exception runs 0
+done R3_t0__G15__P_fix            runs 30  first-fail 0  gate-exception runs 0
+done R3_t1__G15__P_fix            runs 30  first-fail 0  gate-exception runs 0
+done R3_t2__G15__P_fix            runs 30  first-fail 0  gate-exception runs 0
+done R5__G15__P_fix               runs 30  first-fail 0  gate-exception runs 0
+done K1_t2__G15__e                runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t0__G15__e           runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t1__G15__e           runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t2__G15__e           runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t0__G15__e            runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t1__G15__e            runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t2__G15__e            runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t0__G15__e           runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t1__G15__e           runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t2__G15__e           runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t0__G15__e            runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t2__G15__e            runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t1__G15__e            runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t0__G15__e         runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t1__G15__e         runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t2__G15__e         runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t0__G15__e          runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t1__G15__e          runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t2__G15__e          runs 30  first-fail 0  gate-exception runs 0
+done R4_prev__G15__e              runs 30  first-fail 0  gate-exception runs 0
+done R4_old__G15__e               runs 30  first-fail 0  gate-exception runs 0
+done K0__D16m2__P_fix             runs 30  first-fail 0  gate-exception runs 0
+done K1_t0__D16m2__P_fix          runs 30  first-fail 0  gate-exception runs 0
+done K1_t1__D16m2__P_fix          runs 30  first-fail 0  gate-exception runs 0
+done K1_t2__D16m2__P_fix          runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t0__D16m2__P_fix     runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t1__D16m2__P_fix     runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t2__D16m2__P_fix     runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t0__D16m2__P_fix      runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t1__D16m2__P_fix      runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t2__D16m2__P_fix      runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t0__D16m2__P_fix     runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t1__D16m2__P_fix     runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t2__D16m2__P_fix     runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t0__D16m2__P_fix      runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t1__D16m2__P_fix      runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t2__D16m2__P_fix      runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t0__D16m2__P_fix   runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t2__D16m2__P_fix   runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t0__D16m2__P_fix    runs 30  first-fail 0  gate-exception runs 0
+done R4_prev__D16m2__P_fix        runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t2__D16m2__P_fix    runs 30  first-fail 0  gate-exception runs 0
+done R4_old__D16m2__P_fix         runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t1__D16m2__P_fix   runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t1__D16m2__P_fix    runs 30  first-fail 0  gate-exception runs 0
+done R3_t0__D16m2__P_fix          runs 30  first-fail 0  gate-exception runs 1
+done K0__D16m2__e                 runs 30  first-fail 0  gate-exception runs 0
+done R3_t2__D16m2__P_fix          runs 30  first-fail 0  gate-exception runs 0
+done R3_t1__D16m2__P_fix          runs 30  first-fail 0  gate-exception runs 1
+done R5__D16m2__P_fix             runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t0__D16m2__e         runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t2__D16m2__e         runs 30  first-fail 0  gate-exception runs 0
+done R1_prev_t1__D16m2__e         runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t0__D16m2__e          runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t1__D16m2__e          runs 30  first-fail 0  gate-exception runs 0
+done R1_old_t2__D16m2__e          runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t0__D16m2__e         runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t1__D16m2__e         runs 30  first-fail 0  gate-exception runs 0
+done R2_prev_t2__D16m2__e         runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t0__D16m2__e          runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t2__D16m2__e          runs 30  first-fail 0  gate-exception runs 0
+done R2_old_t1__D16m2__e          runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t0__D16m2__e       runs 30  first-fail 0  gate-exception runs 0
+done K1_t2__D16m2__e              runs 30  first-fail 0  gate-exception runs 0
+done K1_t0__D16m2__e              runs 30  first-fail 0  gate-exception runs 0
+done K1_t1__D16m2__e              runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t1__D16m2__e       runs 30  first-fail 0  gate-exception runs 0
+done R1RS_prev_t2__D16m2__e       runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t0__D16m2__e        runs 30  first-fail 0  gate-exception runs 0
+done R4_prev__D16m2__e            runs 30  first-fail 0  gate-exception runs 0
+done R4_old__D16m2__e             runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t2__D16m2__e        runs 30  first-fail 0  gate-exception runs 0
+done R1RS_old_t1__D16m2__e        runs 30  first-fail 0  gate-exception runs 0
+check H1 K0 log sha256 = P7-E015 direct same key                                       n   120 pass   120 ok 1
+check H3 wrapper on, no restart (K0) = wrapper off (unchanged E015 harness)            n   120 pass   120 ok 1
+check H3b wrapper off = P7-E015 direct same key                                        n   120 pass   120 ok 1
+check H2 replay bodies pass signature verification                                     n  2402 pass  2402 ok 1
+check H4 k_r (ceil(tau/L)) = first certificate / CRL that carries the target           n  3120 pass  3120 ok 1
+check H4b k_r artifact P_fix = (e) per (cell, seed)                                    n    60 pass    60 ok 1
+summary: planned 3120 · first ok 3120 · first fail 0 · ineligible 0 · retry rows 0 · harness valid True
+K0             G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+K1_t0          G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+K1_t1          G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+K1_t2          G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t0     G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t1     G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t2     G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_old_t0      G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_old_t1      G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_old_t2      G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t0     G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t1     G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t2     G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_old_t0      G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_old_t1      G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_old_t2      G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t0   G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t1   G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t2   G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t0    G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t1    G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t2    G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R4_prev        G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R4_old         G15   P_fix judged  2/30  stale 0  dec 0  -> 기대 성립
+R3_t0          G15   P_fix judged  0/30  stale 0  dec 0  -> 이 실행에서 시험되지 않음
+R3_t1          G15   P_fix judged  0/30  stale 0  dec 0  -> 이 실행에서 시험되지 않음
+R3_t2          G15   P_fix judged  0/30  stale 0  dec 0  -> 이 실행에서 시험되지 않음
+R5             G15   P_fix judged  0/30  stale 0  dec 0  -> 이 실행에서 시험되지 않음
+K0             G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+K1_t0          G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+K1_t1          G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+K1_t2          G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t0     G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t1     G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t2     G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_old_t0      G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_old_t1      G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_old_t2      G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t0     G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t1     G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t2     G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_old_t0      G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_old_t1      G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_old_t2      G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t0   G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t1   G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t2   G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t0    G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t1    G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t2    G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R4_prev        G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R4_old         G15   e     judged  2/30  stale 0  dec 0  -> 기대 성립
+K0             D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+K1_t0          D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+K1_t1          D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+K1_t2          D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t0     D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t1     D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t2     D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1_old_t0      D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1_old_t1      D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1_old_t2      D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t0     D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t1     D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t2     D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R2_old_t0      D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R2_old_t1      D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R2_old_t2      D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t0   D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t1   D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t2   D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t0    D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t1    D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t2    D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R4_prev        D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R4_old         D16m2 P_fix judged  3/30  stale 0  dec 0  -> 기대 성립
+R3_t0          D16m2 P_fix judged  0/30  stale 0  dec 0  -> 관찰(기대 줄 없음)
+R3_t1          D16m2 P_fix judged  0/30  stale 0  dec 0  -> 관찰(기대 줄 없음)
+R3_t2          D16m2 P_fix judged  0/30  stale 0  dec 0  -> 이 실행에서 시험되지 않음
+R5             D16m2 P_fix judged  1/30  stale 0  dec 0  -> 기대 성립
+K0             D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+K1_t0          D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+K1_t1          D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+K1_t2          D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t0     D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t1     D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_prev_t2     D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_old_t0      D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_old_t1      D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1_old_t2      D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t0     D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t1     D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_prev_t2     D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_old_t0      D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_old_t1      D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R2_old_t2      D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t0   D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t1   D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_prev_t2   D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t0    D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t1    D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R1RS_old_t2    D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R4_prev        D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+R4_old         D16m2 e     judged  2/30  stale 0  dec 0  -> 기대 성립
+P7-E021 end 2026-11-21T16:27:16.895450+09:00

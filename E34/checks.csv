@@ -1,0 +1,7 @@
+check,n,pass,ok
+"H1-34 NR K0 log sha256 = P7-E015 direct P_fix same (cell, seed); seeds of P7-E015",90,90,1
+"H2-34 RC60/RC300 K0 runs with abandon = 0: log sha256 = NR K0 same (cell, seed)",959,959,1
+H3-34 NR K0 (wrappers on) = unchanged P7-E015 run_direct P_fix (wrappers off),600,600,1
+H4-34 every dropped / replaced certificate passes signature verification,12600,12600,1
+H5-34 pass 2 output files byte-identical to pass 1,735,735,1
+E21-03 k_r = first certificate that carries the target,12600,12600,1

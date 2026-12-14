@@ -1,0 +1,1 @@
+{"pinrun":1,"tag":"client","pid":26676,"ppid":43380,"mask_req":"0x4","aff_set_ok":true,"aff_err":0,"mask_proc":"0x4","mask_sys":"0xffff","mask_match":true,"tbp_rc":0,"tbp_period":1,"pt_ok":true,"pt_err":0,"ns":73653501571800,"target":"<home>\\p7_b11_local\\P7-E038\\code\\e038block.py"}

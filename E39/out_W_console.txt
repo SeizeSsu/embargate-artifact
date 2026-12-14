@@ -1,0 +1,18 @@
+P7-E039 part W start 2026-12-13T01:59:47 (wall clock, bookkeeping only)
+run_w39.py sha256 02d56b461c6ac3700c82450c7b1d0c82ce6829477179a711b4e279ee0ce8503b · e039witness.py fadf922044643f44146cd8ac427b7cf29984729ee44f1b89ae3b7281ac2fcdd2 · config 3bc93502786bf71597a7f524b6423e2e01bb0779f84e122285293d46bd0e66aa
+E026 run sha256 84d5922aa15f51d7d04012d3760174eb42ea74619cd02929a68bcb51b88be04f ok
+E026 config sha256 0bf6be66192b859218e8ede36562e16ec6e536831732d6e7c9c70bb0ac35cac8 ok
+sim d 10 theta +0 P_fix: N1 308 expected 308
+sim d 10 theta -10 P_fix: N1 318 expected 318
+sim d 10 theta -60 P_fix: N1 368 expected 368
+sim d 10 theta +10 P_fix: N1 298 expected 298
+sim d 10 theta +60 P_fix: N1 248 expected 248
+sim d 60 theta +0 P_fix: N1 358 expected 358
+sim d 60 theta -10 P_fix: N1 368 expected 368
+sim d 60 theta -60 P_fix: N1 418 expected 418
+sim d 60 theta +10 P_fix: N1 348 expected 348
+sim d 60 theta +60 P_fix: N1 298 expected 298
+impl chain: N1 358 expected 358 (log_sha256 8c278ade01b62134)
+impl e: N1 358 expected 358 (log_sha256 03d7eb93e62d8464)
+witness: 12/12 cases N1 = expected -> 증인 일치
+P7-E039 part W end 2026-12-13T01:59:48

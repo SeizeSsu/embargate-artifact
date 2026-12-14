@@ -1,0 +1,48 @@
+{
+ "harness_valid": true,
+ "checks": [
+  {
+   "check": "H1-34 NR K0 log sha256 = P7-E015 direct P_fix same (cell, seed); seeds of P7-E015",
+   "n": 90,
+   "pass": 90,
+   "ok": 1
+  },
+  {
+   "check": "H2-34 RC60/RC300 K0 runs with abandon = 0: log sha256 = NR K0 same (cell, seed)",
+   "n": 959,
+   "pass": 959,
+   "ok": 1
+  },
+  {
+   "check": "H3-34 NR K0 (wrappers on) = unchanged P7-E015 run_direct P_fix (wrappers off)",
+   "n": 600,
+   "pass": 600,
+   "ok": 1
+  },
+  {
+   "check": "H4-34 every dropped / replaced certificate passes signature verification",
+   "n": 12600,
+   "pass": 12600,
+   "ok": 1
+  },
+  {
+   "check": "H5-34 pass 2 output files byte-identical to pass 1",
+   "n": 735,
+   "pass": 735,
+   "ok": 1
+  },
+  {
+   "check": "E21-03 k_r = first certificate that carries the target",
+   "n": 12600,
+   "pass": 12600,
+   "ok": 1
+  }
+ ],
+ "planned_runs": 12600,
+ "first_ok": 12600,
+ "first_fail": 0,
+ "ineligible": 0,
+ "retry_rows": 0,
+ "H13": "기대 성립",
+ "H14": "기대 실패"
+}

@@ -1,0 +1,8 @@
+check,n,pass,ok,note
+"R-36-S rev0=0 rows = E018 results.csv S(seq)/X(chain,crn) same key, all columns except part",38400,38400,1,
+I-36-1 rev0>0 rows = rev0=0 row on all decision/request/time columns (42 columns),115200,115200,1,
+I-36-2 bytes(rev0) per response kind = prediction from the rev0=0 run's keys + 4-1 table,115200,115200,1,
+I-36-3 N1_run <= L + d - 2 (theta = 0) every run,153600,153600,1,
+obs ver_n_warm = v_total (verified-body counter aligned with Sim.ver),153600,153600,1,
+결정성 점검 part S seeds 1-20 second pass: rows byte-identical (sha256 0bf7131f530aaa66 / 0bf7131f530aaa66),1,1,1,
+accounting: first-attempt ok = planned,153600,153600,1,

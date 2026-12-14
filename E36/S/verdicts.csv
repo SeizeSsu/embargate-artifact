@@ -1,0 +1,11 @@
+line,result,basis
+invalid (5절),valid,"checks.csv ok column: 1,1,1,1,1,1,1"
+"H15 ratio_bytes <= 0.1 in every (cell, rev0 >= 10^3, delay model)",성립,"ratio.csv ratio_bytes over 288 (cell, delay, rev0>0) rows: min 0.000037 max 0.005948; rows > 0.1: none; seed-level max (report only) 0.020507"
+pair seq N2: chain point > e,26/48 cells,max N2_diff 0.009806; class 높다 0; pair_ci.csv rev0 0
+pair seq requests: chain point > e,26/48 cells,max req_rel 0.026250; class 높다 0
+pair seq N3: chain point > e,26/48 cells,max N3_rel 0.026753; class 높다 0
+ seq rev0 = 0: chain bytes > e,0/48 cells,ratio.csv rev0 0 ratio_bytes min 0.805806 max 0.848385
+pair crn N2: chain point > e,18/48 cells,max N2_diff 0.011377; class 높다 0; pair_ci.csv rev0 0
+pair crn requests: chain point > e,12/48 cells,max req_rel 0.023624; class 높다 0
+pair crn N3: chain point > e,10/48 cells,max N3_rel 0.024032; class 높다 0
+ crn rev0 = 0: chain bytes > e,0/48 cells,ratio.csv rev0 0 ratio_bytes min 0.803093 max 0.846836

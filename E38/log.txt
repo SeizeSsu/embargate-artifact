@@ -1,0 +1,173 @@
+2026-12-11 21:21:59 START P7-E038 MAIN python=3.10.11 stop_at=2026-12-11 23:50
+2026-12-11 21:21:59 P0-10 topology: {"p_first": ["0x1", "0x4", "0x10", "0x40", "0x100", "0x400"], "p_full": ["0x3", "0xc", "0x30", "0xc0", "0x300", "0xc00"], "e_mask": "0xf000"}
+2026-12-11 21:21:59 core masks (V4): {"client": "0x4", "proxy": "0x10", "server": "0x40", "net": "0x100", "runpy": "0xf000", "empty": ["0x1", "0x400"]}; run.py self: {"pinrun": 1, "tag": "run.py", "pid": 15980, "ppid": 32992, "mask_req": "0xf000", "aff_set_ok": true, "aff_err": 0, "mask_proc": "0xf000", "mask_sys": "0xffff", "mask_match": true, "tbp_rc": 0, "tbp_period": 1, "pt_ok": true, "pt_err": 0, "ns": 73251075329000}
+2026-12-11 21:21:59 sha256 370e325aec65c29a4279bd50c19eb7255c408376ad347be868335730cb1c9f5a run.py
+2026-12-11 21:21:59 sha256 d2361a0cdf48e0c984401925e23c7c66726f846ed7c3ecd17289eb911047f94d config.yaml
+2026-12-11 21:21:59 PRE sha256 678d155349cd6aa21c81d6e87848b0eacc0ee849c71235616e6916a6559e6084 same code/e035proxy.py
+2026-12-11 21:21:59 PRE sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e same code/freshgate/__init__.py
+2026-12-11 21:21:59 PRE sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 same code/freshgate/baselines.py
+2026-12-11 21:21:59 PRE sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 same code/freshgate/canon.py
+2026-12-11 21:21:59 PRE sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b same code/freshgate/catalog.py
+2026-12-11 21:21:59 PRE sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b same code/freshgate/core.py
+2026-12-11 21:21:59 PRE sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 same code/freshgate/crypto.py
+2026-12-11 21:21:59 PRE sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba same code/freshgate/ctl.py
+2026-12-11 21:21:59 PRE sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 same code/freshgate/e015.py
+2026-12-11 21:21:59 PRE sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 same code/freshgate/evlog.py
+2026-12-11 21:21:59 PRE sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 same code/freshgate/harness.py
+2026-12-11 21:21:59 PRE sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c same code/freshgate/link.py
+2026-12-11 21:21:59 PRE sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 same code/freshgate/proxy.py
+2026-12-11 21:21:59 PRE sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 same code/freshgate/registry.py
+2026-12-11 21:21:59 PRE sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f same code/freshgate/registry_proc.py
+2026-12-11 21:21:59 PRE sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 same code/freshgate/sched.py
+2026-12-11 21:21:59 PRE sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 same code/freshgate/script.py
+2026-12-11 21:21:59 PRE sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 same code/freshgate/servers.py
+2026-12-11 21:21:59 PRE sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 same code/freshgate/session.py
+2026-12-11 21:21:59 PRE sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 same code/freshgate/synth_proc.py
+2026-12-11 21:21:59 PRE sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 same code/freshgate/tufrepo.py
+2026-12-11 21:21:59 PRE sha256 21cb30a5e41c65dc5d2bf8592e5eafe822d9ecafd1d9b828ebb2e5da47e339c8 new code/e038block.py (config: same)
+2026-12-11 21:21:59 PRE sha256 6962b680ecd1994ab93d4f71d8edd930f29f4577062d3faa9c557b96e73fc951 new code/e037rt.py (config: same)
+2026-12-11 21:21:59 PRE sha256 b7e5427602dd611d9b16586b2aa8528d3e2cf7259ad0b0644ed5d1fe065048ce new code/e037net.py (config: same)
+2026-12-11 21:21:59 PRE sha256 1e4f72fc6700c31a7cb39cba980167d8139c6cdf6f4f8b11ab19e8fb06a5074b new code/e037proxy.py (config: same)
+2026-12-11 21:21:59 PRE sha256 a4693f0cf4281ba479629003d3de3cc50f5f6dc840aabd0fd89d78c23f6c798c new code/pinrun.py (config: same)
+2026-12-11 21:21:59 PRE sha256 370e325aec65c29a4279bd50c19eb7255c408376ad347be868335730cb1c9f5a new run.py (config: same)
+2026-12-11 21:21:59 PRE sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e new env_capture.ps1 (config: same)
+2026-12-11 21:21:59 kappa decision <home>\p7_b11_local\P7-E037\kappa_decision.json: kappa_ms=10.0 (sha256 b46014997c4bdac5fde4565ee09e5c1508344fec10debd7e3418beeb7b9c321b)
+2026-12-11 21:22:03 env BEFORE captured (rc=0); cpu=13th Gen Intel(R) Core(TM) i5-13400 build=26100 power=전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능) timer={'status': 0, 'coarsest_100ns': 156250, 'finest_100ns': 5000, 'current_100ns': 10000}
+2026-12-11 21:22:03 X1 430 lam1 210 lam2 340 (calibration/x1.json sha256 29caf473550ec8215861c40e88d0184d0ba7dc3fdcd541dc8dfb124604d20380)
+2026-12-11 21:22:03 closed order (Random(20261211)): 1:PGR/16 1:D/1 1:PGR/4 1:PGR/1 1:PG/1 1:PT/1 1:PT/16 1:PG/16 1:PT/4 1:D/4 1:D/16 1:PG/4 2:D/1 2:PT/4 2:PG/16 2:D/4 2:D/16 2:PGR/16 2:PT/16 2:PGR/4 2:PG/4 2:PT/1 2:PGR/1 2:PG/1 3:PT/1 3:PG/4 3:PGR/1 3:D/1 3:PT/16 3:PGR/16 3:PG/1 3:PG/16 3:PT/4 3:D/4 3:PGR/4 3:D/16 4:D/1 4:PGR/16 4:D/4 4:PG/1 4:PT/16 4:PG/16 4:PG/4 4:PGR/1 4:PT/1 4:PGR/4 4:D/16 4:PT/4 5:PGR/1 5:D/1 5:PG/16 5:PGR/16 5:PGR/4 5:D/16 5:PT/4 5:D/4 5:PT/16 5:PG/1 5:PT/1 5:PG/4
+2026-12-11 21:22:03 open order (Random(20261211)): 1:PG/L2 1:PGR/L1 1:PT/L2 1:PG/L1 1:PT/L1 1:D/L1 1:D/L2 1:PGR/L2 2:PG/L1 2:D/L1 2:PT/L1 2:PT/L2 2:PGR/L2 2:PG/L2 2:D/L2 2:PGR/L1 3:D/L1 3:PG/L1 3:PT/L2 3:PGR/L1 3:PT/L1 3:PG/L2 3:D/L2 3:PGR/L2 4:PG/L1 4:PT/L2 4:D/L2 4:PGR/L2 4:D/L1 4:PGR/L1 4:PG/L2 4:PT/L1 5:D/L2 5:PGR/L1 5:PT/L2 5:PGR/L2 5:PG/L2 5:PT/L1 5:D/L1 5:PG/L1
+2026-12-11 21:22:22 block b00_PGR_C16_a1 n=2000 err=0 p50=14734.000us p99=28047.100us thr=1056.7/s load_mean=24.6 (12.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:22:33 block b01_D_C01_a1 n=2000 err=0 p50=761.800us p99=5099.100us thr=1041.5/s load_mean=19.5 (4.5s) leftover=0
+2026-12-11 21:22:51 block b02_PGR_C04_a1 n=2000 err=0 p50=3886.700us p99=9648.500us thr=928.9/s load_mean=18.7 (12.1s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:23:12 block b03_PGR_C01_a1 n=2000 err=0 p50=1796.400us p99=8065.300us thr=444.3/s load_mean=17.7 (15.0s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:23:32 block b04_PG_C01_a1 n=2000 err=0 p50=1783.300us p99=8403.800us thr=433.4/s load_mean=20.6 (13.8s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:23:52 block b05_PT_C01_a1 n=2000 err=0 p50=1873.400us p99=7515.100us thr=423.1/s load_mean=19.2 (13.8s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:24:09 block b06_PT_C16_a1 n=2000 err=0 p50=14586.100us p99=29212.900us thr=1059.9/s load_mean=19.1 (10.8s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:24:27 block b07_PG_C16_a1 n=2000 err=0 p50=14707.900us p99=31506.300us thr=1055.7/s load_mean=19.1 (10.4s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:24:44 block b08_PT_C04_a1 n=2000 err=0 p50=4051.400us p99=10426.200us thr=866.5/s load_mean=18.5 (11.1s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:24:54 block b09_D_C04_a1 n=2000 err=0 p50=2115.000us p99=6728.700us thr=1723.2/s load_mean=20.3 (3.7s) leftover=0
+2026-12-11 21:25:04 block b10_D_C16_a1 n=2000 err=0 p50=8012.600us p99=12242.700us thr=1960.9/s load_mean=20.7 (3.7s) leftover=0
+2026-12-11 21:25:20 block b11_PG_C04_a1 n=2000 err=0 p50=3779.700us p99=8817.700us thr=943.9/s load_mean=19.3 (10.7s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:25:31 block b12_D_C01_a1 n=2000 err=0 p50=762.100us p99=5349.100us thr=1046.9/s load_mean=20.4 (4.5s) leftover=0
+2026-12-11 21:25:48 block b13_PT_C04_a1 n=2000 err=0 p50=4078.100us p99=10671.900us thr=829.7/s load_mean=21.0 (11.1s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:26:05 block b14_PG_C16_a1 n=2000 err=0 p50=14690.500us p99=30749.000us thr=1049.4/s load_mean=18.4 (10.7s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:26:15 block b15_D_C04_a1 n=2000 err=0 p50=2109.000us p99=6047.800us thr=1773.4/s load_mean=21.2 (3.6s) leftover=0
+2026-12-11 21:26:25 block b16_D_C16_a1 n=2000 err=0 p50=8144.500us p99=12694.600us thr=1924.3/s load_mean=19.8 (3.6s) leftover=0
+2026-12-11 21:26:43 block b17_PGR_C16_a1 n=2000 err=0 p50=15665.700us p99=29892.900us thr=986.1/s load_mean=19.0 (12.1s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:27:00 block b18_PT_C16_a1 n=2000 err=0 p50=15359.800us p99=30130.900us thr=1032.1/s load_mean=19.1 (10.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:27:18 block b19_PGR_C04_a1 n=2000 err=0 p50=3893.600us p99=10166.300us thr=915.7/s load_mean=19.9 (12.2s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:27:35 block b20_PG_C04_a1 n=2000 err=0 p50=3888.600us p99=10489.600us thr=905.1/s load_mean=20.5 (10.9s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:27:55 block b21_PT_C01_a1 n=2000 err=0 p50=1743.600us p99=7440.900us thr=469.7/s load_mean=19.5 (13.3s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:28:16 block b22_PGR_C01_a1 n=2000 err=0 p50=1777.100us p99=7944.900us thr=454.2/s load_mean=22.2 (14.8s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:28:35 block b23_PG_C01_a1 n=2000 err=0 p50=1792.600us p99=8199.900us thr=440.1/s load_mean=18.9 (13.4s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:28:55 block b24_PT_C01_a1 n=2000 err=0 p50=1764.700us p99=7747.900us thr=443.8/s load_mean=19.9 (13.4s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:29:12 block b25_PG_C04_a1 n=2000 err=0 p50=3938.300us p99=10594.600us thr=885.5/s load_mean=21.3 (11.1s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:29:33 block b26_PGR_C01_a1 n=2000 err=0 p50=1769.800us p99=6719.100us thr=465.1/s load_mean=18.9 (14.6s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:29:44 block b27_D_C01_a1 n=2000 err=0 p50=754.500us p99=5280.100us thr=1011.0/s load_mean=18.4 (4.6s) leftover=0
+2026-12-11 21:30:01 block b28_PT_C16_a1 n=2000 err=0 p50=15581.700us p99=32605.200us thr=992.0/s load_mean=19.8 (11.1s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:30:20 block b29_PGR_C16_a1 n=2000 err=0 p50=16086.800us p99=29528.800us thr=989.5/s load_mean=20.6 (12.2s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:30:40 block b30_PG_C01_a1 n=2000 err=0 p50=1856.700us p99=7735.800us thr=417.4/s load_mean=22.1 (13.9s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:30:57 block b31_PG_C16_a1 n=2000 err=0 p50=14377.700us p99=28272.500us thr=1077.4/s load_mean=20.7 (10.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:31:14 block b32_PT_C04_a1 n=2000 err=0 p50=3817.200us p99=10112.300us thr=903.8/s load_mean=25.5 (10.9s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:31:24 block b33_D_C04_a1 n=2000 err=0 p50=2139.300us p99=6816.800us thr=1673.8/s load_mean=19.2 (3.7s) leftover=0
+2026-12-11 21:31:43 block b34_PGR_C04_a1 n=2000 err=0 p50=3911.100us p99=8592.600us thr=948.8/s load_mean=19.0 (12.2s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:31:52 block b35_D_C16_a1 n=2000 err=0 p50=8035.200us p99=13817.300us thr=1967.0/s load_mean=19.1 (3.5s) leftover=0
+2026-12-11 21:32:03 block b36_D_C01_a1 n=2000 err=0 p50=775.400us p99=3266.500us thr=1127.8/s load_mean=19.8 (4.5s) leftover=0
+2026-12-11 21:32:21 block b37_PGR_C16_a1 n=2000 err=0 p50=15161.800us p99=31475.700us thr=1010.9/s load_mean=18.6 (12.0s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:32:31 block b38_D_C04_a1 n=2000 err=0 p50=2209.200us p99=6505.100us thr=1698.5/s load_mean=20.1 (3.7s) leftover=0
+2026-12-11 21:32:50 block b39_PG_C01_a1 n=2000 err=0 p50=1752.200us p99=5872.300us thr=492.2/s load_mean=19.3 (12.8s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:33:07 block b40_PT_C16_a1 n=2000 err=0 p50=13952.400us p99=27747.600us thr=1109.6/s load_mean=19.6 (10.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:33:24 block b41_PG_C16_a1 n=2000 err=0 p50=14380.000us p99=31561.800us thr=1049.7/s load_mean=20.8 (10.7s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:33:41 block b42_PG_C04_a1 n=2000 err=0 p50=3843.800us p99=9861.500us thr=948.3/s load_mean=22.0 (10.8s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:34:02 block b43_PGR_C01_a1 n=2000 err=0 p50=1868.700us p99=8233.600us thr=420.6/s load_mean=19.7 (15.2s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:34:22 block b44_PT_C01_a1 n=2000 err=0 p50=1755.400us p99=8640.100us thr=407.5/s load_mean=20.2 (13.8s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:34:41 block b45_PGR_C04_a1 n=2000 err=0 p50=4266.000us p99=11639.400us thr=789.1/s load_mean=20.2 (12.7s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:34:51 block b46_D_C16_a1 n=2000 err=0 p50=8045.700us p99=14631.600us thr=1919.0/s load_mean=18.1 (3.5s) leftover=0
+2026-12-11 21:35:08 block b47_PT_C04_a1 n=2000 err=0 p50=3813.900us p99=9569.300us thr=917.1/s load_mean=18.0 (11.0s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:35:29 block b48_PGR_C01_a1 n=2000 err=0 p50=1781.500us p99=8810.600us thr=405.1/s load_mean=19.8 (15.2s) leftover=0 reg_req_meas=2 query_rows_meas=2 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:35:40 block b49_D_C01_a1 n=2000 err=0 p50=750.500us p99=5312.500us thr=1066.7/s load_mean=21.1 (4.5s) leftover=0
+2026-12-11 21:35:57 block b50_PG_C16_a1 n=2000 err=0 p50=14855.800us p99=29904.900us thr=1042.1/s load_mean=19.2 (10.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:36:15 block b51_PGR_C16_a1 n=2000 err=0 p50=14672.400us p99=33531.700us thr=1042.2/s load_mean=20.7 (12.0s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:36:33 block b52_PGR_C04_a1 n=2000 err=0 p50=3947.300us p99=10620.000us thr=886.1/s load_mean=19.9 (12.3s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:36:43 block b53_D_C16_a1 n=2000 err=0 p50=8209.900us p99=15257.900us thr=1861.3/s load_mean=19.3 (3.6s) leftover=0
+2026-12-11 21:37:00 block b54_PT_C04_a1 n=2000 err=0 p50=3791.400us p99=8423.500us thr=990.9/s load_mean=19.0 (10.7s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:37:10 block b55_D_C04_a1 n=2000 err=0 p50=2227.900us p99=8414.000us thr=1547.1/s load_mean=30.0 (3.9s) leftover=0
+2026-12-11 21:37:28 block b56_PT_C16_a1 n=2000 err=0 p50=16324.000us p99=37354.600us thr=945.4/s load_mean=25.9 (11.2s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:37:47 block b57_PG_C01_a1 n=2000 err=0 p50=1754.800us p99=7537.800us thr=459.1/s load_mean=24.9 (13.2s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:38:07 block b58_PT_C01_a1 n=2000 err=0 p50=1819.300us p99=7826.700us thr=439.0/s load_mean=23.6 (13.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-11 21:38:24 block b59_PG_C04_a1 n=2000 err=0 p50=3896.100us p99=10111.000us thr=916.1/s load_mean=20.6 (10.9s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-11 21:38:24 closed loop done in 16.3 min; not run 0
+2026-12-11 21:39:04 block b060_PG_L2_a1 n=7036 err=0 p50=2828.004us p99=12981.267us thr=-/s load_mean=19.7 (33.8s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 7036} defer=0 sent=7036 unanswered=0 max_out=16 saturated=0
+2026-12-11 21:39:45 block b061_PGR_L1_a1 n=4359 err=0 p50=3203.526us p99=11971.181us thr=-/s load_mean=20.0 (35.4s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 4359} defer=0 sent=4359 unanswered=0 max_out=11 saturated=0
+2026-12-11 21:40:25 block b062_PT_L2_a1 n=7036 err=0 p50=2868.491us p99=11120.764us thr=-/s load_mean=21.1 (33.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=7036 unanswered=0 max_out=21 saturated=0
+2026-12-11 21:41:05 block b063_PG_L1_a1 n=4359 err=0 p50=2833.479us p99=11870.561us thr=-/s load_mean=20.8 (33.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 4359} defer=0 sent=4359 unanswered=0 max_out=13 saturated=0
+2026-12-11 21:41:45 block b064_PT_L1_a1 n=4359 err=0 p50=2889.998us p99=10670.227us thr=-/s load_mean=22.9 (33.4s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=4359 unanswered=0 max_out=13 saturated=0
+2026-12-11 21:42:18 block b065_D_L1_a1 n=4359 err=0 p50=1244.930us p99=6953.622us thr=-/s load_mean=19.0 (27.4s) leftover=0 sent=4359 unanswered=0 max_out=6 saturated=0
+2026-12-11 21:42:52 block b066_D_L2_a1 n=7036 err=0 p50=1136.194us p99=7381.317us thr=-/s load_mean=21.0 (27.6s) leftover=0 sent=7036 unanswered=0 max_out=13 saturated=0
+2026-12-11 21:43:33 block b067_PGR_L2_a1 n=7036 err=0 p50=2893.620us p99=14237.292us thr=-/s load_mean=20.5 (35.2s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 7036} defer=0 sent=7036 unanswered=0 max_out=21 saturated=0
+2026-12-11 21:44:13 block b068_PG_L1_a1 n=4179 err=0 p50=3013.807us p99=10283.517us thr=-/s load_mean=18.3 (33.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 4179} defer=0 sent=4179 unanswered=0 max_out=11 saturated=0
+2026-12-11 21:44:47 block b069_D_L1_a1 n=4179 err=0 p50=1233.174us p99=7279.348us thr=-/s load_mean=21.1 (27.4s) leftover=0 sent=4179 unanswered=0 max_out=9 saturated=0
+2026-12-11 21:45:27 block b070_PT_L1_a1 n=4179 err=0 p50=2803.385us p99=11002.439us thr=-/s load_mean=18.8 (33.7s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=4179 unanswered=0 max_out=13 saturated=0
+2026-12-11 21:46:07 block b071_PT_L2_a1 n=6787 err=0 p50=2853.028us p99=12930.185us thr=-/s load_mean=18.7 (33.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=6787 unanswered=0 max_out=22 saturated=0
+2026-12-11 21:46:48 block b072_PGR_L2_a1 n=6787 err=0 p50=3258.241us p99=18602.562us thr=-/s load_mean=20.9 (35.2s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 6787} defer=0 sent=6787 unanswered=0 max_out=20 saturated=0
+2026-12-11 21:47:28 block b073_PG_L2_a1 n=6787 err=0 p50=2799.392us p99=11123.239us thr=-/s load_mean=19.5 (33.7s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 6787} defer=0 sent=6787 unanswered=0 max_out=16 saturated=0
+2026-12-11 21:48:02 block b074_D_L2_a1 n=6787 err=0 p50=1148.582us p99=7237.292us thr=-/s load_mean=21.0 (27.5s) leftover=0 sent=6787 unanswered=0 max_out=9 saturated=0
+2026-12-11 21:48:43 block b075_PGR_L1_a1 n=4179 err=0 p50=2875.593us p99=11954.142us thr=-/s load_mean=20.5 (34.9s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 4179} defer=0 sent=4179 unanswered=0 max_out=10 saturated=0
+2026-12-11 21:49:17 block b076_D_L1_a1 n=4199 err=0 p50=1238.094us p99=7202.770us thr=-/s load_mean=19.9 (27.5s) leftover=0 sent=4199 unanswered=0 max_out=9 saturated=0
+2026-12-11 21:49:57 block b077_PG_L1_a1 n=4199 err=0 p50=3031.859us p99=11376.287us thr=-/s load_mean=24.7 (33.7s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 4199} defer=0 sent=4199 unanswered=0 max_out=18 saturated=0
+2026-12-11 21:50:37 block b078_PT_L2_a1 n=6788 err=0 p50=2854.387us p99=11076.092us thr=-/s load_mean=28.2 (33.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=6788 unanswered=0 max_out=19 saturated=0
+2026-12-11 21:51:18 block b079_PGR_L1_a1 n=4199 err=0 p50=2908.861us p99=12336.134us thr=-/s load_mean=20.2 (34.9s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 4199} defer=0 sent=4199 unanswered=0 max_out=11 saturated=0
+2026-12-11 21:51:58 block b080_PT_L1_a1 n=4199 err=0 p50=2917.880us p99=11184.112us thr=-/s load_mean=19.6 (33.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=4199 unanswered=0 max_out=12 saturated=0
+2026-12-11 21:52:38 block b081_PG_L2_a1 n=6788 err=0 p50=2683.294us p99=10852.588us thr=-/s load_mean=25.0 (34.1s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 6788} defer=0 sent=6788 unanswered=0 max_out=21 saturated=0
+2026-12-11 21:53:13 block b082_D_L2_a1 n=6788 err=0 p50=1168.389us p99=7148.124us thr=-/s load_mean=20.5 (27.5s) leftover=0 sent=6788 unanswered=0 max_out=10 saturated=0
+2026-12-11 21:53:54 block b083_PGR_L2_a1 n=6788 err=0 p50=3043.845us p99=12219.577us thr=-/s load_mean=18.5 (35.2s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 6788} defer=0 sent=6788 unanswered=0 max_out=19 saturated=0
+2026-12-11 21:54:34 block b084_PG_L1_a1 n=4259 err=0 p50=2749.230us p99=11079.576us thr=-/s load_mean=19.1 (33.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 4259} defer=0 sent=4259 unanswered=0 max_out=25 saturated=0
+2026-12-11 21:55:13 block b085_PT_L2_a1 n=6840 err=0 p50=2722.801us p99=12977.794us thr=-/s load_mean=20.5 (33.4s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=6840 unanswered=0 max_out=22 saturated=0
+2026-12-11 21:55:47 block b086_D_L2_a1 n=6840 err=0 p50=1139.347us p99=7436.456us thr=-/s load_mean=18.1 (27.5s) leftover=0 sent=6840 unanswered=0 max_out=8 saturated=0
+2026-12-11 21:56:29 block b087_PGR_L2_a1 n=6840 err=0 p50=2828.462us p99=19991.118us thr=-/s load_mean=19.7 (35.4s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 6840} defer=0 sent=6840 unanswered=0 max_out=24 saturated=0
+2026-12-11 21:57:02 block b088_D_L1_a1 n=4259 err=0 p50=1240.855us p99=7654.466us thr=-/s load_mean=18.8 (27.4s) leftover=0 sent=4259 unanswered=0 max_out=7 saturated=0
+2026-12-11 21:57:44 block b089_PGR_L1_a1 n=4259 err=0 p50=3104.566us p99=13044.489us thr=-/s load_mean=19.7 (35.2s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 4259} defer=0 sent=4259 unanswered=0 max_out=13 saturated=0
+2026-12-11 21:58:23 block b090_PG_L2_a1 n=6840 err=0 p50=3000.476us p99=11949.457us thr=-/s load_mean=18.9 (33.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 6840} defer=0 sent=6840 unanswered=0 max_out=18 saturated=0
+2026-12-11 21:59:03 block b091_PT_L1_a1 n=4259 err=0 p50=2777.749us p99=10355.382us thr=-/s load_mean=18.6 (33.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=4259 unanswered=0 max_out=12 saturated=0
+2026-12-11 21:59:37 block b092_D_L2_a1 n=6797 err=0 p50=1144.610us p99=7076.418us thr=-/s load_mean=19.4 (27.4s) leftover=0 sent=6797 unanswered=0 max_out=11 saturated=0
+2026-12-11 22:00:18 block b093_PGR_L1_a1 n=4346 err=0 p50=3062.245us p99=13159.251us thr=-/s load_mean=23.3 (35.0s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 4346} defer=0 sent=4346 unanswered=0 max_out=14 saturated=0
+2026-12-11 22:00:58 block b094_PT_L2_a1 n=6797 err=0 p50=2739.021us p99=12410.632us thr=-/s load_mean=18.8 (33.8s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=6797 unanswered=0 max_out=16 saturated=0
+2026-12-11 22:01:40 block b095_PGR_L2_a1 n=6797 err=0 p50=3029.373us p99=12103.261us thr=-/s load_mean=28.0 (35.2s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 6797} defer=0 sent=6797 unanswered=0 max_out=23 saturated=0
+2026-12-11 22:02:20 block b096_PG_L2_a1 n=6797 err=0 p50=2868.213us p99=11742.500us thr=-/s load_mean=19.2 (33.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 6797} defer=0 sent=6797 unanswered=0 max_out=22 saturated=0
+2026-12-11 22:02:59 block b097_PT_L1_a1 n=4346 err=0 p50=2766.441us p99=10468.634us thr=-/s load_mean=19.7 (33.4s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=4346 unanswered=0 max_out=10 saturated=0
+2026-12-11 22:03:33 block b098_D_L1_a1 n=4346 err=0 p50=1279.524us p99=6898.338us thr=-/s load_mean=21.6 (27.5s) leftover=0 sent=4346 unanswered=0 max_out=11 saturated=0
+2026-12-11 22:04:13 block b099_PG_L1_a1 n=4346 err=0 p50=3046.492us p99=11275.888us thr=-/s load_mean=20.0 (33.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 4346} defer=0 sent=4346 unanswered=0 max_out=12 saturated=0
+2026-12-11 22:04:13 open loop done in 25.8 min; not run 0
+2026-12-11 22:04:13 POST sha256 678d155349cd6aa21c81d6e87848b0eacc0ee849c71235616e6916a6559e6084 same code/e035proxy.py
+2026-12-11 22:04:13 POST sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e same code/freshgate/__init__.py
+2026-12-11 22:04:13 POST sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 same code/freshgate/baselines.py
+2026-12-11 22:04:13 POST sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 same code/freshgate/canon.py
+2026-12-11 22:04:13 POST sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b same code/freshgate/catalog.py
+2026-12-11 22:04:13 POST sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b same code/freshgate/core.py
+2026-12-11 22:04:13 POST sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 same code/freshgate/crypto.py
+2026-12-11 22:04:13 POST sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba same code/freshgate/ctl.py
+2026-12-11 22:04:13 POST sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 same code/freshgate/e015.py
+2026-12-11 22:04:13 POST sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 same code/freshgate/evlog.py
+2026-12-11 22:04:13 POST sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 same code/freshgate/harness.py
+2026-12-11 22:04:13 POST sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c same code/freshgate/link.py
+2026-12-11 22:04:13 POST sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 same code/freshgate/proxy.py
+2026-12-11 22:04:13 POST sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 same code/freshgate/registry.py
+2026-12-11 22:04:13 POST sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f same code/freshgate/registry_proc.py
+2026-12-11 22:04:13 POST sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 same code/freshgate/sched.py
+2026-12-11 22:04:13 POST sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 same code/freshgate/script.py
+2026-12-11 22:04:13 POST sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 same code/freshgate/servers.py
+2026-12-11 22:04:13 POST sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 same code/freshgate/session.py
+2026-12-11 22:04:13 POST sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 same code/freshgate/synth_proc.py
+2026-12-11 22:04:13 POST sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 same code/freshgate/tufrepo.py
+2026-12-11 22:04:13 POST sha256 21cb30a5e41c65dc5d2bf8592e5eafe822d9ecafd1d9b828ebb2e5da47e339c8 new code/e038block.py (config: same)
+2026-12-11 22:04:13 POST sha256 6962b680ecd1994ab93d4f71d8edd930f29f4577062d3faa9c557b96e73fc951 new code/e037rt.py (config: same)
+2026-12-11 22:04:13 POST sha256 b7e5427602dd611d9b16586b2aa8528d3e2cf7259ad0b0644ed5d1fe065048ce new code/e037net.py (config: same)
+2026-12-11 22:04:13 POST sha256 1e4f72fc6700c31a7cb39cba980167d8139c6cdf6f4f8b11ab19e8fb06a5074b new code/e037proxy.py (config: same)
+2026-12-11 22:04:13 POST sha256 a4693f0cf4281ba479629003d3de3cc50f5f6dc840aabd0fd89d78c23f6c798c new code/pinrun.py (config: same)
+2026-12-11 22:04:13 POST sha256 370e325aec65c29a4279bd50c19eb7255c408376ad347be868335730cb1c9f5a new run.py (config: same)
+2026-12-11 22:04:13 POST sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e new env_capture.ps1 (config: same)
+2026-12-11 22:04:13 fixed files after the run: same
+2026-12-11 22:04:17 env AFTER captured (rc=0); cpu=13th Gen Intel(R) Core(TM) i5-13400 build=26100 power=전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능) timer={'status': 0, 'coarsest_100ns': 156250, 'finest_100ns': 5000, 'current_100ns': 10000}
+2026-12-11 22:04:17 measurement status: ['done', 'done']
+2026-12-11 22:05:11 aggregation written: results.csv blocks.csv summary.csv overhead.csv hypotheses.csv table_S11d_open_loop.csv lateness_blocks.csv lateness_summary.csv dependence.csv dependence_summary.csv; timeBeginPeriod rc counts {'0': 375}; H21 valid not rejected | H21 all not rejected | H21-open valid partly not decidable | H21-open all not rejected
+2026-12-11 22:05:11 END ['done', 'done']

@@ -1,9 +1,0 @@
-config,mode,package,runs_planned,runs_ok,runs_failed,runs_not_run,seeds_covered,N1_max,N1_min,allowed_after_rev_max,allowed_after_rev_min,allowed_after_rev_sum,runs_N1_ge_L_plus_d,L_plus_d,seeds_with_repeat,seeds_repeat_inconsistent,N1_check_mismatch,h_unknown_sum,judge_rows_unequal,framework_code_changed_lines,shim_seq_injected_sum,shim_stats_missing,shim_stats_disagree,seq_key_present_sum,seq_key_mismatch_sum
-openai_agents_cache_on,direct,openai-agents 0.24.0,60,60,0,0,30,600,600,10,10,600,60,360,30,0,0,0,0,0,0,0,0,0,0
-openai_agents_cache_on,proxy,openai-agents 0.24.0,60,60,0,0,30,300,0,5,0,140,0,360,30,0,0,0,0,0,0,0,0,0,0
-openai_agents_default,direct,openai-agents 0.24.0,60,60,0,0,30,540,0,9,0,268,26,360,30,0,0,0,0,0,0,0,0,0,0
-openai_agents_default,proxy,openai-agents 0.24.0,60,60,0,0,30,300,0,5,0,118,0,360,30,0,0,0,0,0,0,0,0,0,0
-langchain,direct,langchain-mcp-adapters 0.3.1 (+ mcp 1.30.0),60,60,0,0,30,600,600,10,10,600,60,360,30,0,0,0,0,0,0,0,0,0,0
-langchain,proxy,langchain-mcp-adapters 0.3.1 (+ mcp 1.30.0),60,60,0,0,30,300,0,5,0,140,0,360,30,0,0,0,0,0,0,0,0,0,0
-pydantic_ai,direct,pydantic-ai-slim[mcp] 2.54.0 (fastmcp 4.1.8),60,60,0,0,30,600,600,10,10,600,60,360,30,0,0,0,0,0,0,0,0,0,0
-pydantic_ai,proxy,pydantic-ai-slim[mcp] 2.54.0 (fastmcp 4.1.8),60,60,0,0,30,300,0,5,0,140,0,360,30,0,0,0,0,0,0,0,0,0,0

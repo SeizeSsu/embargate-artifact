@@ -1,0 +1,33 @@
+P7-E039 part L' start 2026-12-13T01:20:30 (wall clock, bookkeeping only)
+python 3.10.11 · run_l39.py sha256 f83233ac470fb4434f928a697120125d372253f59556c0c7451a7eddf285e1f1 · e039enc.py sha256 7a6388608a97c6d362700dfdf6b9ecfcd2b7691fb9549c177a6bef048882e379 · common39.py sha256 9c1d7751e878bb2bba709583f48d5bd14f93dd212111b3264b737ba84378c6d6 · config sha256 3bc93502786bf71597a7f524b6423e2e01bb0779f84e122285293d46bd0e66aa
+freshgate (E034) __init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e ok
+freshgate (E034) baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 ok
+freshgate (E034) canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 ok
+freshgate (E034) catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b ok
+freshgate (E034) core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b ok
+freshgate (E034) crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 ok
+freshgate (E034) e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 ok
+freshgate (E034) evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 ok
+freshgate (E034) harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 ok
+freshgate (E034) link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c ok
+freshgate (E034) registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 ok
+freshgate (E034) sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 ok
+freshgate (E034) script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 ok
+done lambda 0.2 rev0 10000 (195 s)
+done lambda 0.2 rev0 0 (195 s)
+done lambda 0.2 rev0 1000 (195 s)
+done lambda 0.2 rev0 100000 (203 s)
+done lambda 1 rev0 1000 (222 s)
+done lambda 1 rev0 10000 (222 s)
+done lambda 1 rev0 0 (222 s)
+done lambda 1 rev0 100000 (227 s)
+done lambda 10 rev0 10000 (263 s)
+done lambda 10 rev0 1000 (263 s)
+done lambda 10 rev0 0 (264 s)
+done lambda 10 rev0 100000 (266 s)
+check R-39-L chain/(e) values = E036 L_table.csv same key (10 columns)                           n      600 pass      600 ok 1 
+check R-39-L chain/(e) catch-up bytes and verifications = E036 L_catchup.csv same key            n      648 pass      648 ok 1 E036 rows 324
+check I-39-3 b(k) <= max(0, k-w), b(k) < k, b(k) a base epoch                                    n 14400000 pass 14400000 ok 1 
+check I-39-4 stateful host (have = k-1) gets the delta only, no base after epoch 0               n 14400000 pass 14400000 ok 1 
+rows 900 catch-up rows 4860
+P7-E039 part L' end 2026-12-13T01:24:57 (elapsed 266 s, bookkeeping)

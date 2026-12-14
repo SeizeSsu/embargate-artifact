@@ -1,0 +1,4 @@
+check,n,pass,ok
+"V-3' O' rec_bytes / join_bytes / state_bytes (real objects, pre-loaded registry) = O' re-encoding",240,240,1
+V-3' real (e) list built here = the registry's signed CRL bytes,12,12,1
+V-3' decision projection with real pre-loaded entries = O' |Rev_0| = 0 run (I-36-1 form),12,12,1

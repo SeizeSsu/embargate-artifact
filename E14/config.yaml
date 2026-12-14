@@ -1,0 +1,54 @@
+# E14 (B05) configuration. Basis: 01_B05_사전등록.md (registered, commit 14729e4c) 2·4·5·6·7절; 02_설계.md 8절 E14 row.
+# Workload / topology / L / Delta / rho / seeds = E12/E13 config values (../E13/config.yaml, sha256 dc9fc7d4…d81a).
+# Late cells = E12 late cells (d, g, r, p_late) with late_max_mult in {0.5, 1, 2, 4}; sync cells = E12 p_late 0 cells (mult 1).
+# Format: JSON subset of YAML ('#' lines are comments; no PyYAML needed). Data: none (synthetic workload). Logical integer ticks only.
+{
+  "run_id": "P7-E014",
+  "basis": "01_B05_사전등록.md (등록 14729e4c) · 02_설계.md 8절 P7-E014 행 · P7-E013 · P7-E012 README E12-01/E12-03/E12-06/E12-13",
+  "design_doc": "02_설계.md",
+  "design_version": "8절 P7-E014 행 (2026-11-17, commit 14729e4c)",
+  "prereg": "01_B05_사전등록.md",
+  "seeds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200],
+  "repeats_per_cell": 200,
+  "topology": {"servers": 5, "tools_per_server": 4, "hosts": 10},
+  "workload": {
+    "T": 6000,
+    "n_revocations": 4, "rev_lo": 300, "rev_hi": 5100,
+    "n_updates": 20, "upd_lo": 300, "upd_hi": 5700,
+    "f_lo": 0, "f_hi": 600
+  },
+  "warmup_end": 300,
+  "rho": 30,
+  "L": 300,
+  "dist": "uniform",
+  "late_cells": {
+    "G02": [10, 10, 0, 0.05], "G04": [10, 10, 300, 0.05], "G06": [10, 60, 0, 0.05], "G08": [10, 60, 300, 0.05],
+    "G10": [60, 10, 0, 0.05], "G12": [60, 10, 300, 0.05], "G14": [60, 60, 0, 0.05], "G16": [60, 60, 300, 0.05],
+    "D06": [10, 60, 0, 0.2], "D16": [60, 60, 300, 0.2]
+  },
+  "late_max_mult": [0.5, 1, 2, 4],
+  "sync_cells": {
+    "G01": [10, 10, 0, 0], "G03": [10, 10, 300, 0], "G05": [10, 60, 0, 0], "G07": [10, 60, 300, 0],
+    "G09": [60, 10, 0, 0], "G11": [60, 10, 300, 0], "G13": [60, 60, 0, 0], "G15": [60, 60, 300, 0]
+  },
+  "methods": ["e", "P_fix", "e_rx", "e_rx0", "e_rq", "e_rq0", "e_ua", "e_nc"],
+  "method_labels": {"e": "(e)", "P_fix": "P_fix", "e_rx": "R1-켬 e_rx", "e_rx0": "R1-끔 e_rx0", "e_rq": "R2-켬 e_rq",
+                    "e_rq0": "R2-끔 e_rq0", "e_ua": "R3 e_ua", "e_nc": "R0 e_nc(참고)"},
+  "judged_readings": ["e_rx0", "e_rq", "e_rq0", "e_ua"],
+  "r1_on": "e_rx",
+  "reference": "e_nc",
+  "refresh_on_methods": ["e_rx", "e_rq"],
+  "invariant_methods": ["e", "P_fix"],
+  "phase2_internal_methods": ["e", "P_fix", "e_rx"],
+  "practice_evidence": null,
+  "verdict": {"Delta": 360, "eps2": 0.01, "eps3": 0.10, "accounting": "N3_full (= N3_core for (e) family and P_fix)"},
+  "bootstrap": {"resamples": 10000, "seed": 20261111, "unit": "seed", "ci_low_pct": 2.5, "ci_high_pct": 97.5},
+  "phase1": {"what": "E013 config rerun with E014 run.py (18 cells x P, P_fix, e, e_rx x seeds 1-200 = 14,400); results.csv and summary.csv rebuilt in memory, whole-file sha256 compared",
+             "e013_config": "../E13/config.yaml",
+             "e013_config_sha256": "6146fd09a5d66f0cab20f0f9b60c2b026b8984f647e649c369dcb846ec15734a",
+             "e013_results": "../E13/results.csv",
+             "e013_results_sha256": "d984c9f825fe9bfff808605196d36d459a3831db57a2780ea7920ae11fb5d632",
+             "e013_summary": "../E13/summary.csv",
+             "e013_summary_sha256": "14b0ce73790191df7781b6584e5075d9e36b64e2760bc0fea76f7d50dbe8866e",
+             "tolerance": 0}
+}

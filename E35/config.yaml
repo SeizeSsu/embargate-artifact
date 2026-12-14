@@ -1,0 +1,45 @@
+# E35 configuration -- per-call wall-clock round trip of a tools/call: no proxy (D), relay-only proxy (PT),
+# proxy with the P_fix gate on the ALLOW path (PG). Descriptive measurement only: no gate, no threshold, no ranking.
+# Registration: 01_B09_사전등록.md v1 (2026-12-09) 0절 + 4절 + 7절; design 02_설계.md v1.5;
+# decision  (mcp SDK ClientSession, stdio, environment recorded only).
+# Format: JSON subset of YAML ('#' lines are comments).
+{
+  "run_id": "P7-E035",
+  "prereg": "01_B09_사전등록.md",
+  "prereg_version": "v1 (2026-12-09) 0절 + 4절 + 7절; 설계 v1.5; ",
+  "conditions": ["D", "PT", "PG"],
+  "rounds": 10,
+  "warmup_calls": 200,
+  "measured_calls": 2000,
+  "order_seed": 20261209,
+  "order_rule": "rng = random.Random(order_seed); for each round: o = ['D', 'PT', 'PG']; rng.shuffle(o)",
+  "bootstrap": {"replicates": 10000, "seed": 20261209, "unit": "block", "ci": [2.5, 97.5],
+                "rule": "rng = random.Random(seed); per replicate, for cond in D, PT, PG: 10 draws rng.randrange(10); pool the drawn blocks' measured calls; nearest-rank p50/p95/p99; overhead = difference"},
+  "percentile": "nearest rank: sorted values, 1-based rank = ceil(p * n / 100)",
+  "load_sample": {"command": "Get-Counter '\\Processor(_Total)\\% Processor Time' -SampleInterval 1 -MaxSamples 5", "when": "before each block"},
+  "smoke": {"rounds": 1, "warmup_calls": 20, "measured_calls": 200, "out_dir": "smoke"},
+  "python": "<home>/p7_e019_local/venv/Scripts/python.exe",
+  "python_note": "P7-E008 venv as recreated for the P7-E019 local copy (freeze checked equal to E08/env/pip_freeze_venv.txt, P0-7)",
+  "code_dir": "code",
+  "gate_state": {
+    "method": "P_fix",
+    "cell_name": "G15",
+    "cell": {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0, "dist": "uniform", "late_max_mult": 1},
+    "consts": {"T": 6000, "Delta": 360, "rho": 30, "warm": 300},
+    "seed": 1,
+    "host": 0,
+    "advance_to": {"t": 61, "cls": 5, "n_calls": 0, "why": "t = d + 1; k*(t) = 0; certificate 0 applied; clock not moved during the block"}
+  },
+  "workload": {
+    "T": 6000,
+    "n_revocations": 4, "rev_lo": 300, "rev_hi": 5100,
+    "n_updates": 20, "upd_lo": 300, "upd_hi": 5700,
+    "f_lo": 0, "f_hi": 600
+  },
+  "target": {"server": 0, "tool_index": 0, "list_time": 61,
+             "argument_rule": "{\"x\": \"k<k>-v<version>\"} (P7-E019 drive_one.py _args), k fixed to 1, version = revision in the listed description or 'init'",
+             "expected_text": "ok probe_0", "expected_is_error": false},
+  "n_servers": 5,
+  "resource": {"design_estimate": "10-30 min (B09 8절) [추정]", "stop_after_minutes": 30, "block_timeout_s": 600},
+  "data": "none (synthetic servers, fixed script seed 1)"
+}

@@ -1,0 +1,48 @@
+{
+ "python": "<home>/p7_e019_local/venv/Scripts/python.exe",
+ "method": "P_fix",
+ "cell_name": "G15",
+ "cell": {
+  "L": 300,
+  "d": 60,
+  "g": 60,
+  "r": 300,
+  "p_late": 0,
+  "dist": "uniform",
+  "late_max_mult": 1
+ },
+ "consts": {
+  "T": 6000,
+  "Delta": 360,
+  "rho": 30,
+  "warm": 300
+ },
+ "W": {
+  "T": 6000,
+  "n_revocations": 4,
+  "rev_lo": 300,
+  "rev_hi": 5100,
+  "n_updates": 20,
+  "upd_lo": 300,
+  "upd_hi": 5700,
+  "f_lo": 0,
+  "f_hi": 600
+ },
+ "seed": 1,
+ "n_hosts": 10,
+ "kappa_ns": 5000000,
+ "t0_margin_ms": 500,
+ "ready_timeout_s": 120,
+ "end_grace_s": 3,
+ "host": 0,
+ "masks": {
+  "client": "0x4",
+  "proxy": "0xfc0",
+  "server": "0xf000",
+  "net": "0x10",
+  "runpy": "0xf000",
+  "empty": [
+   "0x1"
+  ]
+ }
+}

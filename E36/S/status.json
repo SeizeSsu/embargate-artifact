@@ -1,0 +1,62 @@
+{
+ "H15": "성립",
+ "accounting": {
+  "first_fail": 0,
+  "first_ok": 153600,
+  "planned": 153600,
+  "retry_fail": 0,
+  "retry_ok": 0
+ },
+ "checks": [
+  {
+   "check": "R-36-S rev0=0 rows = E018 results.csv S(seq)/X(chain,crn) same key, all columns except part",
+   "n": 38400,
+   "note": "",
+   "ok": 1,
+   "pass": 38400
+  },
+  {
+   "check": "I-36-1 rev0>0 rows = rev0=0 row on all decision/request/time columns (42 columns)",
+   "n": 115200,
+   "note": "",
+   "ok": 1,
+   "pass": 115200
+  },
+  {
+   "check": "I-36-2 bytes(rev0) per response kind = prediction from the rev0=0 run's keys + 4-1 table",
+   "n": 115200,
+   "note": "",
+   "ok": 1,
+   "pass": 115200
+  },
+  {
+   "check": "I-36-3 N1_run <= L + d - 2 (theta = 0) every run",
+   "n": 153600,
+   "note": "",
+   "ok": 1,
+   "pass": 153600
+  },
+  {
+   "check": "obs ver_n_warm = v_total (verified-body counter aligned with Sim.ver)",
+   "n": 153600,
+   "note": "",
+   "ok": 1,
+   "pass": 153600
+  },
+  {
+   "check": "결정성 점검 part S seeds 1-20 second pass: rows byte-identical (sha256 0bf7131f530aaa66 / 0bf7131f530aaa66)",
+   "n": 1,
+   "note": "",
+   "ok": 1,
+   "pass": 1
+  },
+  {
+   "check": "accounting: first-attempt ok = planned",
+   "n": 153600,
+   "note": "",
+   "ok": 1,
+   "pass": 153600
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,38 @@
+2026-12-10 19:50:44 START P7-E035 SMOKE python=3.10.11
+2026-12-10 19:50:44 sha256 6978a42cdd6343ca75a864f1ee973470823b009d17b4402b8f465f704e5d7b27 run.py
+2026-12-10 19:50:44 sha256 fab918c31eff328d66e179bf2bf620672b802f9858adf2aa557aedd6b1a76546 config.yaml
+2026-12-10 19:50:44 sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e env_capture.ps1
+2026-12-10 19:50:44 sha256 9460b55cf4be602a11f5cdfb7163306a8a318528833c22aa87ea388ac48ea267 code/block.py
+2026-12-10 19:50:44 sha256 678d155349cd6aa21c81d6e87848b0eacc0ee849c71235616e6916a6559e6084 code/e035proxy.py
+2026-12-10 19:50:44 sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e code/freshgate/__init__.py
+2026-12-10 19:50:44 sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 code/freshgate/baselines.py
+2026-12-10 19:50:44 sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 code/freshgate/canon.py
+2026-12-10 19:50:44 sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b code/freshgate/catalog.py
+2026-12-10 19:50:44 sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b code/freshgate/core.py
+2026-12-10 19:50:44 sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 code/freshgate/crypto.py
+2026-12-10 19:50:44 sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba code/freshgate/ctl.py
+2026-12-10 19:50:44 sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 code/freshgate/e015.py
+2026-12-10 19:50:44 sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 code/freshgate/evlog.py
+2026-12-10 19:50:44 sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 code/freshgate/harness.py
+2026-12-10 19:50:44 sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c code/freshgate/link.py
+2026-12-10 19:50:44 sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 code/freshgate/proxy.py
+2026-12-10 19:50:44 sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 code/freshgate/registry.py
+2026-12-10 19:50:44 sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f code/freshgate/registry_proc.py
+2026-12-10 19:50:44 sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 code/freshgate/sched.py
+2026-12-10 19:50:44 sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 code/freshgate/script.py
+2026-12-10 19:50:44 sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 code/freshgate/servers.py
+2026-12-10 19:50:44 sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 code/freshgate/session.py
+2026-12-10 19:50:44 sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 code/freshgate/synth_proc.py
+2026-12-10 19:50:44 sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 code/freshgate/tufrepo.py
+2026-12-10 19:50:47 env BEFORE captured (rc=0)
+2026-12-10 19:50:47 order (Random(20261209)): 1:D 1:PG 1:PT
+2026-12-10 19:50:57 block b00_D_a1 n=200 err=0 p50=1084.500us p99=1963.200us load_mean=23.7 (3.5s)
+2026-12-10 19:51:13 block b01_PG_a1 n=200 err=0 p50=2585.100us p99=4087.900us load_mean=29.7 (10.4s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 200} calls=200
+2026-12-10 19:51:29 block b02_PT_a1 n=200 err=0 p50=2618.800us p99=4107.700us load_mean=24.4 (10.2s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=200
+2026-12-10 19:51:29 blocks with err > 0 or failure: []
+2026-12-10 19:51:29 measurement loop done in 0.7 min
+2026-12-10 19:51:32 env AFTER captured (rc=0)
+2026-12-10 19:51:32 measurement status: done
+2026-12-10 19:51:32 bootstrap 10000 replicates in 0.1s
+2026-12-10 19:51:32 aggregation written: results.csv blocks.csv summary.csv overhead.csv
+2026-12-10 19:51:32 END done

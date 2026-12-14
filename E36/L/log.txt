@@ -1,0 +1,35 @@
+P7-E036 part L start 2026-12-11T01:55:32 (wall clock, bookkeeping only)
+python 3.10.11 · run_l.py sha256 86a23088b0047d45c48f6937a3c72250b221425293256ed96eb8ca3201616481 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+freshgate __init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e ok
+freshgate baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 ok
+freshgate canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 ok
+freshgate catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b ok
+freshgate core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b ok
+freshgate crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 ok
+freshgate e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 ok
+freshgate evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 ok
+freshgate harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 ok
+freshgate link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c ok
+freshgate registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 ok
+freshgate sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 ok
+freshgate script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 ok
+done lambda 0.2 rev0 0: rows 5 catch-up rows 27  (28 s)
+done lambda 0.2 rev0 1000: rows 5 catch-up rows 27  (28 s)
+done lambda 0.2 rev0 10000: rows 5 catch-up rows 27  (32 s)
+done lambda 1 rev0 0: rows 5 catch-up rows 27  (34 s)
+done lambda 1 rev0 1000: rows 5 catch-up rows 27  (35 s)
+done lambda 1 rev0 10000: rows 5 catch-up rows 27  (37 s)
+done lambda 0.2 rev0 100000: rows 5 catch-up rows 27  (61 s)
+done lambda 1 rev0 100000: rows 5 catch-up rows 27  (66 s)
+done lambda 10 rev0 0: rows 5 catch-up rows 27  (85 s)
+done lambda 10 rev0 1000: rows 5 catch-up rows 27  (87 s)
+done lambda 10 rev0 10000: rows 5 catch-up rows 27  (88 s)
+done lambda 10 rev0 100000: rows 5 catch-up rows 27  (109 s)
+check L-chk-1 cert bytes = Registry._sign_event          n    360 pass    360 ok 1
+check L-chk-2 CRL bytes = Registry._sign_event           n    360 pass    360 ok 1
+check L-chk-3 range bytes = Registry.handle              n    348 pass    348 ok 1
+check L-chk-4 additive list length = full list           n     60 pass     60 ok 1
+check L-chk-5 additive range length = full range         n     36 pass     36 ok 1
+check L-chk-6 additive deny in state = full state        n     60 pass     60 ok 1
+rows 60 catch-up rows 324 K* rows 12
+P7-E036 part L end 2026-12-11T01:57:22 (elapsed 109 s, bookkeeping)

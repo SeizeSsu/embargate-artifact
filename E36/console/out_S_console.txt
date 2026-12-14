@@ -1,0 +1,50 @@
+﻿P7-E036 part S start 2026-12-11T02:01:54 (wall clock, bookkeeping only)
+python 3.10.11 numpy 2.2.6 · run_s.py sha256 6300cf594e409f95d28db387bd463243c94a760384d34916060474a83744433b · sim_e036.py sha256 e72adf289362a2f22dcd6de75b8c844653b760dfda6df8027158e613439b7eb2 · config sha256 803b6748f302e7f81d4c3a826a0628cc20cb53f580e82697ea06441cff275032
+file canon ../ref/E018/code/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 ok
+file cum_e018 ../ref/E018/sims/cum_e018.py sha256 d711445168760e7a98473410c68f50b38df99ed44b4adb26e999796946c722f5 ok
+file e014_config ../ref/E014/config.yaml sha256 dd930ad4e67679d9b2ee26c27d84cc55f26ee379b1c03a35b376237866a9c356 ok
+file e018_config ../ref/E018/config.yaml sha256 d40969c341f5272438560337a35ff23717de082efae7dc78dfced99756bed314 ok
+file e018_results ../ref/E018/results.csv sha256 cbbd8dff400f6fd13c1dbfca4e851da1a71e9db78a66803098d843cd4e89402b ok
+file e018_run ../ref/E018/run.py sha256 6ee7e61e520ee13e80a5eac73d9a450719e5de68a98a5d4d1e4005dbaf8f29bb ok
+file sim_e018 ../ref/E018/sims/sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 ok
+pass 1: 16/192 tasks (159 s)
+pass 1: 32/192 tasks (242 s)
+pass 1: 48/192 tasks (290 s)
+pass 1: 64/192 tasks (319 s)
+pass 1: 80/192 tasks (352 s)
+pass 1: 96/192 tasks (470 s)
+pass 1: 112/192 tasks (544 s)
+pass 1: 128/192 tasks (589 s)
+pass 1: 144/192 tasks (617 s)
+pass 1: 160/192 tasks (650 s)
+pass 1: 176/192 tasks (693 s)
+pass 1: 192/192 tasks (720 s)
+pass 2 (결정성 점검, seeds 1-20): 192 tasks (784 s)
+results.csv rows 153600 · results_pass2_d36.csv rows 15360
+check R-36-S rev0=0 rows = E018 results.csv S(seq)/X(chain,crn) same key, all columns except part                    n   38400 pass   38400 ok 1 
+check I-36-1 rev0>0 rows = rev0=0 row on all decision/request/time columns (42 columns)                              n  115200 pass  115200 ok 1 
+check I-36-2 bytes(rev0) per response kind = prediction from the rev0=0 run's keys + 4-1 table                       n  115200 pass  115200 ok 1 
+check I-36-3 N1_run <= L + d - 2 (theta = 0) every run                                                               n  153600 pass  153600 ok 1 
+check obs ver_n_warm = v_total (verified-body counter aligned with Sim.ver)                                          n  153600 pass  153600 ok 1 
+check 결정성 점검 part S seeds 1-20 second pass: rows byte-identical (sha256 0bf7131f530aaa66 / 0bf7131f530aaa66)           n       1 pass       1 ok 1 
+check accounting: first-attempt ok = planned                                                                         n  153600 pass  153600 ok 1 
+accounting {'planned': 153600, 'first_ok': 153600, 'first_fail': 0, 'retry_ok': 0, 'retry_fail': 0}
+fig seq rev0      0 chain 8623.7-61744.5  e 10692.2-73263.3  ratio 0.805806-0.848385 (48 cells)
+fig seq rev0   1000 chain 8751.0-95295.4  e 2359565.4-16142206.6  ratio 0.003707-0.005948 (48 cells)
+fig seq rev0  10000 chain 8793.4-392900.5  e 23499482.4-160763090.6  ratio 0.000374-0.002462 (48 cells)
+fig seq rev0 100000 chain 8835.8-3390591.7  e 234898652.6-1606971931.4  ratio 0.000038-0.002126 (48 cells)
+fig crn rev0      0 chain 8623.7-61716.1  e 10692.2-73075.3  ratio 0.803093-0.846836 (48 cells)
+fig crn rev0   1000 chain 8751.0-94075.9  e 2359565.4-16101822.8  ratio 0.003694-0.005856 (48 cells)
+fig crn rev0  10000 chain 8793.4-380022.5  e 23499482.4-160360946.6  ratio 0.000373-0.002375 (48 cells)
+fig crn rev0 100000 chain 8835.8-3260169.4  e 234898652.6-1602952184.4  ratio 0.000037-0.002039 (48 cells)
+verdict invalid (5절): valid (checks.csv ok column: 1,1,1,1,1,1,1)
+verdict H15 ratio_bytes <= 0.1 in every (cell, rev0 >= 10^3, delay model): 성립 (ratio.csv ratio_bytes over 288 (cell, delay, rev0>0) rows: min 0.000037 max 0.005948; rows > 0.1: none; seed-level max (report only) 0.020507)
+verdict pair seq N2: chain point > e: 26/48 cells (max N2_diff 0.009806; class 높다 0; pair_ci.csv rev0 0)
+verdict pair seq requests: chain point > e: 26/48 cells (max req_rel 0.026250; class 높다 0)
+verdict pair seq N3: chain point > e: 26/48 cells (max N3_rel 0.026753; class 높다 0)
+verdict  seq rev0 = 0: chain bytes > e: 0/48 cells (ratio.csv rev0 0 ratio_bytes min 0.805806 max 0.848385)
+verdict pair crn N2: chain point > e: 18/48 cells (max N2_diff 0.011377; class 높다 0; pair_ci.csv rev0 0)
+verdict pair crn requests: chain point > e: 12/48 cells (max req_rel 0.023624; class 높다 0)
+verdict pair crn N3: chain point > e: 10/48 cells (max N3_rel 0.024032; class 높다 0)
+verdict  crn rev0 = 0: chain bytes > e: 0/48 cells (ratio.csv rev0 0 ratio_bytes min 0.803093 max 0.846836)
+P7-E036 part S end 2026-12-11T02:15:18 (elapsed 804 s, bookkeeping)

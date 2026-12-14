@@ -1,0 +1,68 @@
+P7-E017 start 2026-11-18T17:55:20 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 06e6c9ee2c73562fd8b66b5f97558bc934b2a9c0d0b9548e7d880776118d6176
+config.yaml sha256 7e1a9dd2014e02e323fb756cd3c278af64c8b0adf996e2e4389a286da0558b06
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]
+../P7-E004b/results.csv sha256 463f387d4b371d93ce6c6d923d927e1fc1e27ef5850f531b7770dc62a118d49f (expected 463f387d4b371d93ce6c6d923d927e1fc1e27ef5850f531b7770dc62a118d49f)
+../P7-E004b/results_extra.csv sha256 208a00418c7bc41f515e85b4b62927f73de84a81c29d03a9dd85d8a3f40f18d8 (expected 208a00418c7bc41f515e85b4b62927f73de84a81c29d03a9dd85d8a3f40f18d8)
+../P7-E004b/summary.csv sha256 e0d5cbd49c9e3dd42e837c5a69c682086790aae43b7196a04c0162bd4146c47a (expected e0d5cbd49c9e3dd42e837c5a69c682086790aae43b7196a04c0162bd4146c47a)
+../P7-E004b/ci.csv sha256 2cdee61a451b6bfc94e2513d1055a18c2e3548a9b39dbab56a52ec88332a8764 (expected 2cdee61a451b6bfc94e2513d1055a18c2e3548a9b39dbab56a52ec88332a8764)
+../P7-E004b/compare.csv sha256 9baf8cc2c97b2f67c756b881d102f4373d489fa91d5f48d3020ae288af126ee4 (expected 9baf8cc2c97b2f67c756b881d102f4373d489fa91d5f48d3020ae288af126ee4)
+../P7-E004b/h4.csv sha256 cd78805ecce1974380a6a1c8ed4485b63dd25f6cac5d19e7b277b54877f5d04e (expected cd78805ecce1974380a6a1c8ed4485b63dd25f6cac5d19e7b277b54877f5d04e)
+../P7-E004b/h3.csv sha256 949bc4df5d4976992c59c37ecca0f390cb41f1b1196865989161c63c037c2c2f (expected 949bc4df5d4976992c59c37ecca0f390cb41f1b1196865989161c63c037c2c2f)
+../P7-E004b/crossover.csv sha256 7dec39c405e32add20ae4b64f92747a4456db5e1ab7ef543e5b3936325abebb9 (expected 7dec39c405e32add20ae4b64f92747a4456db5e1ab7ef543e5b3936325abebb9)
+../P7-E004b/fig_n3_vs_g.csv sha256 5fa412c411ecfe6ebcd7daeaf9f2f25319e3745bf99057f58d6434b4075d4bc7 (expected 5fa412c411ecfe6ebcd7daeaf9f2f25319e3745bf99057f58d6434b4075d4bc7)
+tasks 28000 (cells 20 x methods 7 x seeds 200); workers 8
+progress 2000/28000 (2026-11-18T17:56:46, wall-clock bookkeeping only)
+progress 4000/28000 (2026-11-18T17:57:34, wall-clock bookkeeping only)
+progress 6000/28000 (2026-11-18T17:57:55, wall-clock bookkeeping only)
+progress 8000/28000 (2026-11-18T17:58:09, wall-clock bookkeeping only)
+progress 10000/28000 (2026-11-18T17:58:14, wall-clock bookkeeping only)
+progress 12000/28000 (2026-11-18T17:58:18, wall-clock bookkeeping only)
+progress 14000/28000 (2026-11-18T17:58:20, wall-clock bookkeeping only)
+progress 16000/28000 (2026-11-18T17:58:21, wall-clock bookkeeping only)
+progress 18000/28000 (2026-11-18T17:58:23, wall-clock bookkeeping only)
+progress 20000/28000 (2026-11-18T17:58:23, wall-clock bookkeeping only)
+progress 22000/28000 (2026-11-18T17:58:24, wall-clock bookkeeping only)
+progress 24000/28000 (2026-11-18T17:58:24, wall-clock bookkeeping only)
+progress 26000/28000 (2026-11-18T17:58:25, wall-clock bookkeeping only)
+progress 28000/28000 (2026-11-18T17:58:25, wall-clock bookkeeping only)
+regression check (vs P7-E004b, methods ['P', 'P_od', 'a', 'a_cache', 'b_plus', 'c2'], tolerance 0): rows 24000 (reference rows 24000 / extra 24000); results.csv identical 24000, results_extra.csv identical 24000; reference rows not produced 0; header same -> PASS; by method [rows, results identical, extra identical] {"P": [4000, 4000, 4000], "P_od": [4000, 4000, 4000], "a": [4000, 4000, 4000], "a_cache": [4000, 4000, 4000], "b_plus": [4000, 4000, 4000], "c2": [4000, 4000, 4000]}
+numpy 2.2.6 (bootstrap only)
+invariants: 201 checks, 0 fail
+derived regression (information) summary.csv [rows with method != P_fix]: reference lines 121, E017 lines 121, identical 121 -> SAME
+derived regression (information) ci.csv [rows with method != P_fix]: reference lines 361, E017 lines 361, identical 361 -> SAME
+derived regression (information) compare.csv [rows with versus != P_fix]: reference lines 181, E017 lines 181, identical 181 -> SAME
+derived regression (information) crossover.csv [rows with X != P_fix]: reference lines 17, E017 lines 17, identical 17 -> SAME
+derived regression (information) fig_n3_vs_g.csv [first 24 columns]: reference lines 21, E017 lines 21, identical 21 -> SAME
+derived regression (information) h4.csv [whole file]: reference lines 41, E017 lines 41, identical 41 -> SAME
+derived regression (information) h3.csv [whole file]: reference lines 57, E017 lines 57, identical 57 -> SAME
+crossover ['full', 0, 'P_fix', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P_fix<a', 'P_fix>a']
+crossover ['full', 0, 'P_fix', 'a_cache', 120, 300, 803.8160107457509, 1771.5470285248919, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover ['full', 300, 'P_fix', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P_fix<a', 'P_fix>a']
+crossover ['full', 300, 'P_fix', 'a_cache', 120, 300, 803.8160107457509, 1771.5470285248919, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover ['core', 0, 'P_fix', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P_fix<a', 'P_fix>a']
+crossover ['core', 0, 'P_fix', 'a_cache', 120, 300, 803.8160107457509, 1771.5470285248919, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover ['core', 300, 'P_fix', 'a', 300, 600, 1997.9494729093824, 2005.2840505796682, 3969.4975451791497, 2005.223023085762, 'P_fix<a', 'P_fix>a']
+crossover ['core', 300, 'P_fix', 'a_cache', 120, 300, 803.8160107457509, 1771.5470285248919, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+P_fix cell S01 g 1 r 0 N1 348 N2 0.0 N3_full 10.547415002060216 [10.54248430264836, 10.552227353736523] N3_core 10.547415002060216 held 0 (P: N1 348 N3_full 10.547415002060216 held 0)
+P_fix cell S02 g 1 r 300 N1 348 N2 0.0 N3_full 10.547415002060216 [10.54248430264836, 10.552227353736523] N3_core 10.547415002060216 held 0 (P: N1 348 N3_full 10.547415002060216 held 0)
+P_fix cell S03 g 5 r 0 N1 343 N2 0.0 N3_full 36.80136126298398 [36.75307831210521, 36.84966403773406] N3_core 36.80136126298398 held 0 (P: N1 343 N3_full 36.80136126298398 held 0)
+P_fix cell S04 g 5 r 300 N1 343 N2 0.0 N3_full 36.80136126298398 [36.75307831210521, 36.84966403773406] N3_core 36.80136126298398 held 0 (P: N1 343 N3_full 36.80136126298398 held 0)
+P_fix cell S05 g 10 r 0 N1 332 N2 0.0 N3_full 70.11581102312807 [69.98641710983723, 70.24860611976278] N3_core 70.11581102312807 held 0 (P: N1 332 N3_full 70.11581102312807 held 0)
+P_fix cell S06 g 10 r 300 N1 332 N2 0.0 N3_full 70.11581102312807 [69.98641710983723, 70.24860611976278] N3_core 70.11581102312807 held 0 (P: N1 332 N3_full 70.11581102312807 held 0)
+P_fix cell S07 g 30 r 0 N1 312 N2 0.0 N3_full 203.54216938457955 [202.92966351057638, 204.16663812377703] N3_core 203.54216938457955 held 0 (P: N1 312 N3_full 203.54216938457955 held 0)
+P_fix cell S08 g 30 r 300 N1 312 N2 0.0 N3_full 203.54216938457955 [202.92966351057638, 204.16663812377703] N3_core 203.54216938457955 held 0 (P: N1 312 N3_full 203.54216938457955 held 0)
+P_fix cell S09 g 60 r 0 N1 315 N2 0.0 N3_full 403.4955456215424 [401.74425727314167, 405.3030707040541] N3_core 403.4955456215424 held 0 (P: N1 315 N3_full 403.4955456215424 held 0)
+P_fix cell S10 g 60 r 300 N1 315 N2 0.0 N3_full 403.4955456215424 [401.74425727314167, 405.3030707040541] N3_core 403.4955456215424 held 0 (P: N1 315 N3_full 403.4955456215424 held 0)
+P_fix cell S11 g 120 r 0 N1 295 N2 0.0 N3_full 803.8160107457509 [798.5707684767817, 809.1820872638998] N3_core 803.8160107457509 held 0 (P: N1 295 N3_full 803.8160107457509 held 0)
+P_fix cell S12 g 120 r 300 N1 295 N2 0.0 N3_full 803.8160107457509 [798.5707684767817, 809.1820872638998] N3_core 803.8160107457509 held 0 (P: N1 295 N3_full 803.8160107457509 held 0)
+P_fix cell S13 g 300 r 0 N1 289 N2 0.0 N3_full 1997.9494729093824 [1977.1071800208117, 2018.2170645563906] N3_core 1997.9494729093824 held 0 (P: N1 289 N3_full 1997.9494729093824 held 0)
+P_fix cell S14 g 300 r 300 N1 289 N2 0.0 N3_full 1997.9494729093824 [1977.1071800208117, 2018.2170645563906] N3_core 1997.9494729093824 held 0 (P: N1 289 N3_full 1997.9494729093824 held 0)
+P_fix cell S15 g 600 r 0 N1 284 N2 0.0 N3_full 3969.4975451791497 [3913.894324853229, 4026.9167593917236] N3_core 3969.4975451791497 held 0 (P: N1 284 N3_full 3969.4975451791497 held 0)
+P_fix cell S16 g 600 r 300 N1 284 N2 0.0 N3_full 3969.4975451791497 [3913.894324853229, 4026.9167593917236] N3_core 3969.4975451791497 held 0 (P: N1 284 N3_full 3969.4975451791497 held 0)
+P_fix cell S17 g 1200 r 0 N1 301 N2 0.0 N3_full 7948.959313879302 [7785.289899610735, 8117.056498985368] N3_core 7948.959313879302 held 0 (P: N1 301 N3_full 7948.959313879302 held 0)
+P_fix cell S18 g 1200 r 300 N1 301 N2 0.0 N3_full 7948.959313879302 [7785.289899610735, 8117.056498985368] N3_core 7948.959313879302 held 0 (P: N1 301 N3_full 7948.959313879302 held 0)
+P_fix cell S19 g 3000 r 0 N1 301 N2 0.0 N3_full 20121.789780248873 [19497.178040020524, 20776.38053581192] N3_core 20121.789780248873 held 0 (P: N1 301 N3_full 20121.789780248873 held 0)
+P_fix cell S20 g 3000 r 300 N1 301 N2 0.0 N3_full 20121.789780248873 [19497.178040020524, 20776.38053581192] N3_core 20121.789780248873 held 0 (P: N1 301 N3_full 20121.789780248873 held 0)
+regression: PASS; invariant failures 0; attempt failures 0, missing runs 0
+P7-E017 end 2026-11-18T17:58:30 (wall-clock bookkeeping only)

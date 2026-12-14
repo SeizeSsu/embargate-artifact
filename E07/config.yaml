@@ -1,0 +1,36 @@
+# E07 configuration. Values copied from 02_설계.md v1
+# (확정, 저자 결정) 8절 계획표 E07 행 · 4-2 · 4-3 · 7절 불변식.
+# Format: JSON subset of YAML ('#' lines are comments, stripped by run.py; no PyYAML needed).
+# Data: none (exhaustive enumeration, no external data file, so no sha256).
+# Seeds: none. The check is exhaustive and deterministic; no random number is drawn.
+# Logical integer ticks only (no wall-clock metric, 공통 규칙 5).
+# processes = 1: run.py runs every task sequentially in one process (attempt 3, 2026-11-12;
+# attempt 2 with multiprocessing.Pool(13) failed on Windows, see aborted_2026-11-11/).
+# Delta / rho are not fixed by the design row for E07 -> README "구현 선택".
+# explicit_budget_states: 2-host tau-tasks whose exact product count is <= this are also
+# enumerated explicitly and must match the product counts exactly (README "구현 선택").
+{
+  "run_id": "P7-E007",
+  "design_doc": "02_설계.md",
+  "design_version": "v1 (확정 2026-11-11, 저자 결정); 시간 모델·d·N1·fail-closed = 01_B02_사전등록.md 2·5절",
+  "seeds": [],
+  "repeats": 1,
+  "methods": ["P", "P_od", "P_q"],
+  "hosts": [1, 2],
+  "epochs": [1, 2, 3, 4],
+  "L": [3, 5],
+  "d": [0, 1, 2],
+  "delay_domain": "integer delta in [0, d], every value at every fetch",
+  "Delta_rule": "L + max(d grid) = L + 2",
+  "rho": 1,
+  "call_choices": "per host per tick: no call | call with revoked definition h0 | call with evasion definition h2 (only t >= tau+1)",
+  "tau_range": "every integer tau in [0, E*L - 1]",
+  "properties": {
+    "N1_sync": "allowed call with h0 at time a >= tau: a - tau < L + d (all methods)",
+    "N1_failclosed": "allowed call with h0 at time a >= tau: a - tau <= Delta (all methods)",
+    "H5_h2_window": "P_q only: allowed call with h2 at time a: a - tau < L + d"
+  },
+  "selftest_mutants": ["P_od_lag1", "P_od_nomat"],
+  "processes": 1,
+  "explicit_budget_states": 2000000
+}

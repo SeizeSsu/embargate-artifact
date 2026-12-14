@@ -1,0 +1,183 @@
+p7-e008-reference-servers@ ../P7-E008\_env\node
++-- @modelcontextprotocol/server-everything@2.1.0
+| +-- @modelcontextprotocol/node@2.1.2
+| | +-- @hono/node-server@2.1.8
+| | | `-- hono@4.13.18 deduped
+| | +-- @modelcontextprotocol/server@2.4.0 deduped
+| | `-- hono@4.13.18
+| +-- @modelcontextprotocol/server-legacy@2.4.0
+| | +-- @modelcontextprotocol/core@2.4.0
+| | | `-- zod@4.6.7 deduped
+| | +-- content-type@1.0.5
+| | +-- cors@2.8.6 deduped
+| | +-- express-rate-limit@8.7.4
+| | | +-- debug@4.4.3 deduped
+| | | +-- express@5.3.0 deduped
+| | | `-- ip-address@10.7.6
+| | +-- express@5.3.0 deduped
+| | +-- pkce-challenge@5.0.1
+| | +-- raw-body@3.0.2
+| | | +-- bytes@3.1.2
+| | | +-- http-errors@2.0.1 deduped
+| | | +-- iconv-lite@0.7.3
+| | | | `-- safer-buffer@2.1.2
+| | | `-- unpipe@1.0.0
+| | `-- zod@4.6.7 deduped
+| +-- @modelcontextprotocol/server@2.4.0
+| | +-- @modelcontextprotocol/core@2.4.0 deduped
+| | `-- zod@4.6.7 deduped
+| +-- cors@2.8.6
+| | +-- object-assign@4.1.1
+| | `-- vary@1.1.2
+| +-- express@5.3.0
+| | +-- accepts@2.0.0
+| | | +-- mime-types@3.0.2 deduped
+| | | `-- negotiator@1.1.0
+| | |   `-- content-type@2.1.0
+| | +-- body-parser@2.4.0
+| | | +-- bytes@3.1.2 deduped
+| | | +-- content-type@2.1.0
+| | | +-- debug@4.4.3 deduped
+| | | +-- http-errors@2.0.1 deduped
+| | | +-- iconv-lite@0.7.3 deduped
+| | | +-- on-finished@2.4.2 deduped
+| | | +-- qs@6.17.1 deduped
+| | | +-- raw-body@3.0.2 deduped
+| | | `-- type-is@2.1.0 deduped
+| | +-- content-disposition@2.0.1
+| | +-- content-type@2.1.0
+| | +-- cookie-signature@1.2.2
+| | +-- cookie@0.7.2
+| | +-- debug@4.4.3
+| | | `-- ms@2.1.3
+| | +-- depd@2.0.0
+| | +-- encodeurl@2.0.3
+| | +-- escape-html@1.0.3
+| | +-- etag@1.8.1
+| | +-- finalhandler@2.1.1
+| | | +-- debug@4.4.3 deduped
+| | | +-- encodeurl@2.0.3 deduped
+| | | +-- escape-html@1.0.3 deduped
+| | | +-- on-finished@2.4.2 deduped
+| | | +-- parseurl@1.3.3 deduped
+| | | `-- statuses@2.0.2 deduped
+| | +-- fresh@2.0.0
+| | +-- http-errors@2.0.1
+| | | +-- depd@2.0.0 deduped
+| | | +-- inherits@2.0.4
+| | | +-- setprototypeof@1.2.0
+| | | +-- statuses@2.0.2 deduped
+| | | `-- toidentifier@1.0.1
+| | +-- merge-descriptors@2.0.0
+| | +-- mime-types@3.0.2
+| | | `-- mime-db@1.54.0
+| | +-- on-finished@2.4.2
+| | | `-- ee-first@1.1.1
+| | +-- once@1.4.0
+| | | `-- wrappy@1.0.2
+| | +-- parseurl@1.3.3
+| | +-- proxy-addr@2.0.8
+| | | +-- forwarded@0.2.0
+| | | `-- ipaddr.js@1.9.1
+| | +-- qs@6.17.1
+| | | +-- es-define-property@1.0.1
+| | | `-- side-channel@1.1.1
+| | |   +-- es-errors@1.3.0
+| | |   +-- object-inspect@1.13.4
+| | |   +-- side-channel-list@1.0.1
+| | |   | +-- es-errors@1.3.0 deduped
+| | |   | `-- object-inspect@1.13.4 deduped
+| | |   +-- side-channel-map@1.0.1
+| | |   | +-- call-bound@1.0.4
+| | |   | | +-- call-bind-apply-helpers@1.0.2
+| | |   | | | +-- es-errors@1.3.0 deduped
+| | |   | | | `-- function-bind@1.1.2 deduped
+| | |   | | `-- get-intrinsic@1.3.0 deduped
+| | |   | +-- es-errors@1.3.0 deduped
+| | |   | +-- get-intrinsic@1.3.0
+| | |   | | +-- call-bind-apply-helpers@1.0.2 deduped
+| | |   | | +-- es-define-property@1.0.1 deduped
+| | |   | | +-- es-errors@1.3.0 deduped
+| | |   | | +-- es-object-atoms@1.1.2
+| | |   | | | `-- es-errors@1.3.0 deduped
+| | |   | | +-- function-bind@1.1.2
+| | |   | | +-- get-proto@1.0.1
+| | |   | | | +-- dunder-proto@1.0.1
+| | |   | | | | +-- call-bind-apply-helpers@1.0.2 deduped
+| | |   | | | | +-- es-errors@1.3.0 deduped
+| | |   | | | | `-- gopd@1.2.0 deduped
+| | |   | | | `-- es-object-atoms@1.1.2 deduped
+| | |   | | +-- gopd@1.2.0
+| | |   | | +-- has-symbols@1.1.0
+| | |   | | +-- hasown@2.0.4
+| | |   | | | `-- function-bind@1.1.2 deduped
+| | |   | | `-- math-intrinsics@1.1.0
+| | |   | `-- object-inspect@1.13.4 deduped
+| | |   `-- side-channel-weakmap@1.0.2
+| | |     +-- call-bound@1.0.4 deduped
+| | |     +-- es-errors@1.3.0 deduped
+| | |     +-- get-intrinsic@1.3.0 deduped
+| | |     +-- object-inspect@1.13.4 deduped
+| | |     `-- side-channel-map@1.0.1 deduped
+| | +-- range-parser@1.3.0
+| | +-- router@2.2.0
+| | | +-- debug@4.4.3 deduped
+| | | +-- depd@2.0.0 deduped
+| | | +-- is-promise@4.0.0
+| | | +-- parseurl@1.3.3 deduped
+| | | `-- path-to-regexp@8.4.2
+| | +-- send@1.2.1
+| | | +-- debug@4.4.3 deduped
+| | | +-- encodeurl@2.0.3 deduped
+| | | +-- escape-html@1.0.3 deduped
+| | | +-- etag@1.8.1 deduped
+| | | +-- fresh@2.0.0 deduped
+| | | +-- http-errors@2.0.1 deduped
+| | | +-- mime-types@3.0.2 deduped
+| | | +-- ms@2.1.3 deduped
+| | | +-- on-finished@2.4.2 deduped
+| | | +-- range-parser@1.3.0 deduped
+| | | `-- statuses@2.0.2 deduped
+| | +-- serve-static@2.2.1
+| | | +-- encodeurl@2.0.3 deduped
+| | | +-- escape-html@1.0.3 deduped
+| | | +-- parseurl@1.3.3 deduped
+| | | `-- send@1.2.1 deduped
+| | +-- statuses@2.0.2
+| | +-- type-is@2.1.0
+| | | +-- content-type@2.1.0
+| | | +-- media-typer@1.1.1
+| | | `-- mime-types@3.0.2 deduped
+| | `-- vary@1.1.2 deduped
+| +-- jszip@3.10.2
+| | +-- lie@3.3.0
+| | | `-- immediate@3.0.6
+| | +-- pako@1.0.11
+| | +-- readable-stream@2.3.8
+| | | +-- core-util-is@1.0.3
+| | | +-- inherits@2.0.4 deduped
+| | | +-- isarray@1.0.0
+| | | +-- process-nextick-args@2.0.1
+| | | +-- safe-buffer@5.1.2
+| | | +-- string_decoder@1.1.1
+| | | | `-- safe-buffer@5.1.2 deduped
+| | | `-- util-deprecate@1.0.2
+| | `-- setimmediate@1.0.5
+| `-- zod@4.6.7
++-- @modelcontextprotocol/server-filesystem@2.1.0
+| +-- @modelcontextprotocol/server@2.4.0 deduped
+| +-- diff@8.0.4
+| +-- glob@13.0.7
+| | +-- minimatch@10.2.6 deduped
+| | +-- minipass@7.1.3
+| | `-- path-scurry@2.0.2
+| |   +-- lru-cache@11.5.3
+| |   `-- minipass@7.1.3 deduped
+| +-- minimatch@10.2.6
+| | `-- brace-expansion@5.0.13
+| |   `-- balanced-match@4.0.4
+| `-- zod@4.6.7 deduped
+`-- @modelcontextprotocol/server-memory@2.0.1
+  +-- @modelcontextprotocol/server@2.4.0 deduped
+  `-- zod@4.6.7 deduped
+

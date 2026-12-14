@@ -1,0 +1,351 @@
+{
+ "run_id": "P7-E032",
+ "nature": "POST HOC sensitivity analysis; observation only, no verdict; the registered H11 verdict is P7-E029's and is not changed",
+ "prereg": "01_B08a_사후민감도.md v1 (등록 커밋 61a8cad7) 2절 변경 1 · 3절 · 4절; 결정  , . POST HOC sensitivity analysis (added after the P7-E029 results were seen); not a preregistered analysis; no verdict",
+ "valid": true,
+ "invalid_reasons": [],
+ "checks": {
+  "V-1": true,
+  "V-2": {
+   "pass": true,
+   "equal": 25200,
+   "rows": 25200
+  },
+  "V-3": {
+   "pass": true,
+   "equal": 5400,
+   "rows": 5400
+  },
+  "V-4": {
+   "pass": true,
+   "checks": 226,
+   "failures": 0
+  },
+  "V-5": true,
+  "V-6": "determinism rerun outside this process (README, v6_determinism.txt)"
+ },
+ "classification_rule": "per (main cell, method in ['EF_M2mr', 'EF_M2ma']): confirmed if delta_E032 <= 0.5 * delta_E029; overall = confirmed / not confirmed if all agree, else mixed",
+ "classification_overall": "end-of-horizon effect confirmed",
+ "classification_by_method": {
+  "EF_M2mr": [
+   "confirmed"
+  ],
+  "EF_M2ma": [
+   "confirmed"
+  ]
+ },
+ "classification_cells": [
+  {
+   "cell": "E-r0-c",
+   "method": "EF_M2mr",
+   "delta_E029": 0.009614060713451902,
+   "delta_E032": 0.0008859781977527283,
+   "half_delta_E029": 0.004807030356725951,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r0-c",
+   "method": "EF_M2ma",
+   "delta_E029": 0.009602088035103894,
+   "delta_E032": 0.0008740055194047184,
+   "half_delta_E029": 0.004801044017551947,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r0-x",
+   "method": "EF_M2mr",
+   "delta_E029": 0.009614060713451902,
+   "delta_E032": 0.0008859781977527283,
+   "half_delta_E029": 0.004807030356725951,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r0-x",
+   "method": "EF_M2ma",
+   "delta_E029": 0.009602088035103894,
+   "delta_E032": 0.0008740055194047184,
+   "half_delta_E029": 0.004801044017551947,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r60-c",
+   "method": "EF_M2mr",
+   "delta_E029": 0.009614060713451902,
+   "delta_E032": 0.0008859781977527283,
+   "half_delta_E029": 0.004807030356725951,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r60-c",
+   "method": "EF_M2ma",
+   "delta_E029": 0.009602088035103894,
+   "delta_E032": 0.0008740055194047184,
+   "half_delta_E029": 0.004801044017551947,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r60-x",
+   "method": "EF_M2mr",
+   "delta_E029": 0.009614060713451902,
+   "delta_E032": 0.0008859781977527283,
+   "half_delta_E029": 0.004807030356725951,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r60-x",
+   "method": "EF_M2ma",
+   "delta_E029": 0.009602088035103894,
+   "delta_E032": 0.0008740055194047184,
+   "half_delta_E029": 0.004801044017551947,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r300-c",
+   "method": "EF_M2mr",
+   "delta_E029": 0.009614060713451902,
+   "delta_E032": 0.0008859781977527283,
+   "half_delta_E029": 0.004807030356725951,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r300-c",
+   "method": "EF_M2ma",
+   "delta_E029": 0.009602088035103894,
+   "delta_E032": 0.0008740055194047184,
+   "half_delta_E029": 0.004801044017551947,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r300-x",
+   "method": "EF_M2mr",
+   "delta_E029": 0.009614060713451902,
+   "delta_E032": 0.0008859781977527283,
+   "half_delta_E029": 0.004807030356725951,
+   "label": "confirmed"
+  },
+  {
+   "cell": "E-r300-x",
+   "method": "EF_M2ma",
+   "delta_E029": 0.009602088035103894,
+   "delta_E032": 0.0008740055194047184,
+   "half_delta_E029": 0.004801044017551947,
+   "label": "confirmed"
+  }
+ ],
+ "H11_formula_applied_to_E032": {
+  "rule": "|N2_nq(M2 variant) - N2_nq(EF)| > eps2 = 0.01",
+  "cells": [
+   {
+    "cell": "E-r0-c",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r0-c",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r0-c",
+    "method": "EF_M2mr",
+    "N2_nq": 0.0008859781977527283,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008859781977527283,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r0-c",
+    "method": "EF_M2ma",
+    "N2_nq": 0.0008740055194047184,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008740055194047184,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r0-x",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r0-x",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r0-x",
+    "method": "EF_M2mr",
+    "N2_nq": 0.0008859781977527283,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008859781977527283,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r0-x",
+    "method": "EF_M2ma",
+    "N2_nq": 0.0008740055194047184,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008740055194047184,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r60-c",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r60-c",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r60-c",
+    "method": "EF_M2mr",
+    "N2_nq": 0.0008859781977527283,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008859781977527283,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r60-c",
+    "method": "EF_M2ma",
+    "N2_nq": 0.0008740055194047184,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008740055194047184,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r60-x",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r60-x",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r60-x",
+    "method": "EF_M2mr",
+    "N2_nq": 0.0008859781977527283,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008859781977527283,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r60-x",
+    "method": "EF_M2ma",
+    "N2_nq": 0.0008740055194047184,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008740055194047184,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r300-c",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r300-c",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r300-c",
+    "method": "EF_M2mr",
+    "N2_nq": 0.0008859781977527283,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008859781977527283,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r300-c",
+    "method": "EF_M2ma",
+    "N2_nq": 0.0008740055194047184,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008740055194047184,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r300-x",
+    "method": "EF_M2r",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r300-x",
+    "method": "EF_M2a",
+    "N2_nq": 0.0,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r300-x",
+    "method": "EF_M2mr",
+    "N2_nq": 0.0008859781977527283,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008859781977527283,
+    "observation": "would not exceed eps2"
+   },
+   {
+    "cell": "E-r300-x",
+    "method": "EF_M2ma",
+    "N2_nq": 0.0008740055194047184,
+    "N2_nq_EF": 0.0,
+    "diff": 0.0008740055194047184,
+    "observation": "would not exceed eps2"
+   }
+  ],
+  "max_abs_diff": 0.0008859781977527283
+ },
+ "accounting": {
+  "runs_planned_S": 25200,
+  "first_attempt_failures": 0,
+  "retry_ok": 0,
+  "missing": 0,
+  "excluded": 0
+ },
+ "e032_diff_changed_rows": 673,
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261111,
+  "unit": "seed",
+  "ci_low_pct": 2.5,
+  "ci_high_pct": 97.5,
+  "paired": "same resample matrix for every compared pair"
+ },
+ "eps2": 0.01,
+ "eps3": 0.1
+}

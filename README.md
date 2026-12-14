@@ -4,7 +4,7 @@ Code, configurations, seeds, environment records, and result files for the paper
 
 > **EmbarGate: Propagating MCP Tool Revocations to Connected AI Agents** (submitted to IEEE Access).
 
-Status: prepared for release, not yet published. The repository name and DOI are still open (see "Open items" below).
+Archive DOI: to be added
 
 ## What the paper is about
 
@@ -14,11 +14,11 @@ A Model Context Protocol (MCP) server can change a tool definition after a user 
 - the false-block rate of legitimate calls (`N_block`),
 - registry queries plus signature verifications per 1,000 calls (`N_cost`).
 
-EmbarGate is a per-call gate. It checks definition hashes against a signed, expiring denylist and uses chained epoch certificates with catch-up. The paper compares it with baselines adapted from the MCPS Internet-Draft and The Update Framework (TUF). The evaluation uses discrete-event simulations with a logical clock, a logical-clock implementation (`freshgate`), and a transparent proxy in front of three unmodified MCP host frameworks. All windows and costs are logical ticks and counts. None of the released runs measures wall-clock time of the proxy.
+EmbarGate is a per-call gate. It checks definition hashes against a signed, expiring denylist and uses chained epoch certificates with catch-up. The paper compares it with baselines adapted from the MCPS Internet-Draft and The Update Framework (TUF). The evaluation uses discrete-event simulations with a logical clock, a logical-clock implementation (`freshgate`), a transparent proxy in front of three unmodified MCP host frameworks, and a small set of wall-clock measurements on one machine (E27, E35, E37, E38).
 
 ## Layout
 
-One folder per run, named by its run identifier. The folder names are the identifiers in Table `p7:tab:accounting` (appendix "Run accounting") of the paper.
+One folder per run. The folder names are the run identifiers of the run-accounting table (Table "Run Accounting" in the supplementary material of the paper).
 
 ```
 embargate-artifact/
@@ -26,74 +26,79 @@ embargate-artifact/
   LICENSE          MIT license (code)
   LICENSE-DATA     CC BY 4.0 notice (data)
   MANIFEST.csv     path, size, sha256 of every released file
-  P7-E003/ ... P7-E032/   one folder per run
+  E03/ ... E39/    one folder per run in the accounting table
+  E04b/ E08/ E08d/ E08e/   input runs that listed runs read (see below)
 ```
 
-Each run folder usually has:
+Each run folder has a `README.md` (run name, rerun command, inputs, outputs, then the original run notes), the run code (`run.py`, often with `code/` and `sims/`), `config.yaml` (all settings and seeds), the environment record (`env.txt`), the result files (`results.csv`, `summary.csv`, other `*.csv`, `verdict.md`), the run log (`log.txt`, `stdout_*.txt`), and usually `재현.md`, the record of an independent rerun (in Korean). `*.diff` files show the run code against the run it was copied from.
 
-| File | Content |
-|---|---|
-| `README.md` | run description, rerun command, implementation choices (most run READMEs are in Korean) |
-| `run.py` (+ `code/`, `sims/`) | run code; `sims/` holds the simulator copy used by the run |
-| `config.yaml` | all settings, cells, methods, seeds |
-| `env.txt`, `env/`, `requirements*.txt` | the recorded environment (`python --version`, `pip freeze`, OS, CPU) |
-| `results.csv`, `summary.csv`, other `*.csv` | per-run results and aggregated values |
-| `verdict.md`, `log.txt`, `stdout_*.txt` | run verdict and run log |
-| `재현.md` | independent reproduction report (Korean) |
-| `*.diff` | diff of the run code against the run it was copied from |
+Many scripts read a sibling run through a relative path such as `../E18/`, so keep the run folders side by side.
 
-The folders keep their sibling layout. Many run scripts read a sibling run with a relative path such as `../P7-E008/...`, so do not move the run folders.
+## Runs
 
-## Runs and where the paper uses them
+Names follow the run-accounting table of the paper.
 
-Labels are the LaTeX labels of the manuscript. "Comment-level" means that the manuscript source cites the run as the provenance of a value or a design statement, but the run is not listed in the run accounting table.
-
-| Run | What it is | Where in the paper |
+| Run | Name in the paper | Rerun command (from the run folder) |
 |---|---|---|
-| P7-E003 | Baseline simulation on the 16-cell grid, two counting rules, baselines (a)–(d) | Sec. `p7:sec:eval:grid`, Table `p7:tab:grid`, Table `p7:tab:accounting` |
-| P7-E004b | Call-interval sweep with the epoch-certificate model and catch-up (Alg. 2) | Sec. `p7:sec:design:registry` (comment-level) |
-| P7-E006 | Evasion simulation with the quarantine variant P_q | Sec. `p7:sec:eval:neardup`, Sec. `p7:sec:discussion:threat`, Table `p7:tab:accounting` |
-| P7-E008 | Implementation fidelity (`freshgate`, K1–K8) and end-to-end runs with real MCP servers, logical clock | Sec. `p7:sec:eval:impl`, App. `p7:app:canon`, App. `p7:app:protocol` (comment-level) |
-| P7-E008d | Fault-injection diagnostic cells D06 and D16 | Sec. `p7:sec:eval:setup` (comment-level) |
-| P7-E008e | Timestamp-expiry correction of the (b+) simulator | Sec. `p7:sec:eval:grid` (comment-level) |
-| P7-E009b | Variant-P framework integration through the proxy | Sec. `p7:sec:eval:variantp`, Table `p7:tab:frameworks`, Table `p7:tab:accounting` |
-| P7-E011b | Simulation of baseline (b+) with the TUF reuse rule and expiry correction | Sec. `p7:sec:eval:grid`, Table `p7:tab:grid`, Table `p7:tab:accounting` |
-| P7-E013 | Cumulative grid simulation, EmbarGate (P_fix) | Sec. `p7:sec:eval:grid`, Sec. `p7:sec:eval:variantp`, Table `p7:tab:grid`, Table `p7:tab:accounting` |
-| P7-E014 | Cache-age reading simulation, cumulative | App. `p7:app:reading`, Sec. `p7:sec:eval:reading`, Table `p7:tab:readings`, Table `p7:tab:accounting` |
-| P7-E015 | First agreement check, implementation vs. simulator | Sec. `p7:sec:eval:impl`, Table `p7:tab:security`, Table `p7:tab:accounting` |
-| P7-E016 | Second agreement check (catch-up reference model) | Sec. `p7:sec:eval:impl`, Table `p7:tab:accounting` |
-| P7-E017 | Call-rate sweep for EmbarGate (P_fix) | Sec. `p7:sec:eval:rate`, Figure `p7:fig:rate`, Table `p7:tab:accounting` |
-| P7-E018 | Chained simulation: main evaluation and implementation runs | App. `p7:app:chain`, Sec. `p7:sec:eval:grid`, Table `p7:tab:grid`, Sec. `p7:sec:eval:impl`, Table `p7:tab:accounting` |
-| P7-E019 | EmbarGate framework integration (preliminary), 3 frameworks / 4 configurations | Sec. `p7:sec:eval:frameworks`, Sec. `p7:sec:eval:cache`, App. `p7:app:frameworks`, App. `p7:app:accounting` |
-| P7-E020 | Workload and scale sweep | App. `p7:app:load`, Table `p7:tab:load`, Table `p7:tab:accounting` |
-| P7-E021 | Adversarial tests T1 and T2: replay, restart, reordering | App. `p7:app:adversarial`, Table `p7:tab:adversarial`, Table `p7:tab:accounting` |
-| P7-E022 | Adversarial test T3: registry outage | App. `p7:app:adversarial`, Table `p7:tab:adversarial`, Table `p7:tab:accounting` |
-| P7-E023-r2 | Adversarial test T5: definition variants | App. `p7:app:canon`, Table `p7:tab:variants`, Table `p7:tab:adversarial`, Table `p7:tab:accounting` |
-| P7-E024 | Adversarial test T6: concurrent calls | App. `p7:app:adversarial`, Table `p7:tab:adversarial`, Table `p7:tab:accounting` |
-| P7-E025 | Statistics recount (no new runs; reads P7-E013, E014, E016, E018) | App. `p7:app:stats`, Table `p7:tab:n1dist`, Table `p7:tab:accounting` |
-| P7-E026 | Adversarial test T4: fixed clock offset | App. `p7:app:adversarial`, App. `p7:app:residual`, Table `p7:tab:adversarial`, Table `p7:tab:accounting` |
-| P7-E027 | Microbenchmark of single operations: computation time of one gate operation, one process on one machine | Sec. `p7:sec:eval:opcost`, App. `p7:app:accounting`, Table `p7:tab:accounting` |
-| P7-E028 | Recount of requests per 1,000 calls (no new runs; reads P7-E020 part C and P7-E018 parts S, C, I) | Figure `p7:fig:opcost`, App. `p7:app:accounting`, Table `p7:tab:accounting` |
-| P7-E029 | Near-duplicate republication simulation (+ rerun of P7-E006) | Sec. `p7:sec:eval:neardup`, Tables `p7:tab:neardup`, `p7:tab:neardupall`, `p7:tab:neardupextra`, `p7:tab:neardupaux`, `p7:tab:neardupauxhold`, App. `p7:app:neardupall` |
-| P7-E030 | Pre-hash normalization test (M1) | App. `p7:app:canon`, Table `p7:tab:normalization`, Sec. `p7:sec:eval:neardup` |
-| P7-E032 | Post hoc sensitivity analysis of P7-E029 (not pre-registered) | App. `p7:app:posthoc`, Table `p7:tab:posthoc` |
+| E03 | Baseline simulation (main paper, Section V-B) | `python run.py --config config.yaml` |
+| E07 | Bounded exhaustive check of a small model (supplementary material) | `python run.py --config config.yaml` (standard library only, no randomness) |
+| E06 | Earlier evasion simulation; rerun byte for byte within E29 (main paper, Section V-J) | `PYTHONIOENCODING=utf-8 python run.py --config config.yaml` |
+| E09b | Variant-P framework integration | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B unit_test_f1.py`, then `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` (`--resume`, `--aggregate-only`) |
+| E11b | Simulation of (b+) (main paper, Section V-B) | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` |
+| E13 | Cumulative grid simulation (main paper, Section V-B) | `python run.py --config config.yaml` |
+| E14 | Cache-age reading simulation, cumulative | `python run.py --config config.yaml` |
+| E15 | First agreement check (main paper, Section V-F) | `python -B run.py --config config.yaml` with the E08 venv; aggregate only: `python -B run.py --aggregate-only` |
+| E16 | Second agreement check (main paper, Section V-F) | `python -B run.py --config config.yaml` |
+| E17 | Call-rate sweep (main paper, Section V-D) | `PYTHONIOENCODING=utf-8 python -B run.py --config config.yaml` |
+| E18 | Chained simulation: main evaluation and implementation runs | implementation part first: `cd impl && PYTHONUTF8=1 ../../E08/_env/venv/Scripts/python.exe -B jobs.py --workers 10`, then `python -B run.py --config config.yaml` |
+| E19 | EmbarGate framework integration, preliminary (main paper, Section V-H) | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` (`--resume`, `--aggregate-only`, `--pre-only`); recount that treats the interrupted first attempt as a failed first attempt: `python recount_d14.py .` (writes the `*_recount.*` files) |
+| E20 | Workload and scale sweep | `python -B make_sims.py`, then `python -B run.py --config config.yaml` |
+| E21 | Replay tests T1 and T2: replay, restart, reordering | `../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` |
+| E22 | Outage simulation T3 | `python run.py --config config.yaml`; part C: `python make_sim_e022c.py && python run_partC.py --config config.yaml` |
+| E23 | Definition-variant test T5 | `../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml --out rerun`, then `../E08/_env/venv/Scripts/python.exe -B run.py --compare . rerun` |
+| E24 | Concurrent-call test T6 | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` (P0 check only: `--p0-only`) |
+| E25 | Statistics recount (no new runs; inputs from E13, E14, E16, and E18) | `python -B run.py --config config.yaml` |
+| E26 | Clock-offset simulation T4 | `python run.py --config config.yaml` |
+| E27 | Microbenchmark of single operations (main paper, Section V-E) | `../E08/_env/venv/Scripts/python.exe run.py --config config.yaml --out attemptN`, then `../E08/_env/venv/Scripts/python.exe analyze.py --out attemptN` (released results: `attempt1/`; re-analysis only: `analyze.py --out attempt1`) |
+| E28 | Recount of requests per 1,000 calls (main paper, Fig. 5; no new runs) | `python -I run.py --config config.yaml` (reads `../E20/` and `../E18/`) |
+| E29 | Near-duplicate republication simulation (main paper, Section V-J) | `python run.py --config config.yaml` |
+| E30 | Normalization test | `../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml --out rerun`, then `../E08/_env/venv/Scripts/python.exe -B run.py --compare . rerun` |
+| E32 | Post hoc sensitivity analysis, added after the results of E29 were seen | `PYTHONIOENCODING=utf-8 python -B run.py --config config.yaml` (reads `../E29/`) |
+| E33 | Periodic re-fetch of tool lists behind host frameworks (main paper, Section V-I) | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` (continue: `--resume`; aggregation only: `--aggregate-only`) |
+| E34 | Lost range responses and gate-state restarts (main paper, Section V-G) | `../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` |
+| E35 | Round trip through the proxy (main paper, Section V-E) | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` (harness check only: `--smoke`; recompute csv files from `blocks/*.json`: `--aggregate-only`) |
+| E36 | Large initial denylists (main paper, Section V-K) | scripts are in `code/`; in order: `p0_checks.py`, `run_l.py --config config.yaml --out out/L`, `run_s.py ... --out out/S`, `run_o.py ... --out out/O`, `run_v.py ... --mode vs|vo|cmp --out out/V` (E08 venv for L, O and V-S/V-O; system Python with numpy for S and the V comparison). They read byte copies of E14/E18/E34 files from `../ref/` (paths in `config.yaml`); see "Run notes" |
+| E37 | Wall-clock runs with a shared registry (main paper, Section V-E) | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml --phase p0`, then `--phase main`, `--phase aggregate` (reproduction sample: `--phase repro --out repro`) |
+| E38 | Round trips with concurrent calls (main paper, Section V-E) | after the E37 P0 phase has written `../E37/kappa_decision.json`: `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml --calibrate`, then `--smoke`, then `python -B run.py --config config.yaml` (`--repro`, `--aggregate-only`) |
+| E39 | Delta lists and TUF-style metadata (main paper, Section V-L) | `p0_39.py`, `run_l39.py`, `run_s39.py`, `run_o39.py`, `run_v39.py --mode vs|vo|vl`, `run_w39.py`, `analyse39.py`, each with `--config config.yaml --out out/<part>` (full command line in "Run notes"). They read byte copies of E14/E18/E26/E34/E36 files from `../ref/` and `../e036/` (paths in `config.yaml`) |
 
-## Reproduction status
+Input runs that are not in the accounting table but are read by listed runs:
 
-Each run was rerun independently and compared with the released values. The verdicts below come from the authors' run ledger.
+| Run | What it is | Rerun command (from the run folder) |
+|---|---|---|
+| E04b | Call-interval sweep with the epoch-certificate model and catch-up (input of E06, E11b, E17; not in the accounting table) | `PYTHONIOENCODING=utf-8 python run.py --config config.yaml` |
+| E08 | Implementation fidelity (`freshgate`) and end-to-end runs with real MCP servers, logical clock; holds the pinned environment files used by the implementation runs (not in the accounting table) | `PYTHONUTF8=1 _env/venv/Scripts/python.exe run.py --config config.yaml` (per mode: `--modes direct` etc.; aggregate only: `--aggregate-only`). Create `_env/` first, see the top-level README |
+| E08d | Fault-injection diagnostic cells D06 and D16 (input of E15; not in the accounting table) | `python -B precheck.py`, then `python -B run.py --config config.yaml` with the E08 venv; aggregate only: `python -B run.py --aggregate-only` |
+| E08e | Timestamp-expiry correction of the (b+) simulator (input of E11b; not in the accounting table) | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` |
 
-- **P7-E003 to P7-E026 (except E027 and E028), P7-E029, P7-E030, P7-E032:** reproduced. The rerun matched the reported values within the registered tolerance (tolerance 0 for simulations and logical-clock runs).
-- **P7-E027: partial reproduction.** 20 of 556 timing statistics fell outside the registered tolerance; all 19 shape checks and all 18 byte-size checks matched. The ledger records the verdict as a mismatch, with these deviations from the design: the restore step of operation (e4) (implementation choice E27-07; the registered text restores only `ek`, the implementation also restores the denylist and expiry), the `deny.discard` step of operation (f), and the out-of-tolerance statistics, for example the p50 of (d) ALLOW at |R| = 10 (942.7 ns on rerun against 1149.7 ns originally). Following the registration (section 3-10 of the B07 registration), the paper uses only the statistics within tolerance and reports the shape, not the absolute time, of (d) and (d-log). The first rerun was invalid (control-block ratio K-T4 1.1105 above 1.10); the second rerun was valid. Timing values depend on the machine; see `P7-E027/env.txt` (its list of running processes is removed for privacy; the process counts are kept). The raw timing samples of the released attempt are included (`attempt1/samples/*.csv.gz`, 142 files), so `analyze.py --out attempt1` re-analyzes the released attempt without a new measurement.
-- **P7-E028: outputs byte-identical on rerun (error 0).** The ledger verdict is still a mismatch, because of a deviation from the registered formula: the registered value `excess_req` is NA for the five methods of P7-E020, for baseline (e) of P7-E018, and in the first-attempt accounting. The run computes `excess_req` only for the chained-certificate methods (implementation choice E28-01 to E28-07 in its README). After seeing the results, the authors changed one registered check (relative difference ≤ 1e-9 replaced by a match of the original output format); App. `p7:app:accounting` of the paper reports this change.
+- `E04b` is read by E06 (regression inputs), E08, E11b (simulation tasks), and E17 (configuration source and regression inputs).
+- `E08` holds the pinned environment (`env/requirements*.txt`, `env/package*.json`, `env/pip_freeze_*.txt`) and the `freshgate` implementation that the implementation and framework runs copy; most of them call the interpreter `../E08/_env/venv/Scripts/python.exe`.
+- `E08d` is read by E15 (regression inputs and simulator copies) and E08e; `E08e` is read by E11b (corrected simulator).
+
+`VENV` in the commands above stands for `../E08/_env/venv/Scripts/python.exe`. Seeds are fixed in each `config.yaml`. A rerun overwrites the result files in the run folder; copy the folder first if you want to compare outputs with the released files.
+
+## Run identifiers inside files
+
+The runs were made under internal identifiers of the form `P7-E0NN`. The public identifier drops the prefix `P7-` and the leading zero (`P7-E003` is E03, `P7-E004b` is E04b); `P7-E023-r2` is E23. Folder paths, code comments, configuration paths, and documentation use the public identifiers. Logs, data files, and labels that the programs write keep the internal form, so that a rerun reproduces the released files byte for byte. Other identifiers that appear (E01, E02, E04, E05, E08b, E08c, E09, E11, E12, E23-attempt1) are development runs that are not released. References to one withheld development run are replaced by `[withheld run]`.
 
 ## Environment
 
 - Python 3.10 (all runs used CPython 3.10.11 on Windows 11, x86-64).
-- Simulation-only runs (E003, E004b, E006, E013, E014, E017, E022, E025, E026, E028, E029, E032 and the `sims/` parts of other runs) use the standard library plus `numpy==2.2.6` for bootstraps. Several `env.txt` files also list `scipy==1.15.3` and `pandas==2.3.3`.
-- Implementation and framework runs (E008, E008d, E008e, E009b, E011b, E015, E016, E018 impl part, E019, E021, E023-r2, E024, E027, E030) use a fixed virtual environment that the run scripts expect at `P7-E008/_env/venv` (and `P7-E008/_env/venv_lc` for the LangChain configuration). The virtual environments are not included. Recreate them from the pinned files in `P7-E008/env/`:
+- Simulation-only runs use the standard library plus `numpy==2.2.6` for bootstraps. Several `env.txt` files also list `scipy==1.15.3` and `pandas==2.3.3`.
+- Implementation, framework, and timing runs use a fixed virtual environment at `E08/_env/venv` (and `E08/_env/venv_lc` for the LangChain configuration). The virtual environments are not included. Recreate them from the pinned files in `E08/env/`:
 
 ```
-cd P7-E008
+cd E08
 py -3.10 -m venv _env/venv
 _env/venv/Scripts/python -m pip install -r env/requirements.txt
 py -3.10 -m venv _env/venv_lc
@@ -102,54 +107,31 @@ _env/venv_lc/Scripts/python -m pip install -r env/requirements_lc.txt
 
 `env/requirements.txt` pins `mcp==2.3.0`, `cryptography==50.0.2`, `starlette==1.7.0`, `uvicorn==0.54.0`, `httpx==0.28.1`, `anyio==4.16.0`, `pydantic==2.14.3`, `tuf==7.0.1`, `mcp-server-git==2026.10.28`, `mcp-server-time==2026.10.28`, `openai-agents==0.24.0`, `pydantic-ai-slim[mcp]==2.54.0`. `env/requirements_lc.txt` pins `langchain-mcp-adapters==0.3.1` and `mcp==1.30.0`. The full frozen lists are `env/pip_freeze_venv.txt` and `env/pip_freeze_venv_lc.txt`.
 
-- The reference MCP servers for P7-E008 are Node packages (`@modelcontextprotocol/server-filesystem` 2.1.0, `server-memory` 2.0.1, `server-everything` 2.1.0; Node v24). Install them with `npm ci` from `P7-E008/env/package.json` and `package-lock.json` into `P7-E008/_env/node`.
+- The reference MCP servers for E08 are Node packages (`@modelcontextprotocol/server-filesystem` 2.1.0, `server-memory` 2.0.1, `server-everything` 2.1.0; Node v24). Install them with `npm ci` from `E08/env/package.json` and `package-lock.json` into `E08/_env/node`.
 - No run uses external services or the network (loopback only). No run needs a GPU.
+- Several later runs (E33 to E39) were run from a local copy of the run folders, with the venv recreated from the E08 records; their run notes give the local paths as `<home>/...`. E36 and E39 read byte copies of files of earlier runs from `../ref/` and `../e036/` (paths in their `config.yaml`); create these folders from the released run folders before a rerun.
 
-The scripts were run on Windows. Commands below use the paths that the run READMEs give; on Linux or macOS replace `Scripts/python.exe` with `bin/python`. Set `PYTHONUTF8=1` (or `PYTHONIOENCODING=utf-8`), because some outputs contain Korean text.
+The scripts were run on Windows. On Linux or macOS replace `Scripts/python.exe` with `bin/python`. Set `PYTHONUTF8=1` (or `PYTHONIOENCODING=utf-8`), because some outputs contain Korean text.
 
-## How to rerun each run
+## Reproduction records
 
-Run each command inside the run folder. The commands are taken from each run's `README.md`. `VENV` means `../P7-E008/_env/venv/Scripts/python.exe`.
+Each run was rerun independently and compared with the released values; `재현.md` in the run folder is the record (in Korean). For two runs the record notes a deviation that the paper reports:
 
-| Run | Command (from the run folder) |
-|---|---|
-| P7-E003 | `python run.py --config config.yaml` |
-| P7-E004b | `PYTHONIOENCODING=utf-8 python run.py --config config.yaml` |
-| P7-E006 | `PYTHONIOENCODING=utf-8 python run.py --config config.yaml` |
-| P7-E008 | `PYTHONUTF8=1 _env/venv/Scripts/python.exe run.py --config config.yaml` (per mode: `--modes direct` etc.; aggregate only: `--aggregate-only`) |
-| P7-E008d | `python -B precheck.py`, then `python -B run.py ...` with the E008 venv; aggregate only: `python -B run.py --aggregate-only` (see run README) |
-| P7-E008e | `PYTHONUTF8=1 VENV -B run.py --config config.yaml` |
-| P7-E009b | `PYTHONUTF8=1 VENV -B unit_test_f1.py`, then `PYTHONUTF8=1 VENV -B run.py --config config.yaml` (`--resume`, `--aggregate-only`) |
-| P7-E011b | `PYTHONUTF8=1 VENV -B run.py --config config.yaml` |
-| P7-E013 | `python run.py --config config.yaml` |
-| P7-E014 | `python run.py --config config.yaml` |
-| P7-E015 | `python -B run.py ...` with the E008 venv (see run README); aggregate only: `python -B run.py --aggregate-only` |
-| P7-E016 | `python -B run.py --config config.yaml` |
-| P7-E017 | `PYTHONIOENCODING=utf-8 python -B run.py --config config.yaml` |
-| P7-E018 | `python -B run.py --config config.yaml` |
-| P7-E019 | `PYTHONUTF8=1 VENV -B run.py --config config.yaml` (`--resume`, `--aggregate-only`, `--pre-only`) |
-| P7-E020 | `python -B make_sims.py`, then `python -B run.py --config config.yaml` |
-| P7-E021 | `VENV -B run.py --config config.yaml` |
-| P7-E022 | `python run.py --config config.yaml`; part C: `python make_sim_e022c.py && python run_partC.py --config config.yaml` |
-| P7-E023-r2 | `VENV -B run.py --config config.yaml --out rerun`, then `VENV -B run.py --compare . rerun` |
-| P7-E024 | `PYTHONUTF8=1 VENV -B run.py --config config.yaml` (P0 check only: `--p0-only`) |
-| P7-E025 | `python -B run.py --config config.yaml` |
-| P7-E026 | `python run.py --config config.yaml` |
-| P7-E027 | `VENV run.py --config config.yaml --out attemptN`, then `VENV analyze.py --out attemptN` (released results: `attempt1/`) |
-| P7-E028 | `python -I run.py --config config.yaml` (reads `../P7-E020/` and `../P7-E018/`) |
-| P7-E029 | `python run.py --config config.yaml` |
-| P7-E030 | `VENV -B run.py --config config.yaml --out rerun`, then `VENV -B run.py --compare . rerun` |
-| P7-E032 | `PYTHONIOENCODING=utf-8 python -B run.py --config config.yaml` (reads `../P7-E029/`) |
+- **E27 (microbenchmark): partial reproduction.** 20 of 556 timing statistics fell outside the registered tolerance; all 19 shape checks and all 18 byte-size checks matched. The paper uses only the statistics within tolerance and reports the shape, not the absolute time, of operations (d) and (d-log). Timing values depend on the machine; see `E27/env.txt` (its list of running processes is removed for privacy; the process counts are kept). The raw timing samples of the released attempt are included (`attempt1/samples/*.csv.gz`), so `analyze.py --out attempt1` re-analyzes the released attempt without a new measurement.
+- **E28 (recount): outputs byte-identical on rerun.** The registered value `excess_req` is not defined for the five methods of E20, for baseline (e) of E18, and in the first-attempt accounting; the run computes it only for the chained-certificate methods (implementation choices in its README). After seeing the results, the authors changed one registered check (relative difference at most 1e-9 replaced by a match of the original output format); the supplementary material reports this change.
 
-Seeds are fixed in each `config.yaml` (most grids use seeds 1–200; implementation and framework runs use script seeds 1–30). A rerun overwrites the result files in the run folder; copy the folder first if you want to compare outputs with the released files.
+## Raw logs
 
-## Known limitations of this package
+Raw per-run logs are not in this repository. They are in the separate archive `embargate-rawlogs-v1.zip` (DOI to be added). It holds the `parts/` folders (compressed per-run event logs, `*.jsonl.gz`, and per-run records) of E08, E08d, E09b, E15, E18 (`impl/parts/`), E19, and E21, and a file list `rawlogs_MANIFEST.csv` (path, size, sha256). The archive was built before the folders were renamed and uses the internal folder names: after unzipping, move `P7-E008/parts` to `E08/parts`, `P7-E008d/parts` to `E08d/parts`, `P7-E009b/parts` to `E09b/parts`, `P7-E015/parts` to `E15/parts`, `P7-E018/impl/parts` to `E18/impl/parts`, `P7-E019/parts` to `E19/parts`, and `P7-E021/parts` to `E21/parts`. With these, `--aggregate-only` of these runs works, and E16 can read the E15 implementation logs.
 
-1. **Raw per-run logs are not in this repository.** Raw logs are archived separately on Zenodo (DOI to be added). The archive `embargate-rawlogs-v1.zip` holds the `parts/` folders (compressed per-run event logs, `*.jsonl.gz`, and per-run records) of P7-E008, P7-E008d, P7-E009b, P7-E015, P7-E018 (`impl/parts/`), P7-E019, and P7-E021, with the same relative paths as here, and a file list `rawlogs_MANIFEST.csv` (path, size, sha256). Unzip it into the root of this repository. With it, `--aggregate-only` of these runs works, and P7-E016 can read the P7-E015 implementation logs. P7-E008e also needs the logs of P7-E008b, an unreleased development run, so its P7-E008b part cannot run from the released files. Not archived: the reproducers' `repro/` folders, the pickled work caches of P7-E011b (`work/*.pkl`), interrupted or aborted attempts, and the virtual environments. A full rerun regenerates all logs.
-2. **Some regression checks read runs that are not released.** These are earlier development runs (not reproduced or superseded): `P7-E003` and `P7-E006` read `../P7-E002/`; `P7-E004b` reads `../P7-E004/`; `P7-E008d`, `P7-E008e`, `P7-E011b`, and `P7-E020` reference `../P7-E011/` (and `P7-E008e` also `../P7-E008b/`); `P7-E009b` references `../P7-E009/`; `P7-E013` and `P7-E022` reference `../P7-E012/`; `P7-E020` and `P7-E026` reference `../P7-E005/`. These checks compare a new run with its predecessor. They will report missing inputs in this package. The released results files do not change.
-3. **Path and host-name redaction.** In copied text files, absolute local paths were replaced by relative paths (`../`) or by the placeholders `<home>` and `<workspace>`, and the machine host name by `<hostname>`. These edits touch logs, `env.txt` files, one diff header, and two `config.yaml` entries that record the interpreter path (`P7-E011b/config.yaml`, `P7-E011b/e011_copy/config.yaml`). sha256 values that a run's README or log records for such a file can therefore differ from the released copy. Code files (`*.py`) were not changed, except as noted next. Docstrings in evlog.py were edited after the runs; code sha256 values recorded in run notes may differ for that file only. In the reproduction notes (`재현.md`), temporary working-folder paths were replaced by `<scratch>`.
-4. **Internal notes.** Many run READMEs, `재현.md` (reproduction report), `대장행.md` (ledger row), and log lines are in Korean and refer to design documents and decision IDs (for example `02_설계.md`, `P7-34 = A`, `D-P7M-12`) that are not part of this package. References to one withheld development run were replaced by `[withheld run]`.
-5. Timing values in logs are records of the run, not results. The paper reports no wall-clock results from these runs.
+Not released: the per-run `parts/` folders of E33 and E37; the folders of the independent reruns (`repro/`, `repro_indep/`), including the reproduction samples of E37 and E38; the pickled work caches of E11b (`work/*.pkl`); interrupted or aborted attempts (the failed first attempt of E07 is included as `E07/failed_attempt1/`); and the virtual environments. A full rerun regenerates all logs. E34 includes its per-run records without event logs (`parts_no_logs.zip`).
+
+## Edits made for release
+
+1. **Paths, user and host names.** Absolute local paths were replaced by relative paths (`../`) or by the placeholders `<home>`, `<workspace>`, and `<scratch>`; the machine host name by `<hostname>`; lists of running processes in environment records by `[process list removed for privacy]` or `[other]` (the counts are kept).
+2. **Identifiers.** Run identifiers were changed to the public form in documentation, code comments and docstrings, and configuration paths, as described above. File names of E19 that carried an internal label were changed (`*_recount.*`, `framework_pre_synced_venv.json`) together with the paths that refer to them.
+3. **Internal notes.** Run notes and reproduction records cite internal design and registration documents and internal decision labels. The documents are not released; references to internal records and decision labels were removed.
+4. **Hash values.** These edits change the bytes of some code, configuration, and documentation files. Where a configuration file or a script checks the sha256 of such a file before a run, the expected value was updated to the released file. sha256 values written in logs, run notes, and hash lists (`local_copy_sha256*`, `manifest_sha256.csv`, `logs_sha256.txt`) are records of the original run and can differ from the released copies of edited files. Result data files were not changed, except the path, host-name, and label edits above.
 
 ## License
 
@@ -158,9 +140,4 @@ Seeds are fixed in each `config.yaml` (most grids use seeds 1–200; implementat
 
 ## Citation
 
-To be added after publication (paper DOI and Zenodo DOI).
-
-## Open items before publication
-
-- Choose the repository name and create the Zenodo records (this repository and the raw-log archive `embargate-rawlogs-v1.zip`).
-- Review the Korean internal notes.
+To be added after publication (paper DOI and archive DOI).

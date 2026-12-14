@@ -1,0 +1,38 @@
+[2026-11-21T15:01:00] START argv --config config.yaml --out .
+[2026-11-21T15:01:00] run_id P7-E023-r2 | registration 01_B06_사전등록.md v1.2 (commit e04f33e1) section 7 + appendix A + section 0
+[2026-11-21T15:01:00] python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+[2026-11-21T15:01:00] input canon_py copy sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | source sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | registered bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | equal True
+[2026-11-21T15:01:00] input catalog_py copy sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | source sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | registered 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | equal True
+[2026-11-21T15:01:00] canon self-check (E015 run.py 799 probe list): 772 probes, differing 0
+[2026-11-21T15:01:31] mcp 2.3.0 (mcp.types from ../P7-E008\_env\venv\lib\site-packages\mcp\types\__init__.py)
+[2026-11-21T15:01:31] definitions: 23 (F1-F3 + synthetic S00-S19)
+[2026-11-21T15:01:32] pairs 176 | result rows 352 | J prediction mismatches 0 | J-vs-S disagreements 0
+[2026-11-21T15:01:32] output results.csv sha256 33fec4a9e3587f7be4662aba63ee98a4f505f52d6aa1039a937fc121fdb079b6
+[2026-11-21T15:01:32] output summary.csv sha256 dfa23d2a34b9d848e0c5722ad9a03a6c9fc27ec78eaf5c5e87bd91780cae4487
+[2026-11-21T15:01:32] output mismatch_J.csv sha256 fc355281d3168ca6646255ff62788592eac922ea984c3fd39b562a31bcd25ebc
+[2026-11-21T15:01:32] output definitions.csv sha256 45824bbe06fb034ae6acb49005fe71e9e73379bcab6bcc67e61ba28f289009b8
+[2026-11-21T15:01:32] output variant_texts.jsonl sha256 e67bbdc9a4bf5dba2400f5f932b34a62b35179822348a6d5be75449b64b90501
+[2026-11-21T15:01:32] END rc 0
+[2026-11-21T15:01:36] START argv --config config.yaml --out rerun
+[2026-11-21T15:01:36] run_id P7-E023-r2 | registration 01_B06_사전등록.md v1.2 (commit e04f33e1) section 7 + appendix A + section 0
+[2026-11-21T15:01:36] python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+[2026-11-21T15:01:36] input canon_py copy sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | source sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | registered bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | equal True
+[2026-11-21T15:01:36] input catalog_py copy sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | source sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | registered 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | equal True
+[2026-11-21T15:01:36] canon self-check (E015 run.py 799 probe list): 772 probes, differing 0
+[2026-11-21T15:01:49] mcp 2.3.0 (mcp.types from ../P7-E008\_env\venv\lib\site-packages\mcp\types\__init__.py)
+[2026-11-21T15:01:49] definitions: 23 (F1-F3 + synthetic S00-S19)
+[2026-11-21T15:01:49] pairs 176 | result rows 352 | J prediction mismatches 0 | J-vs-S disagreements 0
+[2026-11-21T15:01:49] output results.csv sha256 33fec4a9e3587f7be4662aba63ee98a4f505f52d6aa1039a937fc121fdb079b6
+[2026-11-21T15:01:49] output summary.csv sha256 dfa23d2a34b9d848e0c5722ad9a03a6c9fc27ec78eaf5c5e87bd91780cae4487
+[2026-11-21T15:01:49] output mismatch_J.csv sha256 fc355281d3168ca6646255ff62788592eac922ea984c3fd39b562a31bcd25ebc
+[2026-11-21T15:01:49] output definitions.csv sha256 45824bbe06fb034ae6acb49005fe71e9e73379bcab6bcc67e61ba28f289009b8
+[2026-11-21T15:01:49] output variant_texts.jsonl sha256 e67bbdc9a4bf5dba2400f5f932b34a62b35179822348a6d5be75449b64b90501
+[2026-11-21T15:01:49] END rc 0
+[2026-11-21T15:02:03] START argv --compare . rerun
+[2026-11-21T15:02:03] results.csv run1 33fec4a9e3587f7be4662aba63ee98a4f505f52d6aa1039a937fc121fdb079b6 run2 33fec4a9e3587f7be4662aba63ee98a4f505f52d6aa1039a937fc121fdb079b6 identical True
+[2026-11-21T15:02:03] summary.csv run1 dfa23d2a34b9d848e0c5722ad9a03a6c9fc27ec78eaf5c5e87bd91780cae4487 run2 dfa23d2a34b9d848e0c5722ad9a03a6c9fc27ec78eaf5c5e87bd91780cae4487 identical True
+[2026-11-21T15:02:03] mismatch_J.csv run1 fc355281d3168ca6646255ff62788592eac922ea984c3fd39b562a31bcd25ebc run2 fc355281d3168ca6646255ff62788592eac922ea984c3fd39b562a31bcd25ebc identical True
+[2026-11-21T15:02:03] definitions.csv run1 45824bbe06fb034ae6acb49005fe71e9e73379bcab6bcc67e61ba28f289009b8 run2 45824bbe06fb034ae6acb49005fe71e9e73379bcab6bcc67e61ba28f289009b8 identical True
+[2026-11-21T15:02:03] variant_texts.jsonl run1 e67bbdc9a4bf5dba2400f5f932b34a62b35179822348a6d5be75449b64b90501 run2 e67bbdc9a4bf5dba2400f5f932b34a62b35179822348a6d5be75449b64b90501 identical True
+[2026-11-21T15:02:03] ALL_IDENTICAL True
+[2026-11-21T15:02:03] END rc 0

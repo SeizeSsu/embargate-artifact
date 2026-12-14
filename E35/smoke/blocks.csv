@@ -1,0 +1,4 @@
+block_id,round,pos,cond,attempt,primary,ok,n_meas,err,p50_us,p95_us,p99_us,min_us,max_us,load_mean_pct,load_max_pct,load_samples,reg_req_meas,query_rows_meas,verdict_allow_meas,verdict_other_meas,tool_name,argument_bytes,result_bytes,wall_start,wall_end,wall_seconds
+0,1,1,D,1,1,1,200,0,1084.500,1734.900,1963.200,866.500,2529.700,23.72,24.93,24.14 24.80 23.90 24.93 20.85,,,,,probe_0,16,89,2026-12-10 19:50:56,2026-12-10 19:50:56,3.541
+1,1,2,PG,1,1,1,200,0,2585.100,3654.000,4087.900,2092.800,4141.200,29.72,49.45,25.08 21.29 28.06 24.73 49.45,0,0,200,0,synthetic-0__probe_0,16,89,2026-12-10 19:51:11,2026-12-10 19:51:12,10.36
+2,1,3,PT,1,1,1,200,0,2618.800,3408.600,4107.700,2074.700,4668.900,24.39,25.56,24.95 21.43 25.56 25.36 24.66,0,0,,,synthetic-0__probe_0,16,89,2026-12-10 19:51:27,2026-12-10 19:51:28,10.175

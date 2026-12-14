@@ -1,0 +1,139 @@
+--- P7-E019/code/freshgate/proxy.py	2026-12-10 11:06:18.555536000 +0900
++++ P7-E033/code/freshgate/proxy.py	2026-12-10 11:07:02.021242100 +0900
+@@ -17,10 +17,19 @@
+             Call index (P7-E009b, defect F-1 fix; merged here by P7-E019, B06 3절 P0 ③): the proxy numbers
+             tools/call requests itself in arrival order (assign_call_idx). A test-driver key
+             _meta["io.freshgate/call"], if present, is only compared (counts seq_key_present / seq_key_mismatch).
++Periodic tools/list re-fetch (P7-E033, 01_B09 2-3; allowed changes E33-1 and E33-2; changed lines carry "P7-E033"):
++            freshgate/reset may carry refetch_period = pi (ticks). Off (key absent or null) = the P7-E019 path.
++            E33-1: at every proxy tick t = j * pi (j >= 1, t < T), class SEND, the proxy sends tools/list
++            (`_meta` logical time t) to each upstream server and records latest[name] = (j, upstream name, h, t).
++            Nothing is sent to the host. E33-2: whenever the gate evaluates a call (submission and every
++            re-evaluation of a held call), the decision hash is h of exposed[name] (host list time) or
++            latest[name] (re-fetch time), whichever was recorded later (equal time -> latest); it is put into
++            CallCtx.h before the unchanged gate rule runs. The gate decision rule is not changed.
+ """
+ import argparse
+ import base64
+ import heapq
++import inspect                                           # P7-E033
+ import json
+ import os
+ import sys
+@@ -38,6 +47,7 @@
+ from .ctl import CALL_META, NOW_META, CtlParams, CtlResult, ResetRequest, ctl
+ from .evlog import EventLog
+ from .link import HostLink
++from . import sched as S                                 # P7-E033
+ from .sched import Scheduler
+ 
+ SEP = "__"
+@@ -89,6 +99,11 @@
+         self.submitted = 0
+         self.submitted_ev = anyio.Event()
+         self.queue = []
++        self.refetch_period = None                       # P7-E033: None = off (P7-E019 path)
++        self.latest = {}                                 # P7-E033: name -> (j, upstream name, h, t_r)
++        self.exposed_t = {}                              # P7-E033: name -> host list time t_h
++        self.dech = []                                   # P7-E033: [idx, t, decision h, source] per evaluation
++        self.refetch_log = []                            # P7-E033: one entry per re-fetch tick
+ 
+     def reset(self, p, pk):
+         self.sched = Scheduler()
+@@ -107,6 +122,61 @@
+         self.submitted = 0
+         self.counts = {"lists": 0, "calls": 0, "forwarded": 0, "registry_requests": 0,
+                        "seq_key_present": 0, "seq_key_mismatch": 0}    # P7-E019: as P7-E009b 104-105
++        self.refetch_period = p.get("refetch_period")    # P7-E033
++        self.latest = {}                                 # P7-E033
++        self.exposed_t = {}                              # P7-E033
++        self.dech = []                                   # P7-E033
++        self.refetch_log = []                            # P7-E033
++        if self.refetch_period:                          # P7-E033: E33-2 decision hash at every evaluation
++            self.counts["refetch_requests"] = 0          # P7-E033
++            rule = self.gate.evaluate                    # P7-E033: unchanged gate rule (bound method)
++
++            def evaluate(call, rule=rule):               # P7-E033
++                dh = self.decision_hash(call.origin + SEP + call.name)     # P7-E033
++                if dh is not None:                       # P7-E033
++                    call.h = dh[0]                       # P7-E033
++                self.dech.append([call.idx, self.sched.clock.now, call.h, dh[1] if dh else "none"])   # P7-E033
++                return rule(call)                        # P7-E033
++            self.gate.evaluate = evaluate                # P7-E033 (instance attribute; core/e015 unchanged)
++            j = 1                                        # P7-E033: E33-1 re-fetch ticks j * pi, j >= 1, t < T
++            while j * self.refetch_period < p["consts"]["T"]:     # P7-E033
++                self.sched.at(j * self.refetch_period, S.SEND, self.refetch)   # P7-E033
++                j += 1                                   # P7-E033
++
++    def decision_hash(self, name):                       # P7-E033 (E33-2)
++        e = self.exposed.get(name)
++        lt = self.latest.get(name)
++        if lt is not None and (e is None or lt[3] >= self.exposed_t[name]):
++            return lt[2], "latest"
++        if e is not None:
++            return e[2], "exposed"
++        return None
++
++    async def refetch(self):                             # P7-E033 (E33-1)
++        t = self.sched.clock.now
++        results = [None] * len(self.up)
++
++        async def one(j):
++            results[j] = await self.up[j].list_tools(params=types.PaginatedRequestParams(_meta={NOW_META: t}))
++
++        async with anyio.create_task_group() as tg:
++            for j in range(len(self.up)):
++                tg.start_soon(one, j)
++        nbytes = 0
++        changed = []
++        for j, res in enumerate(results):
++            nbytes += len(json.dumps(res.model_dump(mode="json", by_alias=True, exclude_none=True),
++                                     separators=(",", ":")).encode("utf-8"))
++            for tool in res.tools:
++                d = tool.model_dump(mode="json", by_alias=True, exclude_none=True)
++                name = self.origins[j] + SEP + tool.name
++                h = canon.def_hash(d)
++                prev = self.decision_hash(name)
++                if prev is not None and prev[0] != h:
++                    changed.append(name)
++                self.latest[name] = (j, tool.name, h, t)
++        self.counts["refetch_requests"] += len(self.up)
++        self.refetch_log.append({"t": t, "requests": len(self.up), "bytes": nbytes, "changed": changed})
+ 
+     async def flush(self):
+         while self.queue:
+@@ -120,7 +190,9 @@
+         while q and (q[0][0], q[0][1]) < (t, cls):
+             tt, _c, _n, fn, args = heapq.heappop(q)
+             self.sched.clock.now = tt
+-            fn(*args)
++            r = fn(*args)
++            if inspect.isawaitable(r):                   # P7-E033: re-fetch handler awaits upstream tools/list
++                await r
+             await self.flush()
+         if t > self.sched.clock.now:
+             self.sched.clock.now = t
+@@ -168,8 +240,13 @@
+ 
+             async def on_log(ctx, params):
+                 reg = await st.reg.call({"op": "log"})
+-                return CtlResult(payload={"rows": st.log.rows, "registry_rows": reg["rows"],
+-                                          "registry_requests": reg["requests"], "counts": st.counts})
++                out = {"rows": st.log.rows, "registry_rows": reg["rows"],
++                       "registry_requests": reg["requests"], "counts": st.counts}
++                if st.refetch_period:                    # P7-E033: off -> same payload as P7-E019
++                    out["refetch_period"] = st.refetch_period
++                    out["dech"] = st.dech
++                    out["refetch"] = st.refetch_log
++                return CtlResult(payload=out)
+ 
+             async def on_list_tools(ctx, params):
+                 st.counts["lists"] += 1
+@@ -193,6 +270,7 @@
+                         d2["name"] = name
+                         tools.append(types.Tool.model_validate(d2))
+                 st.exposed = exposed
++                st.exposed_t = {nm: t for nm in exposed}     # P7-E033: host list time t_h
+                 return types.ListToolsResult(tools=tools)
+ 
+             async def on_call_tool(ctx, params):

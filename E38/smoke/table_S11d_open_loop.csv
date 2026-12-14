@@ -1,0 +1,9 @@
+variant,cond,lam_target_per_s,X1_per_s,blocks_used,blocks_first_attempt_ok,real_rate_per_s,real_rate_ratio,lat_open_p50_us,lat_open_p95_us,lat_open_p99_us,lat_open_u_p50_us,lat_open_u_p99_us,saturated_blocks,err_open,unanswered,err,invalid_timer_blocks,defer_n,reg_req_meas
+valid,D,100,430,0,1,,,,,,,,0,0,0,0,1,,
+valid,PT,100,430,0,1,,,,,,,,0,0,0,0,1,0,
+valid,PG,100,430,0,1,,,,,,,,0,0,0,0,1,0,
+valid,PGR,100,430,0,1,,,,,,,,0,0,0,0,1,0,0
+all,D,100,430,1,1,92.50,0.9250,1508.583,4360.506,7040.505,1407.300,6920.800,0,0,0,0,1,,
+all,PT,100,430,1,1,92.50,0.9250,2958.320,7309.112,9255.268,2840.900,9121.100,0,0,0,0,1,0,
+all,PG,100,430,1,1,92.50,0.9250,3115.414,7229.753,8728.294,2892.800,8128.800,0,0,0,0,1,0,
+all,PGR,100,430,1,1,92.50,0.9250,3185.564,8406.671,11493.028,2972.100,11149.400,0,0,0,0,1,0,1

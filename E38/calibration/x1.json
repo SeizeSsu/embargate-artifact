@@ -1,0 +1,12 @@
+{
+ "X1": 430,
+ "thr_per_s": {
+  "D": 1137.6636109590909,
+  "PT": 448.8781636932977,
+  "PG": 433.15321811833127
+ },
+ "lam1": 210,
+ "lam2": 340,
+ "rule": "X1 = min(thr of D, PT, PG at C = 1) rounded down to 10 calls/s; lam = floor(f * X1) to 10 calls/s, f = 0.5, 0.8 (v1.1 V2-2)",
+ "time": "2026-12-11 21:19:30"
+}

@@ -1,0 +1,56 @@
+[2026-12-09T13:12:10] START argv --config config.yaml --out .
+[2026-12-09T13:12:10] run_id P7-E030 | registration 01_B08_사전등록.md v1 (registration commit f1b0777c) sections 0, 3-4, 4, 5, 6, 7, 8; decisions  
+[2026-12-09T13:12:10] python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+[2026-12-09T13:12:10] unicodedata.unidata_version 13.0.0 (expected 13.0.0)
+[2026-12-09T13:12:10] U+200B isspace False | U+00A0 isspace True | TAB isspace True
+[2026-12-09T13:12:10] input canon_py copy sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | source sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | registered bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | equal True
+[2026-12-09T13:12:10] input catalog_py copy sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | source sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | registered 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | equal True
+[2026-12-09T13:12:10] input e023r2_run_py copy sha256 27956d4ff983d8373dc6af5b0b1d1179d9f1767ff971e1829ee4a9c002cb5392 | source sha256 27956d4ff983d8373dc6af5b0b1d1179d9f1767ff971e1829ee4a9c002cb5392 | registered 27956d4ff983d8373dc6af5b0b1d1179d9f1767ff971e1829ee4a9c002cb5392 | equal True
+[2026-12-09T13:12:10] input rt1_results sha256 33fec4a9e3587f7be4662aba63ee98a4f505f52d6aa1039a937fc121fdb079b6 | registered 33fec4a9e3587f7be4662aba63ee98a4f505f52d6aa1039a937fc121fdb079b6 | equal True
+[2026-12-09T13:12:10] input rt1_variant_texts sha256 e67bbdc9a4bf5dba2400f5f932b34a62b35179822348a6d5be75449b64b90501 | registered e67bbdc9a4bf5dba2400f5f932b34a62b35179822348a6d5be75449b64b90501 | equal True
+[2026-12-09T13:12:10] canon self-check (E015 run.py 799 probe list): 772 probes, differing 0
+[2026-12-09T13:12:10] apply_M equals P7-E023-r2 config apply: True
+[2026-12-09T13:12:12] mcp 2.3.0 (mcp.types from ../P7-E008\_env\venv\lib\site-packages\mcp\types\__init__.py)
+[2026-12-09T13:12:12] definitions: 23
+[2026-12-09T13:12:12] RT-1: rows 352 (reference 352) | equal 352 | M text mismatches 0 | pass True
+[2026-12-09T13:12:12] pairs 450 | result rows 900
+[2026-12-09T13:12:12] path J: {"C_merged_M1_misMerge": 0, "C_pairs": 91, "H10_text_side": "holds", "N12_merged_M1_misMerge": 0, "N12_pairs": 2, "N13_merged_M1_known_side_effect": 23, "N13_pairs": 23, "equiv_in_merged_M1": 181, "equiv_in_pairs": 181, "equiv_in_unmerged": 0, "equiv_out_merged_M1": 0, "equiv_out_pairs": 92, "nfc_key_collision_rejects": 0, "parse_or_S_reject_pairs": 0}
+[2026-12-09T13:12:12] path S: {"C_merged_M1_misMerge": 0, "C_pairs": 91, "H10_text_side": "holds", "N12_merged_M1_misMerge": 0, "N12_pairs": 2, "N13_merged_M1_known_side_effect": 23, "N13_pairs": 23, "equiv_in_merged_M1": 181, "equiv_in_pairs": 181, "equiv_in_unmerged": 0, "equiv_out_merged_M1": 0, "equiv_out_pairs": 92, "nfc_key_collision_rejects": 0, "parse_or_S_reject_pairs": 0}
+[2026-12-09T13:12:12] output results.csv sha256 bdbead6fd28e3107834d1ea78a6198071790ec39f3b7d0004a8399356875181f
+[2026-12-09T13:12:12] output summary.csv sha256 e5883e286df81569ff979d82199b68b153449e146f271b162d635f4cfd404482
+[2026-12-09T13:12:12] output h10_text.json sha256 9aa5d750af6cada5dbef2d9acfc117684392048bdbf1df2f195fb3599bebe909
+[2026-12-09T13:12:12] output rt1.csv sha256 726dbf14bf7e8d16e85305d7288471089243cbbab8f80b9663bce9c4034c59fb
+[2026-12-09T13:12:12] output variant_texts.jsonl sha256 c1a29b1c75f6029c4aec1ae8518f5cca594b9cccb33be69fbecee3eeca77a006
+[2026-12-09T13:12:12] END rc 0
+[2026-12-09T13:12:16] START argv --config config.yaml --out rerun
+[2026-12-09T13:12:16] run_id P7-E030 | registration 01_B08_사전등록.md v1 (registration commit f1b0777c) sections 0, 3-4, 4, 5, 6, 7, 8; decisions  
+[2026-12-09T13:12:16] python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+[2026-12-09T13:12:16] unicodedata.unidata_version 13.0.0 (expected 13.0.0)
+[2026-12-09T13:12:16] U+200B isspace False | U+00A0 isspace True | TAB isspace True
+[2026-12-09T13:12:16] input canon_py copy sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | source sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | registered bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 | equal True
+[2026-12-09T13:12:16] input catalog_py copy sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | source sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | registered 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b | equal True
+[2026-12-09T13:12:16] input e023r2_run_py copy sha256 27956d4ff983d8373dc6af5b0b1d1179d9f1767ff971e1829ee4a9c002cb5392 | source sha256 27956d4ff983d8373dc6af5b0b1d1179d9f1767ff971e1829ee4a9c002cb5392 | registered 27956d4ff983d8373dc6af5b0b1d1179d9f1767ff971e1829ee4a9c002cb5392 | equal True
+[2026-12-09T13:12:16] input rt1_results sha256 33fec4a9e3587f7be4662aba63ee98a4f505f52d6aa1039a937fc121fdb079b6 | registered 33fec4a9e3587f7be4662aba63ee98a4f505f52d6aa1039a937fc121fdb079b6 | equal True
+[2026-12-09T13:12:16] input rt1_variant_texts sha256 e67bbdc9a4bf5dba2400f5f932b34a62b35179822348a6d5be75449b64b90501 | registered e67bbdc9a4bf5dba2400f5f932b34a62b35179822348a6d5be75449b64b90501 | equal True
+[2026-12-09T13:12:16] canon self-check (E015 run.py 799 probe list): 772 probes, differing 0
+[2026-12-09T13:12:16] apply_M equals P7-E023-r2 config apply: True
+[2026-12-09T13:12:17] mcp 2.3.0 (mcp.types from ../P7-E008\_env\venv\lib\site-packages\mcp\types\__init__.py)
+[2026-12-09T13:12:17] definitions: 23
+[2026-12-09T13:12:18] RT-1: rows 352 (reference 352) | equal 352 | M text mismatches 0 | pass True
+[2026-12-09T13:12:18] pairs 450 | result rows 900
+[2026-12-09T13:12:18] path J: {"C_merged_M1_misMerge": 0, "C_pairs": 91, "H10_text_side": "holds", "N12_merged_M1_misMerge": 0, "N12_pairs": 2, "N13_merged_M1_known_side_effect": 23, "N13_pairs": 23, "equiv_in_merged_M1": 181, "equiv_in_pairs": 181, "equiv_in_unmerged": 0, "equiv_out_merged_M1": 0, "equiv_out_pairs": 92, "nfc_key_collision_rejects": 0, "parse_or_S_reject_pairs": 0}
+[2026-12-09T13:12:18] path S: {"C_merged_M1_misMerge": 0, "C_pairs": 91, "H10_text_side": "holds", "N12_merged_M1_misMerge": 0, "N12_pairs": 2, "N13_merged_M1_known_side_effect": 23, "N13_pairs": 23, "equiv_in_merged_M1": 181, "equiv_in_pairs": 181, "equiv_in_unmerged": 0, "equiv_out_merged_M1": 0, "equiv_out_pairs": 92, "nfc_key_collision_rejects": 0, "parse_or_S_reject_pairs": 0}
+[2026-12-09T13:12:18] output results.csv sha256 bdbead6fd28e3107834d1ea78a6198071790ec39f3b7d0004a8399356875181f
+[2026-12-09T13:12:18] output summary.csv sha256 e5883e286df81569ff979d82199b68b153449e146f271b162d635f4cfd404482
+[2026-12-09T13:12:18] output h10_text.json sha256 9aa5d750af6cada5dbef2d9acfc117684392048bdbf1df2f195fb3599bebe909
+[2026-12-09T13:12:18] output rt1.csv sha256 726dbf14bf7e8d16e85305d7288471089243cbbab8f80b9663bce9c4034c59fb
+[2026-12-09T13:12:18] output variant_texts.jsonl sha256 c1a29b1c75f6029c4aec1ae8518f5cca594b9cccb33be69fbecee3eeca77a006
+[2026-12-09T13:12:18] END rc 0
+[2026-12-09T13:12:18] START argv --compare . rerun
+[2026-12-09T13:12:18] results.csv run1 bdbead6fd28e3107834d1ea78a6198071790ec39f3b7d0004a8399356875181f run2 bdbead6fd28e3107834d1ea78a6198071790ec39f3b7d0004a8399356875181f identical True
+[2026-12-09T13:12:18] summary.csv run1 e5883e286df81569ff979d82199b68b153449e146f271b162d635f4cfd404482 run2 e5883e286df81569ff979d82199b68b153449e146f271b162d635f4cfd404482 identical True
+[2026-12-09T13:12:18] h10_text.json run1 9aa5d750af6cada5dbef2d9acfc117684392048bdbf1df2f195fb3599bebe909 run2 9aa5d750af6cada5dbef2d9acfc117684392048bdbf1df2f195fb3599bebe909 identical True
+[2026-12-09T13:12:18] rt1.csv run1 726dbf14bf7e8d16e85305d7288471089243cbbab8f80b9663bce9c4034c59fb run2 726dbf14bf7e8d16e85305d7288471089243cbbab8f80b9663bce9c4034c59fb identical True
+[2026-12-09T13:12:18] variant_texts.jsonl run1 c1a29b1c75f6029c4aec1ae8518f5cca594b9cccb33be69fbecee3eeca77a006 run2 c1a29b1c75f6029c4aec1ae8518f5cca594b9cccb33be69fbecee3eeca77a006 identical True
+[2026-12-09T13:12:18] ALL_IDENTICAL True
+[2026-12-09T13:12:18] END rc 0

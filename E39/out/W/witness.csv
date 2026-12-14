@@ -1,0 +1,13 @@
+case,model,method,L,d,theta,k,tau,t_star,tool,version,N1,expected,match,range_requests,held,status
+sim_d10_t+0_P_fix,simulator E026,P_fix,300,10,0,3,601,909,0,23,308,308,1,0,0,ok
+sim_d10_t-10_P_fix,simulator E026,P_fix,300,10,-10,3,601,919,0,23,318,318,1,0,0,ok
+sim_d10_t-60_P_fix,simulator E026,P_fix,300,10,-60,3,601,969,0,23,368,368,1,0,0,ok
+sim_d10_t+10_P_fix,simulator E026,P_fix,300,10,10,3,601,899,0,23,298,298,1,0,0,ok
+sim_d10_t+60_P_fix,simulator E026,P_fix,300,10,60,3,601,849,0,23,248,248,1,0,0,ok
+sim_d60_t+0_P_fix,simulator E026,P_fix,300,60,0,3,601,959,0,23,358,358,1,0,0,ok
+sim_d60_t-10_P_fix,simulator E026,P_fix,300,60,-10,3,601,969,0,23,368,368,1,0,0,ok
+sim_d60_t-60_P_fix,simulator E026,P_fix,300,60,-60,3,601,1019,0,23,418,418,1,0,0,ok
+sim_d60_t+10_P_fix,simulator E026,P_fix,300,60,10,3,601,949,0,23,348,348,1,0,0,ok
+sim_d60_t+60_P_fix,simulator E026,P_fix,300,60,60,3,601,899,0,23,298,298,1,0,0,ok
+impl_d60_t+0_chain,"implementation (K0, cell G15)",RC300,300,60,0,3,601,959,0,23,358,358,1,,0,ok
+impl_d60_t+0_e,"implementation (K0, cell G15)",e,300,60,0,3,601,959,0,23,358,358,1,,0,ok

@@ -1,0 +1,65 @@
+2026-12-10 19:52:54 START P7-E035 MAIN python=3.10.11
+2026-12-10 19:52:54 sha256 6978a42cdd6343ca75a864f1ee973470823b009d17b4402b8f465f704e5d7b27 run.py
+2026-12-10 19:52:54 sha256 fab918c31eff328d66e179bf2bf620672b802f9858adf2aa557aedd6b1a76546 config.yaml
+2026-12-10 19:52:54 sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e env_capture.ps1
+2026-12-10 19:52:54 sha256 9460b55cf4be602a11f5cdfb7163306a8a318528833c22aa87ea388ac48ea267 code/block.py
+2026-12-10 19:52:54 sha256 678d155349cd6aa21c81d6e87848b0eacc0ee849c71235616e6916a6559e6084 code/e035proxy.py
+2026-12-10 19:52:54 sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e code/freshgate/__init__.py
+2026-12-10 19:52:54 sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 code/freshgate/baselines.py
+2026-12-10 19:52:54 sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 code/freshgate/canon.py
+2026-12-10 19:52:54 sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b code/freshgate/catalog.py
+2026-12-10 19:52:54 sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b code/freshgate/core.py
+2026-12-10 19:52:54 sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 code/freshgate/crypto.py
+2026-12-10 19:52:54 sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba code/freshgate/ctl.py
+2026-12-10 19:52:54 sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 code/freshgate/e015.py
+2026-12-10 19:52:54 sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 code/freshgate/evlog.py
+2026-12-10 19:52:54 sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 code/freshgate/harness.py
+2026-12-10 19:52:54 sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c code/freshgate/link.py
+2026-12-10 19:52:54 sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 code/freshgate/proxy.py
+2026-12-10 19:52:54 sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 code/freshgate/registry.py
+2026-12-10 19:52:54 sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f code/freshgate/registry_proc.py
+2026-12-10 19:52:54 sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 code/freshgate/sched.py
+2026-12-10 19:52:54 sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 code/freshgate/script.py
+2026-12-10 19:52:54 sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 code/freshgate/servers.py
+2026-12-10 19:52:54 sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 code/freshgate/session.py
+2026-12-10 19:52:54 sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 code/freshgate/synth_proc.py
+2026-12-10 19:52:54 sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 code/freshgate/tufrepo.py
+2026-12-10 19:52:57 env BEFORE captured (rc=0)
+2026-12-10 19:52:57 order (Random(20261209)): 1:D 1:PG 1:PT 2:D 2:PG 2:PT 3:D 3:PT 3:PG 4:PT 4:D 4:PG 5:PT 5:PG 5:D 6:PT 6:D 6:PG 7:PT 7:PG 7:D 8:PG 8:PT 8:D 9:PG 9:PT 9:D 10:PT 10:D 10:PG
+2026-12-10 19:53:08 block b00_D_a1 n=2000 err=0 p50=1020.300us p99=1934.500us load_mean=33.0 (5.1s)
+2026-12-10 19:53:29 block b01_PG_a1 n=2000 err=0 p50=2454.200us p99=4063.400us load_mean=24.5 (15.3s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 19:53:50 block b02_PT_a1 n=2000 err=0 p50=2457.100us p99=4070.400us load_mean=25.1 (15.4s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 19:54:01 block b03_D_a1 n=2000 err=0 p50=1044.500us p99=2006.200us load_mean=23.7 (5.2s)
+2026-12-10 19:54:22 block b04_PG_a1 n=2000 err=0 p50=2429.900us p99=3869.800us load_mean=25.5 (15.3s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 19:54:43 block b05_PT_a1 n=2000 err=0 p50=2531.000us p99=4218.100us load_mean=23.1 (15.5s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 19:54:54 block b06_D_a1 n=2000 err=0 p50=1028.500us p99=1995.300us load_mean=23.6 (5.0s)
+2026-12-10 19:55:15 block b07_PT_a1 n=2000 err=0 p50=2449.200us p99=4111.100us load_mean=23.5 (15.6s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 19:55:36 block b08_PG_a1 n=2000 err=0 p50=2479.200us p99=4267.200us load_mean=25.5 (15.4s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 19:55:58 block b09_PT_a1 n=2000 err=0 p50=2498.200us p99=4225.100us load_mean=25.7 (15.4s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 19:56:08 block b10_D_a1 n=2000 err=0 p50=1002.000us p99=1669.600us load_mean=27.4 (5.0s)
+2026-12-10 19:56:30 block b11_PG_a1 n=2000 err=0 p50=2497.300us p99=4287.700us load_mean=24.0 (15.4s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 19:56:51 block b12_PT_a1 n=2000 err=0 p50=2508.900us p99=4264.300us load_mean=23.8 (15.3s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 19:57:12 block b13_PG_a1 n=2000 err=0 p50=2463.600us p99=3908.500us load_mean=23.5 (15.5s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 19:57:23 block b14_D_a1 n=2000 err=0 p50=1009.100us p99=1793.800us load_mean=24.4 (5.0s)
+2026-12-10 19:57:44 block b15_PT_a1 n=2000 err=0 p50=2443.300us p99=4042.900us load_mean=25.8 (15.3s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 19:57:55 block b16_D_a1 n=2000 err=0 p50=1019.700us p99=1826.000us load_mean=25.1 (5.0s)
+2026-12-10 19:58:16 block b17_PG_a1 n=2000 err=0 p50=2475.100us p99=4039.000us load_mean=23.7 (15.5s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 19:58:37 block b18_PT_a1 n=2000 err=0 p50=2417.900us p99=3968.900us load_mean=24.4 (15.2s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 19:58:58 block b19_PG_a1 n=2000 err=0 p50=2455.900us p99=3898.800us load_mean=25.4 (15.2s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 19:59:09 block b20_D_a1 n=2000 err=0 p50=1015.300us p99=1693.000us load_mean=26.5 (5.0s)
+2026-12-10 19:59:30 block b21_PG_a1 n=2000 err=0 p50=2470.500us p99=3875.200us load_mean=22.4 (15.4s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 19:59:51 block b22_PT_a1 n=2000 err=0 p50=2509.400us p99=4232.600us load_mean=24.5 (15.4s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 20:00:02 block b23_D_a1 n=2000 err=0 p50=1159.700us p99=2295.900us load_mean=23.4 (5.4s)
+2026-12-10 20:00:23 block b24_PG_a1 n=2000 err=0 p50=2534.900us p99=4301.800us load_mean=29.9 (15.5s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 20:00:45 block b25_PT_a1 n=2000 err=0 p50=2528.300us p99=4314.700us load_mean=28.9 (15.4s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 20:00:55 block b26_D_a1 n=2000 err=0 p50=1024.100us p99=1770.400us load_mean=26.6 (5.0s)
+2026-12-10 20:01:17 block b27_PT_a1 n=2000 err=0 p50=2473.400us p99=4350.800us load_mean=24.7 (15.8s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} calls=2000
+2026-12-10 20:01:28 block b28_D_a1 n=2000 err=0 p50=1022.900us p99=1718.100us load_mean=23.6 (5.0s)
+2026-12-10 20:01:49 block b29_PG_a1 n=2000 err=0 p50=2540.100us p99=3986.700us load_mean=26.7 (15.5s) reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} calls=2000
+2026-12-10 20:01:49 blocks with err > 0 or failure: []
+2026-12-10 20:01:49 measurement loop done in 8.9 min
+2026-12-10 20:01:52 env AFTER captured (rc=0)
+2026-12-10 20:01:52 measurement status: done
+2026-12-10 20:02:10 bootstrap 10000 replicates in 18.1s
+2026-12-10 20:02:10 aggregation written: results.csv blocks.csv summary.csv overhead.csv
+2026-12-10 20:02:10 END done

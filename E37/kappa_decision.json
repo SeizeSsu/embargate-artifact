@@ -1,0 +1,97 @@
+{
+ "rule": "v1.1 V1-4: S1 (G15 seed 1 N 10, full length, kappa 5 ms): L_ev, L_net, L_drv p99 in the judgment window all <= kappa/2 -> kappa 5 ms; else S2 (D06m2 seed 1 N 10) the same; pass -> 5 ms; else 10 ms (E037 and E038 PGR). Only lateness is computed; raw data stay in scratch_dir",
+ "base_kappa_ms": 5.0,
+ "threshold_ms": 2.5,
+ "S1": {
+  "cell": "G15",
+  "seed": 1,
+  "n_hosts": 10,
+  "attempt": 1,
+  "pass": false,
+  "reasons": [
+   "L_ev p99 9.717 ms > kappa/2 2.500 ms",
+   "L_net p99 9.180 ms > kappa/2 2.500 ms",
+   "L_drv p99 10.411 ms > kappa/2 2.500 ms"
+  ],
+  "pinrun_lines": 63,
+  "expected_processes": 63,
+  "mask_match": 63,
+  "tbp_rc0": 63,
+  "masks_seen": [
+   "driver=0x4",
+   "proxy=0xfc0",
+   "regist=0x10",
+   "relay=0x10",
+   "server=0xf000"
+  ],
+  "startup_s": "30.68",
+  "wall_seconds": "64.6",
+  "L_ev": {
+   "n": 193,
+   "p50_ms": 0.6896,
+   "p99_ms": 9.7174,
+   "max_ms": 10.0352
+  },
+  "L_net": {
+   "n": 191,
+   "p50_ms": 0.0035,
+   "p99_ms": 9.1804,
+   "max_ms": 10.3282
+  },
+  "L_drv": {
+   "n": 972,
+   "p50_ms": 0.0032,
+   "p99_ms": 10.4106,
+   "max_ms": 22.8512
+  },
+  "drv_prev_list_busy": 23
+ },
+ "S2": {
+  "cell": "D06m2",
+  "seed": 1,
+  "n_hosts": 10,
+  "attempt": 1,
+  "pass": false,
+  "reasons": [
+   "L_ev p99 11.017 ms > kappa/2 2.500 ms",
+   "L_net p99 8.579 ms > kappa/2 2.500 ms",
+   "L_drv p99 11.849 ms > kappa/2 2.500 ms"
+  ],
+  "pinrun_lines": 63,
+  "expected_processes": 63,
+  "mask_match": 63,
+  "tbp_rc0": 63,
+  "masks_seen": [
+   "driver=0x4",
+   "proxy=0xfc0",
+   "regist=0x10",
+   "relay=0x10",
+   "server=0xf000"
+  ],
+  "startup_s": "29.44",
+  "wall_seconds": "63.4",
+  "L_ev": {
+   "n": 264,
+   "p50_ms": 0.3605,
+   "p99_ms": 11.0165,
+   "max_ms": 12.0563
+  },
+  "L_net": {
+   "n": 226,
+   "p50_ms": 0.0051,
+   "p99_ms": 8.5786,
+   "max_ms": 12.6683
+  },
+  "L_drv": {
+   "n": 972,
+   "p50_ms": 0.0032,
+   "p99_ms": 11.8489,
+   "max_ms": 17.6369
+  },
+  "drv_prev_list_busy": 30
+ },
+ "time": "2026-12-11 21:16:04",
+ "scratch_dir": "<home>\\p7_b11_local\\_scratch_kappa_smoke",
+ "kappa_ms": 10.0,
+ "outcome": "S1 and S2 failed -> kappa 10 ms"
+}

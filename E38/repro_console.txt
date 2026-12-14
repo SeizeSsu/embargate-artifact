@@ -1,0 +1,98 @@
+: repro stop 01:30 (2026-12-12) via --stop-at 01:30
+START 2026-12-12 00:00:11
+2026-12-12 00:00:11 START P7-E038 REPRO python=3.10.11 stop_at=2026-12-12 01:30
+2026-12-12 00:00:11 P0-10 topology: {"p_first": ["0x1", "0x4", "0x10", "0x40", "0x100", "0x400"], "p_full": ["0x3", "0xc", "0x30", "0xc0", "0x300", "0xc00"], "e_mask": "0xf000"}
+2026-12-12 00:00:11 core masks (V4): {"client": "0x4", "proxy": "0x10", "server": "0x40", "net": "0x100", "runpy": "0xf000", "empty": ["0x1", "0x400"]}; run.py self: {"pinrun": 1, "tag": "run.py", "pid": 27040, "ppid": 31660, "mask_req": "0xf000", "aff_set_ok": true, "aff_err": 0, "mask_proc": "0xf000", "mask_sys": "0xffff", "mask_match": true, "tbp_rc": 0, "tbp_period": 1, "pt_ok": true, "pt_err": 0, "ns": 82742481065900}
+2026-12-12 00:00:11 sha256 370e325aec65c29a4279bd50c19eb7255c408376ad347be868335730cb1c9f5a run.py
+2026-12-12 00:00:11 sha256 d2361a0cdf48e0c984401925e23c7c66726f846ed7c3ecd17289eb911047f94d config.yaml
+2026-12-12 00:00:11 PRE sha256 678d155349cd6aa21c81d6e87848b0eacc0ee849c71235616e6916a6559e6084 same code/e035proxy.py
+2026-12-12 00:00:11 PRE sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e same code/freshgate/__init__.py
+2026-12-12 00:00:11 PRE sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 same code/freshgate/baselines.py
+2026-12-12 00:00:11 PRE sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 same code/freshgate/canon.py
+2026-12-12 00:00:11 PRE sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b same code/freshgate/catalog.py
+2026-12-12 00:00:11 PRE sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b same code/freshgate/core.py
+2026-12-12 00:00:11 PRE sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 same code/freshgate/crypto.py
+2026-12-12 00:00:11 PRE sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba same code/freshgate/ctl.py
+2026-12-12 00:00:11 PRE sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 same code/freshgate/e015.py
+2026-12-12 00:00:11 PRE sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 same code/freshgate/evlog.py
+2026-12-12 00:00:11 PRE sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 same code/freshgate/harness.py
+2026-12-12 00:00:11 PRE sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c same code/freshgate/link.py
+2026-12-12 00:00:11 PRE sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 same code/freshgate/proxy.py
+2026-12-12 00:00:11 PRE sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 same code/freshgate/registry.py
+2026-12-12 00:00:11 PRE sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f same code/freshgate/registry_proc.py
+2026-12-12 00:00:11 PRE sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 same code/freshgate/sched.py
+2026-12-12 00:00:11 PRE sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 same code/freshgate/script.py
+2026-12-12 00:00:11 PRE sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 same code/freshgate/servers.py
+2026-12-12 00:00:11 PRE sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 same code/freshgate/session.py
+2026-12-12 00:00:11 PRE sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 same code/freshgate/synth_proc.py
+2026-12-12 00:00:11 PRE sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 same code/freshgate/tufrepo.py
+2026-12-12 00:00:11 PRE sha256 21cb30a5e41c65dc5d2bf8592e5eafe822d9ecafd1d9b828ebb2e5da47e339c8 new code/e038block.py (config: same)
+2026-12-12 00:00:11 PRE sha256 6962b680ecd1994ab93d4f71d8edd930f29f4577062d3faa9c557b96e73fc951 new code/e037rt.py (config: same)
+2026-12-12 00:00:11 PRE sha256 b7e5427602dd611d9b16586b2aa8528d3e2cf7259ad0b0644ed5d1fe065048ce new code/e037net.py (config: same)
+2026-12-12 00:00:11 PRE sha256 1e4f72fc6700c31a7cb39cba980167d8139c6cdf6f4f8b11ab19e8fb06a5074b new code/e037proxy.py (config: same)
+2026-12-12 00:00:11 PRE sha256 a4693f0cf4281ba479629003d3de3cc50f5f6dc840aabd0fd89d78c23f6c798c new code/pinrun.py (config: same)
+2026-12-12 00:00:11 PRE sha256 370e325aec65c29a4279bd50c19eb7255c408376ad347be868335730cb1c9f5a new run.py (config: same)
+2026-12-12 00:00:11 PRE sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e new env_capture.ps1 (config: same)
+2026-12-12 00:00:11 kappa decision <home>\p7_b11_local\P7-E037\kappa_decision.json: kappa_ms=10.0 (sha256 b46014997c4bdac5fde4565ee09e5c1508344fec10debd7e3418beeb7b9c321b)
+2026-12-12 00:00:15 env BEFORE captured (rc=0); cpu=13th Gen Intel(R) Core(TM) i5-13400 build=26100 power=전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능) timer={'status': 0, 'coarsest_100ns': 156250, 'finest_100ns': 5000, 'current_100ns': 10000}
+2026-12-12 00:00:15 X1 430 lam1 210 lam2 340 (calibration/x1.json sha256 29caf473550ec8215861c40e88d0184d0ba7dc3fdcd541dc8dfb124604d20380)
+2026-12-12 00:00:15 closed order (Random(20261211)): 1:PGR/16 1:D/1 1:PGR/4 1:PGR/1 1:PG/1 1:PT/1 1:PT/16 1:PG/16 1:PT/4 1:D/4 1:D/16 1:PG/4 2:D/1 2:PT/4 2:PG/16 2:D/4 2:D/16 2:PGR/16 2:PT/16 2:PGR/4 2:PG/4 2:PT/1 2:PGR/1 2:PG/1 3:PT/1 3:PG/4 3:PGR/1 3:D/1 3:PT/16 3:PGR/16 3:PG/1 3:PG/16 3:PT/4 3:D/4 3:PGR/4 3:D/16 4:D/1 4:PGR/16 4:D/4 4:PG/1 4:PT/16 4:PG/16 4:PG/4 4:PGR/1 4:PT/1 4:PGR/4 4:D/16 4:PT/4 5:PGR/1 5:D/1 5:PG/16 5:PGR/16 5:PGR/4 5:D/16 5:PT/4 5:D/4 5:PT/16 5:PG/1 5:PT/1 5:PG/4
+2026-12-12 00:00:15 open order (Random(20261211)): 1:PG/L2 1:PGR/L1 1:PT/L2 1:PG/L1 1:PT/L1 1:D/L1 1:D/L2 1:PGR/L2 2:PG/L1 2:D/L1 2:PT/L1 2:PT/L2 2:PGR/L2 2:PG/L2 2:D/L2 2:PGR/L1 3:D/L1 3:PG/L1 3:PT/L2 3:PGR/L1 3:PT/L1 3:PG/L2 3:D/L2 3:PGR/L2 4:PG/L1 4:PT/L2 4:D/L2 4:PGR/L2 4:D/L1 4:PGR/L1 4:PG/L2 4:PT/L1 5:D/L2 5:PGR/L1 5:PT/L2 5:PGR/L2 5:PG/L2 5:PT/L1 5:D/L1 5:PG/L1
+2026-12-12 00:00:15 repro unit means from the main run: closed round 196.0401648044586 s, open round 309.5589334964752 s
+2026-12-12 00:00:34 block b00_PGR_C16_a1 n=2000 err=0 p50=16894.900us p99=35147.100us thr=908.4/s load_mean=19.9 (12.4s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-12 00:00:45 block b01_D_C01_a1 n=2000 err=0 p50=756.000us p99=6726.900us thr=941.4/s load_mean=20.1 (4.7s) leftover=0
+2026-12-12 00:01:04 block b02_PGR_C04_a1 n=2000 err=0 p50=4554.200us p99=16212.100us thr=687.3/s load_mean=20.4 (13.0s) leftover=0 reg_req_meas=1 query_rows_meas=1 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-12 00:01:26 block b03_PGR_C01_a1 n=2000 err=0 p50=1854.500us p99=10486.500us thr=392.6/s load_mean=20.6 (15.6s) leftover=0 reg_req_meas=2 query_rows_meas=2 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-12 00:01:47 block b04_PG_C01_a1 n=2000 err=0 p50=1831.600us p99=10310.000us thr=367.1/s load_mean=20.8 (14.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-12 00:02:08 block b05_PT_C01_a1 n=2000 err=0 p50=1873.000us p99=10886.300us thr=356.6/s load_mean=19.3 (14.7s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-12 00:02:25 block b06_PT_C16_a1 n=2000 err=0 p50=14690.300us p99=28139.600us thr=1061.4/s load_mean=19.1 (10.6s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-12 00:02:42 block b07_PG_C16_a1 n=2000 err=0 p50=15575.100us p99=29001.400us thr=1023.1/s load_mean=21.9 (10.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-12 00:03:00 block b08_PT_C04_a1 n=2000 err=0 p50=4020.900us p99=12537.900us thr=792.5/s load_mean=20.9 (11.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0
+2026-12-12 00:03:10 block b09_D_C04_a1 n=2000 err=0 p50=2240.100us p99=8323.300us thr=1571.4/s load_mean=24.0 (3.9s) leftover=0
+2026-12-12 00:03:20 block b10_D_C16_a1 n=2000 err=0 p50=8115.900us p99=16301.400us thr=1878.7/s load_mean=24.8 (3.6s) leftover=0
+2026-12-12 00:03:39 block b11_PG_C04_a1 n=2000 err=0 p50=4126.200us p99=12925.400us thr=775.5/s load_mean=23.3 (11.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 2000} defer=0
+2026-12-12 00:03:39 closed loop done in 3.4 min; not run 0
+2026-12-12 00:04:19 block b060_PG_L2_a1 n=7036 err=0 p50=2954.559us p99=17277.426us thr=-/s load_mean=21.4 (33.7s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 7036} defer=0 sent=7036 unanswered=0 max_out=20 saturated=0
+2026-12-12 00:05:00 block b061_PGR_L1_a1 n=4359 err=0 p50=3134.156us p99=13912.326us thr=-/s load_mean=20.1 (35.2s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 4359} defer=0 sent=4359 unanswered=0 max_out=13 saturated=0
+2026-12-12 00:05:40 block b062_PT_L2_a1 n=7036 err=0 p50=2950.201us p99=12519.106us thr=-/s load_mean=25.0 (33.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=7036 unanswered=0 max_out=15 saturated=0
+2026-12-12 00:06:20 block b063_PG_L1_a1 n=4359 err=0 p50=2831.449us p99=13950.489us thr=-/s load_mean=20.3 (33.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={'ALLOW': 4359} defer=0 sent=4359 unanswered=0 max_out=13 saturated=0
+2026-12-12 00:06:59 block b064_PT_L1_a1 n=4359 err=0 p50=2691.578us p99=12350.788us thr=-/s load_mean=21.3 (33.5s) leftover=0 reg_req_meas=0 query_rows_meas=0 verdict_mix_meas={} defer=0 sent=4359 unanswered=0 max_out=13 saturated=0
+2026-12-12 00:07:33 block b065_D_L1_a1 n=4359 err=0 p50=1287.080us p99=9201.186us thr=-/s load_mean=28.7 (27.8s) leftover=0 sent=4359 unanswered=0 max_out=9 saturated=0
+2026-12-12 00:08:07 block b066_D_L2_a1 n=7036 err=0 p50=1218.678us p99=9407.366us thr=-/s load_mean=21.4 (27.5s) leftover=0 sent=7036 unanswered=0 max_out=9 saturated=0
+2026-12-12 00:08:49 block b067_PGR_L2_a1 n=7036 err=0 p50=3506.941us p99=20605.633us thr=-/s load_mean=19.8 (35.2s) leftover=0 reg_req_meas=8 query_rows_meas=7 verdict_mix_meas={'ALLOW': 7036} defer=0 sent=7036 unanswered=0 max_out=26 saturated=0
+2026-12-12 00:08:49 open loop done in 5.2 min; not run 0
+2026-12-12 00:08:49 POST sha256 678d155349cd6aa21c81d6e87848b0eacc0ee849c71235616e6916a6559e6084 same code/e035proxy.py
+2026-12-12 00:08:49 POST sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e same code/freshgate/__init__.py
+2026-12-12 00:08:49 POST sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 same code/freshgate/baselines.py
+2026-12-12 00:08:49 POST sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 same code/freshgate/canon.py
+2026-12-12 00:08:49 POST sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b same code/freshgate/catalog.py
+2026-12-12 00:08:49 POST sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b same code/freshgate/core.py
+2026-12-12 00:08:49 POST sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 same code/freshgate/crypto.py
+2026-12-12 00:08:49 POST sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba same code/freshgate/ctl.py
+2026-12-12 00:08:49 POST sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 same code/freshgate/e015.py
+2026-12-12 00:08:49 POST sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 same code/freshgate/evlog.py
+2026-12-12 00:08:49 POST sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 same code/freshgate/harness.py
+2026-12-12 00:08:49 POST sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c same code/freshgate/link.py
+2026-12-12 00:08:49 POST sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 same code/freshgate/proxy.py
+2026-12-12 00:08:49 POST sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 same code/freshgate/registry.py
+2026-12-12 00:08:49 POST sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f same code/freshgate/registry_proc.py
+2026-12-12 00:08:49 POST sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 same code/freshgate/sched.py
+2026-12-12 00:08:49 POST sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 same code/freshgate/script.py
+2026-12-12 00:08:49 POST sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 same code/freshgate/servers.py
+2026-12-12 00:08:49 POST sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 same code/freshgate/session.py
+2026-12-12 00:08:49 POST sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 same code/freshgate/synth_proc.py
+2026-12-12 00:08:49 POST sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 same code/freshgate/tufrepo.py
+2026-12-12 00:08:49 POST sha256 21cb30a5e41c65dc5d2bf8592e5eafe822d9ecafd1d9b828ebb2e5da47e339c8 new code/e038block.py (config: same)
+2026-12-12 00:08:49 POST sha256 6962b680ecd1994ab93d4f71d8edd930f29f4577062d3faa9c557b96e73fc951 new code/e037rt.py (config: same)
+2026-12-12 00:08:49 POST sha256 b7e5427602dd611d9b16586b2aa8528d3e2cf7259ad0b0644ed5d1fe065048ce new code/e037net.py (config: same)
+2026-12-12 00:08:49 POST sha256 1e4f72fc6700c31a7cb39cba980167d8139c6cdf6f4f8b11ab19e8fb06a5074b new code/e037proxy.py (config: same)
+2026-12-12 00:08:49 POST sha256 a4693f0cf4281ba479629003d3de3cc50f5f6dc840aabd0fd89d78c23f6c798c new code/pinrun.py (config: same)
+2026-12-12 00:08:49 POST sha256 370e325aec65c29a4279bd50c19eb7255c408376ad347be868335730cb1c9f5a new run.py (config: same)
+2026-12-12 00:08:49 POST sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e new env_capture.ps1 (config: same)
+2026-12-12 00:08:49 fixed files after the run: same
+2026-12-12 00:08:52 env AFTER captured (rc=0); cpu=13th Gen Intel(R) Core(TM) i5-13400 build=26100 power=전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능) timer={'status': 0, 'coarsest_100ns': 156250, 'finest_100ns': 5000, 'current_100ns': 10000}
+2026-12-12 00:08:53 measurement status: ['done', 'done']
+2026-12-12 00:09:14 aggregation written: results.csv blocks.csv summary.csv overhead.csv hypotheses.csv table_S11d_open_loop.csv lateness_blocks.csv lateness_summary.csv dependence.csv dependence_summary.csv; timeBeginPeriod rc counts {'0': 75}; H21 valid not rejected | H21 all not rejected | H21-open valid partly not decidable | H21-open all partly not decidable
+2026-12-12 00:09:14 END ['done', 'done']
+EXIT 0
+END 2026-12-12 00:09:14

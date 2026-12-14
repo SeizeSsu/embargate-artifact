@@ -1,0 +1,5 @@
+check,n,pass,ok,note
+R-39-L chain/(e) values = E036 L_table.csv same key (10 columns),600,600,1,
+R-39-L chain/(e) catch-up bytes and verifications = E036 L_catchup.csv same key,648,648,1,E036 rows 324
+"I-39-3 b(k) <= max(0, k-w), b(k) < k, b(k) a base epoch",14400000,14400000,1,
+"I-39-4 stateful host (have = k-1) gets the delta only, no base after epoch 0",14400000,14400000,1,

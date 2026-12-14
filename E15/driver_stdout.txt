@@ -1,0 +1,114 @@
+[jobs 2026-11-17T14:49:02] python ../P7-E008\_env\venv\Scripts\python.exe; jobs to run 26 of 26; parallelism (worker processes) = 8
+[jobs 2026-11-17T14:49:02] start direct__D06m1
+[jobs 2026-11-17T14:49:02] start direct__D06m2
+[jobs 2026-11-17T14:49:02] start direct__D06m4
+[jobs 2026-11-17T14:49:02] start direct__D16m1
+[jobs 2026-11-17T14:49:02] start direct__D16m2
+[jobs 2026-11-17T14:49:02] start direct__D16m4
+[jobs 2026-11-17T14:49:02] start direct__G15
+[jobs 2026-11-17T14:49:02] start trace__D16m4
+[jobs 2026-11-17T14:49:04] end trace__D16m4 rc 0
+[jobs 2026-11-17T14:49:06] start trace__D06m2
+[jobs 2026-11-17T14:49:08] end trace__D06m2 rc 0
+[jobs 2026-11-17T14:49:10] start proxy__D06m1__P_fix
+[jobs 2026-11-17T14:50:11] end direct__D06m4 rc 0
+[jobs 2026-11-17T14:50:13] start proxy__D06m1__e
+[jobs 2026-11-17T14:50:13] end direct__D06m1 rc 0
+[jobs 2026-11-17T14:50:13] end direct__D06m2 rc 0
+[jobs 2026-11-17T14:50:15] start proxy__D06m2__P_fix
+[jobs 2026-11-17T14:50:15] start proxy__D06m2__e
+[jobs 2026-11-17T14:50:15] end direct__D16m4 rc 0
+[jobs 2026-11-17T14:50:17] start proxy__D06m4__P_fix
+[jobs 2026-11-17T14:50:17] end direct__D16m2 rc 0
+[jobs 2026-11-17T14:50:19] start proxy__D06m4__e
+[jobs 2026-11-17T14:50:19] end direct__D16m1 rc 0
+[jobs 2026-11-17T14:50:19] end direct__G15 rc 0
+[jobs 2026-11-17T14:50:21] start proxy__D16m1__P_fix
+[jobs 2026-11-17T14:50:21] start proxy__D16m1__e
+[jobs 2026-11-17T14:59:18] end proxy__D06m1__P_fix rc 0
+[jobs 2026-11-17T14:59:20] start proxy__D16m2__P_fix
+[jobs 2026-11-17T15:01:06] end proxy__D06m1__e rc 0
+[jobs 2026-11-17T15:01:06] end proxy__D06m2__e rc 0
+[jobs 2026-11-17T15:01:08] start proxy__D16m2__e
+[jobs 2026-11-17T15:01:08] start proxy__D16m4__P_fix
+[jobs 2026-11-17T15:01:10] end proxy__D06m2__P_fix rc 0
+[jobs 2026-11-17T15:01:13] start proxy__D16m4__e
+[jobs 2026-11-17T15:01:13] end proxy__D06m4__P_fix rc 0
+[jobs 2026-11-17T15:01:15] start proxy__G15__P_fix
+[jobs 2026-11-17T15:01:19] end proxy__D06m4__e rc 0
+[jobs 2026-11-17T15:01:21] start proxy__G15__e
+[jobs 2026-11-17T15:01:21] end proxy__D16m1__e rc 0
+[jobs 2026-11-17T15:01:23] start sdk_ref__D16m2__P_fix
+[jobs 2026-11-17T15:01:23] end proxy__D16m1__P_fix rc 0
+[jobs 2026-11-17T15:01:25] start sdk_ref__D16m2__e
+[jobs 2026-11-17T15:06:04] end sdk_ref__D16m2__P_fix rc 0
+[jobs 2026-11-17T15:06:06] start sdk_ref__D16m2__e_rx0
+[jobs 2026-11-17T15:06:06] end sdk_ref__D16m2__e rc 0
+[jobs 2026-11-17T15:09:21] end proxy__D16m2__P_fix rc 0
+[jobs 2026-11-17T15:09:51] end sdk_ref__D16m2__e_rx0 rc 0
+[jobs 2026-11-17T15:11:13] end proxy__D16m4__P_fix rc 0
+[jobs 2026-11-17T15:11:17] end proxy__D16m2__e rc 0
+[jobs 2026-11-17T15:11:17] end proxy__D16m4__e rc 0
+[jobs 2026-11-17T15:11:17] end proxy__G15__P_fix rc 0
+[jobs 2026-11-17T15:11:21] end proxy__G15__e rc 0
+[jobs 2026-11-17T15:11:23] all jobs finished; aggregate
+P7-E015 start 2026-11-17T15:11:24 (wall-clock bookkeeping only; not used by any metric or verdict)
+run.py sha256 d81afd0a6d26e107f061dca9b7d853a8d226930056e3505978c82d324fb04dd9
+config.yaml sha256 f236cda24a700f4805ef706c75339741a7448b443305b64536b1c182d64a3bc6
+code code/simref.py sha256 45bdde30065f300e79d8d91239e3075eb31d3dc14c62c341a3893eb638868782
+code code/simref14.py sha256 ce49886dd821f4986db551aa602ee02d376ec39c9d38f57911aa434e6f42110a
+code code/freshgate/__init__.py sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e
+code code/freshgate/baselines.py sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8
+code code/freshgate/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+code code/freshgate/catalog.py sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b
+code code/freshgate/core.py sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b
+code code/freshgate/crypto.py sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411
+code code/freshgate/ctl.py sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba
+code code/freshgate/e015.py sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000
+code code/freshgate/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+code code/freshgate/harness.py sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56
+code code/freshgate/link.py sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c
+code code/freshgate/proxy.py sha256 7b01433f42e15f0a126d1a50c985e91f0f84b3f980cd96d5b77f369024ce40d4
+code code/freshgate/registry.py sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976
+code code/freshgate/registry_proc.py sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f
+code code/freshgate/sched.py sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342
+code code/freshgate/script.py sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976
+code code/freshgate/servers.py sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7
+code code/freshgate/session.py sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9
+code code/freshgate/synth_proc.py sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3
+code code/freshgate/tufrepo.py sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1
+python 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] (../P7-E008\_env\venv\Scripts\python.exe)
+tuf 7.0.1 (python-tuf)
+canon self-check: json string escaping == JCS reference string rule on 772 probes, differing 0
+aggregate: direct <- parts/direct__D06m1
+aggregate: direct <- parts/direct__D06m2
+aggregate: direct <- parts/direct__D06m4
+aggregate: direct <- parts/direct__D16m1
+aggregate: direct <- parts/direct__D16m2
+aggregate: direct <- parts/direct__D16m4
+aggregate: direct <- parts/direct__G15
+aggregate: trace <- parts/trace__D06m2
+aggregate: trace <- parts/trace__D16m4
+aggregate: proxy <- parts/proxy__D06m1__P_fix
+aggregate: proxy <- parts/proxy__D06m1__e
+aggregate: proxy <- parts/proxy__D06m2__P_fix
+aggregate: proxy <- parts/proxy__D06m2__e
+aggregate: proxy <- parts/proxy__D06m4__P_fix
+aggregate: proxy <- parts/proxy__D06m4__e
+aggregate: proxy <- parts/proxy__D16m1__P_fix
+aggregate: proxy <- parts/proxy__D16m1__e
+aggregate: proxy <- parts/proxy__D16m2__P_fix
+aggregate: proxy <- parts/proxy__D16m2__e
+aggregate: proxy <- parts/proxy__D16m4__P_fix
+aggregate: proxy <- parts/proxy__D16m4__e
+aggregate: proxy <- parts/proxy__G15__P_fix
+aggregate: proxy <- parts/proxy__G15__e
+aggregate: sdk_ref <- parts/sdk_ref__D16m2__P_fix
+aggregate: sdk_ref <- parts/sdk_ref__D16m2__e
+aggregate: sdk_ref <- parts/sdk_ref__D16m2__e_rx0
+logs_sha256.txt: 93 jsonl.gz files
+regression inputs: P7-E008d results.csv / agreement.csv sha256 as in config
+regression rows 14, failing 0
+verdict: NOT MET (failing: S1; README '불일치 분석')
+P7-E015 end 2026-11-17T15:11:24 (wall-clock bookkeeping only)
+[jobs 2026-11-17T15:11:24] aggregate rc 0

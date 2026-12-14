@@ -1,0 +1,1233 @@
+diff --git a/P7-E005/run.py b/P7-E026/run.py
+index d0b08e66..4e70a504 100644
+--- a/P7-E005/run.py
++++ b/P7-E026/run.py
+@@ -1,6 +1,19 @@
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+-"""P7-E005: scale, multiple-revocation and clock-skew sweep (report only, no verdict).
++"""P7-E026 (01_B06_사전등록.md v1.2 9-1절, T4): worst-case fixed clock offset for CallGate.
++Copy of P7-E005/run.py (sha256 436997a13c8692cd4fbbf1bc6493b70c1385c281fcc55bb67d148665ec66017f) with the
++three changes allowed by 9-1절 (every changed simulator line is tagged "P7-E026"):
++  1. method P_fix = the P_fix lines of P7-E017 run_py_vs_E004b.diff (k*(now), held calls re-judged);
++     with a clock offset the judgement time is the host clock now + theta_h (9-1절: k*(now + theta_h));
++  2. method e = the (e) items of P7-E016 sims/sim_e016_vs_e004b.diff (host ek/eclist, CRL signing, ecrl
++     channel, arr_ecrl, evaluate branch); host clock: expiry now + theta_h >= ek*L + L + d, periodic CRL
++     fetch at host clock kL (true time kL - theta_h), as E005 C-E06 1-2;
++  3. offset model "fixed": every host theta_h = sign * sigma (registry clock = reference 0); the E005
++     "uniform" model is kept for the regression.
++The driver / analysis below the simulator is new (E026 cells, conditions, regression, metrics); the per-call
++decision difference is computed after Sim.run() from self.calls (no change to the decision path).
++P7-E005 docstring follows.
++P7-E005: scale, multiple-revocation and clock-skew sweep (report only, no verdict).
+ Design 02_설계.md v1.1, 8절 P7-E005 row (270행), 2절 H1-H3, 4-2/4-3, 7절 (N3-full, N3-core), 8-1 (Delta 360, rho 30).
+ 
+ Derived from P7-E004b/run.py (sha256 f1e8572ea90c947d63cbc24f45dcfe520eeb71124985fa374d1a706dfe3bc32a):
+@@ -134,6 +147,8 @@ def host_offsets(seed, cp, fmt):
+     s = cp["sigma"]
+     if s == 0:
+         return [0] * cp["hosts"]
++    if cp.get("offset_model", "uniform") == "fixed":                  # P7-E026 (9-1절 change 3)
++        return [cp["theta_sign"] * s] * cp["hosts"]                  # P7-E026: all hosts +sigma or -sigma
+     return [random.Random(fmt % (seed, h)).randint(-s, s) for h in range(cp["hosts"])]
+ 
+ 
+@@ -141,7 +156,8 @@ def host_offsets(seed, cp, fmt):
+ class Host:
+     __slots__ = ("k", "clist", "ts_ver", "ts_sign", "targets_ver", "targets",
+                  "crl", "crl_sent", "crl_recv", "verified", "known_pp", "held",
+-                 "chan", "phase", "acache", "apend", "cu", "cbuf")
++                 "chan", "phase", "acache", "apend", "cu", "cbuf",
++                 "ek", "eclist")                                   # P7-E026 (from P7-E016): (e) held CRL
+ 
+     def __init__(self):
+         self.k = -1
+@@ -162,6 +178,8 @@ class Host:
+         self.apend = {}      # a_cache: v -> True while a status query for v is in flight
+         self.cu = None       # E004b: (target c.k) while an Alg.2 catch-up range request is in flight
+         self.cbuf = []       # E004b: cert responses that arrived during a catch-up
++        self.ek = -1         # P7-E026 (from P7-E016 (e), E12-01): number k of the held CRL_k (-1 = none)
++        self.eclist = frozenset()   # P7-E026 (from P7-E016 (e)): revoked definition set of the held CRL_k
+ 
+ 
+ class Sim:
+@@ -190,6 +208,7 @@ class Sim:
+         self.cert_sizes = []          # E005: |Dlog_k| of every signed cert_k (P only)
+         self.cu_q = 0
+         self.cu_v = 0
++        self.ecrls = {}; self.ecrl_latest = -1   # P7-E026 (from P7-E016 (e), E12-01): k -> cumulative revoked set
+         self.ts_ver = 0; self.ts_sign = 0
+         self.targets_ver = 0
+         self.targets = set(range(self.NT))
+@@ -208,7 +227,8 @@ class Sim:
+                         "d": {"fresh": "crl"},
+                         "P_sig": {"fresh": "cert"}, "a_cache": {},
+                         "b_plus": {"fresh": "tuf", "ny": "tuf"},
+-                        "P_od": {"fresh": "cert"}}[method]
++                        "P_od": {"fresh": "cert"},
++                        "P_fix": {"fresh": "cert"}, "e": {"fresh": "ecrl"}}[method]   # P7-E026 (E017 P_fix, E016 e)
+         for h in self.H:
+             for c in set(self.chan_of.values()):
+                 h.chan[c] = [False, False]   # inflight, scheduled requery
+@@ -272,12 +292,12 @@ class Sim:
+             for v, vi in enumerate(self.vers):
+                 if vi["kind"] in ("update", "fix"):
+                     self.push(vi["pub"] + self.r, PRI_REG, "register", v)
+-        if m in ("P", "b", "P_sig", "b_plus", "P_od"):
++        if m in ("P", "b", "P_sig", "b_plus", "P_od", "P_fix", "e"):      # P7-E026: + P_fix (E017), e (E016)
+             k = 0
+             while k * L < T:
+                 self.push(k * L, PRI_SIGN, "sign", k)
+                 k += 1
+-        if m in ("P", "P_sig"):
++        if m in ("P", "P_sig", "P_fix", "e"):                              # P7-E026: + P_fix, e (host clock kL, C-E06 2)
+             # E005 C-E06: host h fetches when its own clock reads kL, i.e. at true time kL - theta_h.
+             # Sends before true time 0 or at/after T are dropped. theta = 0: same events, same push order.
+             tmax = max(self.theta) if self.theta else 0
+@@ -340,7 +360,7 @@ class Sim:
+             self.pp_issued.add(v)
+ 
+     def ev_sign(self, now, k):
+-        if self.m in ("P", "P_sig", "P_od"):
++        if self.m in ("P", "P_sig", "P_od", "P_fix"):                     # P7-E026: + P_fix (E017)
+             cur = frozenset(self.R_revoked.keys())
+             delta = cur - self.signed_set
+             self.certs[k] = (delta, k - 1)
+@@ -349,6 +369,10 @@ class Sim:
+             self.cert_latest = k
+         elif self.m in ("b", "b_plus"):
+             self.ts_ver += 1; self.ts_sign = now
++        elif self.m == "e":                                                # P7-E026 (from P7-E016, E12-01)
++            # CRL_k = cumulative revoked definition hashes, issued kL, expires kL + L + d     # P7-E026
++            self.ecrls[k] = frozenset(self.R_revoked.keys())                # P7-E026
++            self.ecrl_latest = k                                            # P7-E026
+ 
+     # ---- queries
+     def send(self, h, chan, now, od):
+@@ -359,6 +383,11 @@ class Sim:
+             self.q("q_cert", now)
+             k = self.cert_latest
+             self.push(now + self.delay(h), PRI_ARRIVE, "arr_cert", h, od, k)
++        elif chan == "ecrl":                                                # P7-E026 (from P7-E016, E12-01)
++            # response = latest CRL issued by R at the send time            # P7-E026
++            self.q("q_crl", now)                                            # P7-E026
++            k = self.ecrl_latest                                            # P7-E026
++            self.push(now + self.delay(h), PRI_ARRIVE, "arr_ecrl", h, od, k, self.ecrls[k])   # P7-E026
+         elif chan == "tuf":
+             self.q("q_ts", now)
+             content = (self.ts_ver, self.ts_sign, self.targets_ver, frozenset(self.targets))
+@@ -426,6 +455,16 @@ class Sim:
+                 return
+         self.process_holds(h, now, "cert")
+ 
++    def arr_ecrl(self, now, h, od, k, clist):                               # P7-E026 (from P7-E016)
++        """P7-E016 (e) (E12-01): verify; keep the CRL only if its number is larger; then re-evaluate holds."""
++        host = self.H[h]                                                    # P7-E026
++        self.ver("v_crl", now)                                              # P7-E026
++        if k > host.ek:                                                     # P7-E026
++            host.ek = k; host.eclist = clist                                # P7-E026
++        if od:                                                              # P7-E026
++            host.chan["ecrl"][0] = False                                    # P7-E026
++        self.process_holds(h, now, "ecrl" if od else None)                  # P7-E026
++
+     def arr_ts(self, now, h, od, content):
+         host = self.H[h]
+         self.ver("v_ts", now)
+@@ -514,8 +553,10 @@ class Sim:
+         host = self.H[h]
+         c = self.calls[h][ci]
+         v = c["v"]; m = self.m
+-        if m in ("P", "P_sig", "P_od"):
+-            t = c["t"] + self.theta[h]       # E005 C-E06: host clock reading of the call time
++        if m in ("P", "P_sig", "P_od", "P_fix"):                               # P7-E026: + P_fix (E017)
++            # E005 C-E06: host clock reading of the call time; P7-E026 (E017 E13-01): P_fix uses the host
++            # clock at the judgement time, k*(now + theta_h) (9-1절)
++            t = (now if m == "P_fix" else c["t"]) + self.theta[h]              # P7-E026
+             kreq = (t - self.d) // self.L if t >= self.d else 0
+             if host.k < kreq:
+                 return "hold", None, {"fresh"}
+@@ -529,6 +570,16 @@ class Sim:
+             if v in host.clist:
+                 return "block", "rev", None
+             return "allow", None, None
++        if m == "e":                                                        # P7-E026 (from P7-E016, E12-01)
++            # freshness judged at evaluation time; issued-time expiry kL + L + d read on the host clock
++            # now + theta_h (9-1절 change 2, E005 C-E06 1)                    # P7-E026
++            if host.ek < 0:                                                 # P7-E026
++                return "hold", None, {"fresh"}                              # P7-E026
++            if now + self.theta[h] >= host.ek * self.L + self.L + self.d:   # P7-E026
++                return "hold", None, {"fresh"}                              # P7-E026
++            if v in host.eclist:                                            # P7-E026
++                return "block", "rev", None                                 # P7-E026
++            return "allow", None, None                                      # P7-E026
+         if m in ("b", "b_plus"):
+             # E005 C-E06: expiry compares the host clock (now + theta_h) with the signed R time
+             if host.ts_sign is None or now + self.theta[h] >= host.ts_sign + self.L + self.d:
+@@ -711,7 +762,8 @@ class Sim:
+ 
+     def ev_periodic(self, now, h):
+         chan = {"P": "cert", "b": "tuf", "c1": "crl", "c2": "crl", "d": "crl",
+-                "P_sig": "cert", "b_plus": "tuf"}[self.m]
++                "P_sig": "cert", "b_plus": "tuf",
++                "P_fix": "cert", "e": "ecrl"}[self.m]                      # P7-E026 (E017, E016)
+         self.send(h, chan, now, False)
+ 
+     def ev_requery(self, now, h, chan):
+@@ -727,6 +779,7 @@ class Sim:
+             "arr_pp": self.arr_pp, "arr_status": self.arr_status, "periodic": self.ev_periodic,
+             "requery": self.ev_requery, "call": self.ev_call, "timeout": self.ev_timeout,
+             "arr_status_c": self.arr_status_c, "arr_range": self.arr_range,
++            "arr_ecrl": self.arr_ecrl,                                     # P7-E026 (from P7-E016)
+         }
+         while self.heap:
+             t, _pri, _s, kind, args = heapq.heappop(self.heap)
+@@ -765,7 +818,7 @@ class Sim:
+         """N3-min (7절 auxiliary, kept only for the results_extra.csv regression format; not summarised).
+         E005: periodic sends are counted at their true send time (C-E06); theta = 0 gives the E003 value."""
+         m, L, T, warm = self.m, self.L, self.T, self.warm
+-        if m in ("P", "P_sig"):
++        if m in ("P", "P_sig", "P_fix", "e"):                              # P7-E026: + P_fix, e (E017, E016)
+             n = 0
+             tmax = max(self.theta) if self.theta else 0
+             k = 0
+@@ -921,12 +974,118 @@ def csv_line(row):
+     return buf.getvalue()
+ 
+ 
++
++
++# ===================================================================== P7-E026 driver (new code)
++# Everything below is new for P7-E026 (cells, conditions, regression, metrics). The simulator above is the
++# E005 copy with the 9-1절 changes 1-3 only. Per-call decision records are read from Sim.calls after run().
++RANK_NAMES = {0: "allow_immediate", 1: "allow_after_hold", 2: "block_or_reject"}
++E026_COLS = ["cond", "offset_model", "theta", "n_compared", "add_allow", "add_allow_stale", "add_hold_deny"] + \
++            ["tr_%d%d" % (a, b) for a in range(3) for b in range(3)]
++RES_COLS_E26 = RES_COLS_E5 + E026_COLS
++
++
++def call_record(sim):
++    """README E26-04: per call with t >= warm, in (host, call index) order: rank 0 = allowed without hold,
++    1 = allowed after hold, 2 = blocked or rejected (timeout); stale = allowed while its definition was
++    revoked at the decision time (tau <= at; revoke events run first in a tick, PRI_REVOKE)."""
++    ranks = bytearray()
++    stale = bytearray()
++    for h in range(sim.NH):
++        for c in sim.calls[h]:
++            if c["t"] < sim.warm:
++                continue
++            if c["dec"] == "allow":
++                ranks.append(1 if c.get("entered_hold") else 0)
++                rv = sim.R_revoked.get(c["v"])
++                stale.append(1 if (rv is not None and rv[0] <= c["at"]) else 0)
++            else:
++                ranks.append(2)
++                stale.append(0)
++    return bytes(ranks), bytes(stale)
++
++
++def run_task_e026(method, seed, cp, W, fmt):
++    """Same retry rule as E005 run_task (7절 / 0절: same input once more, then missing)."""
++    attempts = 0
++    errs = []
++    while attempts < 2:
++        attempts += 1
++        try:
++            wl = gen_workload(seed, W, cp)
++            theta = host_offsets(seed, cp, fmt)
++            sim = Sim(method, cp, wl, seed, theta)
++            res = sim.run()
++            res["attempts"] = attempts
++            res["status"] = "ok"
++            res["_x_theta"] = theta
++            res["_x_revs"] = [{"tau": rv["tau"], "tool": rv["tool"], "v": rv["v"]} for rv in wl["revs"]]
++            res["_x_rec"] = call_record(sim)
++            return res, errs
++        except Exception:
++            errs.append(traceback.format_exc())
++    return {"status": "missing", "attempts": attempts}, errs
++
++
++def first_ok(res):
++    """0절 W7: only first-attempt successes enter the main values."""
++    return res["status"] == "ok" and res["attempts"] == 1
++
++
++def decision_diff(base, other):
++    """README E26-04: pair calls of the same seed with the sigma = 0 run."""
++    rb, sb = base["_x_rec"]
++    ro, so = other["_x_rec"]
++    if len(rb) != len(ro):
++        raise RuntimeError("call lists differ in length: %d vs %d" % (len(rb), len(ro)))
++    tr = [[0] * 3 for _ in range(3)]
++    add_allow = add_allow_stale = add_hold = 0
++    for i in range(len(rb)):
++        a, b = rb[i], ro[i]
++        tr[a][b] += 1
++        if b < a:
++            add_allow += 1
++            if so[i]:
++                add_allow_stale += 1
++        elif b > a:
++            add_hold += 1
++    d = {"n_compared": len(rb), "add_allow": add_allow, "add_allow_stale": add_allow_stale,
++         "add_hold_deny": add_hold}
++    for a in range(3):
++        for b in range(3):
++            d["tr_%d%d" % (a, b)] = tr[a][b]
++    return d
++
++
++def run_group(g):
++    """One (cell, method, seed): all conditions in config order (sigma = 0 first), then the decision diff."""
++    cid, method, seed, cps, conds, W, fmt = g
++    out = {}
++    for cond in conds:
++        out[cond] = run_task_e026(method, seed, cps[cond], W, fmt)
++    diffs = {}
++    base = out[conds[0]][0]
++    for cond in conds[1:]:
++        o = out[cond][0]
++        diffs[cond] = decision_diff(base, o) if (first_ok(base) and first_ok(o)) else None
++    for cond in conds:
++        out[cond][0].pop("_x_rec", None)
++    return cid, method, seed, out, diffs
++
++
++def run_reg_task(t):
++    """Regression run in the E005 cell exactly as E005 run_task (uniform offsets)."""
++    sn, cid, method, seed, cp, W, fmt = t
++    res, errs = run_task_e026(method, seed, cp, W, fmt)
++    res.pop("_x_rec", None)
++    return (sn, cid, method, seed, res, errs)
++
++
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--config", default="config.yaml")
+     ap.add_argument("--out", default=None)
+     ap.add_argument("--seeds", default=None, help="smoke only: comma list overriding config seeds")
+-    ap.add_argument("--cells", default=None, help="smoke only: comma list of cell ids")
+     args = ap.parse_args()
+     here = os.path.dirname(os.path.abspath(__file__))
+     cfg_path = args.config if os.path.isabs(args.config) else os.path.join(here, args.config)
+@@ -942,428 +1101,549 @@ def main():
+         logf.write(msg + "\n")
+         logf.flush()
+ 
++    code = 0
+     try:
+-        _main(cfg, cfg_path, here, out, args, log)
++        code = _main(cfg, cfg_path, here, out, args, log)
+     except SystemExit:
+         raise
+     except Exception:
+         log("FATAL\n" + traceback.format_exc())
+         raise
+     finally:
+-        log("P7-E005 end %s (wall-clock bookkeeping only)" % datetime.now().isoformat(timespec="seconds"))
++        log("P7-E026 end %s (wall-clock bookkeeping only)" % datetime.now().isoformat(timespec="seconds"))
+         logf.close()
++    sys.exit(code)
++
++
++def read_ref(here, R, key, log):
++    pth = os.path.normpath(os.path.join(here, R[key]))
++    with open(pth, "rb") as fh:
++        b = fh.read()
++    sha = hashlib.sha256(b).hexdigest()
++    log("%s sha256 %s (expected %s)" % (R[key], sha, R[key + "_sha256"]))
++    if sha != R[key + "_sha256"]:
++        return None
++    return b
++
++
++def index_lines(lines, kpos, setname, cells, method):
++    """key (cell, seed) -> raw csv line, for rows of one set / method."""
++    mp = {}
++    for ln in lines[1:]:
++        f = next(csv.reader([ln]))
++        if f[0] == setname and f[kpos[0]] in cells and f[kpos[1]] == method:
++            mp[(f[kpos[0]], int(f[kpos[2]]))] = ln
++    return mp
++
++
++def compare_block(name, mine_res, mine_ext, ref_res, ref_ext, n_expected, rows, log):
++    """Byte comparison, tolerance 0. mine_*: key -> csv line."""
++    order = sorted(mine_res)
++    n_res = n_ext = 0
++    for k in order:
++        a = int(k in ref_res and mine_res[k] == ref_res[k])
++        b = int(k in ref_ext and mine_ext[k] == ref_ext[k])
++        n_res += a; n_ext += b
++        rows.append([name, k[0], k[1], a, b])
++    blk_r = hashlib.sha256("".join(ref_res.get(k, "") for k in order).encode("utf-8")).hexdigest()
++    blk_m = hashlib.sha256("".join(mine_res[k] for k in order).encode("utf-8")).hexdigest()
++    bxr = hashlib.sha256("".join(ref_ext.get(k, "") for k in order).encode("utf-8")).hexdigest()
++    bxm = hashlib.sha256("".join(mine_ext[k] for k in order).encode("utf-8")).hexdigest()
++    ok = len(order) == n_expected and n_res == n_expected and n_ext == n_expected and blk_r == blk_m and bxr == bxm
++    log("regression %s: rows %d (expected %d), results identical %d, extra identical %d; block sha256 ref %s / "
++        "E026 %s; extra ref %s / E026 %s -> %s" % (name, len(order), n_expected, n_res, n_ext, blk_r, blk_m, bxr, bxm,
++                                                  "PASS" if ok else "FAIL"))
++    return {"rows": len(order), "expected": n_expected, "results_identical": n_res, "extra_identical": n_ext,
++            "block_sha256_ref": blk_r, "block_sha256_E026": blk_m, "extra_sha256_ref": bxr,
++            "extra_sha256_E026": bxm, "pass": ok}
++
++
++def e026_cells(cfg):
++    """Cells x conditions (README E26-01)."""
++    W = cfg["workload"]
++    common = {"T": W["T"], "warm": cfg["warmup_end"], "Delta": cfg["Delta"], "rho": cfg["rho"],
++              "burst_size": cfg["burst_size"]}
++    cps = {}
++    for cell in cfg["cells"]:
++        for cond in cfg["conditions"]:
++            cp = dict(common)
++            cp.update(cfg["base"])
++            cp.update(cell["params"])
++            cp["sigma"] = cond["sigma"]
++            cp["offset_model"] = cfg["offset_model"]
++            cp["theta_sign"] = cond["sign"]
++            cps[(cell["id"], cond["id"])] = cp
++    return cps
+ 
+ 
+ def _main(cfg, cfg_path, here, out, args, log):
+-    log("P7-E005 start %s (wall-clock bookkeeping only; not used by any metric)"
++    from multiprocessing import Pool
++    log("P7-E026 start %s (wall-clock bookkeeping only; not used by any metric)"
+         % datetime.now().isoformat(timespec="seconds"))
+     with open(os.path.abspath(__file__), "rb") as fh:
+         log("run.py sha256 %s" % hashlib.sha256(fh.read()).hexdigest())
+     with open(cfg_path, "rb") as fh:
+         log("config.yaml sha256 %s" % hashlib.sha256(fh.read()).hexdigest())
+     log("python %s" % sys.version.replace("\n", " "))
+-    if args.seeds or args.cells:
+-        log("SMOKE: seeds %s cells %s (not a design run)" % (args.seeds, args.cells))
++    if args.seeds:
++        log("SMOKE: seeds %s (not a design run)" % args.seeds)
+     R = cfg["regression"]
+     ref = {}
+-    for key in ("e003_results", "e003_results_extra", "e004b_results", "e004b_results_extra"):
+-        pth = os.path.normpath(os.path.join(here, R[key]))
+-        with open(pth, "rb") as fh:
+-            b = fh.read()
+-        sha = hashlib.sha256(b).hexdigest()
+-        log("%s sha256 %s (expected %s)" % (R[key], sha, R[key + "_sha256"]))
+-        if sha != R[key + "_sha256"]:
+-            log("STOP: regression input sha256 differs from config")
+-            sys.exit(3)
++    for key in ("e005_config", "e005_results", "e005_results_extra", "e017_results", "e017_results_extra"):
++        b = read_ref(here, R, key, log)
++        if b is None:
++            log("STOP: regression input sha256 differs from config (harness invalid)")
++            write_status(out, {"run_id": cfg["run_id"], "state": "invalid: input sha256"})
++            return 3
+         ref[key] = b.decode("utf-8").splitlines(keepends=True)
+-    cells, meta = build_cells(cfg)
+-    if args.cells:
+-        keep = set(args.cells.split(","))
+-        cells = {k: v for k, v in cells.items() if k[1] in keep}
++    seeds = sorted(cfg["seeds"])
+     W = cfg["workload"]
+     fmt = cfg["skew_seed_format"]
+-    phase1, phase2 = [], []
+-    for (sn, cid), cp in cells.items():
+-        for m in cfg["methods"]:
+-            for s in cfg["seeds"]:
+-                t = (sn, cid, m, s, cp, W, fmt)
+-                (phase1 if cid == "C00" else phase2).append(t)
+-    log("cells %d: %s" % (len(cells), json.dumps({c: meta[c] for (_s, c) in sorted(cells)})))
+-    log("tasks %d (cells %d x methods %d x seeds %d); phase1 base cell %d, phase2 %d"
+-        % (len(phase1) + len(phase2), len(cells), len(cfg["methods"]), len(cfg["seeds"]), len(phase1), len(phase2)))
++    workers = cfg["workers"]
++    status = {"run_id": cfg["run_id"], "state": "running", "regression": {}}
++    reg_rows = []
++
++    # ---- phase R: E005 C00 / C09 / C10, method P, seeds 1-100 (uniform model, E005 cells) -- 300 runs
++    e5cfg = json.loads("".join(ln for ln in ref["e005_config"] if not ln.lstrip().startswith("#")))
++    e5cells, e5meta = build_cells(e5cfg)
++    rseeds = [s for s in R["e005_seeds"] if s in seeds]
++    rtasks = []
++    for cid in R["e005_cells"]:
++        cp = e5cells[("e005", cid)]
++        for s in rseeds:
++            rtasks.append(("e005", cid, "P", s, cp, e5cfg["workload"], e5cfg["skew_seed_format"]))
++    log("phase R: %d regression runs (E005 cells %s, method P, seeds %d)" % (len(rtasks), R["e005_cells"], len(rseeds)))
++    with Pool(workers) as pool:
++        rres = list(pool.imap(run_reg_task, rtasks, chunksize=4))
++    n_reg_fail = sum(len(r[5]) for r in rres)
++    for r in rres:
++        for e in r[5]:
++            log("ERROR regression %s %s seed %d attempt-failure:\n%s" % (r[1], r[2], r[3], e))
++    hdr5 = next(csv.reader([ref["e005_results"][0]]))
++    e5res = index_lines(ref["e005_results"], (hdr5.index("cell"), hdr5.index("method"), hdr5.index("seed")),
++                        "e005", set(R["e005_cells"]), "P")
++    e5ext = index_lines(ref["e005_results_extra"], (1, 2, 4), "e005", set(R["e005_cells"]), "P")
++    mr, mx = {}, {}
++    for r in rres:
++        mr[(r[1], r[3])] = csv_line(result_row_e5(e5cells, e5meta, r))
++        mx[(r[1], r[3])] = csv_line(extra_row(r))
++    hdr_ok = (ref["e005_results"][0] == csv_line(RES_COLS_E5) and ref["e005_results_extra"][0] == csv_line(EXTRA_COLS))
++    log("E005 header match: %s" % hdr_ok)
++    k1 = "R1_E005_uniform_C00_C09_C10_P"
++    status["regression"][k1] = compare_block("R1 E005 C00/C09/C10 P (phase R, uniform)", mr, mx, e5res, e5ext,
++                                             len(rtasks), reg_rows, log)
++    status["regression"][k1]["pass"] = status["regression"][k1]["pass"] and hdr_ok
++    status["regression_runs"] = len(rtasks)
++    status["regression_attempt_failures"] = n_reg_fail
++    if not status["regression"][k1]["pass"]:
++        return stop_invalid(cfg, out, status, reg_rows, log, "R1")
++
++    # ---- E026 groups
++    cps = e026_cells(cfg)
++    conds = [c["id"] for c in cfg["conditions"]]
++    cell_ids = [c["id"] for c in cfg["cells"]]
++    methods = cfg["methods"]
++    reg_cell = R["e026_regression_cell"]
++    groups1, groups2 = [], []
++    for cid in cell_ids:
++        for m in methods:
++            for s in seeds:
++                g = (cid, m, s, {cd: cps[(cid, cd)] for cd in conds}, conds, W, fmt)
++                (groups1 if (cid == reg_cell and m in ("P", "P_fix")) else groups2).append(g)
++    log("E026 groups %d (cells %d x methods %d x seeds %d) x conditions %d = %d runs; phase 1 (%s x {P, P_fix}) %d "
++        "groups, phase 2 %d groups" % (len(groups1) + len(groups2), len(cell_ids), len(methods), len(seeds),
++                                       len(conds), (len(groups1) + len(groups2)) * len(conds), reg_cell,
++                                       len(groups1), len(groups2)))
+     results = []
+ 
+-    def run_batch(tasks, label):
+-        for i, t in enumerate(tasks):
+-            r = run_task(t)
+-            results.append(r)
+-            setname, cid, method, seed, res, errs = r
+-            for e in errs:
+-                log("ERROR %s %s %s seed %d attempt-failure:\n%s" % (setname, cid, method, seed, e))
+-            if (i + 1) % 300 == 0 or i + 1 == len(tasks):
+-                log("%s progress %d/%d (last %s %s seed %d; %s, wall-clock bookkeeping only)"
+-                    % (label, i + 1, len(tasks), cid, method, seed, datetime.now().isoformat(timespec="seconds")))
+-
+-    run_batch(phase1, "phase1")
+-    reg = regression(cfg, cells, results, ref, out, log) if phase1 else {"ok": None}
+-    if reg["ok"] is False:
+-        log("REGRESSION FAIL -- continuing to report the difference (run invalid per 7절)")
+-    run_batch(phase2, "phase2")
+-    analyse(cfg, cells, meta, results, out, log, reg)
+-
+-
+-def regression(cfg, cells, results, ref, out, log):
+-    """Base cell C00 rows relabelled to P7-E003 G15 and P7-E004b S10, byte comparison (tolerance 0)."""
+-    R = cfg["regression"]
++    def run_phase(groups, label):
++        with Pool(workers) as pool:
++            for i, gr in enumerate(pool.imap(run_group, groups, chunksize=2)):
++                results.append(gr)
++                cid, m, s, o, _d = gr
++                for cd in conds:
++                    for e in o[cd][1]:
++                        log("ERROR %s %s %s seed %d attempt-failure:\n%s" % (cid, cd, m, s, e))
++                if (i + 1) % 100 == 0 or i + 1 == len(groups):
++                    log("%s progress %d/%d groups (last %s %s seed %d; %s, wall-clock bookkeeping only)"
++                        % (label, i + 1, len(groups), cid, m, s, datetime.now().isoformat(timespec="seconds")))
++
++    run_phase(groups1, "phase1")
++    # R2: sigma = 0, regression cell, P rows (seeds 1-100) = E005 C00 P rows (E005 format, relabelled)
++    # R3: sigma = 0, regression cell, P_fix rows (seeds 1-200) = E017 sweep_g S10 P_fix rows (E004b format)
++    s0 = conds[0]
++    tmpc = {("e005", "C00"): cps[(reg_cell, s0)]}
++    tmpm = {"C00": ("base", "base")}
++    tc = {(R["e017_set"], R["e017_cell"]): cps[(reg_cell, s0)]}
++    mr, mx, pr, px = {}, {}, {}, {}
++    for cid, m, s, o, _d in results:
++        res = o[s0][0]
++        if m == "P" and s in R["e005_seeds"]:
++            r = ("e005", "C00", m, s, res, o[s0][1])
++            mr[("C00", s)] = csv_line(result_row_e5(tmpc, tmpm, r))
++            mx[("C00", s)] = csv_line(extra_row(r))
++        if m == "P_fix" and s in R["e017_seeds"]:
++            r2 = (R["e017_set"], R["e017_cell"], m, s, res, o[s0][1])
++            pr[(R["e017_cell"], s)] = csv_line(result_row_b(tc, r2))
++            px[(R["e017_cell"], s)] = csv_line(extra_row(r2))
++    e5c00 = {k: v for k, v in e5res.items() if k[0] == "C00"}
++    e5c00x = {k: v for k, v in e5ext.items() if k[0] == "C00"}
++    k2 = "R2_sigma0_%s_P_vs_E005_C00" % reg_cell
++    status["regression"][k2] = compare_block(k2, mr, mx, e5c00, e5c00x,
++                                             len([s for s in R["e005_seeds"] if s in seeds]), reg_rows, log)
++    hdr17 = next(csv.reader([ref["e017_results"][0]]))
++    e17r = index_lines(ref["e017_results"], (hdr17.index("cell"), hdr17.index("method"), hdr17.index("seed")),
++                       R["e017_set"], {R["e017_cell"]}, "P_fix")
++    e17x = index_lines(ref["e017_results_extra"], (1, 2, 4), R["e017_set"], {R["e017_cell"]}, "P_fix")
++    hdr17_ok = (ref["e017_results"][0] == csv_line(RES_COLS + CU_COLS)
++                and ref["e017_results_extra"][0] == csv_line(EXTRA_COLS))
++    log("E017 header match: %s" % hdr17_ok)
++    k3 = "R3_sigma0_%s_Pfix_vs_E017_%s" % (reg_cell, R["e017_cell"])
++    status["regression"][k3] = compare_block(k3, pr, px, e17r, e17x,
++                                             len([s for s in R["e017_seeds"] if s in seeds]), reg_rows, log)
++    status["regression"][k3]["pass"] = status["regression"][k3]["pass"] and hdr17_ok
++    if not (status["regression"][k2]["pass"] and status["regression"][k3]["pass"]):
++        write_results(cfg, cps, results, conds, os.path.join(out, "results_phase1_invalid.csv"))
++        return stop_invalid(cfg, out, status, reg_rows, log, "R2/R3")
++    write_regression(out, reg_rows)
++    log("regression R1-R3 PASS -> phase 2")
++    run_phase(groups2, "phase2")
++    analyse_e026(cfg, cps, results, conds, cell_ids, methods, seeds, out, log, status)
++    return 0
++
++
++def write_status(out, st):
++    with open(os.path.join(out, "status.json"), "w", encoding="utf-8") as fh:
++        json.dump(st, fh, ensure_ascii=False, indent=1)
+ 
+-    def index(lines, kpos, setname, cell):
+-        mp = {}
+-        for ln in lines[1:]:
+-            f = next(csv.reader([ln]))
+-            if f[0] == setname and f[kpos[0]] == cell:
+-                mp[(f[kpos[1]], f[kpos[2]], int(f[kpos[3]]))] = ln
+-        return mp
+-    rows = []
+-    summ = {}
+-    ok_all = True
+-    for ref_name, setname, cell, methods, kres, kext, fmt_row in (
+-            ("P7-E003", R["e003_set"], R["e003_cell"], R["e003_methods"], "e003_results", "e003_results_extra",
+-             result_row),
+-            ("P7-E004b", R["e004b_set"], R["e004b_cell"], R["e004b_methods"], "e004b_results",
+-             "e004b_results_extra", result_row_b)):
+-        hdr_ok = ref[kext][0] == csv_line(EXTRA_COLS) and (
+-            ref[kres][0] == csv_line(RES_COLS) if fmt_row is result_row else ref[kres][0] == csv_line(RES_COLS + CU_COLS))
+-        e_res = index(ref[kres], (1, 8, 9, 10), setname, cell)
+-        e_ext = index(ref[kext], (1, 2, 3, 4), setname, cell)
+-        mine_res, mine_ext = {}, {}
+-        for r in results:
+-            sn, cid, method, seed, res, errs = r
+-            if cid != "C00" or method not in methods:
+-                continue
+-            meth, sub = ms(method)
+-            key = (meth, sub, seed)
+-            mine_res[key] = csv_line(fmt_row(cells, r, setname, cell))
+-            mine_ext[key] = csv_line(extra_row(r, setname, cell))
+-        order = sorted(mine_res)
+-        n_res = n_ext = 0
+-        for k in order:
+-            a = int(k in e_res and mine_res[k] == e_res[k])
+-            b = int(k in e_ext and mine_ext[k] == e_ext[k])
+-            n_res += a; n_ext += b
+-            rows.append([ref_name, setname, cell, "C00", k[0], k[1], k[2], a, b])
+-        blk_e = "".join(e_res.get(k, "") for k in order).encode("utf-8")
+-        blk_m = "".join(mine_res[k] for k in order).encode("utf-8")
+-        bxe = "".join(e_ext.get(k, "") for k in order).encode("utf-8")
+-        bxm = "".join(mine_ext[k] for k in order).encode("utf-8")
+-        n_expected = len(methods) * len(cfg["seeds"])
+-        ok = (hdr_ok and len(order) == n_expected and n_res == n_expected and n_ext == n_expected
+-              and blk_e == blk_m and bxe == bxm)
+-        ok_all = ok_all and ok
+-        summ[ref_name] = {"rows": len(order), "expected": n_expected, "results_identical": n_res,
+-                          "extra_identical": n_ext, "header_ok": hdr_ok,
+-                          "block_sha256_ref": hashlib.sha256(blk_e).hexdigest(),
+-                          "block_sha256_E005": hashlib.sha256(blk_m).hexdigest(),
+-                          "extra_sha256_ref": hashlib.sha256(bxe).hexdigest(),
+-                          "extra_sha256_E005": hashlib.sha256(bxm).hexdigest(),
+-                          "pass": ok}
+-        log("regression vs %s (%s %s, methods %s, seeds %d): rows %d, results identical %d, extra identical %d, "
+-            "header %s; block sha256 ref %s / E005 %s; extra ref %s / E005 %s -> %s"
+-            % (ref_name, setname, cell, methods, len(cfg["seeds"]), len(order), n_res, n_ext, hdr_ok,
+-               summ[ref_name]["block_sha256_ref"], summ[ref_name]["block_sha256_E005"],
+-               summ[ref_name]["extra_sha256_ref"], summ[ref_name]["extra_sha256_E005"], "PASS" if ok else "FAIL"))
++
++def write_regression(out, rows):
+     with open(os.path.join(out, "regression.csv"), "w", newline="", encoding="utf-8") as fh:
+         w = csv.writer(fh)
+-        w.writerow(["reference", "ref_set", "ref_cell", "cell", "method", "sub", "seed", "results_byte_identical",
+-                    "extra_byte_identical"])
+-        for row in rows:
+-            w.writerow(row)
+-    return {"ok": ok_all, "by_ref": summ}
++        w.writerow(["check", "cell", "seed", "results_byte_identical", "extra_byte_identical"])
++        for r in rows:
++            w.writerow(r)
++
++
++def stop_invalid(cfg, out, status, rows, log, which):
++    write_regression(out, rows)
++    status["state"] = "invalid: regression %s failed -- main run stopped (0절 harness invalid)" % which
++    write_status(out, status)
++    log("REGRESSION FAIL (%s): harness invalid, main run stopped" % which)
++    return 4
++
++
++def write_results(cfg, cps, results, conds, path):
++    with open(path, "w", newline="", encoding="utf-8") as fh:
++        w = csv.writer(fh)
++        w.writerow(RES_COLS_E26)
++        for cid, m, s, o, diffs in sorted(results, key=lambda x: (x[0], cfg["methods"].index(x[1]), x[2])):
++            for cd in conds:
++                res, errs = o[cd]
++                cp = cps[(cid, cd)]
++                r = ("e026", cid, m, s, res, errs)
++                row = result_row_e5({("e026", cid): cp}, {cid: ("cond", cd)}, r)
++                th = cp["theta_sign"] * cp["sigma"]
++                row += [cd, cp["offset_model"], th]
++                d = diffs.get(cd)
++                row += ["" if d is None else d[k] for k in E026_COLS[3:]]
++                w.writerow(row)
++
++
++def q_nearest(vals, q):
++    """0절: sorted ascending, index max(0, ceil(q n) - 1); empty -> undefined ('')."""
++    if not vals:
++        return ""
++    v = sorted(vals)
++    return v[max(0, math.ceil(q * len(v)) - 1)]
++
++
++def verdict3(lo, hi, eps):
++    """0절 three-step comparison wording (fixed before results)."""
++    if lo == "" or hi == "":
++        return "정의 안 됨"
++    if lo > eps or hi < -eps:
++        return "다르다"
++    if lo >= -eps and hi <= eps:
++        return "작다"
++    return "미결정"
+ 
+ 
+-def analyse(cfg, cells, meta, results, out, log, reg):
++def analyse_e026(cfg, cps, results, conds, cell_ids, methods, seeds, out, log, status):
+     import numpy as np
+     log("numpy %s (bootstrap only)" % np.__version__)
+-    seeds = sorted(cfg["seeds"])
++    results.sort(key=lambda x: (x[0], methods.index(x[1]), x[2]))
++    write_results(cfg, cps, results, conds, os.path.join(out, "results.csv"))
++    nS = len(seeds)
+     sidx = {s: i for i, s in enumerate(seeds)}
+-    cids = sorted(c for (_s, c) in cells)
+-    cp_of = {c: cells[("e005", c)] for c in cids}
+-    methods = cfg["methods"]
+-    results.sort(key=lambda r: (r[1], methods.index(r[2]), r[3]))
+-
+-    n_fail_attempts = sum(len(r[5]) for r in results)
+-    n_missing = sum(1 for r in results if r[4]["status"] != "ok")
+-    with open(os.path.join(out, "results.csv"), "w", newline="", encoding="utf-8") as fh, \
+-            open(os.path.join(out, "results_extra.csv"), "w", newline="", encoding="utf-8") as fx:
+-        w = csv.writer(fh)
+-        w.writerow(RES_COLS_E5)
+-        wx = csv.writer(fx)
+-        wx.writerow(EXTRA_COLS)
+-        for r in results:
+-            w.writerow(result_row_e5(cells, meta, r))
+-            wx.writerow(extra_row(r))
+-
+-    per = {}
+-    agg = {}
+-    alarm_events = []
+-    for (setname, cid, method, seed, res, errs) in results:
+-        a = agg.setdefault((cid, method), {"ok": 0, "missing": 0, "hist": {}, "n1max": 0, "n1ev": [], "sums": {},
+-                                           "cert_n": 0, "cert_tot": 0, "cert_max": None})
+-        if res["status"] != "ok":
+-            a["missing"] += 1
+-            continue
+-        a["ok"] += 1
+-        a["n1max"] = max(a["n1max"], res["N1_run"])
+-        a["n1ev"] += res["_x_n1_list"]
+-        for k, v in res.items():
+-            if isinstance(v, int) and not k.startswith("_") and k not in ("attempts", "N1_run", "ev_window_run"):
+-                a["sums"][k] = a["sums"].get(k, 0) + v
+-        a["sums"]["_vti"] = a["sums"].get("_vti", 0) + res["_x_v_toolsig_init"]
+-        for k, v in res["_hold_hist"].items():
+-            a["hist"][k] = a["hist"].get(k, 0) + v
+-        cs = res["_x_cert_sizes"]
+-        if cs is not None:
+-            a["cert_n"] += len(cs); a["cert_tot"] += sum(cs)
+-            if cs:
+-                a["cert_max"] = max(cs) if a["cert_max"] is None else max(a["cert_max"], max(cs))
+-        arr = per.setdefault((cid, method), np.zeros((len(seeds), 5), dtype=np.int64))
+-        full = res["q_total"] + res["v_total"]
+-        arr[sidx[seed]] = [res["normal_err"], res["normal"], full, full - res["v_toolsig"], res["calls"]]
+-        cp = cp_of[cid]
+-        nominal = cp["L"] + cp["d"] + cp["sigma"]
+-        if method == "P" and cp["p_late"] == 0:
+-            for i, n1 in enumerate(res["_x_n1_list"]):
+-                if n1 >= nominal:
+-                    alarm_events.append({"cell": cid, "var": meta[cid][0], "val": meta[cid][1], "seed": seed,
+-                                         "rev_index": i, "N1_event": n1, "nominal_L_d_sigma": nominal,
+-                                         "revocation": res["_x_revs"][i], "attribution": res["_x_n1_at"][i],
+-                                         "host_offsets": res["_x_theta"]})
++    acc = {}
++    n_first_fail = n_retry_ok = n_missing = n_attempt_err = 0
++    for cid in cell_ids:
++        for cd in conds:
++            for m in methods:
++                acc[(cid, cd, m)] = {"used": 0, "first_fail": 0, "retry_ok": 0, "missing": 0, "sums": {},
++                                     "hist": {}, "n1max": 0, "n1runs": [], "n1ev": [], "n1seeds": [],
++                                     "arr": np.zeros((nS, 6), dtype=np.int64), "ok": np.zeros(nS, dtype=bool),
++                                     "dsum": {}, "dseeds": 0}
++    for cid, m, s, o, diffs in results:
++        for cd in conds:
++            res, errs = o[cd]
++            n_attempt_err += len(errs)
++            a = acc[(cid, cd, m)]
++            if res["status"] != "ok":
++                a["first_fail"] += 1; a["missing"] += 1; n_first_fail += 1; n_missing += 1
++                continue
++            if res["attempts"] != 1:
++                a["first_fail"] += 1; a["retry_ok"] += 1; n_first_fail += 1; n_retry_ok += 1
++                continue
++            a["used"] += 1
++            if res["N1_run"] > a["n1max"]:
++                a["n1max"] = res["N1_run"]; a["n1seeds"] = [s]
++            elif res["N1_run"] == a["n1max"] and res["N1_run"] > 0:
++                a["n1seeds"].append(s)
++            a["n1runs"].append(res["N1_run"])
++            a["n1ev"] += res["_x_n1_list"]
++            for k, v in res.items():
++                if isinstance(v, int) and not k.startswith("_") and k not in ("attempts", "N1_run", "ev_window_run"):
++                    a["sums"][k] = a["sums"].get(k, 0) + v
++            for k, v in res["_hold_hist"].items():
++                a["hist"][k] = a["hist"].get(k, 0) + v
++            full = res["q_total"] + res["v_total"]
++            a["arr"][sidx[s]] = [res["normal_err"], res["normal"], full, full - res["v_toolsig"], res["calls"],
++                                 res["held"]]
++            a["ok"][sidx[s]] = True
++            d = diffs.get(cd)
++            if d is not None:
++                a["dseeds"] += 1
++                for k, v in d.items():
++                    a["dsum"][k] = a["dsum"].get(k, 0) + v
+ 
+     def ratio(x, y):
+         return (x / y) if y else ""
+ 
+-    scols = ["set", "cell", "var", "val", "L", "d", "g", "r", "p_late", "dist", "servers", "tools_per_server",
+-             "hosts", "n_revocations", "burst", "sigma", "method", "sub", "seeds_ok", "seeds_missing",
+-             "N1", "N1_nominal_L_d_sigma", "N1_minus_nominal", "N1_ge_nominal", "N1_lt_L_plus_d",
+-             "N1_event_p50", "N1_event_p95", "N1_event_mean",
+-             "N2", "N2_num", "N2_den", "N2_upd", "N2_upd_den", "N2_sib", "N2_sib_den", "N2_block", "N2_timeout",
+-             "N3_full", "N3_core", "N3_queries_per1000", "N3_verifs_per1000", "messages_per1000"] + \
+-            [k + "_per1000" for k in Q_COMPONENTS + V_COMPONENTS] + \
+-            ["v_toolsig_init_per1000", "calls", "held", "hold_p50", "hold_p95", "hold_max", "wrongful_rev_blocks",
+-             "revoked_calls", "revoked_allowed", "catchup_queries", "catchup_certs",
+-             "cert_count", "cert_dlog_total", "cert_dlog_mean_per_epoch", "cert_dlog_max"]
++    cond_of = {c["id"]: c for c in cfg["conditions"]}
++    contrast = set(cfg["bound_contrast_methods"])
++    dkeys = ["n_compared", "add_allow", "add_allow_stale", "add_hold_deny"] + \
++            ["tr_%d%d" % (x, y) for x in range(3) for y in range(3)]
++    scols = ["cell", "L", "d", "g", "r", "p_late", "dist", "cond", "sigma", "theta", "offset_model", "method",
++             "seeds_planned", "seeds_used", "first_attempt_fail", "retry_ok", "missing",
++             "N1", "N1_seeds_at_max", "N1_run_p50", "N1_run_p95", "N1_event_p50", "N1_event_p95", "N1_gt_Delta",
++             "B_theta", "N1_minus_B_theta", "N1_gt_B_theta",
++             "N2", "N2_num", "N2_den", "N2_block", "N2_timeout", "N2_late", "N2_upd", "N2_upd_den", "N2_sib",
++             "N2_sib_den", "N3_full", "N3_core", "N3_queries_per1000", "N3_verifs_per1000",
++             "q_cert_per1000", "q_crl_per1000", "v_cert_per1000", "v_crl_per1000",
++             "calls", "held", "hold_p50", "hold_p95", "hold_max", "revoked_calls", "revoked_allowed",
++             "wrongful_rev_blocks", "catchup_queries", "catchup_certs", "diff_seeds"] + dkeys
+     summary = {}
++    for cid in cell_ids:
++        for cd in conds:
++            for m in methods:
++                a = acc[(cid, cd, m)]
++                s_ = a["sums"]
++                cp = cps[(cid, cd)]
++                calls = s_.get("calls", 0)
++                th = cond_of[cd]["sign"] * cond_of[cd]["sigma"]
++                B = cp["L"] + cp["d"] - th - 2
++                n2num = s_.get("normal_err", 0)
++                row = {"cell": cid, "L": cp["L"], "d": cp["d"], "g": cp["g"], "r": cp["r"], "p_late": cp["p_late"],
++                       "dist": cp["dist"], "cond": cd, "sigma": cp["sigma"], "theta": th,
++                       "offset_model": cp["offset_model"], "method": m, "seeds_planned": nS, "seeds_used": a["used"],
++                       "first_attempt_fail": a["first_fail"], "retry_ok": a["retry_ok"], "missing": a["missing"],
++                       "N1": a["n1max"], "N1_seeds_at_max": ";".join(str(x) for x in a["n1seeds"]),
++                       "N1_run_p50": q_nearest(a["n1runs"], 0.5), "N1_run_p95": q_nearest(a["n1runs"], 0.95),
++                       "N1_event_p50": q_nearest(a["n1ev"], 0.5), "N1_event_p95": q_nearest(a["n1ev"], 0.95),
++                       "N1_gt_Delta": int(a["n1max"] > cp["Delta"]),
++                       "B_theta": B, "N1_minus_B_theta": a["n1max"] - B, "N1_gt_B_theta": int(a["n1max"] > B),
++                       "N2": ratio(n2num, s_.get("normal", 0)), "N2_num": n2num, "N2_den": s_.get("normal", 0),
++                       "N2_block": s_.get("normal_err_block", 0), "N2_timeout": s_.get("normal_err_timeout", 0),
++                       "N2_late": n2num - s_.get("normal_err_block", 0) - s_.get("normal_err_timeout", 0),
++                       "N2_upd": ratio(s_.get("upd_err", 0), s_.get("upd_normal", 0)),
++                       "N2_upd_den": s_.get("upd_normal", 0),
++                       "N2_sib": ratio(s_.get("sib_err", 0), s_.get("sib_normal", 0)),
++                       "N2_sib_den": s_.get("sib_normal", 0),
++                       "N3_full": ratio(1000.0 * (s_.get("q_total", 0) + s_.get("v_total", 0)), calls),
++                       "N3_core": ratio(1000.0 * (s_.get("q_total", 0) + s_.get("v_total", 0) - s_.get("v_toolsig", 0)),
++                                        calls),
++                       "N3_queries_per1000": ratio(1000.0 * s_.get("q_total", 0), calls),
++                       "N3_verifs_per1000": ratio(1000.0 * s_.get("v_total", 0), calls),
++                       "q_cert_per1000": ratio(1000.0 * s_.get("q_cert", 0), calls),
++                       "q_crl_per1000": ratio(1000.0 * s_.get("q_crl", 0), calls),
++                       "v_cert_per1000": ratio(1000.0 * s_.get("v_cert", 0), calls),
++                       "v_crl_per1000": ratio(1000.0 * s_.get("v_crl", 0), calls),
++                       "calls": calls, "held": s_.get("held", 0),
++                       "hold_p50": pct(a["hist"], 0.5), "hold_p95": pct(a["hist"], 0.95),
++                       "hold_max": max(a["hist"]) if a["hist"] else "",
++                       "revoked_calls": s_.get("revoked_calls", 0), "revoked_allowed": s_.get("revoked_allowed", 0),
++                       "wrongful_rev_blocks": s_.get("wrongful_rev_blocks", 0),
++                       "catchup_queries": s_.get("catchup_queries", 0), "catchup_certs": s_.get("catchup_certs", 0),
++                       "diff_seeds": a["dseeds"] if cd != conds[0] else ""}
++                for k in dkeys:
++                    row[k] = a["dsum"].get(k, 0) if cd != conds[0] else ""
++                summary[(cid, cd, m)] = row
+     with open(os.path.join(out, "summary.csv"), "w", newline="", encoding="utf-8") as fh:
+         w = csv.writer(fh)
+         w.writerow(scols)
+-        for cid in cids:
+-            for method in methods:
+-                a = agg[(cid, method)]
+-                s = a["sums"]
+-                cp = cp_of[cid]
+-                calls = s.get("calls", 0)
+-
+-                def p1(k, s=s, calls=calls):
+-                    return (1000.0 * s.get(k, 0) / calls) if calls else ""
+-                ev = sorted(a["n1ev"])
+-                meth, sub = ms(method)
+-                nominal = cp["L"] + cp["d"] + cp["sigma"]
+-                row = {
+-                    "set": "e005", "cell": cid, "var": meta[cid][0], "val": meta[cid][1],
+-                    "L": cp["L"], "d": cp["d"], "g": cp["g"], "r": cp["r"],
+-                    "p_late": cp["p_late"], "dist": cp["dist"], "servers": cp["servers"],
+-                    "tools_per_server": cp["tools_per_server"], "hosts": cp["hosts"],
+-                    "n_revocations": cp["n_revocations"], "burst": cp["burst"], "sigma": cp["sigma"],
+-                    "method": meth, "sub": sub, "seeds_ok": a["ok"], "seeds_missing": a["missing"],
+-                    "N1": a["n1max"], "N1_nominal_L_d_sigma": nominal, "N1_minus_nominal": a["n1max"] - nominal,
+-                    "N1_ge_nominal": int(a["n1max"] >= nominal),
+-                    "N1_lt_L_plus_d": int(a["n1max"] < cp["L"] + cp["d"]),
+-                    "N1_event_p50": ev[(len(ev) - 1) // 2] if ev else "",
+-                    "N1_event_p95": ev[max(0, math.ceil(0.95 * len(ev)) - 1)] if ev else "",
+-                    "N1_event_mean": (sum(ev) / len(ev)) if ev else "",
+-                    "N2": ratio(s.get("normal_err", 0), s.get("normal", 0)),
+-                    "N2_num": s.get("normal_err", 0), "N2_den": s.get("normal", 0),
+-                    "N2_upd": ratio(s.get("upd_err", 0), s.get("upd_normal", 0)),
+-                    "N2_upd_den": s.get("upd_normal", 0),
+-                    "N2_sib": ratio(s.get("sib_err", 0), s.get("sib_normal", 0)),
+-                    "N2_sib_den": s.get("sib_normal", 0),
+-                    "N2_block": s.get("normal_err_block", 0), "N2_timeout": s.get("normal_err_timeout", 0),
+-                    "N3_full": (1000.0 * (s.get("q_total", 0) + s.get("v_total", 0)) / calls) if calls else "",
+-                    "N3_core": (1000.0 * (s.get("q_total", 0) + s.get("v_total", 0) - s.get("v_toolsig", 0))
+-                                / calls) if calls else "",
+-                    "N3_queries_per1000": p1("q_total"), "N3_verifs_per1000": p1("v_total"),
+-                    "messages_per1000": p1("messages"),
+-                    "v_toolsig_init_per1000": p1("_vti"),
+-                    "calls": calls, "held": s.get("held", 0),
+-                    "hold_p50": pct(a["hist"], 0.5), "hold_p95": pct(a["hist"], 0.95),
+-                    "hold_max": max(a["hist"]) if a["hist"] else "",
+-                    "wrongful_rev_blocks": s.get("wrongful_rev_blocks", 0),
+-                    "revoked_calls": s.get("revoked_calls", 0), "revoked_allowed": s.get("revoked_allowed", 0),
+-                    "catchup_queries": s.get("catchup_queries", 0), "catchup_certs": s.get("catchup_certs", 0),
+-                    "cert_count": a["cert_n"] if a["cert_n"] else "",
+-                    "cert_dlog_total": a["cert_tot"] if a["cert_n"] else "",
+-                    "cert_dlog_mean_per_epoch": (a["cert_tot"] / a["cert_n"]) if a["cert_n"] else "",
+-                    "cert_dlog_max": a["cert_max"] if a["cert_max"] is not None else "",
+-                }
+-                for k in Q_COMPONENTS + V_COMPONENTS:
+-                    row[k + "_per1000"] = p1(k)
+-                summary[(cid, method)] = row
+-                w.writerow([row[c] for c in scols])
+-
+-    # ---- seed-level bootstrap (7절), same construction as E003 README E-06 (100 seeds here)
++        for cid in cell_ids:
++            for cd in conds:
++                for m in methods:
++                    w.writerow([summary[(cid, cd, m)][c] for c in scols])
++
++    # ---- paired seed bootstrap (0절): one count matrix, the same rows for both conditions
+     BS = cfg["bootstrap"]
+     brng = random.Random(BS["seed"])
+-    nS = len(seeds)
+     C = np.zeros((BS["resamples"], nS), dtype=np.int64)
+     for b in range(BS["resamples"]):
+         for _ in range(nS):
+             C[b, brng.randrange(nS)] += 1
+-    q_lo, q_hi = BS["ci_low_pct"], BS["ci_high_pct"]
+-    cis = {}
+-    with open(os.path.join(out, "ci.csv"), "w", newline="", encoding="utf-8") as fh:
++    e2, e3 = cfg["eps2"], cfg["eps3"]
++    ccols = ["cell", "method", "cond", "sigma", "theta", "metric", "value_cond", "value_sigma0", "diff", "ci_lo",
++             "ci_hi", "eps", "wording", "paired_seeds", "note"]
++    crow = []
++    for cid in cell_ids:
++        for m in methods:
++            a0 = acc[(cid, conds[0], m)]
++            for cd in conds[1:]:
++                a1 = acc[(cid, cd, m)]
++                th = cond_of[cd]["sign"] * cond_of[cd]["sigma"]
++                both = a0["ok"] & a1["ok"]
++                npair = int(both.sum())
++                s0r, s1r = summary[(cid, conds[0], m)], summary[(cid, cd, m)]
++                base = [cid, m, cd, cond_of[cd]["sigma"], th]
++                crow.append(base + ["N1", s1r["N1"], s0r["N1"], s1r["N1"] - s0r["N1"], "", "", "", "value only", npair,
++                                    "0절: N1 deterministic max, no CI"])
++                crow.append(base + ["held", s1r["held"], s0r["held"], s1r["held"] - s0r["held"], "", "", "",
++                                    "value only", npair, "no registered threshold"])
++                A0 = np.where(both[:, None], a0["arr"], 0)
++                A1 = np.where(both[:, None], a1["arr"], 0)
++                S0, S1 = C @ A0, C @ A1
++                t0, t1 = A0.sum(axis=0), A1.sum(axis=0)
++                p0 = float(t0[0]) / float(t0[1]) if t0[1] else None
++                p1 = float(t1[0]) / float(t1[1]) if t1[1] else None
++                if p0 is None or p1 is None:
++                    crow.append(base + ["N2_abs", "" if p1 is None else p1, "" if p0 is None else p0, "", "", "", e2,
++                                        "정의 안 됨", npair, "denominator 0"])
++                else:
++                    with np.errstate(divide="ignore", invalid="ignore"):
++                        bs = S1[:, 0] / S1[:, 1] - S0[:, 0] / S0[:, 1]
++                    lo, hi = (float(x) for x in np.percentile(bs, [BS["ci_low_pct"], BS["ci_high_pct"]]))
++                    crow.append(base + ["N2_abs", p1, p0, p1 - p0, lo, hi, e2, verdict3(lo, hi, e2), npair, ""])
++                n0 = 1000.0 * float(t0[2]) / float(t0[4]) if t0[4] else None
++                n1 = 1000.0 * float(t1[2]) / float(t1[4]) if t1[4] else None
++                if not n0 or n1 is None:
++                    crow.append(base + ["N3_full_rel", "" if n1 is None else n1, "" if n0 is None else n0,
++                                        "" if (n0 is None or n1 is None) else n1 - n0, "", "", e3, "정의 안 됨",
++                                        npair, "기준 0: absolute difference only"])
++                else:
++                    with np.errstate(divide="ignore", invalid="ignore"):
++                        bs = (S1[:, 2] / S1[:, 4]) / (S0[:, 2] / S0[:, 4]) - 1.0
++                    lo, hi = (float(x) for x in np.percentile(bs, [BS["ci_low_pct"], BS["ci_high_pct"]]))
++                    crow.append(base + ["N3_full_rel", n1, n0, n1 / n0 - 1.0, lo, hi, e3, verdict3(lo, hi, e3),
++                                        npair, ""])
++    with open(os.path.join(out, "compare.csv"), "w", newline="", encoding="utf-8") as fh:
+         w = csv.writer(fh)
+-        w.writerow(["cell", "var", "val", "method", "metric", "point", "ci_lo", "ci_hi"])
+-        for cid in cids:
++        w.writerow(ccols)
++        for r in crow:
++            w.writerow(r)
++
++    # ---- 17절 bound table (B_theta = L + d - theta - 2, theta = host clock - registry clock)
++    bcols = ["cell", "p_late", "L", "d", "cond", "sigma", "theta", "method", "in_17_contrast_set", "B_theta",
++             "N1_max", "N1_minus_B_theta", "N1_gt_B_theta", "B_theta_minus_N1", "N1_seeds_at_max"]
++    brows = []
++    for cid in cell_ids:
++        for cd in conds:
+             for m in methods:
+-                arr = per.get((cid, m))
+-                ok = arr is not None and not agg[(cid, m)]["missing"]
+-                if ok:
+-                    Sm = C @ arr
+-                    with np.errstate(divide="ignore", invalid="ignore"):
+-                        bs = {"N2": Sm[:, 0] / Sm[:, 1], "N3_full": 1000.0 * Sm[:, 2] / Sm[:, 4],
+-                              "N3_core": 1000.0 * Sm[:, 3] / Sm[:, 4]}
+-                for met in ("N2", "N3_full", "N3_core"):
+-                    if ok:
+-                        lo, hi = np.percentile(bs[met], [q_lo, q_hi])
+-                        lo, hi = float(lo), float(hi)
+-                    else:
+-                        lo, hi = "", ""
+-                    cis[(cid, m, met)] = (lo, hi)
+-                    w.writerow([cid, meta[cid][0], meta[cid][1], m, met, summary[(cid, m)][met], lo, hi])
+-
+-    # ---- invariants (7절) and the design alarm (8절 P7-E005 row)
+-    inv = []
+-    for c in cids:
+-        cp = cp_of[c]
+-        if cp["p_late"] == 0:
+-            n1 = summary[(c, "P")]["N1"]
+-            if cp["sigma"] == 0:
+-                inv.append(("P N1 < L+d (sync cell, sigma 0)", c, n1, cp["L"] + cp["d"], n1 < cp["L"] + cp["d"]))
+-            nom = cp["L"] + cp["d"] + cp["sigma"]
+-            inv.append(("ALARM check: P N1 < L+d+sigma (sync cell)", c, n1, nom, n1 < nom))
+-        for m in methods:
+-            if m in ("c1", "d"):
+-                continue
+-            wr = summary[(c, m)]["wrongful_rev_blocks"]
+-            inv.append(("wrongful revocation blocks = 0 (methods other than c1, d)", "%s/%s" % (c, m), wr, 0,
+-                        wr == 0))
+-    for ref_name, rs in reg.get("by_ref", {}).items():
+-        inv.append(("regression vs %s byte-identical" % ref_name, "C00", "PASS" if rs["pass"] else "FAIL", "PASS",
+-                    rs["pass"]))
+-    with open(os.path.join(out, "invariants.csv"), "w", newline="", encoding="utf-8") as fh:
++                s_ = summary[(cid, cd, m)]
++                brows.append([cid, s_["p_late"], s_["L"], s_["d"], cd, s_["sigma"], s_["theta"], m,
++                              int(m in contrast), s_["B_theta"], s_["N1"], s_["N1_minus_B_theta"],
++                              s_["N1_gt_B_theta"], s_["B_theta"] - s_["N1"], s_["N1_seeds_at_max"]])
++    with open(os.path.join(out, "bound_s17.csv"), "w", newline="", encoding="utf-8") as fh:
+         w = csv.writer(fh)
+-        w.writerow(["check", "where", "value", "bound", "pass"])
+-        for r in inv:
+-            w.writerow(list(r[:4]) + [int(r[4])])
+-    inv_fail = [r for r in inv if not r[4]]
+-    log("invariants: %d checks, %d fail" % (len(inv), len(inv_fail)))
+-    for r in inv_fail:
+-        log("INVARIANT FAIL %s" % (r,))
+-    alarm_cells = sorted(set(e["cell"] for e in alarm_events))
+-    if alarm_events:
+-        for c in alarm_cells:
+-            evs = sorted([e for e in alarm_events if e["cell"] == c], key=lambda e: (e["seed"], e["rev_index"]))
+-            with open(os.path.join(out, "alarm_%s.json" % c), "w", encoding="utf-8") as fh:
+-                json.dump({"rule": "design 8절 P7-E005: sync cell, P N1 >= L + d + sigma",
+-                           "cell_params": cp_of[c], "minimal_trace_first_event": evs[0],
+-                           "n_events": len(evs), "all_events": evs}, fh, ensure_ascii=False, indent=1)
+-        log("ALARM: P N1 >= L+d+sigma in sync cells %s (%d events); traces alarm_<cell>.json"
+-            % (alarm_cells, len(alarm_events)))
+-    else:
+-        log("alarm: none (P N1 < L+d+sigma in every sync cell)")
+-
+-    # ---- figure data (pgfplots): one file per variable, rows = values incl. base
+-    fm = [("P", "P"), ("acache", "a_cache"), ("bplus", "b_plus"), ("cone", "c1"), ("ctwo", "c2"), ("d", "d")]
+-    base_id = "C00"
+-    for var in VARS:
+-        ids = [base_id] + [c for c in cids if meta[c][0] == var]
+-        vals = [(cfg["base"][var], base_id)] + [(meta[c][1], c) for c in cids if meta[c][0] == var]
+-        order_vals = cfg["sweep"][var]
+-        vals.sort(key=lambda x: order_vals.index(x[0]))
+-        hdr = ["value", "value_index", "N1_nominal"]
+-        for nm, _m in fm:
+-            hdr += ["N1_%s" % nm, "N2_%s" % nm, "N3full_%s" % nm, "N3full_%s_lo" % nm, "N3full_%s_hi" % nm,
+-                    "N3core_%s" % nm]
+-        hdr += ["certmean_P", "certmax_P"]
+-        with open(os.path.join(out, "fig_%s.csv" % var), "w", newline="", encoding="utf-8") as fh:
++        w.writerow(bcols)
++        for r in brows:
++            w.writerow(r)
++    over = [r for r in brows if r[8] == 1 and r[12] == 1]
++    log("17절 bound: contrast rows %d, rows with N1 > B_theta %d" % (sum(1 for r in brows if r[8] == 1), len(over)))
++    for r in over:
++        log("BOUND EXCEEDED %s" % (dict(zip(bcols, r)),))
++
++    # ---- figure data (pgfplots): theta on x, one file per cell
++    for cid in cell_ids:
++        with open(os.path.join(out, "fig_n1_theta_%s.csv" % cid), "w", newline="", encoding="utf-8") as fh:
+             w = csv.writer(fh)
+-            w.writerow(hdr)
+-            for idx, (val, c) in enumerate(vals):
+-                row = [val, idx, summary[(c, "P")]["N1_nominal_L_d_sigma"]]
+-                for _nm, m in fm:
+-                    s = summary[(c, m)]
+-                    lo, hi = cis[(c, m, "N3_full")]
+-                    row += [s["N1"], s["N2"], s["N3_full"], lo, hi, s["N3_core"]]
+-                row += [summary[(c, "P")]["cert_dlog_mean_per_epoch"], summary[(c, "P")]["cert_dlog_max"]]
+-                w.writerow(row)
+-
+-    vj = {"run_id": cfg["run_id"], "verdict": "none (report only, design 8절 P7-E005 row)",
+-          "alarm": bool(alarm_events), "alarm_cells": alarm_cells, "alarm_events": len(alarm_events),
+-          "regression": reg, "invariant_checks": len(inv), "invariant_failures": len(inv_fail),
+-          "attempt_failures": n_fail_attempts, "missing_runs": n_missing,
+-          "runs": len(results), "cells": {c: list(meta[c]) for c in cids}}
+-    with open(os.path.join(out, "status.json"), "w", encoding="utf-8") as fh:
+-        json.dump(vj, fh, ensure_ascii=False, indent=1)
+-    log("attempt failures %d, missing runs %d, runs %d" % (n_fail_attempts, n_missing, len(results)))
+-    write_report(cfg, cids, meta, cp_of, summary, cis, vj, inv_fail, out)
+-
+-
+-def write_report(cfg, cids, meta, cp_of, summary, cis, vj, inv_fail, out):
+-    """report.md generated from computed values (no hand-written numbers, no verdict)."""
+-    methods = cfg["methods"]
+-    lab = cfg["method_labels"]
+-    L = []
+-    if vj["alarm"]:
+-        L.append("**경보**: 동기 칸에서 P N1 ≥ L + d + σ — 칸 %s, 사건 %d건. 최소 대본 `alarm_<칸>.json`.\n"
+-                 % (vj["alarm_cells"], vj["alarm_events"]))
+-    L.append("# P7-E005 요약 (run.py가 생성 — 손으로 적은 수치 없음, 판정 없음)\n")
+-    L.append("설계서 `02_설계.md` v1.1 8절 P7-E005 행(보고용). 기준점 = B02 S-base. 시드 1–%d 합산. "
+-             "출처 파일: `summary.csv` · `ci.csv` · `fig_<변수>.csv` · `regression.csv` · `invariants.csv` · `status.json`.\n"
+-             % len(cfg["seeds"]))
+-    L.append("## ⓪ 점검\n")
+-    reg = vj["regression"]
+-    for k, v in reg.get("by_ref", {}).items():
+-        L.append("- 회귀 vs %s: %s (행 %d/%d, results 동일 %d, extra 동일 %d)"
+-                 % (k, "PASS" if v["pass"] else "FAIL", v["rows"], v["expected"], v["results_identical"],
+-                    v["extra_identical"]))
+-    L.append("- 경보(P N1 ≥ L + d + σ, 동기 칸): %s" % ("있음 %s" % vj["alarm_cells"] if vj["alarm"] else "없음"))
+-    L.append("- 불변식 %d건 중 위반 %d · 시도 실패 %d · 결측 %d · 실행 %d"
+-             % (vj["invariant_checks"], vj["invariant_failures"], vj["attempt_failures"], vj["missing_runs"],
+-                vj["runs"]))
+-    for r in inv_fail:
+-        L.append("  - 위반: %s" % (r,))
+-    L.append("")
+-    names = {"servers": "서버 수", "tools_per_server": "도구/서버", "hosts": "호스트 수",
+-             "n_revocations": "철회/실행", "burst": "같은 서버 연쇄 철회(버스트)", "sigma": "시계 오차 σ"}
+-    for n, var in enumerate(VARS, 1):
+-        vals = [(cfg["base"][var], "C00")] + [(meta[c][1], c) for c in cids if meta[c][0] == var]
+-        vals.sort(key=lambda x: cfg["sweep"][var].index(x[0]))
+-        L.append("## %d. %s (기준점 값 %s)\n" % (n, names[var], cfg["base"][var]))
+-        L.append("| 값 | 칸 | 방식 | N1 | L+d+σ | N1 p95(사건) | N2 [95%% CI] | N3-full [95%% CI] | N3-core | 인증서 Δlog 평균/에폭 | 최대 |")
+-        L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+-        for val, c in vals:
++            w.writerow(["theta", "B_theta", "N1_Pfix", "N1_e", "N1_P", "N2_Pfix", "N2_e", "N2_P",
++                        "N3full_Pfix", "N3full_e", "N3full_P", "addallow_Pfix", "addhold_Pfix", "addallow_e",
++                        "addhold_e"])
++            rows = []
++            for cd in conds:
++                def g(m, k, cd=cd):
++                    return summary[(cid, cd, m)][k]
++                z = cd == conds[0]
++                rows.append([g("P_fix", "theta"), g("P_fix", "B_theta"), g("P_fix", "N1"), g("e", "N1"), g("P", "N1"),
++                             g("P_fix", "N2"), g("e", "N2"), g("P", "N2"), g("P_fix", "N3_full"), g("e", "N3_full"),
++                             g("P", "N3_full"),
++                             0 if z else g("P_fix", "add_allow"), 0 if z else g("P_fix", "add_hold_deny"),
++                             0 if z else g("e", "add_allow"), 0 if z else g("e", "add_hold_deny")])
++            for r in sorted(rows, key=lambda x: x[0]):
++                w.writerow(r)
++
++    status.update({"state": "complete", "runs_planned": len(cell_ids) * len(conds) * len(methods) * nS,
++                   "runs_first_attempt_ok": sum(a["used"] for a in acc.values()),
++                   "first_attempt_fail": n_first_fail, "retry_ok": n_retry_ok, "missing": n_missing,
++                   "attempt_errors": n_attempt_err, "excluded": 0,
++                   "bound_contrast_rows": sum(1 for r in brows if r[8] == 1),
++                   "bound_exceeded_rows": [dict(zip(bcols, r)) for r in over]})
++    write_status(out, status)
++    log("runs planned %d, first-attempt ok %d, first-attempt fail %d (retry ok %d, missing %d), attempt errors %d"
++        % (status["runs_planned"], status["runs_first_attempt_ok"], n_first_fail, n_retry_ok, n_missing,
++           n_attempt_err))
++    write_report_e026(cfg, cell_ids, conds, methods, summary, crow, ccols, brows, bcols, status, out)
++
++
++def write_report_e026(cfg, cell_ids, conds, methods, summary, crow, ccols, brows, bcols, status, out):
++    """report.md generated from computed values (no hand-written numbers)."""
++    def f(x, p=6):
++        return ("%." + str(p) + "f") % x if isinstance(x, float) else str(x)
++    L = ["# P7-E026 요약 (run.py가 생성 — 손으로 적은 수치 없음)\n",
++         "등록서 `01_B06_사전등록.md` v1.2 9-1절 · 17절. 시드 %d개. 출처: `summary.csv` · `compare.csv` · `bound_s17.csv` · "
++         "`regression.csv` · `status.json`. 칸별 CI는 개별 구간이고 탐색적이다(0절). 시뮬레이터 결과만이다.\n"
++         % len(cfg["seeds"]),
++         "## ⓪ 점검\n"]
++    for k, v in status["regression"].items():
++        L.append("- 회귀 %s: %s (행 %d/%d, results 동일 %d, extra 동일 %d)" % (
++            k, "PASS" if v["pass"] else "FAIL", v["rows"], v["expected"], v["results_identical"], v["extra_identical"]))
++    L.append("- 계획 %d · 첫 시도 완료 %d · 첫 시도 실패 %d(재시도 완료 %d · 결측 %d) · 제외 0\n" % (
++        status["runs_planned"], status["runs_first_attempt_ok"], status["first_attempt_fail"], status["retry_ok"],
++        status["missing"]))
++    L.append("## ① 칸 × 조건 × 방식\n")
++    L.append("| 칸 | 조건 | θ | 방식 | N1 | B_θ | N1−B_θ | N2 | block/timeout/late | N3-full | 보류 | 추가 허용(묵은) | 추가 보류·거부 |")
++    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
++    for cid in cell_ids:
++        for cd in conds:
+             for m in methods:
+-                s = summary[(c, m)]
+-                n2lo, n2hi = cis[(c, m, "N2")]
+-                n3lo, n3hi = cis[(c, m, "N3_full")]
+-
+-                def f(x, p):
+-                    return ("%." + str(p) + "f") % x if isinstance(x, float) else str(x)
+-                L.append("| %s | %s | %s | %s | %s | %s | %s [%s, %s] | %s [%s, %s] | %s | %s | %s |"
+-                         % (val, c, lab[m], s["N1"], s["N1_nominal_L_d_sigma"], s["N1_event_p95"],
+-                            f(s["N2"], 6), f(n2lo, 6), f(n2hi, 6), f(s["N3_full"], 3), f(n3lo, 3), f(n3hi, 3),
+-                            f(s["N3_core"], 3), f(s["cert_dlog_mean_per_epoch"], 4) if s["cert_dlog_mean_per_epoch"] != "" else "—",
+-                            s["cert_dlog_max"] if s["cert_dlog_max"] != "" else "—"))
+-        L.append("")
++                s = summary[(cid, cd, m)]
++                L.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s/%s/%s | %s | %s | %s(%s) | %s |" % (
++                    cid, cd, s["theta"], m, s["N1"], s["B_theta"], s["N1_minus_B_theta"], f(s["N2"]), s["N2_block"],
++                    s["N2_timeout"], s["N2_late"], f(s["N3_full"], 3), s["held"],
++                    s["add_allow"] if s["add_allow"] != "" else "—",
++                    s["add_allow_stale"] if s["add_allow_stale"] != "" else "—",
++                    s["add_hold_deny"] if s["add_hold_deny"] != "" else "—"))
++    L.append("\n## ② σ = 0 대비 차 (0절 3단계, 짝 시드 부트스트랩)\n")
++    L.append("| 칸 | 방식 | 조건 | 지표 | 조건 값 | σ0 값 | 차 | CI | ε | 문구 |")
++    L.append("|---|---|---|---|---|---|---|---|---|---|")
++    for r in crow:
++        d = dict(zip(ccols, r))
++        if d["metric"] in ("N2_abs", "N3_full_rel"):
++            L.append("| %s | %s | %s | %s | %s | %s | %s | [%s, %s] | %s | %s |" % (
++                d["cell"], d["method"], d["cond"], d["metric"], f(d["value_cond"]), f(d["value_sigma0"]),
++                f(d["diff"]), f(d["ci_lo"]), f(d["ci_hi"]), d["eps"], d["wording"]))
++    L.append("\n## ③ 17절 상한 대비 (B_θ = L + d − θ − 2)\n")
++    L.append("| 칸 | 조건 | θ | 방식 | 17절 대조 대상 | B_θ | N1 최댓값 | N1 − B_θ | 넘음 | 최댓값 시드 |")
++    L.append("|---|---|---|---|---|---|---|---|---|---|")
++    for r in brows:
++        d = dict(zip(bcols, r))
++        L.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
++            d["cell"], d["cond"], d["theta"], d["method"], "예" if d["in_17_contrast_set"] else "아니오(P, 참고)",
++            d["B_theta"], d["N1_max"], d["N1_minus_B_theta"], d["N1_gt_B_theta"], d["N1_seeds_at_max"]))
+     with open(os.path.join(out, "report.md"), "w", encoding="utf-8", newline="\n") as fh:
+         fh.write("\n".join(L) + "\n")
+ 

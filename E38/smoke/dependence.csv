@@ -1,0 +1,9 @@
+block_id,mode,cond,conc,lam,attempt,rho1_spearman_lag1,half_p50_diff_us
+0,closed,D,4,,1,0.5274,14.900
+1,closed,PT,4,,1,0.3331,-222.700
+2,closed,PG,4,,1,0.3647,196.700
+3,closed,PGR,4,,1,0.2256,209.100
+100,open,D,1,100,1,0.2691,283.448
+101,open,PT,1,100,1,0.1771,46.719
+102,open,PG,1,100,1,0.0931,463.279
+103,open,PGR,1,100,1,0.0633,-149.024

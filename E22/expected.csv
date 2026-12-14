@@ -1,0 +1,217 @@
+property,cell,method,value,bound,holds,registered_expectation
+"N1 < L+d (expected, W=0)",B01,P,332,360,1,1
+wrongful revocation blocks = 0 (reference),B01,P,0,0,1,0
+N1 <= Delta (reference),B01,P,332,360,1,0
+"N1 < L+d (expected, W=0)",B01,P_fix,332,360,1,1
+wrongful revocation blocks = 0 (reference),B01,P_fix,0,0,1,0
+N1 <= Delta (reference),B01,P_fix,332,360,1,0
+"wrongful revocation blocks = 0 (expected (e), W=0)",B01,e,0,0,1,1
+N1 <= Delta (reference),B01,e,332,360,1,0
+wrongful revocation blocks = 0 (reference),B01,a,0,0,1,0
+N1 <= Delta (reference),B01,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),B01,a_cache,0,0,1,0
+N1 <= Delta (reference),B01,a_cache,331,360,1,0
+N1 < L+d (reference),B02,P,332,360,1,0
+wrongful revocation blocks = 0 (reference),B02,P,0,0,1,0
+N1 <= Delta (reference),B02,P,332,360,1,0
+N1 < L+d (reference),B02,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),B02,P_fix,0,0,1,0
+N1 <= Delta (reference),B02,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),B02,e,0,0,1,0
+N1 <= Delta (reference),B02,e,332,360,1,0
+wrongful revocation blocks = 0 (reference),B02,a,0,0,1,0
+N1 <= Delta (reference),B02,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),B02,a_cache,0,0,1,0
+N1 <= Delta (reference),B02,a_cache,330,360,1,0
+N1 < L+d (reference),B03,P,332,360,1,0
+wrongful revocation blocks = 0 (reference),B03,P,0,0,1,0
+N1 <= Delta (reference),B03,P,332,360,1,0
+N1 < L+d (reference),B03,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),B03,P_fix,0,0,1,0
+N1 <= Delta (reference),B03,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),B03,e,0,0,1,0
+N1 <= Delta (reference),B03,e,332,360,1,0
+wrongful revocation blocks = 0 (reference),B03,a,0,0,1,0
+N1 <= Delta (reference),B03,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),B03,a_cache,0,0,1,0
+N1 <= Delta (reference),B03,a_cache,330,360,1,0
+N1 < L+d (reference),B04,P,332,360,1,0
+wrongful revocation blocks = 0 (reference),B04,P,0,0,1,0
+N1 <= Delta (reference),B04,P,332,360,1,0
+N1 < L+d (reference),B04,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),B04,P_fix,0,0,1,0
+N1 <= Delta (reference),B04,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),B04,e,0,0,1,0
+N1 <= Delta (reference),B04,e,332,360,1,0
+wrongful revocation blocks = 0 (reference),B04,a,0,0,1,0
+N1 <= Delta (reference),B04,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),B04,a_cache,0,0,1,0
+N1 <= Delta (reference),B04,a_cache,334,360,1,0
+N1 < L+d (reference),B05,P,347,360,1,0
+wrongful revocation blocks = 0 (reference),B05,P,0,0,1,0
+N1 <= Delta (reference),B05,P,347,360,1,0
+N1 < L+d (reference),B05,P_fix,347,360,1,0
+wrongful revocation blocks = 0 (reference),B05,P_fix,0,0,1,0
+N1 <= Delta (reference),B05,P_fix,347,360,1,0
+wrongful revocation blocks = 0 (reference),B05,e,0,0,1,0
+N1 <= Delta (reference),B05,e,347,360,1,0
+wrongful revocation blocks = 0 (reference),B05,a,0,0,1,0
+N1 <= Delta (reference),B05,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),B05,a_cache,0,0,1,0
+N1 <= Delta (reference),B05,a_cache,330,360,1,0
+"N1 < L+d (expected, W=0)",B06,P,315,360,1,1
+wrongful revocation blocks = 0 (reference),B06,P,0,0,1,0
+N1 <= Delta (reference),B06,P,315,360,1,0
+"N1 < L+d (expected, W=0)",B06,P_fix,315,360,1,1
+wrongful revocation blocks = 0 (reference),B06,P_fix,0,0,1,0
+N1 <= Delta (reference),B06,P_fix,315,360,1,0
+"wrongful revocation blocks = 0 (expected (e), W=0)",B06,e,0,0,1,1
+N1 <= Delta (reference),B06,e,315,360,1,0
+wrongful revocation blocks = 0 (reference),B06,a,0,0,1,0
+N1 <= Delta (reference),B06,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),B06,a_cache,0,0,1,0
+N1 <= Delta (reference),B06,a_cache,350,360,1,0
+N1 < L+d (reference),B07,P,315,360,1,0
+wrongful revocation blocks = 0 (reference),B07,P,0,0,1,0
+N1 <= Delta (reference),B07,P,315,360,1,0
+N1 < L+d (reference),B07,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),B07,P_fix,0,0,1,0
+N1 <= Delta (reference),B07,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),B07,e,0,0,1,0
+N1 <= Delta (reference),B07,e,315,360,1,0
+wrongful revocation blocks = 0 (reference),B07,a,0,0,1,0
+N1 <= Delta (reference),B07,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),B07,a_cache,0,0,1,0
+N1 <= Delta (reference),B07,a_cache,350,360,1,0
+N1 < L+d (reference),B08,P,315,360,1,0
+wrongful revocation blocks = 0 (reference),B08,P,0,0,1,0
+N1 <= Delta (reference),B08,P,315,360,1,0
+N1 < L+d (reference),B08,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),B08,P_fix,0,0,1,0
+N1 <= Delta (reference),B08,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),B08,e,0,0,1,0
+N1 <= Delta (reference),B08,e,315,360,1,0
+wrongful revocation blocks = 0 (reference),B08,a,0,0,1,0
+N1 <= Delta (reference),B08,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),B08,a_cache,0,0,1,0
+N1 <= Delta (reference),B08,a_cache,350,360,1,0
+N1 < L+d (reference),B09,P,315,360,1,0
+wrongful revocation blocks = 0 (reference),B09,P,0,0,1,0
+N1 <= Delta (reference),B09,P,315,360,1,0
+N1 < L+d (reference),B09,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),B09,P_fix,0,0,1,0
+N1 <= Delta (reference),B09,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),B09,e,0,0,1,0
+N1 <= Delta (reference),B09,e,315,360,1,0
+wrongful revocation blocks = 0 (reference),B09,a,0,0,1,0
+N1 <= Delta (reference),B09,a,57,360,1,0
+wrongful revocation blocks = 0 (reference),B09,a_cache,0,0,1,0
+N1 <= Delta (reference),B09,a_cache,350,360,1,0
+N1 < L+d (reference),B10,P,315,360,1,0
+wrongful revocation blocks = 0 (reference),B10,P,0,0,1,0
+N1 <= Delta (reference),B10,P,315,360,1,0
+N1 < L+d (reference),B10,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),B10,P_fix,0,0,1,0
+N1 <= Delta (reference),B10,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),B10,e,0,0,1,0
+N1 <= Delta (reference),B10,e,315,360,1,0
+wrongful revocation blocks = 0 (reference),B10,a,0,0,1,0
+N1 <= Delta (reference),B10,a,54,360,1,0
+wrongful revocation blocks = 0 (reference),B10,a_cache,0,0,1,0
+N1 <= Delta (reference),B10,a_cache,350,360,1,0
+N1 < L+d (reference),I01,P,337,360,1,0
+wrongful revocation blocks = 0 (reference),I01,P,0,0,1,0
+N1 <= Delta (reference),I01,P,337,360,1,0
+N1 < L+d (reference),I01,P_fix,337,360,1,0
+wrongful revocation blocks = 0 (reference),I01,P_fix,0,0,1,0
+N1 <= Delta (reference),I01,P_fix,337,360,1,0
+wrongful revocation blocks = 0 (reference),I01,e,0,0,1,0
+N1 <= Delta (reference),I01,e,337,360,1,0
+wrongful revocation blocks = 0 (reference),I01,a,0,0,1,0
+N1 <= Delta (reference),I01,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),I01,a_cache,0,0,1,0
+N1 <= Delta (reference),I01,a_cache,330,360,1,0
+N1 < L+d (reference),I02,P,332,360,1,0
+wrongful revocation blocks = 0 (reference),I02,P,0,0,1,0
+N1 <= Delta (reference),I02,P,332,360,1,0
+N1 < L+d (reference),I02,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),I02,P_fix,0,0,1,0
+N1 <= Delta (reference),I02,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),I02,e,0,0,1,0
+N1 <= Delta (reference),I02,e,332,360,1,0
+wrongful revocation blocks = 0 (reference),I02,a,0,0,1,0
+N1 <= Delta (reference),I02,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),I02,a_cache,0,0,1,0
+N1 <= Delta (reference),I02,a_cache,330,360,1,0
+N1 < L+d (reference),I03,P,332,360,1,0
+wrongful revocation blocks = 0 (reference),I03,P,0,0,1,0
+N1 <= Delta (reference),I03,P,332,360,1,0
+N1 < L+d (reference),I03,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),I03,P_fix,0,0,1,0
+N1 <= Delta (reference),I03,P_fix,332,360,1,0
+wrongful revocation blocks = 0 (reference),I03,e,0,0,1,0
+N1 <= Delta (reference),I03,e,332,360,1,0
+wrongful revocation blocks = 0 (reference),I03,a,0,0,1,0
+N1 <= Delta (reference),I03,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),I03,a_cache,0,0,1,0
+N1 <= Delta (reference),I03,a_cache,330,360,1,0
+N1 < L+d (reference),I04,P,337,360,1,0
+wrongful revocation blocks = 0 (reference),I04,P,0,0,1,0
+N1 <= Delta (reference),I04,P,337,360,1,0
+N1 < L+d (reference),I04,P_fix,337,360,1,0
+wrongful revocation blocks = 0 (reference),I04,P_fix,0,0,1,0
+N1 <= Delta (reference),I04,P_fix,337,360,1,0
+wrongful revocation blocks = 0 (reference),I04,e,0,0,1,0
+N1 <= Delta (reference),I04,e,337,360,1,0
+wrongful revocation blocks = 0 (reference),I04,a,0,0,1,0
+N1 <= Delta (reference),I04,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),I04,a_cache,0,0,1,0
+N1 <= Delta (reference),I04,a_cache,347,360,1,0
+N1 < L+d (reference),I05,P,315,360,1,0
+wrongful revocation blocks = 0 (reference),I05,P,0,0,1,0
+N1 <= Delta (reference),I05,P,315,360,1,0
+N1 < L+d (reference),I05,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),I05,P_fix,0,0,1,0
+N1 <= Delta (reference),I05,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),I05,e,0,0,1,0
+N1 <= Delta (reference),I05,e,315,360,1,0
+wrongful revocation blocks = 0 (reference),I05,a,0,0,1,0
+N1 <= Delta (reference),I05,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),I05,a_cache,0,0,1,0
+N1 <= Delta (reference),I05,a_cache,350,360,1,0
+N1 < L+d (reference),I06,P,315,360,1,0
+wrongful revocation blocks = 0 (reference),I06,P,0,0,1,0
+N1 <= Delta (reference),I06,P,315,360,1,0
+N1 < L+d (reference),I06,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),I06,P_fix,0,0,1,0
+N1 <= Delta (reference),I06,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),I06,e,0,0,1,0
+N1 <= Delta (reference),I06,e,315,360,1,0
+wrongful revocation blocks = 0 (reference),I06,a,0,0,1,0
+N1 <= Delta (reference),I06,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),I06,a_cache,0,0,1,0
+N1 <= Delta (reference),I06,a_cache,350,360,1,0
+N1 < L+d (reference),I07,P,315,360,1,0
+wrongful revocation blocks = 0 (reference),I07,P,0,0,1,0
+N1 <= Delta (reference),I07,P,315,360,1,0
+N1 < L+d (reference),I07,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),I07,P_fix,0,0,1,0
+N1 <= Delta (reference),I07,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),I07,e,0,0,1,0
+N1 <= Delta (reference),I07,e,315,360,1,0
+wrongful revocation blocks = 0 (reference),I07,a,0,0,1,0
+N1 <= Delta (reference),I07,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),I07,a_cache,0,0,1,0
+N1 <= Delta (reference),I07,a_cache,350,360,1,0
+N1 < L+d (reference),I08,P,315,360,1,0
+wrongful revocation blocks = 0 (reference),I08,P,0,0,1,0
+N1 <= Delta (reference),I08,P,315,360,1,0
+N1 < L+d (reference),I08,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),I08,P_fix,0,0,1,0
+N1 <= Delta (reference),I08,P_fix,315,360,1,0
+wrongful revocation blocks = 0 (reference),I08,e,0,0,1,0
+N1 <= Delta (reference),I08,e,315,360,1,0
+wrongful revocation blocks = 0 (reference),I08,a,0,0,1,0
+N1 <= Delta (reference),I08,a,58,360,1,0
+wrongful revocation blocks = 0 (reference),I08,a_cache,0,0,1,0
+N1 <= Delta (reference),I08,a_cache,350,360,1,0

@@ -1,0 +1,5 @@
+hyp,variant,rule,parts,verdict
+H21,valid,"any C: lower 95% bound of PG-PT (p50 or p99) > 0.10 x PT (same C, pooled)",C1/p50:not_above C1/p99:not_above C4/p50:not_above C4/p99:not_above C16/p50:not_above C16/p99:not_above,not rejected
+H21,all,"any C: lower 95% bound of PG-PT (p50 or p99) > 0.10 x PT (same C, pooled)",C1/p50:not_above C1/p99:not_above C4/p50:not_above C4/p99:not_above C16/p50:not_above C16/p99:not_above,not rejected
+H21-open,valid,"any lam: lower 95% bound of PG-PT (p50 or p99) > 0.10 x PT (same lam, pooled); saturated PT/PG block -> not decidable; < 3 rounds -> not decidable", | lam210:no-data lam340:no-data,partly not decidable
+H21-open,all,"any lam: lower 95% bound of PG-PT (p50 or p99) > 0.10 x PT (same lam, pooled); saturated PT/PG block -> not decidable; < 3 rounds -> not decidable",lam210/p50:not_above lam210/p99:not_above lam340/p50:not_above lam340/p99:not_above | lam210:not-above lam340:not-above,not rejected

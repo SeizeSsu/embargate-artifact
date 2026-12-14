@@ -1,0 +1,58 @@
+# E39 configuration (01_B12_사전등록.md v1, registration commit fda0bc25; author decision).
+# Parts P0 -> L' -> S' -> O' -> V -> W, one at a time. Logical integer ticks only; wall-clock values in logs are
+# bookkeeping and enter no metric or verdict. No random numbers are drawn by new code.
+# Format: JSON subset of YAML ('#' lines are comments). Paths are relative to this folder (local copy run/).
+{
+ "run_id": "P7-E039",
+ "prereg": "01_B12_사전등록.md v1 (commit fda0bc25), all sections",
+ "decisions": "",
+ "workers": 12,
+ "rev0": [0, 1000, 10000, 100000],
+ "eps3": 0.10,
+ "f_configs": [["T_M1", 1, 1], ["T_M4", 4, 1], ["T_M16", 16, 1], ["T_M64", 64, 1], ["T_M256", 256, 1],
+               ["T_M1024", 1024, 1], ["T_Minf", null, 1],
+               ["S_w4", 1, 4], ["S_w16", 1, 16], ["S_w64", 1, 64], ["S_w256", 1, 256], ["S_w1024", 1, 1024]],
+ "f_config_note": "[name, base period M (null = infinity: base 0 only), delta window w]. b(k) = largest base epoch <= max(0, k - w) for k >= 1; delta Delta_k issued for every k >= 1; epoch 0 = base B_0 only (README E39i-1).",
+ "g_version_start": 1,
+
+ "e036_dir": "../e036",
+ "e036_meta": {"manifest": "../ref/E036meta/manifest_sha256.csv", "local_copy": "../ref/E036meta/local_copy_sha256.csv"},
+ "e036_code_prefix": {"config.yaml": "0db18884", "run_l.py": "41372060", "run_s.py": "87d19efc", "run_o.py": "35978910",
+                      "run_v.py": "19a1b227", "code/e036h.py": "d81af492", "code/prereg36.py": "6e64bdee",
+                      "sims/sim_e036.py": "0fea3499"},
+ "reuse_prefix": {"E018/sims/sim_e018.py": "87755abb", "E018/sims/cum_e018.py": "b0febc9c", "E018/run.py": "60c54d57",
+                  "E034/run.py": "7c4ed3f5", "E034/code/e034h.py": "d1f5a838", "E034/code/e021h.py": "6cf967f2",
+                  "E034/code/freshgate/registry.py": "85be089b", "E034/code/freshgate/canon.py": "bbfa4ff7",
+                  "E034/code/freshgate/crypto.py": "be42be8a", "E034/code/freshgate/core.py": "c1fd4c46",
+                  "E034/code/freshgate/e015.py": "34c50230", "E034/code/freshgate/link.py": "aead9051",
+                  "E034/code/freshgate/sched.py": "d1173fe8", "E034/code/freshgate/harness.py": "01adb929"},
+ "e036_outputs": ["S/results.csv", "S/summary.csv", "O/results.csv", "O/hosts.csv", "O/hosts_bytes_rev0.csv",
+                  "O/verdicts.csv", "O/summary.csv", "L/L_table.csv", "L/L_catchup.csv"],
+ "e036_out_dir": "../ref/E036out",
+ "e026": {"run": "../ref/E026/run.py", "run_sha256": "27f939644ea505cdebfdf77b275f3900b869ff22484f0e01c9646b6f620497ca",
+          "config": "../ref/E026/config.yaml", "config_sha256": "0ed64dc6c7d919f8abf0fc6a937180fe847d497f6b2ab035cd3db7d6005f2df6"},
+
+ "L": {"L": 300, "d": 60, "key_seed": 1,
+       "K": [20, 100, 1000, 10000, 100000],
+       "lambda": ["0.2", "1", "10"],
+       "m": [1, 4, 12, 100, 1000],
+       "H22_K": [1000, 10000, 100000], "H22_lambda": ["1", "10"],
+       "H23_rev0": [1000, 10000, 100000]},
+
+ "S": {"delays": ["seq", "crn"], "seeds_from": 1, "seeds_to": 200, "d39_seeds_to": 20,
+       "H23_rev0": [1000, 10000, 100000]},
+
+ "O": {"conds": ["K0", "O1", "O4", "O12", "C1", "C4", "C12"], "cells": ["G15", "D06m2", "D16m2"],
+       "seeds_from": 1, "seeds_to": 200, "d39_seeds_to": 20, "chunk_seeds": 50,
+       "join_conds": ["C1", "C4", "C12"]},
+
+ "V": {"L_K": [20, 100, 1000], "L_rev0": [0, 1000], "L_big": {"K": 10000, "rev0": 10000, "lambda": "1"},
+       "S_cells": ["G15", "D06m2", "D16m2"], "S_delay": "seq", "S_seeds": [1, 2, 3, 4, 5], "S_rev0": [1000, 100000],
+       "S_methods": ["T_M1", "T_M16", "S_w16", "g"],
+       "O_cell": "D16m2", "O_conds": ["O4", "C4"], "O_seeds": [1, 2, 3], "O_rev0": [10000, 100000],
+       "O_methods": ["T_M16", "g"]},
+
+ "W": {"L": 300, "cases": [[10, 0], [10, -10], [10, -60], [10, 10], [10, 60],
+                           [60, 0], [60, -10], [60, -60], [60, 10], [60, 60]],
+       "k_epoch": 3, "methods_all": ["P_fix"], "both_methods_case": [60, 0], "both_methods": ["P_fix", "e"]}
+}

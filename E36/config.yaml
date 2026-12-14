@@ -1,0 +1,99 @@
+# E36 configuration (01_B10_사전등록.md v1, registration commit 22cdfb1f; design 02_설계.md v1.6 last section).
+# Decisions  (internal decision record ). Parts L -> S -> O -> V, one at a time.
+# Logical integer ticks only; wall-clock values in log files are bookkeeping and enter no metric or verdict.
+# Format: JSON subset of YAML ('#' lines are comments). Paths are relative to this folder (local copy run/).
+{
+ "run_id": "P7-E036",
+ "prereg": "01_B10_사전등록.md v1 (commit 22cdfb1f), all sections",
+ "design_doc": "02_설계.md v1.6 (last section)",
+ "global_random_seed": 20261211,
+ "workers": 12,
+ "rev0": [0, 1000, 10000, 100000],
+ "pre_hash_rule": "sha256(('p7e036-pre-%d' % i).encode()).hexdigest(), i = 1..rev0, kind REVOKE_DEF, t_judged 0, seq i",
+
+ "freshgate_sha256": {
+  "__init__.py": "32aa03a3f1213df463be674ede61693b7586b79d0dcb0d9991d77ba9ad0f90a2",
+  "baselines.py": "6d9481bc9ea25aba1e71fceb26ceb6e5ffc6bc8e95102f0ce67fb702eb623e4a",
+  "canon.py": "bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08",
+  "catalog.py": "72b353d5266ded86e5dfb408085f387804fadd129825e1527ca6713099029664",
+  "core.py": "c1fd4c46d1f508216c434c9da869c95e8cacda4136bde99762214247212c7e99",
+  "crypto.py": "be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411",
+  "e015.py": "34c502303c786d0def360db6d2e8e51a1550a80505e6b420c1f4498a207b64ed",
+  "evlog.py": "0a16890559eb825eb59bbfb9db9c337cd5318b0a49aa5d758d07d5ad4dc42eb7",
+  "harness.py": "01adb92989c7d8b84104885623f5d34e270eb2b58b9015ed0e420c27dd635244",
+  "link.py": "aead9051f6b1e749b86d8fd51020f27d1b48f8d713b590f07ac2b7a99931af91",
+  "registry.py": "85be089bee504554c6b43c6bc911465a1536b7dee9d966c3c8d3f8d514b32a09",
+  "sched.py": "d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342",
+  "script.py": "b7fca5b5c2816c0e0ba724ad132678fcc8ef28b894bd4a6e1b6c34b5be5bed20"
+ },
+
+ "L": {
+  "freshgate_parent": "../ref/E034/code",
+  "L": 300, "d": 60, "key_seed": 1,
+  "K": [20, 100, 1000, 10000, 100000],
+  "lambda": ["0.2", "1", "10"],
+  "m": [1, 4, 12, 100, 1000],
+  "check_K": 30,
+  "state_full_check_max": 2000000
+ },
+
+ "S": {
+  "files": {
+   "sim_e018": "../ref/E018/sims/sim_e018.py", "sim_e018_sha256": "87755abba4fc7f27c26c12aedaaec12fd111f16f8926554db2eaa594c62cd195",
+   "cum_e018": "../ref/E018/sims/cum_e018.py", "cum_e018_sha256": "b0febc9c970af2bf499ee5516915aa2cc937fcc9de1db3fddbe1cbab303ade09",
+   "canon": "../ref/E018/code/canon.py", "canon_sha256": "bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08",
+   "e018_run": "../ref/E018/run.py", "e018_run_sha256": "60c54d576c5851751d824be12174aeb4a64fc5e1bb913222d1dc4088d41116fc",
+   "e018_config": "../ref/E018/config.yaml", "e018_config_sha256": "bf275267f50aaa688f0111652d15e0ca6d16b42ca5d512deadac4019b978c3ed",
+   "e014_config": "../ref/E014/config.yaml", "e014_config_sha256": "0ae5ac188a2813595bfa773e8ea1a0158be5f988d6d80228583f6f527eee0c22",
+   "e018_results": "../ref/E018/results.csv", "e018_results_sha256": "cbbd8dff400f6fd13c1dbfca4e851da1a71e9db78a66803098d843cd4e89402b",
+   "sim_e036": "sims/sim_e036.py"
+  },
+  "methods": ["P_fix", "e"],
+  "delays": ["seq", "crn"],
+  "seeds_from": 1, "seeds_to": 200,
+  "d36_seeds_to": 20,
+  "bootstrap": {"resamples": 10000, "seed": 20261111, "ci_pct": [2.5, 97.5]},
+  "eps2": 0.01, "eps3": 0.10,
+  "h15_threshold": 0.1
+ },
+
+ "O": {
+  "e034_dir": "../ref/E034",
+  "e034_results_sha256": "fa1b2299a0f5cf13723462308409bbbd197fc425c0e748907c51db6f556c6092",
+  "e034_run_sha256": "7c4ed3f5d352e15f80bc3f240eaf816032ab849e7caaf76bf42ee6f2d5b31a9e",
+  "e034_config_sha256": "53eaa3b2b70c6b552c8d19ddf0963b6ca51d09ba37854c1089520c914ef1c4e0",
+  "e034h_sha256": "d1f5a83839b135df12d22683f894f98c1af1f6b5deea54b02163353c9fd75cd7",
+  "e021h_sha256": "6cf967f2e1a4ab4c62c70c5804700bf6a4ecd6a002238f37a59928ae0ff9bcdf",
+  "e018_impl_results": {
+   "G15": {"path": "../ref/E018/impl/parts/direct__G15/results.csv", "sha256": "9a3659aa88d9cff984a3c06d752bf0587637200b248c85eea4e341f6631cbafd"},
+   "D06m2": {"path": "../ref/E018/impl/parts/direct__D06m2/results.csv", "sha256": "61608b58fdd41e0f69a76d8099e243f952cb56b335fd8f1cae8d036df9fbfda2"},
+   "D16m2": {"path": "../ref/E018/impl/parts/direct__D16m2/results.csv", "sha256": "9e5225c2757622e535bf0b1caace92aee47d521fc7051eab8d04c1e81ea69bb8"}
+  },
+  "cells": ["G15", "D06m2", "D16m2"],
+  "n1_bound": {"G15": 358, "D06m2": 308, "D16m2": 358},
+  "seeds_from": 1, "seeds_to": 200,
+  "d36_seeds_to": 20,
+  "t_o": 750,
+  "k_values": [1, 4, 12],
+  "omega": 300,
+  "conds": [["K0", ["chain", "e"]], ["O1", ["chain", "e"]], ["O4", ["chain", "e"]], ["O12", ["chain", "e"]],
+            ["C1", ["chain", "e"]], ["C4", ["chain", "e"]], ["C12", ["chain", "e"]],
+            ["W1", ["chainw"]], ["W4", ["chainw"]], ["W12", ["chainw"]]],
+  "method_note": "chain = RC300 (RC-1 omega 300 + RC-2), chainw = RC300w (+ RC-3 checkpoint file), e = e015.EcrlGate (kind e)",
+  "chunk_seeds": {"chainw": 10, "other": 50}
+ },
+
+ "V": {
+  "impl_code": "../ref/E018/impl/code",
+  "impl_link_sha256": "a430be915cdef2943b797b0e12f0a489844b00803482329c5ccb9c525c9ab96b",
+  "e018_impl_dir": "../ref/E018/impl/parts",
+  "vs_cells": ["G15", "D06m2", "D16m2"],
+  "vs_methods": ["P_fix", "e"],
+  "vs_rev0": [1000, 10000, 100000],
+  "vs_seeds": [1, 2, 3, 4, 5],
+  "vo_cell": "D16m2",
+  "vo_conds": [["O4", "chain"], ["O4", "e"], ["C4", "chain"], ["C4", "e"], ["W4", "chainw"]],
+  "vo_rev0": [10000, 100000],
+  "vo_seeds": [1, 2, 3]
+ }
+}

@@ -1,0 +1,7 @@
+check,n,pass,ok,note
+결정성 점검 part O seeds 1-20 second pass: results + hosts rows byte-identical (sha256 3c2082353a193726 / 3c2082353a193726),1,1,1,
+"R-36-O1 K0 chain (RC300) log sha256 = E034 results.csv RC300 K0 same (cell, seed)",600,600,1,
+"R-36-O2 K0 (e) log sha256 = E018 implementation direct (e) same (cell, seed), seeds 1-30",90,90,1,
+"I-36-6 pre-loaded hashes vs workload definition hashes: collisions 0 over (cell, seed, rev0)",2400,2400,1,collisions 0
+"O-reenc-0 re-encoding at rev0 = 0 reproduces the measured rec_bytes, join_bytes, state_bytes, ckpt_bytes",102000,102000,1,
+accounting: first-attempt completed = planned,10200,10200,1,

@@ -1,0 +1,69 @@
+# E34 configuration -- range-response loss / malformed range response / gate-state restart, with and without recovery rules.
+# Registration: 01_B09_사전등록.md v1, 0절 + 3절 (+ 5-8절). Decisions  (RC300w), .
+# Cells G15 / D06m2 / D16m2 and workload / constants = E15 config.yaml (same values). Format: JSON subset of YAML ('#' lines are comments).
+# Logical integer ticks only. No wall-clock value enters any decision, metric or verdict.
+{
+  "run_id": "P7-E034",
+  "design_doc": "01_B09_사전등록.md",
+  "design_version": "v1 (2026-12-09) 0절 + 3절; design summary 02_설계.md 'v1.5'",
+  "base_run": "P7-E015 direct mode (code/freshgate byte copy) + P7-E021 code/e021h.py byte copy (Ctl, GenSched, GenLinkView); additions in code/e034h.py",
+  "seeds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200],
+  "repeats": "1 per (condition, method, cell, seed); failed runs retried once with the same input (first attempt = primary value)",
+  "global_random_seed": 20261209,
+  "topology": {"servers": 5, "tools_per_server": 4, "hosts": 10},
+  "workload": {
+    "T": 6000,
+    "n_revocations": 4, "rev_lo": 300, "rev_hi": 5100,
+    "n_updates": 20, "upd_lo": 300, "upd_hi": 5700,
+    "f_lo": 0, "f_hi": 600
+  },
+  "consts": {"T": 6000, "Delta": 360, "rho": 30, "warm": 300},
+  "cells": {
+    "G15":   {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0,   "dist": "uniform", "late_max_mult": 1},
+    "D06m2": {"L": 300, "d": 10, "g": 60, "r": 0,   "p_late": 0.2, "dist": "uniform", "late_max_mult": 2},
+    "D16m2": {"L": 300, "d": 60, "g": 60, "r": 300, "p_late": 0.2, "dist": "uniform", "late_max_mult": 2}
+  },
+  "run_cells": ["G15", "D06m2", "D16m2"],
+  "n1_bound": {"G15": 358, "D06m2": 308, "D16m2": 358},
+  "conditions": "K0 · F1a · F1b · F1c · F2 x {NR, RC60, RC300}; F3a · F3b x {NR, RC300, RC300w}",
+  "methods": {"NR": "EpochFixGate unchanged, cold restart", "RC60": "RC-1 omega 60 + RC-2, cold restart",
+              "RC300": "RC-1 omega 300 + RC-2, cold restart", "RC300w": "RC300 + RC-3 checkpoint file (warm restart)"},
+  "injection": "all 10 hosts; G = drop every /epoch/latest response with certificate number k_r; F1c window [k_r L, k_r L + 600) by send tick",
+  "planned_runs": 12600,
+  "check_runs": "H3-34 wrapper-off P7-E015 run_direct P_fix, 3 cells x seeds 1-200 = 600; H5-34 second full pass",
+  "code_sha256": {
+    "baselines.py": "6d9481bc9ea25aba1e71fceb26ceb6e5ffc6bc8e95102f0ce67fb702eb623e4a",
+    "canon.py": "bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08",
+    "catalog.py": "72b353d5266ded86e5dfb408085f387804fadd129825e1527ca6713099029664",
+    "core.py": "c1fd4c46d1f508216c434c9da869c95e8cacda4136bde99762214247212c7e99",
+    "crypto.py": "be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411",
+    "ctl.py": "ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba",
+    "e015.py": "34c502303c786d0def360db6d2e8e51a1550a80505e6b420c1f4498a207b64ed",
+    "evlog.py": "0a16890559eb825eb59bbfb9db9c337cd5318b0a49aa5d758d07d5ad4dc42eb7",
+    "harness.py": "01adb92989c7d8b84104885623f5d34e270eb2b58b9015ed0e420c27dd635244",
+    "link.py": "aead9051f6b1e749b86d8fd51020f27d1b48f8d713b590f07ac2b7a99931af91",
+    "proxy.py": "ece373391f416416cb84630b6aaf0182408d4f69c77809e9012aaa668c3c415a",
+    "registry.py": "85be089bee504554c6b43c6bc911465a1536b7dee9d966c3c8d3f8d514b32a09",
+    "registry_proc.py": "b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f",
+    "sched.py": "d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342",
+    "script.py": "b7fca5b5c2816c0e0ba724ad132678fcc8ef28b894bd4a6e1b6c34b5be5bed20",
+    "servers.py": "240feffff6eecb55630bec87bf7e6e6d20de9b018614c9d2f64d39bd765f522b",
+    "session.py": "b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9",
+    "synth_proc.py": "c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3",
+    "tufrepo.py": "e8fa5d18ba12a7e2630b21ca5f09fd9ed2dc3ce84ca0d1d5a9a657859e05218a",
+    "__init__.py": "32aa03a3f1213df463be674ede61693b7586b79d0dcb0d9991d77ba9ad0f90a2"
+  },
+  "e021h_sha256": "6cf967f2e1a4ab4c62c70c5804700bf6a4ecd6a002238f37a59928ae0ff9bcdf",
+  "e015_results": {
+    "G15":   {"path": "../E15/parts/direct__G15/results.csv",
+              "sha256": "95284499dfef86f93d71b6114694c75cf0abbf325d5833bae9e12a6d0ca01975"},
+    "D06m2": {"path": "../E15/parts/direct__D06m2/results.csv",
+              "sha256": "332e450cbaf45743393580172870e7e8749dad06a1cdae4b73f96e7a8f07b93d"},
+    "D16m2": {"path": "../E15/parts/direct__D16m2/results.csv",
+              "sha256": "12578dbc6dc4793f4fb330df29ac25125a0540792d9f305c663a1639d579e6f5"}
+  },
+  "parallelism": 14,
+  "chunk_seeds": {"RC300w": 10, "other": 50},
+  "tolerance": 0,
+  "data": "none (synthetic script from seeds)"
+}

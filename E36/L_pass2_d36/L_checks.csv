@@ -1,0 +1,7 @@
+check,n,pass,ok
+L-chk-1 cert bytes = Registry._sign_event,360,360,1
+L-chk-2 CRL bytes = Registry._sign_event,360,360,1
+L-chk-3 range bytes = Registry.handle,348,348,1
+L-chk-4 additive list length = full list,60,60,1
+L-chk-5 additive range length = full range,36,36,1
+L-chk-6 additive deny in state = full state,60,60,1

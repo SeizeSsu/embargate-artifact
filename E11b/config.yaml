@@ -1,0 +1,58 @@
+# E11b configuration -- E11 (b+) re-tally with the E08e timestamp-expiry-corrected simulator (author decision).
+# Design: 02_설계.md 8절 E11b row (283행), E11 row (278행), 6절 (b+) row R-TUF (216행), 7절 tolerance 0.
+# Format: JSON subset of YAML ('#' lines are comments), same as E11. Paths are relative to this folder.
+# Logical integer ticks only; no wall-clock value enters any metric or verdict. Fixed before the run (README E11b-01..E11b-12).
+{
+  "run_id": "P7-E011b",
+  "design_doc": "02_설계.md",
+  "design_version": "v1.1 + 변경로그 2026-11-16 행 ",
+  "e011": {
+    "dir": "../E11",
+    "run_py_sha256": "d8511693f036b4dd23ac35d4f86334ad41406c8c6c6338fe9f5e44f38b598374",
+    "config_sha256": "1958bd4a17a5bd547a6c8db2fe8c53b2bba4c0693e24859953bb5dbfb0013f41",
+    "report_py_sha256": "d335df3a58658b07181921be96d16582e2920e31d169a127b0b84d4195ed6bfd",
+    "summary_sha256": "4da1c49d5cd773909963284ff6740985a94996e08612ba4bcece48b72a658571",
+    "work_sha256": {
+      "E003": "ee001df9aeb6a31b5da228ee88700637f7b20e3fb869ac35f27f2abd3f76dc16",
+      "E004b": "4a1f08c09cd34f7135ffeaada9d13385e0fe26100214aeb3d3aa5102c049174a",
+      "E006": "55fd9167d4af02ee7d92874da8d844690e25790af6b2d1d8c35d57f9602c9d2a"
+    },
+    "sims_sha256": {
+      "sim_e003.py": "8b2e2840603c357e7b10fa49672be4d1cd84c87658e98b8d728d9d8d95badce7",
+      "sim_e004b.py": "e3d2bcdb0357519127577d86d36bb57dbb92ca17b0bad92453aef0d1cf06cdff",
+      "sim_e006.py": "4ea5fcab8f102d82472e3cd5d84f87d2d85036c1e1a21e7329c7975c89240fdc"
+    }
+  },
+  "e008e": {
+    "dir": "../E08e",
+    "sim_e004b_sha256": "92653c8824864c9a514e85ac0976460a8c3fb1c9f9b9359e58239577a017d902",
+    "readme_sha256": "4ecf28905d26f8279b9f5f8ca5015826c7ff8526e16c7f1a15c47944b7c7ebe9"
+  },
+  "sources": {
+    "E003":  {"dir": "../E03",  "task_module": "sim_e003",
+              "config_sha256": "384b3e1ab963c11cfc7df4c34c032e18997deb09593ae8a8ba525244bb523e53"},
+    "E004b": {"dir": "../E04b", "task_module": "sim_e004b",
+              "config_sha256": "ee8d122ccf276a0d0e0606a06fa706b01755766e43797890235ca4a00a6ce343"},
+    "E006":  {"dir": "../E06",  "task_module": "sim_e006",
+              "config_sha256": "492bd2d7810778d0061a15c5ba684cf9b5748fc31a3ebaa7ff810a50b124041f"}
+  },
+  "source_order": ["E003", "E004b", "E006"],
+  "seeds_note": "each source uses its own config.yaml cells and seeds (1-200) unchanged, read-only from the source folder (as P7-E011)",
+  "bplus_method": "b_plus",
+  "bplus_sim_module": {"E003": "sim_e004b", "E004b": "sim_e004b", "E006": "sim_e006"},
+  "late_max_mult_for_sim_e004b": 1,
+  "variants": ["spec", "rtuf"],
+  "regression_cells": {
+    "E004b": {"module": "sim_e004b", "cells": ["S01", "S10", "S20"], "methods": ["P", "P_od", "a", "a_cache", "c2"]},
+    "E006":  {"module": "sim_e006",  "cells": ["E-r60"], "methods": ["P", "P_q", "c1", "c2", "d"]}
+  },
+  "xcheck_e006_via_sim_e004b": true,
+  "workers": 4,
+  "interpreters": {
+    "sim": "../E08/_env/venv/Scripts/python.exe",
+    "analysis": "<home>/AppData/Local/Programs/Python/Python310/python.exe",
+    "analysis_note": "same split as P7-E011 (E11-09): the venv has no numpy; the source analyse() bootstrap needs numpy 2.2.6"
+  },
+  "tolerance": 0,
+  "data": "none (synthetic workloads from seeds, B02 generator inside each source simulator)"
+}

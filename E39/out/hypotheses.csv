@@ -1,0 +1,8 @@
+hypothesis,statement,component,units,rejecting_units,component_result,verdict,examples
+H22,no (f) configuration within 10% of chain on both cum and sign (L'),H22,288,0,no rejection,성립,
+H23,"|Rev_0| >= 10^3: chain cheaper than (g) by more than 10% (L' cum, S' bytes_per1000)",H23_L,45,0,no rejection,성립,
+H23,"|Rev_0| >= 10^3: chain cheaper than (g) by more than 10% (L' cum, S' bytes_per1000)",H23_S,288,0,no rejection,성립,
+H24,"chain not more than 10% cheaper than (f)best (L' cum, S' bytes_per1000)",H24_L,60,0,no rejection,기각,
+H24,"chain not more than 10% cheaper than (f)best (L' cum, S' bytes_per1000)",H24_S,384,14,rejecting,기각,seq/G14m1/rev0 100000 chain 52856.4 fbest 81604.3 | seq/G16m1/rev0 100000 chain 52856.4 fbest 81604.3 | seq/D16m1/rev0 100000 chain 189572.0 fbest 300302.5 | crn/G02m4/rev0 100000 chain 20621.6 fbest 26627.7 | crn/G04m4/rev0 100000 chain 20621.6 fbest 26627.7 | crn/G10m1/rev0 100000 chain 9252.6 fbest 14249.6
+H25,"cold join: chain more than 10% above min((f)best, (g)) (L' join, O' join_bytes p50)",H25_L,60,0,no rejection,성립,
+H25,"cold join: chain more than 10% above min((f)best, (g)) (L' join, O' join_bytes p50)",H25_O,36,0,no rejection,성립,

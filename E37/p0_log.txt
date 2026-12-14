@@ -1,0 +1,67 @@
+2026-12-11 21:13:08 START P7-E037 P0 python=3.10.11 stop_at=2026-12-11 23:50:00
+2026-12-11 21:13:08 run.py self (V1-1, V4): {"pinrun": 1, "tag": "run.py", "pid": 16352, "ppid": 36984, "mask_req": "0xf000", "aff_set_ok": true, "aff_err": 0, "mask_proc": "0xf000", "mask_sys": "0xffff", "mask_match": true, "tbp_rc": 0, "tbp_period": 1, "pt_ok": true, "pt_err": 0, "ns": 72720121343000}
+2026-12-11 21:13:08 P0 sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e same code/freshgate/__init__.py
+2026-12-11 21:13:08 P0 sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 same code/freshgate/baselines.py
+2026-12-11 21:13:08 P0 sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 same code/freshgate/canon.py
+2026-12-11 21:13:08 P0 sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b same code/freshgate/catalog.py
+2026-12-11 21:13:08 P0 sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b same code/freshgate/core.py
+2026-12-11 21:13:08 P0 sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 same code/freshgate/crypto.py
+2026-12-11 21:13:08 P0 sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba same code/freshgate/ctl.py
+2026-12-11 21:13:08 P0 sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 same code/freshgate/e015.py
+2026-12-11 21:13:08 P0 sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 same code/freshgate/evlog.py
+2026-12-11 21:13:08 P0 sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 same code/freshgate/harness.py
+2026-12-11 21:13:08 P0 sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c same code/freshgate/link.py
+2026-12-11 21:13:08 P0 sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 same code/freshgate/proxy.py
+2026-12-11 21:13:08 P0 sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 same code/freshgate/registry.py
+2026-12-11 21:13:08 P0 sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f same code/freshgate/registry_proc.py
+2026-12-11 21:13:08 P0 sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 same code/freshgate/sched.py
+2026-12-11 21:13:08 P0 sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 same code/freshgate/script.py
+2026-12-11 21:13:08 P0 sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 same code/freshgate/servers.py
+2026-12-11 21:13:08 P0 sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 same code/freshgate/session.py
+2026-12-11 21:13:08 P0 sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 same code/freshgate/synth_proc.py
+2026-12-11 21:13:08 P0 sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 same code/freshgate/tufrepo.py
+2026-12-11 21:13:08 P0 sha256 97c78a18e21588dc42cb3be0c7e9f42678d57ac372c52ec17f0dd4ed30f1cad6 same inputs/G15_P_fix.jsonl.gz
+2026-12-11 21:13:08 P0 sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660 same sims/sim_e018.py
+2026-12-11 21:13:08 P0 sha256 6962b680ecd1994ab93d4f71d8edd930f29f4577062d3faa9c557b96e73fc951 new code/e037rt.py (config: same)
+2026-12-11 21:13:08 P0 sha256 b7e5427602dd611d9b16586b2aa8528d3e2cf7259ad0b0644ed5d1fe065048ce new code/e037net.py (config: same)
+2026-12-11 21:13:08 P0 sha256 1e4f72fc6700c31a7cb39cba980167d8139c6cdf6f4f8b11ab19e8fb06a5074b new code/e037proxy.py (config: same)
+2026-12-11 21:13:08 P0 sha256 bb1307f08dee257bbe94256b583ba3e77d7fc895db565740292ec4d06a1904ae new code/e037drive.py (config: same)
+2026-12-11 21:13:08 P0 sha256 140c2213c941735d67e59e86e10cfdb2622e44fee9fabd5c4a95ce07108a9203 new code/p0_timer.py (config: same)
+2026-12-11 21:13:08 P0 sha256 a4693f0cf4281ba479629003d3de3cc50f5f6dc840aabd0fd89d78c23f6c798c new code/pinrun.py (config: same)
+2026-12-11 21:13:08 P0 sha256 8a87adf8adceb6a2b04096f13b4e52489ea25b14c8ce7e2359307a8b2a7f4232 new run.py (config: same)
+2026-12-11 21:13:08 P0 sha256 1cad169912aeabec8eede0cadd4768a055e152cfc3bb156aebcb9e29784d809e new analyze.py (config: same)
+2026-12-11 21:13:08 P0 sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e new env_capture.ps1 (config: same)
+2026-12-11 21:13:08 P0 sha256 02718ec2f4065fdd64003a425c4bfa61c2aeae01a65278effd1f101b78b95580 new stage_local.py (config: same)
+2026-12-11 21:13:10 P0-5 pip freeze: 72 lines vs reference 72 lines, symmetric difference 0
+2026-12-11 21:13:10 P0-10 topology: 10 cores, 16 logical; P cores (first logical) ['0x1', '0x4', '0x10', '0x40', '0x100', '0x400'], P cores (full) ['0x3', '0xc', '0x30', '0xc0', '0x300', '0xc00'], E mask 0xf000
+2026-12-11 21:13:10 P0-10 masks E037 {"client": "0x4", "proxy": "0xfc0", "server": "0xf000", "net": "0x10", "runpy": "0xf000", "empty": ["0x1"]} | E038 {"client": "0x4", "proxy": "0x10", "server": "0x40", "net": "0x100", "runpy": "0xf000", "empty": ["0x1", "0x400"]} | P0-3 {"timer": "0x4", "runpy": "0xf000"}
+2026-12-11 21:13:10 V5 environment: cpu=13th Gen Intel(R) Core(TM) i5-13400 build=26100.10248 power=전원 구성표 GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (최고의 성능) timer_res={'status': 0, 'coarsest_100ns': 156250, 'finest_100ns': 5000, 'current_100ns': 10000} caps={'rc': 0, 'period_min_ms': 1, 'period_max_ms': 1000000}
+2026-12-11 21:15:41 P0-3 timer calibration (two states) rc=0
+read_cost mean 54.5 ns, min non-zero step 100 ns; timeGetDevCaps {'rc': 0, 'period_min_ms': 1, 'period_max_ms': 1000000}; timeBeginPeriod rc 0
+[default] resolution {'status': 0, 'coarsest_100ns': 156250, 'finest_100ns': 5000, 'current_100ns': 10000}
+[default] sleep 0 ms: p50 0.003 ms p99 0.004 ms max 0.070 ms min 0.003 ms early 0/200
+[default] sleep 5 ms: p50 10.074 ms p99 13.410 ms max 14.420 ms min 5.849 ms early 0/200
+[default] sleep 50 ms: p50 10.594 ms p99 14.730 ms max 14.840 ms min 6.310 ms early 0/200
+[default] sleep 300 ms: p50 3.116 ms p99 15.686 ms max 16.319 ms min 1.213 ms early 0/200
+[default] wait_until 5 ms period x 200: p50 3.690 ms p99 12.452 ms max 15.588 ms early 0
+[default] cross-process max |diff| 116.989 ms, all inside 1
+[period1] resolution {'status': 0, 'coarsest_100ns': 156250, 'finest_100ns': 5000, 'current_100ns': 10000}
+[period1] sleep 0 ms: p50 0.003 ms p99 0.006 ms max 0.047 ms min 0.003 ms early 0/200
+[period1] sleep 5 ms: p50 1.491 ms p99 3.805 ms max 4.225 ms min 0.216 ms early 0/200
+[period1] sleep 50 ms: p50 1.463 ms p99 4.263 ms max 6.674 ms min 0.243 ms early 0/200
+[period1] sleep 300 ms: p50 1.495 ms p99 4.202 ms max 5.468 ms min 0.543 ms early 0/200
+[period1] wait_until 5 ms period x 200: p50 0.002 ms p99 0.610 ms max 1.609 ms early 0
+[period1] cross-process max |diff| 104.011 ms, all inside 1
+clock_info {"perf_counter": {"implementation": "QueryPerformanceCounter()", "resolution": 1e-07, "monotonic": true, "adjustable": false}, "monotonic": {"implementation": "GetTickCount64()", "resolution": 0.015625, "monotonic": true, "adjustable": false}, "time": {"implementation": "GetSystemTimeAsFileTime()", "resolution": 0.015625, "monotonic": false, "adjustable": true}} loop ProactorEventLoop
+{"pinrun":1,"tag":"p0_timer","pid":40312,"ppid":36456,"mask_req":"0x4","aff_set_ok":true,"aff_err":0,"mask_proc":"0x4","mask_sys":"0xffff","mask_match":true,"tbp_rc":null,"tbp_period":0,"pt_ok":true,"pt_err":0,"ns":72722154806000,"target":"<home>\\p7_b11_local\\P7-E037\\code\\p0_timer.py"}
+
+2026-12-11 21:15:41 P0-7 logical_ref.csv rows=360 script_equal=36/36 sha256 8334052216cc08c888fe58620f2a7d68344b1f9942990627dad90560f4c0f10b
+2026-12-11 21:16:04 I-37-5 logical-mode regression G15 seed 1 host 0: rows 246 vs 246 -> EQUAL
+2026-12-11 21:16:04 P0-8: the kappa-rule smoke binds 127.0.0.1 only; watch the screen for a firewall prompt
+2026-12-11 21:17:15 run s01_G15_N10 a1 ok  wall=64.6s startup=30.68s reset_margin=273.8ms load=25.33 kappa=5ms
+2026-12-11 21:17:15 kappa rule S1 (G15 seed 1 N 10): L_ev p99 9.7174 ms, L_net p99 9.1804 ms, L_drv p99 10.4106 ms -> fail (L_ev p99 9.717 ms > kappa/2 2.500 ms; L_net p99 9.180 ms > kappa/2 2.500 ms; L_drv p99 10.411 ms > kappa/2 2.500 ms)
+2026-12-11 21:18:25 run s01_D06m2_N10 a1 ok  wall=63.4s startup=29.44s reset_margin=289.2ms load=18.47 kappa=5ms
+2026-12-11 21:18:25 kappa rule S2 (D06m2 seed 1 N 10): L_ev p99 11.0165 ms, L_net p99 8.5786 ms, L_drv p99 11.8489 ms -> fail (L_ev p99 11.017 ms > kappa/2 2.500 ms; L_net p99 8.579 ms > kappa/2 2.500 ms; L_drv p99 11.849 ms > kappa/2 2.500 ms)
+2026-12-11 21:18:25 V1-4 kappa decision: S1 and S2 failed -> kappa 10 ms (kappa_decision.json sha256 b46014997c4bdac5fde4565ee09e5c1508344fec10debd7e3418beeb7b9c321b)
+2026-12-11 21:18:25 P0-11 child cores (S1 pinrun lines 63 of 63 expected; mask matches 63): ['driver=0x4', 'proxy=0xfc0', 'regist=0x10', 'relay=0x10', 'server=0xf000']
+2026-12-11 21:18:25 END P0 (S1 / S2 raw data stay in <home>\p7_b11_local\_scratch_kappa_smoke and are not results)
