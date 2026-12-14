@@ -1,0 +1,13 @@
+{
+  "upload_type": "software",
+  "title": "EmbarGate artifact: code and data for \"EmbarGate: Propagating MCP Tool Revocations to Connected AI Agents\"",
+  "description": "Code, configurations, seeds, environment records, and result files for the paper \"EmbarGate: Propagating MCP Tool Revocations to Connected AI Agents\" (submitted to IEEE Access). One folder per run, named by the run identifiers in the paper's run-accounting table. Code is released under the MIT License; result data are released under CC BY 4.0 (see LICENSE and LICENSE-DATA).",
+  "creators": [
+    {"name": "Cho, Minsu", "affiliation": "Korea University", "orcid": "0009-0001-3045-5642"},
+    {"name": "Merlec, Mpyana Mwamba", "affiliation": "Korea University", "orcid": "0000-0002-8458-4706"},
+    {"name": "In, Hoh Peter", "affiliation": "Korea University", "orcid": "0000-0003-4192-4122"}
+  ],
+  "keywords": ["AI agent security", "certificate revocation", "metadata freshness", "Model Context Protocol (MCP)", "rug pull attack", "software supply chain security", "tool poisoning"],
+  "license": "mit",
+  "access_right": "open"
+}
