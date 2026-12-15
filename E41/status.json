@@ -1,0 +1,38 @@
+{
+ "parts": {
+  "K": {
+   "planned": 1440,
+   "first_ok": 1440,
+   "first_fail": 0,
+   "retry_rows": 0,
+   "missing": 0,
+   "valid": true
+  },
+  "Kref": {
+   "planned": 240,
+   "first_ok": 240,
+   "first_fail": 0,
+   "retry_rows": 0
+  },
+  "F": {
+   "planned": 2400,
+   "first_ok": 2400,
+   "first_fail": 0,
+   "retry_rows": 0,
+   "ineligible": 0,
+   "hosts_not_established": 545,
+   "valid": true
+  },
+  "Fref": {
+   "planned": 10,
+   "first_ok": 10,
+   "first_fail": 0,
+   "retry_rows": 0
+  },
+  "P": {
+   "planned": 120,
+   "run": 0,
+   "note": "미실행 — separate call (registration 4-2, author decision)"
+  }
+ }
+}

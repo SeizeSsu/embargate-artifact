@@ -1,0 +1,7 @@
+method,cell,planned,first_ok,first_fail,ineligible,hosts_established,n1_bound,N1_max,allow_stale,dec_apply,safety_ok,stuck,fail_num,fail_den,fail_visible,fail_visible_host_p50,fail_visible_host_p95,fail_visible_host_max,R_proc_p50,R_proc_p95,R_proc_max,R_proc_censored,stale_at_start,downtime_calls,inflight_at_kill,conn_exc,conn_exc_expected,unexpected_exc,held,timeout,I412_checked,I412_viol,registry_rows_unequal_runs,ckpt_write,ckpt_bytes,ckpt_load,ckpt_missing,ckpt_reject,abandon,retry,late_ignored,range_error,latest_error,gate_exc
+RC300w,G15,20,19,1,0,190,358,313,0,0,1,0,99,18052,0.005484,0.0,0.021739,0.044944,0,0,0,0,0,99,0,99,99,0,19,0,190,0,0,3800,2005200,190,0,0,0,0,0,0,0,0
+RC300w,D06m2,20,20,0,0,200,308,285,0,0,1,0,108,19011,0.005681,0.0,0.021739,0.044944,4,89,574,0,159,108,0,108,108,0,1124,56,200,0,0,4000,2123110,200,0,0,4,4,4,0,0,0
+RC300w,D16m2,20,20,0,0,200,358,313,0,0,1,1,133,19011,0.006996,0.0,0.022989,0.103093,0,0,221,0,5,108,25,133,133,0,1389,54,200,0,0,4000,2123110,200,0,0,6,6,6,0,0,0
+RC300,G15,20,20,0,0,200,358,313,0,0,1,0,108,19011,0.005681,0.0,0.021739,0.044944,56,96,115,0,200,108,0,108,108,0,196,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+RC300,D06m2,20,20,0,0,200,308,285,0,0,1,0,108,19011,0.005681,0.0,0.021739,0.044944,12,364,916,0,200,108,0,108,108,0,1368,102,0,0,0,0,0,0,0,0,36,36,36,0,0,0
+RC300,D16m2,20,20,0,0,200,358,313,0,0,1,0,133,19011,0.006996,0.0,0.022989,0.103093,77,460,871,0,200,108,25,133,133,0,1743,102,0,0,0,0,0,0,0,0,41,41,41,0,0,0

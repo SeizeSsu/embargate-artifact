@@ -1,0 +1,4 @@
+check,n,pass,ok
+I-41-2 RC300w: checkpoint number read by the new proxy process = last number applied before the kill (hosts with >= 1 application before the kill),590,590,1
+harness E41-P07: every call in flight at the kill or sent while down ended with a connection exception; no other call did,689,689,1
+harness: registry rows equal between proxy A and proxy B of every host (as run_proxy),119,119,1

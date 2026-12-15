@@ -1,0 +1,4 @@
+verdict=valid
+smoke=True
+K-T4 ratio=1.0
+planned=344 measured=344 missing=0 resolution_fail=0 check_fail=0

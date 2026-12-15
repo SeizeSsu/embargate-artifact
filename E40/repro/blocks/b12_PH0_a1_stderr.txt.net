@@ -1,0 +1,2 @@
+{"pinrun":1,"tag":"registry","pid":6968,"ppid":30132,"mask_req":"0x100","aff_set_ok":true,"aff_err":0,"mask_proc":"0x100","mask_sys":"0xffff","mask_match":true,"tbp_rc":0,"tbp_period":1,"pt_ok":true,"pt_err":0,"ns":13885047164600,"target":"<home>\\p7_e040_local\\code\\e040net.py"}
+{"pinrun":1,"tag":"relay","pid":37524,"ppid":36372,"mask_req":"0x100","aff_set_ok":true,"aff_err":0,"mask_proc":"0x100","mask_sys":"0xffff","mask_match":true,"tbp_rc":0,"tbp_period":1,"pt_ok":true,"pt_err":0,"ns":13885210005800,"target":"<home>\\p7_e040_local\\code\\e037net.py"}

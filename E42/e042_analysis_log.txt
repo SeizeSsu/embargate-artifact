@@ -1,0 +1,61 @@
+P7-E042 analysis start 2026-12-14T11:39:11 (wall-clock bookkeeping only)
+e042_analysis.py sha256 ebac9ef71b9b21851093a8ad4ccbca8debafb959a67ec3e1205dca5cd4f2dae0
+P7-E017/results.csv sha256 e1b12dc394423cc30571c0199fcad0321b14d5b52d1f7ce3b8ef543db003e5dc (expected e1b12dc394423cc30571c0199fcad0321b14d5b52d1f7ce3b8ef543db003e5dc)
+P7-E017/results_extra.csv sha256 8d71f9c6e9db19dc74d5b7147ce76a9796c197c6d9c00ad1c346ab0b30205234 (expected 8d71f9c6e9db19dc74d5b7147ce76a9796c197c6d9c00ad1c346ab0b30205234)
+P7-E017/summary.csv sha256 97eff995d18026e3df0b6bdf861409498eaf6827a52d1a711a0b92b7461be9e1 (expected 97eff995d18026e3df0b6bdf861409498eaf6827a52d1a711a0b92b7461be9e1)
+P7-E017/ci.csv sha256 f96711f1e49e71b12a9a3787dc86d3aa57b0b91c8875396ed68f09d30f85f121 (expected f96711f1e49e71b12a9a3787dc86d3aa57b0b91c8875396ed68f09d30f85f121)
+P7-E017/compare.csv sha256 7fd0d7e0c3bc33716ff57328bab75a799076d0575a90da2e550466e7c184dfba (expected 7fd0d7e0c3bc33716ff57328bab75a799076d0575a90da2e550466e7c184dfba)
+P7-E017/crossover.csv sha256 c0e59c8ef04128a79f83061f812674a892cd458986fcaf9ae52cb35fb85d54b8 (expected c0e59c8ef04128a79f83061f812674a892cd458986fcaf9ae52cb35fb85d54b8)
+R-42-1 (g [120, 300, 600] vs P7-E017, tolerance 0, cell id mapped by (g, r)): rows 8400 (E017 rows 8400); results identical 8400; extra identical 8400; E017 rows not produced 0; headers same True -> PASS
+grid E017 [1, 5, 10, 30, 60, 120, 300, 600, 1200, 3000]; grid E042 [120, 150, 180, 210, 240, 270, 300, 360, 420, 480, 540, 600]; combined [1, 5, 10, 30, 60, 120, 150, 180, 210, 240, 270, 300, 360, 420, 480, 540, 600, 1200, 3000]
+crossover combined ['full', 0, 'P_fix', 'a', 300, 360, 1997.9494729093824, 2005.2840505796682, 2385.8856030639795, 2005.2112764487977, 'P_fix<a', 'P_fix>a']
+crossover combined ['full', 0, 'P_fix', 'a_cache', 270, 300, 1801.0759058700855, 1891.3666848354148, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover combined ['full', 300, 'P_fix', 'a', 300, 360, 1997.9494729093824, 2005.2840505796682, 2385.8856030639795, 2005.2112764487977, 'P_fix<a', 'P_fix>a']
+crossover combined ['full', 300, 'P_fix', 'a_cache', 270, 300, 1801.0759058700855, 1891.3666848354148, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover combined ['core', 0, 'P_fix', 'a', 300, 360, 1997.9494729093824, 2005.2840505796682, 2385.8856030639795, 2005.2112764487977, 'P_fix<a', 'P_fix>a']
+crossover combined ['core', 0, 'P_fix', 'a_cache', 270, 300, 1801.0759058700855, 1891.3666848354148, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover combined ['core', 300, 'P_fix', 'a', 300, 360, 1997.9494729093824, 2005.2840505796682, 2385.8856030639795, 2005.2112764487977, 'P_fix<a', 'P_fix>a']
+crossover combined ['core', 300, 'P_fix', 'a_cache', 270, 300, 1801.0759058700855, 1891.3666848354148, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+indifference band ['full', 0, 'P_fix', 'a', 1, '300', 300, 300]
+indifference band ['full', 0, 'P_fix', 'a_cache', 2, '270 300', 270, 300]
+indifference band ['full', 300, 'P_fix', 'a', 1, '300', 300, 300]
+indifference band ['full', 300, 'P_fix', 'a_cache', 2, '270 300', 270, 300]
+indifference band ['core', 0, 'P_fix', 'a', 1, '300', 300, 300]
+indifference band ['core', 0, 'P_fix', 'a_cache', 2, '270 300', 270, 300]
+indifference band ['core', 300, 'P_fix', 'a', 1, '300', 300, 300]
+indifference band ['core', 300, 'P_fix', 'a_cache', 2, '270 300', 270, 300]
+N3 split: 114 rows; w=1 equals summary N3_full/N3_core in 114, differs in 0
+crossover w [0, 'full', 0, 'P_fix', 'a', 300, 360, 998.9747364546912, 1000.0, 1192.9428015319897, 1000.0, 'P_fix<a', 'P_fix>a']
+crossover w [0, 'full', 0, 'P_fix', 'a_cache', 270, 300, 900.5379529350428, 943.3372040666399, 998.9747364546912, 947.8430032335235, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [0, 'full', 300, 'P_fix', 'a', 300, 360, 998.9747364546912, 1000.0, 1192.9428015319897, 1000.0, 'P_fix<a', 'P_fix>a']
+crossover w [0, 'full', 300, 'P_fix', 'a_cache', 270, 300, 900.5379529350428, 943.3372040666399, 998.9747364546912, 947.8430032335235, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [0, 'core', 0, 'P_fix', 'a', 300, 360, 998.9747364546912, 1000.0, 1192.9428015319897, 1000.0, 'P_fix<a', 'P_fix>a']
+crossover w [0, 'core', 0, 'P_fix', 'a_cache', 270, 300, 900.5379529350428, 943.3372040666399, 998.9747364546912, 947.8430032335235, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [0, 'core', 300, 'P_fix', 'a', 300, 360, 998.9747364546912, 1000.0, 1192.9428015319897, 1000.0, 'P_fix<a', 'P_fix>a']
+crossover w [0, 'core', 300, 'P_fix', 'a_cache', 270, 300, 900.5379529350428, 943.3372040666399, 998.9747364546912, 947.8430032335235, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [0.5, 'full', 0, 'P_fix', 'a', 300, 360, 1498.4621046820369, 1502.642025289834, 1789.4142022979845, 1502.6056382243987, 'P_fix<a', 'P_fix>a']
+crossover w [0.5, 'full', 0, 'P_fix', 'a_cache', 270, 300, 1350.8069294025643, 1417.3519444510273, 1498.4621046820369, 1424.1830752648598, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [0.5, 'full', 300, 'P_fix', 'a', 300, 360, 1498.4621046820369, 1502.642025289834, 1789.4142022979845, 1502.6056382243987, 'P_fix<a', 'P_fix>a']
+crossover w [0.5, 'full', 300, 'P_fix', 'a_cache', 270, 300, 1350.8069294025643, 1417.3519444510273, 1498.4621046820369, 1424.1830752648598, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [0.5, 'core', 0, 'P_fix', 'a', 300, 360, 1498.4621046820369, 1502.642025289834, 1789.4142022979845, 1502.6056382243987, 'P_fix<a', 'P_fix>a']
+crossover w [0.5, 'core', 0, 'P_fix', 'a_cache', 270, 300, 1350.8069294025643, 1417.3519444510273, 1498.4621046820369, 1424.1830752648598, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [0.5, 'core', 300, 'P_fix', 'a', 300, 360, 1498.4621046820369, 1502.642025289834, 1789.4142022979845, 1502.6056382243987, 'P_fix<a', 'P_fix>a']
+crossover w [0.5, 'core', 300, 'P_fix', 'a_cache', 270, 300, 1350.8069294025643, 1417.3519444510273, 1498.4621046820369, 1424.1830752648598, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [1, 'full', 0, 'P_fix', 'a', 300, 360, 1997.9494729093824, 2005.2840505796682, 2385.8856030639795, 2005.2112764487977, 'P_fix<a', 'P_fix>a']
+crossover w [1, 'full', 0, 'P_fix', 'a_cache', 270, 300, 1801.0759058700855, 1891.3666848354148, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [1, 'full', 300, 'P_fix', 'a', 300, 360, 1997.9494729093824, 2005.2840505796682, 2385.8856030639795, 2005.2112764487977, 'P_fix<a', 'P_fix>a']
+crossover w [1, 'full', 300, 'P_fix', 'a_cache', 270, 300, 1801.0759058700855, 1891.3666848354148, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [1, 'core', 0, 'P_fix', 'a', 300, 360, 1997.9494729093824, 2005.2840505796682, 2385.8856030639795, 2005.2112764487977, 'P_fix<a', 'P_fix>a']
+crossover w [1, 'core', 0, 'P_fix', 'a_cache', 270, 300, 1801.0759058700855, 1891.3666848354148, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [1, 'core', 300, 'P_fix', 'a', 300, 360, 1997.9494729093824, 2005.2840505796682, 2385.8856030639795, 2005.2112764487977, 'P_fix<a', 'P_fix>a']
+crossover w [1, 'core', 300, 'P_fix', 'a_cache', 270, 300, 1801.0759058700855, 1891.3666848354148, 1997.9494729093824, 1900.523147296196, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [2, 'full', 0, 'P_fix', 'a', 300, 360, 2996.9242093640737, 3010.5681011593365, 3578.828404595969, 3010.4225528975953, 'P_fix<a', 'P_fix>a']
+crossover w [2, 'full', 0, 'P_fix', 'a_cache', 270, 300, 2701.6138588051285, 2839.3961656041897, 2996.9242093640737, 2853.2032913588687, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [2, 'full', 300, 'P_fix', 'a', 300, 360, 2996.9242093640737, 3010.5681011593365, 3578.828404595969, 3010.4225528975953, 'P_fix<a', 'P_fix>a']
+crossover w [2, 'full', 300, 'P_fix', 'a_cache', 270, 300, 2701.6138588051285, 2839.3961656041897, 2996.9242093640737, 2853.2032913588687, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [2, 'core', 0, 'P_fix', 'a', 300, 360, 2996.9242093640737, 3010.5681011593365, 3578.828404595969, 3010.4225528975953, 'P_fix<a', 'P_fix>a']
+crossover w [2, 'core', 0, 'P_fix', 'a_cache', 270, 300, 2701.6138588051285, 2839.3961656041897, 2996.9242093640737, 2853.2032913588687, 'P_fix<a_cache', 'P_fix>a_cache']
+crossover w [2, 'core', 300, 'P_fix', 'a', 300, 360, 2996.9242093640737, 3010.5681011593365, 3578.828404595969, 3010.4225528975953, 'P_fix<a', 'P_fix>a']
+crossover w [2, 'core', 300, 'P_fix', 'a_cache', 270, 300, 2701.6138588051285, 2839.3961656041897, 2996.9242093640737, 2853.2032913588687, 'P_fix<a_cache', 'P_fix>a_cache']
+self-check w=1 crossover == combined crossover: True
+P7-E042 analysis end 2026-12-14T11:39:12

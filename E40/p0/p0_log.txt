@@ -1,0 +1,7 @@
+PASS P0-40-1a: StatusGate built through the replaced name make_gate_e015; 50 calls -> 50 ALLOW, 50 requests
+PASS P0-40-1b: names replaced at run time, proxy.py bytes unchanged
+PASS P0-40-2: 50 answers -> 50 Ed25519 checks (v_status); answer with one flipped signature bit refused: True; revoked definition: [('REJECT', 'rev')]
+PASS P0-40-3a: 2200 calls: each DEFER -> 1 query -> 1 check -> apply -> ALLOW; deviating calls 0
+PASS P0-40-3b: 59 epochs: answer bytes equal to the unchanged registry, different 0; longer horizon leaves versions and revocations unchanged: True
+PASS P0-40-3c: all revocations fall into the warm-up calls; the called definition is never revoked
+PASS P0-40-4: r = 0, 10, 50: one row per request with answer time, send time and requested hold; early answers 0: [True, True, True]

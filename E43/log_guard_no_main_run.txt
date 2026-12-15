@@ -1,0 +1,22 @@
+P7-E043 main run start 2026-12-14T19:51:18
+python 3.10.11 · Windows-10-10.0.26100-SP0
+file config.yaml sha256 6fad3d3a036d181775f1e9c857fa716256549906d0e3fa0ea7067c48ecdbe905
+file run.py sha256 56282aa4a303f855619567b156743c6a5633b4d2226f05cc70b36c9256bcf1f9
+file code/e043obs.py sha256 ef2622e4636a829cffe150e637f7120af2872fb3a23b6d984bcb43a35ffdcf8c
+input ../P7-E018/run.py sha256 6ee7e61e520ee13e80a5eac73d9a450719e5de68a98a5d4d1e4005dbaf8f29bb
+input ../P7-E018/config.yaml sha256 d40969c341f5272438560337a35ff23717de082efae7dc78dfced99756bed314
+input ../P7-E018/results.csv sha256 cbbd8dff400f6fd13c1dbfca4e851da1a71e9db78a66803098d843cd4e89402b
+input ../P7-E018/sims/sim_e018.py sha256 ed655ae050f3acd310adff9ae832c8ff902be003019625a95bae2c8926806660
+input ../P7-E018/sims/cum_e018.py sha256 d711445168760e7a98473410c68f50b38df99ed44b4adb26e999796946c722f5
+input ../P7-E018/code/canon.py sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08
+input ../P7-E018/code/evlog.py sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5
+input ../P7-E014/config.yaml sha256 dd930ad4e67679d9b2ee26c27d84cc55f26ee379b1c03a35b376237866a9c356
+FAILED
+Traceback (most recent call last):
+  File "<home>\p7_e043_local\P7-E043\run.py", line 84, in main
+    return body(a, od, log)
+  File "<home>\p7_e043_local\P7-E043\run.py", line 109, in body
+    raise RuntimeError("n2_host_rule is not set: the registration does not say whether a call that the base metric "
+RuntimeError: n2_host_rule is not set: the registration does not say whether a call that the base metric already counts is counted once or twice. No main run.
+
+end 2026-12-14T19:51:18

@@ -1,0 +1,5 @@
+variant,hypothesis,verdict,detail
+valid,H26,supported,"p50: ci_lo=647.800 us, limit=158.310 us; p99: ci_lo=1085.100 us, limit=242.790 us"
+valid,H27,supported,"r0 p50: ci_lo=-22.000 us, limit=233.780 us; r10 p50: ci_lo=-170.300 us, limit=1311.060 us; r50 p50: ci_lo=-34.100 us, limit=5370.840 us"
+all,H26,supported,"p50: ci_lo=647.800 us, limit=158.310 us; p99: ci_lo=1085.100 us, limit=242.790 us"
+all,H27,supported,"r0 p50: ci_lo=-22.000 us, limit=233.780 us; r10 p50: ci_lo=-170.300 us, limit=1311.060 us; r50 p50: ci_lo=-34.100 us, limit=5370.840 us"

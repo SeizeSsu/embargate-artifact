@@ -1,0 +1,5 @@
+line,result,basis
+"invalid (F: R-41-2, E034 H4-34, E21-03)",valid,F/checks.csv ok column
+"H29 part F (all completed RC300w runs: N1_run <= n1_bound, allow_stale = 0, dec_apply = 0)",성립,F/summary.csv safety_ok_all_runs; rows with a violation: none; judged-run variant (safety_ok) violations: none; first-attempt failures in F: 0
+H30 part F only (stuck over established hosts; part P not run),기각,F/summary.csv stuck: total 1; rows with stuck > 0: F1b/D06m2=1
+"injection not established > 5% (0절, E034 3-3)",yes,F1c/D06m2=0.1045;F1c/D16m2=0.1210

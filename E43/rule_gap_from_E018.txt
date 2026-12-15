@@ -1,0 +1,4 @@
+source: P7-E018/summary.csv group S_chain_sim_seq (published before E043); rows 96
+for every registered tau < 360, sum rule - union rule lies in [N2_timeout/N2_den, (N2_timeout+N2_block)/N2_den]
+P_fix cells with N2_timeout>0: 26 of 48 ; largest three (low, high, cell): [('0.015175', '0.015272', 'D06m4'), ('0.014199', '0.014279', 'D16m4'), ('0.004222', '0.004243', 'D16m2')]
+e cells with N2_timeout>0: 20 of 48 ; largest three (low, high, cell): [('0.005364', '0.005466', 'D06m4'), ('0.005053', '0.005133', 'D16m4'), ('0.001953', '0.001995', 'D06m2')]

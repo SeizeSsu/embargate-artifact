@@ -1,0 +1,30 @@
+{
+ "P0-40-1a": {
+  "ok": true,
+  "text": "StatusGate built through the replaced name make_gate_e015; 50 calls -> 50 ALLOW, 50 requests"
+ },
+ "P0-40-1b": {
+  "ok": true,
+  "text": "names replaced at run time, proxy.py bytes unchanged"
+ },
+ "P0-40-2": {
+  "ok": true,
+  "text": "50 answers -> 50 Ed25519 checks (v_status); answer with one flipped signature bit refused: True; revoked definition: [('REJECT', 'rev')]"
+ },
+ "P0-40-3a": {
+  "ok": true,
+  "text": "2200 calls: each DEFER -> 1 query -> 1 check -> apply -> ALLOW; deviating calls 0"
+ },
+ "P0-40-3b": {
+  "ok": true,
+  "text": "59 epochs: answer bytes equal to the unchanged registry, different 0; longer horizon leaves versions and revocations unchanged: True"
+ },
+ "P0-40-3c": {
+  "ok": true,
+  "text": "all revocations fall into the warm-up calls; the called definition is never revoked"
+ },
+ "P0-40-4": {
+  "ok": true,
+  "text": "r = 0, 10, 50: one row per request with answer time, send time and requested hold; early answers 0: [True, True, True]"
+ }
+}

@@ -1,0 +1,130 @@
+# E41 part P configuration -- real proxy OS process restart, RC300w vs RC300, G15/D06m2/D16m2 x seeds 1-20, u = 30 ticks.
+# Registration: 01_B13_사전등록.md v1 4-2절 part P. Driver: code/e041proc.py run. Logical integer ticks only.
+# Format: JSON subset of YAML ('#' lines are comments).
+{
+ "run_id": "P7-E041",
+ "part": "P",
+ "design_doc": "01_B13_사전등록.md",
+ "design_version": "v1 (registered 2026-12-14, commit c0bbdfc2) 0절 + 4-2절 part P + P0-41-3 + 5절 I-41-2 + 6절 + 8절",
+ "decisions": "author decisions: RC300w; part P included, u = 30 ticks",
+ "methods": [
+  "RC300w",
+  "RC300"
+ ],
+ "method_note": "RC300w = RC-1 omega 300 + RC-2 + RC-3 checkpoint file (read by the new proxy process); RC300 = same without checkpoint (new process starts empty)",
+ "omega": 300,
+ "u": 30,
+ "restart_rule": "E034 F3a: t_f = k_r * L + 1 on every host (run_e034.py restart schedule); proxy killed after its events before (t_f, SEND); new proxy process starts at t_s = t_f + u",
+ "cells_P": [
+  "G15",
+  "D06m2",
+  "D16m2"
+ ],
+ "cells": {
+  "G15": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "D06m2": {
+   "L": 300,
+   "d": 10,
+   "g": 60,
+   "r": 0,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 2
+  },
+  "D16m2": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0.2,
+   "dist": "uniform",
+   "late_max_mult": 2
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "parallelism": 4,
+ "global_random_seed": 20261209,
+ "topology": {
+  "servers": 5,
+  "tools_per_server": 4,
+  "hosts": 10
+ },
+ "workload": {
+  "T": 6000,
+  "n_revocations": 4,
+  "rev_lo": 300,
+  "rev_hi": 5100,
+  "n_updates": 20,
+  "upd_lo": 300,
+  "upd_hi": 5700,
+  "f_lo": 0,
+  "f_hi": 600
+ },
+ "consts": {
+  "T": 6000,
+  "Delta": 360,
+  "rho": 30,
+  "warm": 300
+ },
+ "guards": {
+  "op_s": 120,
+  "subrun_s": 900
+ },
+ "guards_note": "wall-clock operation guards only (README E41-P09); never enter a metric",
+ "code_sha256": {
+  "baselines.py": "6d9481bc9ea25aba1e71fceb26ceb6e5ffc6bc8e95102f0ce67fb702eb623e4a",
+  "canon.py": "bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08",
+  "catalog.py": "72b353d5266ded86e5dfb408085f387804fadd129825e1527ca6713099029664",
+  "core.py": "c1fd4c46d1f508216c434c9da869c95e8cacda4136bde99762214247212c7e99",
+  "crypto.py": "be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411",
+  "ctl.py": "ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba",
+  "e015.py": "34c502303c786d0def360db6d2e8e51a1550a80505e6b420c1f4498a207b64ed",
+  "evlog.py": "0a16890559eb825eb59bbfb9db9c337cd5318b0a49aa5d758d07d5ad4dc42eb7",
+  "harness.py": "01adb92989c7d8b84104885623f5d34e270eb2b58b9015ed0e420c27dd635244",
+  "link.py": "aead9051f6b1e749b86d8fd51020f27d1b48f8d713b590f07ac2b7a99931af91",
+  "proxy.py": "ece373391f416416cb84630b6aaf0182408d4f69c77809e9012aaa668c3c415a",
+  "registry.py": "85be089bee504554c6b43c6bc911465a1536b7dee9d966c3c8d3f8d514b32a09",
+  "registry_proc.py": "b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f",
+  "sched.py": "d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342",
+  "script.py": "b7fca5b5c2816c0e0ba724ad132678fcc8ef28b894bd4a6e1b6c34b5be5bed20",
+  "servers.py": "240feffff6eecb55630bec87bf7e6e6d20de9b018614c9d2f64d39bd765f522b",
+  "session.py": "b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9",
+  "synth_proc.py": "c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3",
+  "tufrepo.py": "e8fa5d18ba12a7e2630b21ca5f09fd9ed2dc3ce84ca0d1d5a9a657859e05218a",
+  "__init__.py": "32aa03a3f1213df463be674ede61693b7586b79d0dcb0d9991d77ba9ad0f90a2"
+ },
+ "e021h_sha256": "6cf967f2e1a4ab4c62c70c5804700bf6a4ecd6a002238f37a59928ae0ff9bcdf",
+ "e034h_sha256": "d1f5a83839b135df12d22683f894f98c1af1f6b5deea54b02163353c9fd75cd7",
+ "run_e034_sha256": "7c4ed3f5d352e15f80bc3f240eaf816032ab849e7caaf76bf42ee6f2d5b31a9e",
+ "tolerance": 0,
+ "data": "none (synthetic script from seeds)"
+}

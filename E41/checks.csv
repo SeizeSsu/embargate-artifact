@@ -1,0 +1,7 @@
+part,check,n,pass,ok
+K,"R-41-1 K-ref NR log sha256 = P7-E018 part I P_fix log sha256, same (cell, seed)",240,240,1
+K,"E41-04 self-check: K-ref metric columns (calls_warm, normal, normal_err, q_total, v_total, v_toolsig, N1_run, held) = P7-E018 part I P_fix columns, same (cell, seed)",240,240,1
+K,"I-41-1 K RC300w runs with abandon = 0: log sha256 = NR (P7-E018 part I P_fix) same (cell, seed)",1396,1396,1
+F,R-41-2 F-ref F3a RC300w D16m2 seeds 1-10: log sha256 = P7-E034 results.csv log_sha256,10,10,1
+F,E034 H4-34 (reused): every dropped / replaced certificate passes signature verification,2400,2400,1
+F,E034 E21-03 (reused): k_r = first certificate that carries the target,2400,2400,1

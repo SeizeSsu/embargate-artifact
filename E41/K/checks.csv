@@ -1,0 +1,4 @@
+check,n,pass,ok
+"R-41-1 K-ref NR log sha256 = P7-E018 part I P_fix log sha256, same (cell, seed)",240,240,1
+"E41-04 self-check: K-ref metric columns (calls_warm, normal, normal_err, q_total, v_total, v_toolsig, N1_run, held) = P7-E018 part I P_fix columns, same (cell, seed)",240,240,1
+"I-41-1 K RC300w runs with abandon = 0: log sha256 = NR (P7-E018 part I P_fix) same (cell, seed)",1396,1396,1

@@ -1,0 +1,8 @@
+file,selection,reference_lines,e017_lines,identical_lines,identical
+summary.csv,rows with method != P_fix,121,145,13,0
+ci.csv,rows with method != P_fix,361,433,37,0
+compare.csv,rows with versus != P_fix,181,217,19,0
+crossover.csv,rows with X != P_fix,17,13,1,0
+fig_n3_vs_g.csv,first 24 columns,21,25,2,0
+h4.csv,whole file,41,49,5,0
+h3.csv,whole file,57,57,9,0

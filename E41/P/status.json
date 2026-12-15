@@ -1,0 +1,14 @@
+{
+ "part": "P",
+ "harness_valid": true,
+ "planned_runs": 120,
+ "first_ok": 119,
+ "first_fail": 1,
+ "ineligible": 0,
+ "retry_rows": 1,
+ "retry_ok": 1,
+ "retry_fail": 0,
+ "missing": 0,
+ "excluded": 0,
+ "not_run": 0
+}

@@ -1,0 +1,4 @@
+line,result,basis
+"invalid (K: R-41-1, I-41-1)",valid,K/checks.csv ok column
+"H28 (48 cells, RC300w vs NR P7-E018 part I, seeds 1-30)",성립,K/pair_ci.csv: cells N2_high = 1: 0 (none); cells N3full_high = 1: 0 (none); undefined cells: 0; first-attempt failures in K: 0
+"H29 part K (all completed RC300w runs: N1_run <= n1_bound, allow_stale = 0, dec_apply = 0)",성립,K/summary.csv safety_ok_all_runs; cells with a violation: none

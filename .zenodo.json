@@ -1,7 +1,8 @@
 {
   "upload_type": "software",
-  "title": "EmbarGate artifact: code and data for \"EmbarGate: Propagating MCP Tool Revocations to Connected AI Agents\"",
-  "description": "Code, configurations, seeds, environment records, and result files for the paper \"EmbarGate: Propagating MCP Tool Revocations to Connected AI Agents\" (submitted to IEEE Access). One folder per run, named by the run identifiers in the paper's run-accounting table. Code is released under the MIT License; result data are released under CC BY 4.0 (see LICENSE and LICENSE-DATA).",
+  "version": "2.1",
+  "title": "EmbarGate artifact: code and data for \"EmbarGate: Definition-Level Revocation of MCP Tools for AI Agents\"",
+  "description": "Code, configurations, seeds, environment records, and result files for the paper \"EmbarGate: Definition-Level Revocation of MCP Tools for AI Agents\" (submitted to IEEE Access). One folder per run, named by the run identifiers in the paper's run-accounting table. Code is released under the MIT License; result data are released under CC BY 4.0 (see LICENSE and LICENSE-DATA).",
   "creators": [
     {"name": "Cho, Minsu", "affiliation": "Korea University", "orcid": "0009-0001-3045-5642"},
     {"name": "Merlec, Mpyana Mwamba", "affiliation": "Korea University", "orcid": "0000-0002-8458-4706"},

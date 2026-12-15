@@ -1,0 +1,9 @@
+accounting,r,X,Y,n_undecided_g,undecided_g,undecided_g_min,undecided_g_max
+full,0,P_fix,a,1,300,300,300
+full,0,P_fix,a_cache,2,270 300,270,300
+full,300,P_fix,a,1,300,300,300
+full,300,P_fix,a_cache,2,270 300,270,300
+core,0,P_fix,a,1,300,300,300
+core,0,P_fix,a_cache,2,270 300,270,300
+core,300,P_fix,a,1,300,300,300
+core,300,P_fix,a_cache,2,270 300,270,300

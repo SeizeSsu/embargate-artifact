@@ -1,0 +1,7559 @@
+{
+ "smoke": false,
+ "checks": [
+  {
+   "id": "K-T7",
+   "when": "start",
+   "value": "files=20 bad=[]",
+   "pass": true
+  },
+  {
+   "id": "K-T5",
+   "when": "start",
+   "value": "lp=0 set=0x1 read=0x1",
+   "pass": true
+  },
+  {
+   "id": "K-T1",
+   "when": "start",
+   "value": "monotonic=True decreases=0",
+   "pass": true
+  },
+  {
+   "id": "K-T2",
+   "when": "start",
+   "value": "r_ns=100",
+   "pass": true
+  },
+  {
+   "id": "K-C2",
+   "when": "start",
+   "value": "object byte lengths against P7-E039 L39_table.csv: compared 96, different []",
+   "pass": true
+  },
+  {
+   "id": "K-T5",
+   "when": "end",
+   "value": "read=0x1",
+   "pass": true
+  },
+  {
+   "id": "K-T7",
+   "when": "end",
+   "value": "files=20 bad=[]",
+   "pass": true
+  }
+ ],
+ "items": [
+  {
+   "item": "K|sha256|K1",
+   "mode": "batch",
+   "n_per_batch": 4096,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 750000000,
+   "memory": {
+    "working_set": 107806720,
+    "peak_working_set": 133677056,
+    "pagefile": 98250752,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 0,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 26265625000,
+   "memory": {
+    "working_set": 109367296,
+    "peak_working_set": 133677056,
+    "pagefile": 99090432,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 1,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 109371392,
+    "peak_working_set": 133677056,
+    "pagefile": 99090432,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 2,
+   "z_items": 7,
+   "item": "Z|sign|1024",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 46875000,
+   "memory": {
+    "working_set": 109375488,
+    "peak_working_set": 133677056,
+    "pagefile": 99090432,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 3,
+   "z_items": 3,
+   "item": "Z|verify|512",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 156250000,
+   "memory": {
+    "working_set": 109375488,
+    "peak_working_set": 133677056,
+    "pagefile": 99090432,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 4,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2500000000,
+   "memory": {
+    "working_set": 109404160,
+    "peak_working_set": 133677056,
+    "pagefile": 99090432,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 5,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2312500000,
+   "memory": {
+    "working_set": 109449216,
+    "peak_working_set": 133677056,
+    "pagefile": 99090432,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 6,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2171875000,
+   "memory": {
+    "working_set": 110129152,
+    "peak_working_set": 133677056,
+    "pagefile": 99758080,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 7,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 27406250000,
+   "memory": {
+    "working_set": 110211072,
+    "peak_working_set": 133677056,
+    "pagefile": 99758080,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 8,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1531250000,
+   "memory": {
+    "working_set": 110211072,
+    "peak_working_set": 133677056,
+    "pagefile": 99758080,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 9,
+   "z_items": 15,
+   "item": "Z|verify|2048",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 156250000,
+   "memory": {
+    "working_set": 110211072,
+    "peak_working_set": 133677056,
+    "pagefile": 99758080,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 10,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 484375000,
+   "memory": {
+    "working_set": 110223360,
+    "peak_working_set": 133677056,
+    "pagefile": 99770368,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 11,
+   "z_items": 31,
+   "item": "Z|verify|4096",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 156250000,
+   "memory": {
+    "working_set": 110223360,
+    "peak_working_set": 133677056,
+    "pagefile": 99770368,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 12,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2406250000,
+   "memory": {
+    "working_set": 110292992,
+    "peak_working_set": 133677056,
+    "pagefile": 99840000,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 13,
+   "z_items": 259,
+   "item": "Z|verify|32768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 250000000,
+   "memory": {
+    "working_set": 110292992,
+    "peak_working_set": 133677056,
+    "pagefile": 99840000,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 14,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 218750000,
+   "memory": {
+    "working_set": 110292992,
+    "peak_working_set": 133677056,
+    "pagefile": 99840000,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 15,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4578125000,
+   "memory": {
+    "working_set": 110305280,
+    "peak_working_set": 133677056,
+    "pagefile": 99840000,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 16,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 110305280,
+    "peak_working_set": 133677056,
+    "pagefile": 99840000,
+    "peak_pagefile": 123588608
+   }
+  },
+  {
+   "pos": 17,
+   "z_items": 65621,
+   "item": "Z|jcs|8388608",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 109718750000,
+   "memory": {
+    "working_set": 109948928,
+    "peak_working_set": 136617984,
+    "pagefile": 99815424,
+    "peak_pagefile": 126144512
+   }
+  },
+  {
+   "pos": 18,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 921875000,
+   "memory": {
+    "working_set": 109588480,
+    "peak_working_set": 136617984,
+    "pagefile": 99295232,
+    "peak_pagefile": 126144512
+   }
+  },
+  {
+   "pos": 19,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2171875000,
+   "memory": {
+    "working_set": 110977024,
+    "peak_working_set": 136617984,
+    "pagefile": 100675584,
+    "peak_pagefile": 126144512
+   }
+  },
+  {
+   "pos": 20,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2234375000,
+   "memory": {
+    "working_set": 110985216,
+    "peak_working_set": 136617984,
+    "pagefile": 100675584,
+    "peak_pagefile": 126144512
+   }
+  },
+  {
+   "pos": 21,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2281250000,
+   "memory": {
+    "working_set": 110985216,
+    "peak_working_set": 136617984,
+    "pagefile": 100675584,
+    "peak_pagefile": 126144512
+   }
+  },
+  {
+   "pos": 22,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2718750000,
+   "memory": {
+    "working_set": 110288896,
+    "peak_working_set": 136617984,
+    "pagefile": 99930112,
+    "peak_pagefile": 126144512
+   }
+  },
+  {
+   "pos": 23,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4578125000,
+   "memory": {
+    "working_set": 110518272,
+    "peak_working_set": 136617984,
+    "pagefile": 100511744,
+    "peak_pagefile": 126144512
+   }
+  },
+  {
+   "pos": 24,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 110522368,
+    "peak_working_set": 136617984,
+    "pagefile": 100511744,
+    "peak_pagefile": 126144512
+   }
+  },
+  {
+   "pos": 25,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2281250000,
+   "memory": {
+    "working_set": 110522368,
+    "peak_working_set": 136617984,
+    "pagefile": 100511744,
+    "peak_pagefile": 126144512
+   }
+  },
+  {
+   "pos": 26,
+   "z_items": 130916,
+   "item": "Z|jcs|16777216",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 223390625000,
+   "memory": {
+    "working_set": 140193792,
+    "peak_working_set": 192081920,
+    "pagefile": 129736704,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 27,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5812500000,
+   "memory": {
+    "working_set": 112316416,
+    "peak_working_set": 192081920,
+    "pagefile": 101888000,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 28,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 112345088,
+    "peak_working_set": 192081920,
+    "pagefile": 101912576,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 29,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2437500000,
+   "memory": {
+    "working_set": 113864704,
+    "peak_working_set": 192081920,
+    "pagefile": 103657472,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 30,
+   "z_items": 1039,
+   "item": "Z|sign|131072",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 609375000,
+   "memory": {
+    "working_set": 113885184,
+    "peak_working_set": 192081920,
+    "pagefile": 103657472,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 31,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 250000000,
+   "memory": {
+    "working_set": 113885184,
+    "peak_working_set": 192081920,
+    "pagefile": 103657472,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 32,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 113885184,
+    "peak_working_set": 192081920,
+    "pagefile": 103657472,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 33,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 113885184,
+    "peak_working_set": 192081920,
+    "pagefile": 103657472,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 34,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 27390625000,
+   "memory": {
+    "working_set": 115134464,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 35,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2156250000,
+   "memory": {
+    "working_set": 115134464,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 36,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25484375000,
+   "memory": {
+    "working_set": 115134464,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 37,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 17093750000,
+   "memory": {
+    "working_set": 115134464,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 38,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 109375000,
+   "memory": {
+    "working_set": 115134464,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 39,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 250000000,
+   "memory": {
+    "working_set": 115146752,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 40,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 500000000,
+   "memory": {
+    "working_set": 115146752,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 41,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 115146752,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 42,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4140625000,
+   "memory": {
+    "working_set": 115146752,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 43,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5671875000,
+   "memory": {
+    "working_set": 115146752,
+    "peak_working_set": 192081920,
+    "pagefile": 104366080,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 44,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 115154944,
+    "peak_working_set": 192081920,
+    "pagefile": 104374272,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 45,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2281250000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 46,
+   "z_items": 32853,
+   "item": "Z|sign|4194304",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 18015625000,
+   "memory": {
+    "working_set": 119361536,
+    "peak_working_set": 192081920,
+    "pagefile": 108597248,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 47,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25187500000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 48,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 109375000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 49,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 23765625000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 50,
+   "z_items": 16469,
+   "item": "Z|verify|2097152",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4703125000,
+   "memory": {
+    "working_set": 117264384,
+    "peak_working_set": 192081920,
+    "pagefile": 106496000,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 51,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2281250000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 52,
+   "z_items": 519,
+   "item": "Z|verify|65536",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 296875000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 53,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4593750000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 54,
+   "z_items": 4135,
+   "item": "Z|jcs|524288",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 6796875000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 55,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 56,
+   "z_items": 1,
+   "item": "Z|sign|256",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 46875000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 57,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4421875000,
+   "memory": {
+    "working_set": 115163136,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 58,
+   "z_items": 31,
+   "item": "Z|sha256|4096",
+   "mode": "batch",
+   "n_per_batch": 1024,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 500000000,
+   "memory": {
+    "working_set": 115167232,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 59,
+   "z_items": 31,
+   "item": "Z|sign|4096",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 115167232,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 60,
+   "z_items": 519,
+   "item": "Z|sha256|65536",
+   "mode": "batch",
+   "n_per_batch": 64,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 421875000,
+   "memory": {
+    "working_set": 115167232,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 61,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 27968750000,
+   "memory": {
+    "working_set": 115171328,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 62,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 26671875000,
+   "memory": {
+    "working_set": 115171328,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 63,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 125000000,
+   "memory": {
+    "working_set": 115171328,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 64,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4281250000,
+   "memory": {
+    "working_set": 115171328,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 65,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1828125000,
+   "memory": {
+    "working_set": 115171328,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 66,
+   "z_items": 259,
+   "item": "Z|sign|32768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 218750000,
+   "memory": {
+    "working_set": 115171328,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 67,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 115171328,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 68,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 24984375000,
+   "memory": {
+    "working_set": 115171328,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 69,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2078125000,
+   "memory": {
+    "working_set": 115171328,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 70,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 17984375000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 71,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 343750000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 72,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25093750000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 73,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 718750000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 74,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 75,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 640625000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 76,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25671875000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 77,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 78,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4328125000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 79,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 18187500000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 80,
+   "z_items": 7,
+   "item": "Z|sha256|1024",
+   "mode": "batch",
+   "n_per_batch": 4096,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 796875000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 81,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5531250000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 82,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 687500000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 83,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 703125000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 84,
+   "z_items": 16469,
+   "item": "Z|sign|2097152",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 9296875000,
+   "memory": {
+    "working_set": 117288960,
+    "peak_working_set": 192081920,
+    "pagefile": 106496000,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 85,
+   "z_items": 4135,
+   "item": "Z|verify|524288",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1312500000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 86,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 625000000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 87,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 359375000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 88,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5296875000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 89,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2359375000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 90,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2312500000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 91,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 3812500000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 92,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 93,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2234375000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 94,
+   "z_items": 2071,
+   "item": "Z|sign|262144",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1171875000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 95,
+   "z_items": 3,
+   "item": "Z|jcs|512",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 62500000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 96,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25750000000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 97,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2203125000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 98,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2187500000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 99,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 953125000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 100,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 28109375000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 101,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 102,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 921875000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 103,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2281250000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 104,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 26140625000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 105,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 156250000,
+   "memory": {
+    "working_set": 115187712,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 106,
+   "z_items": 64,
+   "item": "Z|jcs|8192",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1031250000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 107,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 203125000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 108,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 109,
+   "z_items": 3,
+   "item": "Z|sign|512",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 62500000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 110,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 27406250000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 111,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 112,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 113,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 114,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4468750000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 115,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2156250000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 116,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 109375000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 117,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 3875000000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 118,
+   "z_items": 3,
+   "item": "Z|sha256|512",
+   "mode": "batch",
+   "n_per_batch": 4096,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 562500000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 119,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 24859375000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 120,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 121,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 122,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 123,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 265625000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 124,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 125,
+   "z_items": 129,
+   "item": "Z|sha256|16384",
+   "mode": "batch",
+   "n_per_batch": 256,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 468750000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 126,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2109375000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 127,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 656250000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 128,
+   "z_items": 4135,
+   "item": "Z|sign|524288",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2296875000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 129,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1703125000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 130,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 115191808,
+    "peak_working_set": 192081920,
+    "pagefile": 104386560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 131,
+   "z_items": 130916,
+   "item": "Z|sha256|16777216",
+   "mode": "batch",
+   "n_per_batch": 1,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1609375000,
+   "memory": {
+    "working_set": 133271552,
+    "peak_working_set": 192081920,
+    "pagefile": 122257408,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 132,
+   "z_items": 2071,
+   "item": "Z|jcs|262144",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 3343750000,
+   "memory": {
+    "working_set": 116498432,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 133,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 27578125000,
+   "memory": {
+    "working_set": 116498432,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 134,
+   "z_items": 65621,
+   "item": "Z|verify|8388608",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 18203125000,
+   "memory": {
+    "working_set": 124076032,
+    "peak_working_set": 192081920,
+    "pagefile": 113852416,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 135,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 421875000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 136,
+   "z_items": 7,
+   "item": "Z|jcs|1024",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 156250000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 137,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 138,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5484375000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 139,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 140,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2328125000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 141,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 578125000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 142,
+   "z_items": 129,
+   "item": "Z|verify|16384",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 143,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2203125000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 144,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 26062500000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 145,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2265625000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 146,
+   "z_items": 2071,
+   "item": "Z|sha256|262144",
+   "mode": "batch",
+   "n_per_batch": 16,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 390625000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 147,
+   "z_items": 1039,
+   "item": "Z|verify|131072",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 437500000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 148,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2265625000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 149,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 656250000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 150,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 109375000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 151,
+   "z_items": 519,
+   "item": "Z|jcs|65536",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 8468750000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 152,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 562500000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 153,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2218750000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 154,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5046875000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 155,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1468750000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 156,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 26296875000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 157,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5390625000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 158,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 159,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1625000000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 160,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2031250000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 161,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2312500000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 162,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25375000000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 163,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 24234375000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 164,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 312500000,
+   "memory": {
+    "working_set": 115683328,
+    "peak_working_set": 192081920,
+    "pagefile": 105443328,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 165,
+   "z_items": 130916,
+   "item": "Z|sign|16777216",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 7359375000,
+   "memory": {
+    "working_set": 134316032,
+    "peak_working_set": 192081920,
+    "pagefile": 123305984,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 166,
+   "z_items": 31,
+   "item": "Z|jcs|4096",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 531250000,
+   "memory": {
+    "working_set": 117538816,
+    "peak_working_set": 192081920,
+    "pagefile": 106491904,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 167,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2078125000,
+   "memory": {
+    "working_set": 117538816,
+    "peak_working_set": 192081920,
+    "pagefile": 106491904,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 168,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 15765625000,
+   "memory": {
+    "working_set": 117538816,
+    "peak_working_set": 192081920,
+    "pagefile": 106491904,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 169,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2312500000,
+   "memory": {
+    "working_set": 117538816,
+    "peak_working_set": 192081920,
+    "pagefile": 106491904,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 170,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 265625000,
+   "memory": {
+    "working_set": 117538816,
+    "peak_working_set": 192081920,
+    "pagefile": 106491904,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 171,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2515625000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "item": "K|sha256|K2",
+   "mode": "batch",
+   "n_per_batch": 4096,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 781250000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 172,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2343750000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 173,
+   "z_items": 1,
+   "item": "Z|jcs|256",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 31250000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 174,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 265625000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 175,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 23156250000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 176,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25125000000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 177,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 328125000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 178,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 484375000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 179,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2234375000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 180,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2328125000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 181,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 218750000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 182,
+   "z_items": 64,
+   "item": "Z|sign|8192",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 183,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2531250000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 184,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 265625000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 185,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2375000000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 186,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 656250000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 187,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4546875000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 188,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 250000000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 189,
+   "z_items": 519,
+   "item": "Z|sign|65536",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 343750000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 190,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 27687500000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 191,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2109375000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 192,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 117547008,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 193,
+   "z_items": 16469,
+   "item": "Z|sha256|2097152",
+   "mode": "batch",
+   "n_per_batch": 4,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 812500000,
+   "memory": {
+    "working_set": 119660544,
+    "peak_working_set": 192081920,
+    "pagefile": 108609536,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 194,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25625000000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 195,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 156250000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 196,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2281250000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 197,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25609375000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 198,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4375000000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 199,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1484375000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 200,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 201,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4359375000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 202,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 203,
+   "z_items": 1,
+   "item": "Z|sha256|256",
+   "mode": "batch",
+   "n_per_batch": 4096,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 453125000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 204,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 205,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25125000000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 206,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2125000000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 207,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 968750000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 208,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 24031250000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 209,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 156250000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 210,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2109375000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 211,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2234375000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 212,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 625000000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 213,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 265625000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 214,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 215,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 23531250000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 216,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 217,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2390625000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 218,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 23328125000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 219,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 16078125000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 220,
+   "z_items": 129,
+   "item": "Z|sign|16384",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 109375000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 221,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 234375000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 222,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 500000000,
+   "memory": {
+    "working_set": 117559296,
+    "peak_working_set": 192081920,
+    "pagefile": 106500096,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 223,
+   "z_items": 32853,
+   "item": "Z|jcs|4194304",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 56187500000,
+   "memory": {
+    "working_set": 114720768,
+    "peak_working_set": 192081920,
+    "pagefile": 104013824,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 224,
+   "z_items": 4135,
+   "item": "Z|sha256|524288",
+   "mode": "batch",
+   "n_per_batch": 16,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 781250000,
+   "memory": {
+    "working_set": 115589120,
+    "peak_working_set": 192081920,
+    "pagefile": 104861696,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 225,
+   "z_items": 1039,
+   "item": "Z|jcs|131072",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 17078125000,
+   "memory": {
+    "working_set": 116088832,
+    "peak_working_set": 192081920,
+    "pagefile": 105218048,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 226,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2250000000,
+   "memory": {
+    "working_set": 116912128,
+    "peak_working_set": 192081920,
+    "pagefile": 106041344,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 227,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25343750000,
+   "memory": {
+    "working_set": 117907456,
+    "peak_working_set": 192081920,
+    "pagefile": 106946560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 228,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 687500000,
+   "memory": {
+    "working_set": 117907456,
+    "peak_working_set": 192081920,
+    "pagefile": 106946560,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 229,
+   "z_items": 65621,
+   "item": "Z|sha256|8388608",
+   "mode": "batch",
+   "n_per_batch": 1,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 828125000,
+   "memory": {
+    "working_set": 125665280,
+    "peak_working_set": 192081920,
+    "pagefile": 115351552,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 230,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 26296875000,
+   "memory": {
+    "working_set": 117338112,
+    "peak_working_set": 192081920,
+    "pagefile": 106942464,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 231,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2296875000,
+   "memory": {
+    "working_set": 118079488,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 232,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 328125000,
+   "memory": {
+    "working_set": 118079488,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 233,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1656250000,
+   "memory": {
+    "working_set": 118079488,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 234,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 118079488,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 235,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4421875000,
+   "memory": {
+    "working_set": 118079488,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 236,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4218750000,
+   "memory": {
+    "working_set": 118079488,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 237,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2109375000,
+   "memory": {
+    "working_set": 118079488,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 238,
+   "z_items": 32853,
+   "item": "Z|sha256|4194304",
+   "mode": "batch",
+   "n_per_batch": 1,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 390625000,
+   "memory": {
+    "working_set": 122286080,
+    "peak_working_set": 192081920,
+    "pagefile": 111890432,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 239,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2250000000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 240,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2234375000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 241,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 242,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 243,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2203125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 244,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 328125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 245,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5156250000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 246,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2125000000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 247,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4468750000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 248,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2281250000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 249,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 250,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 251,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 252,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25984375000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 253,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 254,
+   "z_items": 129,
+   "item": "Z|jcs|16384",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2171875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 255,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 453125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 256,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 257,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1000000000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 258,
+   "z_items": 64,
+   "item": "Z|verify|8192",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 259,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25562500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 260,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 261,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 265625000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 262,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2265625000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 263,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2296875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 264,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4937500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 265,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2265625000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 266,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 328125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 267,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 312500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 268,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 234375000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 269,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25734375000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 270,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 271,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 23859375000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 272,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 26062500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 273,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2125000000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 274,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25203125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 275,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 276,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5421875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 277,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 46875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 278,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 27875000000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 279,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|D992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 265625000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 280,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 24421875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 281,
+   "z_items": 15,
+   "item": "Z|sign|2048",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 62500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 282,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 283,
+   "z_items": 8264,
+   "item": "Z|jcs|1048576",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 14203125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 284,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 285,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|SNAP_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 286,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2343750000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 287,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|LIST_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 24078125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 288,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|D984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 109375000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 289,
+   "z_items": 8264,
+   "item": "Z|verify|1048576",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2437500000,
+   "memory": {
+    "working_set": 119140352,
+    "peak_working_set": 192081920,
+    "pagefile": 108740608,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 290,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 19078125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 291,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|B1000",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 27015625000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 292,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 293,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 294,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 187500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 295,
+   "z_items": 8264,
+   "item": "Z|sha256|1048576",
+   "mode": "batch",
+   "n_per_batch": 4,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 421875000,
+   "memory": {
+    "working_set": 119140352,
+    "peak_working_set": 192081920,
+    "pagefile": 108740608,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 296,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 203125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 297,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 250000000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 298,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2187500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 299,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 203125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 300,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 62500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 301,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2250000000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 302,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4468750000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 303,
+   "z_items": "",
+   "item": "O|sign_obj|10|100000|D768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5234375000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 304,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|D744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 5562500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 305,
+   "z_items": 2071,
+   "item": "Z|verify|262144",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 718750000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 306,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 93750000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 307,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|TS_g",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 308,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|B992",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 25609375000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 309,
+   "z_items": "",
+   "item": "O|verify_obj|1|1000|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 310,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|EC",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 250000000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 311,
+   "z_items": 64,
+   "item": "Z|sha256|8192",
+   "mode": "batch",
+   "n_per_batch": 512,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 453125000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 312,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2046875000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 313,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4156250000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 314,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 3984375000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 315,
+   "z_items": "",
+   "item": "O|verify_obj|10|100000|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2218750000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 316,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 23937500000,
+   "memory": {
+    "working_set": 118087680,
+    "peak_working_set": 192081920,
+    "pagefile": 107683840,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 317,
+   "z_items": 65621,
+   "item": "Z|sign|8388608",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 3640625000,
+   "memory": {
+    "working_set": 126414848,
+    "peak_working_set": 192081920,
+    "pagefile": 116097024,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 318,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|D996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 78125000,
+   "memory": {
+    "working_set": 118022144,
+    "peak_working_set": 192081920,
+    "pagefile": 107687936,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 319,
+   "z_items": 15,
+   "item": "Z|sha256|2048",
+   "mode": "batch",
+   "n_per_batch": 2048,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 609375000,
+   "memory": {
+    "working_set": 118022144,
+    "peak_working_set": 192081920,
+    "pagefile": 107687936,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 320,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1781250000,
+   "memory": {
+    "working_set": 118022144,
+    "peak_working_set": 192081920,
+    "pagefile": 107687936,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 321,
+   "z_items": 130916,
+   "item": "Z|verify|16777216",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 3734375000,
+   "memory": {
+    "working_set": 136916992,
+    "peak_working_set": 192081920,
+    "pagefile": 125825024,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 322,
+   "z_items": "",
+   "item": "O|sign_obj|1|1000|B999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4546875000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 323,
+   "z_items": "",
+   "item": "O|verify_obj|1|0|D999",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 324,
+   "z_items": "",
+   "item": "O|verify_obj|1|100000|D0",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2234375000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 325,
+   "z_items": 1,
+   "item": "Z|verify|256",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 156250000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 326,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2000000000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 327,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|B936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2203125000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 328,
+   "z_items": "",
+   "item": "O|verify_obj|10|1000|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1468750000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 329,
+   "z_items": 259,
+   "item": "Z|sha256|32768",
+   "mode": "batch",
+   "n_per_batch": 128,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 390625000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 330,
+   "z_items": 1039,
+   "item": "Z|sha256|131072",
+   "mode": "batch",
+   "n_per_batch": 64,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 843750000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 331,
+   "z_items": 8264,
+   "item": "Z|sign|1048576",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4609375000,
+   "memory": {
+    "working_set": 121188352,
+    "peak_working_set": 192081920,
+    "pagefile": 110067712,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 332,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|B996",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2171875000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 333,
+   "z_items": 32853,
+   "item": "Z|verify|4194304",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 9421875000,
+   "memory": {
+    "working_set": 124334080,
+    "peak_working_set": 192081920,
+    "pagefile": 113221632,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 334,
+   "z_items": "",
+   "item": "O|verify_obj|10|0|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1031250000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 335,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 1484375000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 336,
+   "z_items": 259,
+   "item": "Z|jcs|32768",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 4406250000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 337,
+   "z_items": "",
+   "item": "O|sign_obj|1|0|D936",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 234375000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 338,
+   "z_items": "",
+   "item": "O|sign_obj|1|100000|D960",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 171875000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 339,
+   "z_items": 7,
+   "item": "Z|verify|1024",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 156250000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 340,
+   "z_items": 15,
+   "item": "Z|jcs|2048",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 281250000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 341,
+   "z_items": "",
+   "item": "O|sign_obj|10|1000|B984",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 2484375000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 342,
+   "z_items": "",
+   "item": "O|sign_obj|10|0|B744",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": false,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 17171875000,
+   "memory": {
+    "working_set": 120135680,
+    "peak_working_set": 192081920,
+    "pagefile": 109010944,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "pos": 343,
+   "z_items": 16469,
+   "item": "Z|jcs|2097152",
+   "mode": "single",
+   "n_per_batch": 1,
+   "reduced": true,
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 27812500000,
+   "memory": {
+    "working_set": 115712000,
+    "peak_working_set": 192081920,
+    "pagefile": 104824832,
+    "peak_pagefile": 181395456
+   }
+  },
+  {
+   "item": "K|sha256|K3",
+   "mode": "batch",
+   "n_per_batch": 4096,
+   "reduced": "",
+   "kc1_pre": true,
+   "kc1_post": true,
+   "gc_ok": true,
+   "process_ns": 750000000,
+   "memory": {
+    "working_set": 115777536,
+    "peak_working_set": 192081920,
+    "pagefile": 104828928,
+    "peak_pagefile": 181395456
+   }
+  }
+ ],
+ "env": {
+  "executable": "<home>\\p7_e019_local\\venv\\Scripts\\python.exe",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=1, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1)",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "cryptography": "50.0.2",
+  "openssl": "OpenSSL 4.0.3 29 Sep 2026",
+  "pid": 10212,
+  "clocks": {
+   "perf_counter": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+   },
+   "monotonic": {
+    "implementation": "GetTickCount64()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 0.015625
+   },
+   "process_time": {
+    "implementation": "GetProcessTimes()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+   },
+   "time": {
+    "implementation": "GetSystemTimeAsFileTime()",
+    "monotonic": false,
+    "adjustable": true,
+    "resolution": 0.015625
+   }
+  },
+  "cpu_sets": [
+   {
+    "id": 256,
+    "group": 0,
+    "lp": 0,
+    "core": 0,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 257,
+    "group": 0,
+    "lp": 1,
+    "core": 0,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 258,
+    "group": 0,
+    "lp": 2,
+    "core": 2,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 259,
+    "group": 0,
+    "lp": 3,
+    "core": 2,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 260,
+    "group": 0,
+    "lp": 4,
+    "core": 4,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 261,
+    "group": 0,
+    "lp": 5,
+    "core": 4,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 262,
+    "group": 0,
+    "lp": 6,
+    "core": 6,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 263,
+    "group": 0,
+    "lp": 7,
+    "core": 6,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 264,
+    "group": 0,
+    "lp": 8,
+    "core": 8,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 265,
+    "group": 0,
+    "lp": 9,
+    "core": 8,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 266,
+    "group": 0,
+    "lp": 10,
+    "core": 10,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 267,
+    "group": 0,
+    "lp": 11,
+    "core": 10,
+    "llc": 0,
+    "numa": 0,
+    "eff": 1
+   },
+   {
+    "id": 268,
+    "group": 0,
+    "lp": 12,
+    "core": 12,
+    "llc": 0,
+    "numa": 0,
+    "eff": 0
+   },
+   {
+    "id": 269,
+    "group": 0,
+    "lp": 13,
+    "core": 13,
+    "llc": 0,
+    "numa": 0,
+    "eff": 0
+   },
+   {
+    "id": 270,
+    "group": 0,
+    "lp": 14,
+    "core": 14,
+    "llc": 0,
+    "numa": 0,
+    "eff": 0
+   },
+   {
+    "id": 271,
+    "group": 0,
+    "lp": 15,
+    "core": 15,
+    "llc": 0,
+    "numa": 0,
+    "eff": 0
+   }
+  ]
+ },
+ "r_ns": 100,
+ "read_p50_ns": 0,
+ "object_bytes": [
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "EC",
+   "signed_bytes": 352,
+   "body_bytes": 246
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B1000",
+   "signed_bytes": 67228,
+   "body_bytes": 67122
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "D999",
+   "signed_bytes": 239,
+   "body_bytes": 133
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B999",
+   "signed_bytes": 67160,
+   "body_bytes": 67054
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "D996",
+   "signed_bytes": 440,
+   "body_bytes": 334
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B996",
+   "signed_bytes": 66959,
+   "body_bytes": 66853
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "D992",
+   "signed_bytes": 708,
+   "body_bytes": 602
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B992",
+   "signed_bytes": 66691,
+   "body_bytes": 66585
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "D960",
+   "signed_bytes": 2852,
+   "body_bytes": 2746
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B960",
+   "signed_bytes": 64547,
+   "body_bytes": 64441
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "D768",
+   "signed_bytes": 15716,
+   "body_bytes": 15610
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B768",
+   "signed_bytes": 51683,
+   "body_bytes": 51577
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "D0",
+   "signed_bytes": 67170,
+   "body_bytes": 67064
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B0",
+   "signed_bytes": 217,
+   "body_bytes": 111
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "D984",
+   "signed_bytes": 1244,
+   "body_bytes": 1138
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B984",
+   "signed_bytes": 66155,
+   "body_bytes": 66049
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "D936",
+   "signed_bytes": 4460,
+   "body_bytes": 4354
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B936",
+   "signed_bytes": 62939,
+   "body_bytes": 62833
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "D744",
+   "signed_bytes": 17324,
+   "body_bytes": 17218
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "B744",
+   "signed_bytes": 50075,
+   "body_bytes": 49969
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "LIST_g",
+   "signed_bytes": 67234,
+   "body_bytes": 67128
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "SNAP_g",
+   "signed_bytes": 257,
+   "body_bytes": 151
+  },
+  {
+   "lambda": "1",
+   "rev0": 0,
+   "object": "TS_g",
+   "signed_bytes": 251,
+   "body_bytes": 145
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "EC",
+   "signed_bytes": 352,
+   "body_bytes": 246
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B1000",
+   "signed_bytes": 134228,
+   "body_bytes": 134122
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "D999",
+   "signed_bytes": 239,
+   "body_bytes": 133
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B999",
+   "signed_bytes": 134160,
+   "body_bytes": 134054
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "D996",
+   "signed_bytes": 440,
+   "body_bytes": 334
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B996",
+   "signed_bytes": 133959,
+   "body_bytes": 133853
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "D992",
+   "signed_bytes": 708,
+   "body_bytes": 602
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B992",
+   "signed_bytes": 133691,
+   "body_bytes": 133585
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "D960",
+   "signed_bytes": 2852,
+   "body_bytes": 2746
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B960",
+   "signed_bytes": 131547,
+   "body_bytes": 131441
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "D768",
+   "signed_bytes": 15716,
+   "body_bytes": 15610
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B768",
+   "signed_bytes": 118683,
+   "body_bytes": 118577
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "D0",
+   "signed_bytes": 67170,
+   "body_bytes": 67064
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B0",
+   "signed_bytes": 67217,
+   "body_bytes": 67111
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "D984",
+   "signed_bytes": 1244,
+   "body_bytes": 1138
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B984",
+   "signed_bytes": 133155,
+   "body_bytes": 133049
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "D936",
+   "signed_bytes": 4460,
+   "body_bytes": 4354
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B936",
+   "signed_bytes": 129939,
+   "body_bytes": 129833
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "D744",
+   "signed_bytes": 17324,
+   "body_bytes": 17218
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "B744",
+   "signed_bytes": 117075,
+   "body_bytes": 116969
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "LIST_g",
+   "signed_bytes": 134234,
+   "body_bytes": 134128
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "SNAP_g",
+   "signed_bytes": 257,
+   "body_bytes": 151
+  },
+  {
+   "lambda": "1",
+   "rev0": 1000,
+   "object": "TS_g",
+   "signed_bytes": 251,
+   "body_bytes": 145
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "EC",
+   "signed_bytes": 356,
+   "body_bytes": 250
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B1000",
+   "signed_bytes": 6767228,
+   "body_bytes": 6767122
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "D999",
+   "signed_bytes": 239,
+   "body_bytes": 133
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B999",
+   "signed_bytes": 6767160,
+   "body_bytes": 6767054
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "D996",
+   "signed_bytes": 440,
+   "body_bytes": 334
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B996",
+   "signed_bytes": 6766959,
+   "body_bytes": 6766853
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "D992",
+   "signed_bytes": 708,
+   "body_bytes": 602
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B992",
+   "signed_bytes": 6766691,
+   "body_bytes": 6766585
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "D960",
+   "signed_bytes": 2852,
+   "body_bytes": 2746
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B960",
+   "signed_bytes": 6764547,
+   "body_bytes": 6764441
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "D768",
+   "signed_bytes": 15716,
+   "body_bytes": 15610
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B768",
+   "signed_bytes": 6751683,
+   "body_bytes": 6751577
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "D0",
+   "signed_bytes": 67170,
+   "body_bytes": 67064
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B0",
+   "signed_bytes": 6700217,
+   "body_bytes": 6700111
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "D984",
+   "signed_bytes": 1244,
+   "body_bytes": 1138
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B984",
+   "signed_bytes": 6766155,
+   "body_bytes": 6766049
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "D936",
+   "signed_bytes": 4460,
+   "body_bytes": 4354
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B936",
+   "signed_bytes": 6762939,
+   "body_bytes": 6762833
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "D744",
+   "signed_bytes": 17324,
+   "body_bytes": 17218
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "B744",
+   "signed_bytes": 6750075,
+   "body_bytes": 6749969
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "LIST_g",
+   "signed_bytes": 6767234,
+   "body_bytes": 6767128
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "SNAP_g",
+   "signed_bytes": 257,
+   "body_bytes": 151
+  },
+  {
+   "lambda": "1",
+   "rev0": 100000,
+   "object": "TS_g",
+   "signed_bytes": 251,
+   "body_bytes": 145
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "EC",
+   "signed_bytes": 1506,
+   "body_bytes": 1400
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B1000",
+   "signed_bytes": 670831,
+   "body_bytes": 670725
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "D999",
+   "signed_bytes": 842,
+   "body_bytes": 736
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B999",
+   "signed_bytes": 670160,
+   "body_bytes": 670054
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "D996",
+   "signed_bytes": 2852,
+   "body_bytes": 2746
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B996",
+   "signed_bytes": 668150,
+   "body_bytes": 668044
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "D992",
+   "signed_bytes": 5532,
+   "body_bytes": 5426
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B992",
+   "signed_bytes": 665470,
+   "body_bytes": 665364
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "D960",
+   "signed_bytes": 26972,
+   "body_bytes": 26866
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B960",
+   "signed_bytes": 644030,
+   "body_bytes": 643924
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "D768",
+   "signed_bytes": 155612,
+   "body_bytes": 155506
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B768",
+   "signed_bytes": 515390,
+   "body_bytes": 515284
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "D0",
+   "signed_bytes": 670170,
+   "body_bytes": 670064
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B0",
+   "signed_bytes": 820,
+   "body_bytes": 714
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "D984",
+   "signed_bytes": 10892,
+   "body_bytes": 10786
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B984",
+   "signed_bytes": 660110,
+   "body_bytes": 660004
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "D936",
+   "signed_bytes": 43052,
+   "body_bytes": 42946
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B936",
+   "signed_bytes": 627950,
+   "body_bytes": 627844
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "D744",
+   "signed_bytes": 171692,
+   "body_bytes": 171586
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "B744",
+   "signed_bytes": 499310,
+   "body_bytes": 499204
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "LIST_g",
+   "signed_bytes": 670837,
+   "body_bytes": 670731
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "SNAP_g",
+   "signed_bytes": 257,
+   "body_bytes": 151
+  },
+  {
+   "lambda": "10",
+   "rev0": 0,
+   "object": "TS_g",
+   "signed_bytes": 251,
+   "body_bytes": 145
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "EC",
+   "signed_bytes": 1506,
+   "body_bytes": 1400
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B1000",
+   "signed_bytes": 737831,
+   "body_bytes": 737725
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "D999",
+   "signed_bytes": 842,
+   "body_bytes": 736
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B999",
+   "signed_bytes": 737160,
+   "body_bytes": 737054
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "D996",
+   "signed_bytes": 2852,
+   "body_bytes": 2746
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B996",
+   "signed_bytes": 735150,
+   "body_bytes": 735044
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "D992",
+   "signed_bytes": 5532,
+   "body_bytes": 5426
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B992",
+   "signed_bytes": 732470,
+   "body_bytes": 732364
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "D960",
+   "signed_bytes": 26972,
+   "body_bytes": 26866
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B960",
+   "signed_bytes": 711030,
+   "body_bytes": 710924
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "D768",
+   "signed_bytes": 155612,
+   "body_bytes": 155506
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B768",
+   "signed_bytes": 582390,
+   "body_bytes": 582284
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "D0",
+   "signed_bytes": 670170,
+   "body_bytes": 670064
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B0",
+   "signed_bytes": 67820,
+   "body_bytes": 67714
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "D984",
+   "signed_bytes": 10892,
+   "body_bytes": 10786
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B984",
+   "signed_bytes": 727110,
+   "body_bytes": 727004
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "D936",
+   "signed_bytes": 43052,
+   "body_bytes": 42946
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B936",
+   "signed_bytes": 694950,
+   "body_bytes": 694844
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "D744",
+   "signed_bytes": 171692,
+   "body_bytes": 171586
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "B744",
+   "signed_bytes": 566310,
+   "body_bytes": 566204
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "LIST_g",
+   "signed_bytes": 737837,
+   "body_bytes": 737731
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "SNAP_g",
+   "signed_bytes": 257,
+   "body_bytes": 151
+  },
+  {
+   "lambda": "10",
+   "rev0": 1000,
+   "object": "TS_g",
+   "signed_bytes": 251,
+   "body_bytes": 145
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "EC",
+   "signed_bytes": 1517,
+   "body_bytes": 1411
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B1000",
+   "signed_bytes": 7370831,
+   "body_bytes": 7370725
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "D999",
+   "signed_bytes": 842,
+   "body_bytes": 736
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B999",
+   "signed_bytes": 7370160,
+   "body_bytes": 7370054
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "D996",
+   "signed_bytes": 2852,
+   "body_bytes": 2746
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B996",
+   "signed_bytes": 7368150,
+   "body_bytes": 7368044
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "D992",
+   "signed_bytes": 5532,
+   "body_bytes": 5426
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B992",
+   "signed_bytes": 7365470,
+   "body_bytes": 7365364
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "D960",
+   "signed_bytes": 26972,
+   "body_bytes": 26866
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B960",
+   "signed_bytes": 7344030,
+   "body_bytes": 7343924
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "D768",
+   "signed_bytes": 155612,
+   "body_bytes": 155506
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B768",
+   "signed_bytes": 7215390,
+   "body_bytes": 7215284
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "D0",
+   "signed_bytes": 670170,
+   "body_bytes": 670064
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B0",
+   "signed_bytes": 6700820,
+   "body_bytes": 6700714
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "D984",
+   "signed_bytes": 10892,
+   "body_bytes": 10786
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B984",
+   "signed_bytes": 7360110,
+   "body_bytes": 7360004
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "D936",
+   "signed_bytes": 43052,
+   "body_bytes": 42946
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B936",
+   "signed_bytes": 7327950,
+   "body_bytes": 7327844
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "D744",
+   "signed_bytes": 171692,
+   "body_bytes": 171586
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "B744",
+   "signed_bytes": 7199310,
+   "body_bytes": 7199204
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "LIST_g",
+   "signed_bytes": 7370837,
+   "body_bytes": 7370731
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "SNAP_g",
+   "signed_bytes": 257,
+   "body_bytes": 151
+  },
+  {
+   "lambda": "10",
+   "rev0": 100000,
+   "object": "TS_g",
+   "signed_bytes": 251,
+   "body_bytes": 145
+  }
+ ],
+ "reissued_at_K": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "fmap": [
+  {
+   "config": "T_M1",
+   "M": 1,
+   "w": 1,
+   "delta": "D999",
+   "base_of_delta": "B999",
+   "latest_base": "B1000",
+   "K_is_base_epoch": 1
+  },
+  {
+   "config": "T_M4",
+   "M": 4,
+   "w": 1,
+   "delta": "D996",
+   "base_of_delta": "B996",
+   "latest_base": "B1000",
+   "K_is_base_epoch": 1
+  },
+  {
+   "config": "T_M16",
+   "M": 16,
+   "w": 1,
+   "delta": "D992",
+   "base_of_delta": "B992",
+   "latest_base": "B992",
+   "K_is_base_epoch": 0
+  },
+  {
+   "config": "T_M64",
+   "M": 64,
+   "w": 1,
+   "delta": "D960",
+   "base_of_delta": "B960",
+   "latest_base": "B960",
+   "K_is_base_epoch": 0
+  },
+  {
+   "config": "T_M256",
+   "M": 256,
+   "w": 1,
+   "delta": "D768",
+   "base_of_delta": "B768",
+   "latest_base": "B768",
+   "K_is_base_epoch": 0
+  },
+  {
+   "config": "T_M1024",
+   "M": 1024,
+   "w": 1,
+   "delta": "D0",
+   "base_of_delta": "B0",
+   "latest_base": "B0",
+   "K_is_base_epoch": 0
+  },
+  {
+   "config": "T_Minf",
+   "M": null,
+   "w": 1,
+   "delta": "D0",
+   "base_of_delta": "B0",
+   "latest_base": "B0",
+   "K_is_base_epoch": 0
+  },
+  {
+   "config": "S_w4",
+   "M": 1,
+   "w": 4,
+   "delta": "D996",
+   "base_of_delta": "B996",
+   "latest_base": "B1000",
+   "K_is_base_epoch": 1
+  },
+  {
+   "config": "S_w16",
+   "M": 1,
+   "w": 16,
+   "delta": "D984",
+   "base_of_delta": "B984",
+   "latest_base": "B1000",
+   "K_is_base_epoch": 1
+  },
+  {
+   "config": "S_w64",
+   "M": 1,
+   "w": 64,
+   "delta": "D936",
+   "base_of_delta": "B936",
+   "latest_base": "B1000",
+   "K_is_base_epoch": 1
+  },
+  {
+   "config": "S_w256",
+   "M": 1,
+   "w": 256,
+   "delta": "D744",
+   "base_of_delta": "B744",
+   "latest_base": "B1000",
+   "K_is_base_epoch": 1
+  },
+  {
+   "config": "S_w1024",
+   "M": 1,
+   "w": 1024,
+   "delta": "D0",
+   "base_of_delta": "B0",
+   "latest_base": "B1000",
+   "K_is_base_epoch": 1
+  }
+ ],
+ "status": "completed"
+}

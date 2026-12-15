@@ -1,0 +1,27 @@
+{
+ "run_id": "P7-E042",
+ "registration": "01_B13_사전등록.md v1 (commit c0bbdfc2), 4-3절 · 5절 R-42-1 · 6절 · 8절; summary 02_설계.md 설계 v1.9",
+ "decisions": "author decision (E042 required)",
+ "simulator": "P7-E017 run.py byte-identical, sha256 06e6c9ee2c73562fd8b66b5f97558bc934b2a9c0d0b9548e7d880776118d6176",
+ "config_change": "config.yaml = P7-E017 config.yaml with only sweep.g replaced (config_vs_E017.diff); run_id/design_version fields inside config.yaml are left as in P7-E017 on purpose",
+ "g_new": [150, 180, 210, 240, 270, 360, 420, 480, 540],
+ "g_regression": [120, 300, 600],
+ "r": [0, 300],
+ "L": 300, "d": 60, "p_late": 0,
+ "methods": ["P", "P_od", "a", "a_cache", "b_plus", "c2", "P_fix"],
+ "seeds": "1-200",
+ "planned_runs": 33600,
+ "workers": 8,
+ "w_grid": [0, 0.5, 1, 2],
+ "eps3": 0.1,
+ "bootstrap": "none new: compare/ci come from run.py (P7-E017 rule, Random(20261111), 10,000 seed resamples), same as P7-E017 points of the combined grid",
+ "e017_inputs_sha256": {
+  "results.csv": "e1b12dc394423cc30571c0199fcad0321b14d5b52d1f7ce3b8ef543db003e5dc",
+  "results_extra.csv": "8d71f9c6e9db19dc74d5b7147ce76a9796c197c6d9c00ad1c346ab0b30205234",
+  "summary.csv": "97eff995d18026e3df0b6bdf861409498eaf6827a52d1a711a0b92b7461be9e1",
+  "ci.csv": "f96711f1e49e71b12a9a3787dc86d3aa57b0b91c8875396ed68f09d30f85f121",
+  "compare.csv": "7fd0d7e0c3bc33716ff57328bab75a799076d0575a90da2e550466e7c184dfba",
+  "crossover.csv": "c0e59c8ef04128a79f83061f812674a892cd458986fcaf9ae52cb35fb85d54b8"
+ },
+ "e004b_inputs_note": "run.py reads ../P7-E004b/{results,results_extra,summary,ci,compare,h4,h3,crossover,fig_n3_vs_g}.csv with the sha256 in config.yaml (its built-in E017-vs-E004b regression). These are copies only; that built-in check is keyed by cell id and is not the E042 regression (R-42-1)."
+}

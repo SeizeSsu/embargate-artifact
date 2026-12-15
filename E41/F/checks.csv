@@ -1,0 +1,4 @@
+check,n,pass,ok
+R-41-2 F-ref F3a RC300w D16m2 seeds 1-10: log sha256 = P7-E034 results.csv log_sha256,10,10,1
+E034 H4-34 (reused): every dropped / replaced certificate passes signature verification,2400,2400,1
+E034 E21-03 (reused): k_r = first certificate that carries the target,2400,2400,1

@@ -1,0 +1,13 @@
+{
+ "manifest": "f8a33904b177c51d5fd6a8a1661e16fc0739219ad892e74c5182f5b0f2b4207d",
+ "cpu": "13th Gen Intel(R) Core(TM) i5-13400",
+ "masks": {
+  "client": "0x4",
+  "proxy": "0x10",
+  "server": "0x40",
+  "net": "0x100",
+  "runpy": "0xf000",
+  "tier": "T1"
+ },
+ "mode": "repro"
+}

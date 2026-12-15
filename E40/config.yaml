@@ -1,0 +1,149 @@
+# E40 configuration: call-path round trip, per-call status query (PA) against the gate (PG allow path, PH held path).
+# Gate state, workload, target, warm-up and measured calls are the E35 values. Format: JSON subset of YAML.
+{
+ "run_id": "P7-E040",
+ "prereg": "01_B13_사전등록.md v1 (2026-12-14) 4-1절; author decisions",
+ "conditions": [
+  "D",
+  "PT",
+  "PG",
+  "PA0",
+  "PA10",
+  "PA50",
+  "PH0",
+  "PH10",
+  "PH50"
+ ],
+ "rounds": 10,
+ "warmup_calls": 200,
+ "measured_calls": 2000,
+ "repro_rounds": 3,
+ "order_seed": 20261214,
+ "order_rule": "rng = random.Random(order_seed); for each round: o = list(conditions); rng.shuffle(o)",
+ "bootstrap": {
+  "replicates": 10000,
+  "seed": 20261214,
+  "unit": "block",
+  "ci": [
+   2.5,
+   97.5
+  ],
+  "rule": "a fresh random.Random(seed) per variant; per replicate, for each condition in list order: n_blocks draws rng.randrange(n_blocks); pool the drawn blocks; nearest-rank p50/p95/p99; interval = nearest rank 250 / 9750 of 10000"
+ },
+ "percentile": "nearest rank: 1-based rank = ceil(p * n / 100)",
+ "rel_threshold": 0.1,
+ "hold_late_p99_limit_ms": 2.5,
+ "pairs": [
+  [
+   "PA0",
+   "PG"
+  ],
+  [
+   "PA0",
+   "PH0"
+  ],
+  [
+   "PA10",
+   "PH10"
+  ],
+  [
+   "PA50",
+   "PH50"
+  ],
+  [
+   "PA10",
+   "PA0"
+  ],
+  [
+   "PA50",
+   "PA0"
+  ],
+  [
+   "PG",
+   "PT"
+  ]
+ ],
+ "smoke": {
+  "warmup_calls": 5,
+  "measured_calls": 15
+ },
+ "block_timeout_s": 900,
+ "time_estimate_h": 2.0,
+ "python_version": "3.10.11",
+ "requirements": "requirements.txt",
+ "core_plan_override": null,
+ "gate_state": {
+  "method": "P_fix",
+  "cell_name": "G15",
+  "cell": {
+   "L": 300,
+   "d": 60,
+   "g": 60,
+   "r": 300,
+   "p_late": 0,
+   "dist": "uniform",
+   "late_max_mult": 1
+  },
+  "consts": {
+   "T": 6000,
+   "Delta": 360,
+   "rho": 30,
+   "warm": 300
+  },
+  "seed": 1,
+  "host": 0,
+  "advance_to": {
+   "t": 61,
+   "cls": 5,
+   "n_calls": 0
+  }
+ },
+ "workload": {
+  "T": 6000,
+  "n_revocations": 4,
+  "rev_lo": 300,
+  "rev_hi": 5100,
+  "n_updates": 20,
+  "upd_lo": 300,
+  "upd_hi": 5700,
+  "f_lo": 0,
+  "f_hi": 600
+ },
+ "target": {
+  "server": 0,
+  "tool_index": 0,
+  "list_time": 61,
+  "expected_text": "ok probe_0",
+  "expected_is_error": false
+ },
+ "n_servers": 5,
+ "data": "none (synthetic servers, fixed script seed 1)",
+ "fixed_sha256": {
+  "code/freshgate/__init__.py": "32aa03a3f1213df463be674ede61693b7586b79d0dcb0d9991d77ba9ad0f90a2",
+  "code/freshgate/baselines.py": "6d9481bc9ea25aba1e71fceb26ceb6e5ffc6bc8e95102f0ce67fb702eb623e4a",
+  "code/freshgate/canon.py": "bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08",
+  "code/freshgate/catalog.py": "72b353d5266ded86e5dfb408085f387804fadd129825e1527ca6713099029664",
+  "code/freshgate/core.py": "c1fd4c46d1f508216c434c9da869c95e8cacda4136bde99762214247212c7e99",
+  "code/freshgate/crypto.py": "be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411",
+  "code/freshgate/ctl.py": "ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba",
+  "code/freshgate/e015.py": "34c502303c786d0def360db6d2e8e51a1550a80505e6b420c1f4498a207b64ed",
+  "code/freshgate/evlog.py": "0a16890559eb825eb59bbfb9db9c337cd5318b0a49aa5d758d07d5ad4dc42eb7",
+  "code/freshgate/harness.py": "01adb92989c7d8b84104885623f5d34e270eb2b58b9015ed0e420c27dd635244",
+  "code/freshgate/link.py": "aead9051f6b1e749b86d8fd51020f27d1b48f8d713b590f07ac2b7a99931af91",
+  "code/freshgate/proxy.py": "df562a72a3a3066bfd18af6227b9ab780f423729617c487e558e0ea137923a5a",
+  "code/freshgate/registry.py": "85be089bee504554c6b43c6bc911465a1536b7dee9d966c3c8d3f8d514b32a09",
+  "code/freshgate/registry_proc.py": "b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f",
+  "code/freshgate/sched.py": "d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342",
+  "code/freshgate/script.py": "b7fca5b5c2816c0e0ba724ad132678fcc8ef28b894bd4a6e1b6c34b5be5bed20",
+  "code/freshgate/servers.py": "240feffff6eecb55630bec87bf7e6e6d20de9b018614c9d2f64d39bd765f522b",
+  "code/freshgate/session.py": "b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9",
+  "code/freshgate/synth_proc.py": "c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3",
+  "code/freshgate/tufrepo.py": "e8fa5d18ba12a7e2630b21ca5f09fd9ed2dc3ce84ca0d1d5a9a657859e05218a",
+  "code/block.py": "2f8255599b871f0e8e716121f9cac255a3458c0b344b9f4adc5779a65afd01b9",
+  "code/e035proxy.py": "453e1a07eac236e3862087e9308ba5f88cb033617e7b92c0e6ee49a0deb65fa8",
+  "code/e037net.py": "c602745cda86137fb63347aa935fb7a116881eaf8ffbb16d0a8b1f3e7eeb456a",
+  "code/e037rt.py": "88e41bb8aa8ecc32ada154d0417b930221b6619908b821295e3650c98e3f002e",
+  "code/e037proxy.py": "fb9bbc90f0532c6c07321f47217e7e41351e3a5f8ee59f76d5f23188b55f9e62",
+  "code/pinrun.py": "e7b3c31b0ebbeaba031e7abfb6b499823ec1d767719845ef7e687e64909f4a02"
+ }
+}

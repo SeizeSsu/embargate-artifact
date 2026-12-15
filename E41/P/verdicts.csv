@@ -1,0 +1,6 @@
+line,result,basis
+invalid (0절 / 5절 I-41-2),valid,"checks.csv ok column: 1,1,1"
+H29 part P RC300w [registered (adopted RC300w)],위반 0,"summary.csv safety_ok (N1_run <= n1_bound, allow_stale = 0, dec_apply = 0) over first-attempt completed runs; rows with safety_ok = 0: none; first-attempt failures 1"
+H30 part P RC300w [registered (adopted RC300w)],stuck 1,summary.csv stuck over established hosts: G15=0/190;D06m2=0/200;D16m2=1/200
+"H29 part P RC300 [comparison (no checkpoint), observation]",위반 0,"summary.csv safety_ok (N1_run <= n1_bound, allow_stale = 0, dec_apply = 0) over first-attempt completed runs; rows with safety_ok = 0: none; first-attempt failures 0"
+"H30 part P RC300 [comparison (no checkpoint), observation]",stuck 0,summary.csv stuck over established hosts: G15=0/200;D06m2=0/200;D16m2=0/200

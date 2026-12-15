@@ -2,7 +2,7 @@
 
 Code, configurations, seeds, environment records, and result files for the paper
 
-> **EmbarGate: Propagating MCP Tool Revocations to Connected AI Agents** (submitted to IEEE Access).
+> **EmbarGate: Definition-Level Revocation of MCP Tools for AI Agents** (submitted to IEEE Access).
 
 Archive DOI (all versions): [10.5281/zenodo.25173840](https://doi.org/10.5281/zenodo.25173840)
 
@@ -14,7 +14,7 @@ A Model Context Protocol (MCP) server can change a tool definition after a user 
 - the false-block rate of legitimate calls (`N_block`),
 - registry queries plus signature verifications per 1,000 calls (`N_cost`).
 
-EmbarGate is a per-call gate. It checks definition hashes against a signed, expiring denylist and uses chained epoch certificates with catch-up. The paper compares it with baselines adapted from the MCPS Internet-Draft and The Update Framework (TUF). The evaluation uses discrete-event simulations with a logical clock, a logical-clock implementation (`freshgate`), a transparent proxy in front of three unmodified MCP host frameworks, and a small set of wall-clock measurements on one machine (E27, E35, E37, E38).
+EmbarGate is a per-call gate. It checks definition hashes against a signed, expiring denylist and uses chained epoch certificates with catch-up. The paper compares it with baselines adapted from the MCPS Internet-Draft and The Update Framework (TUF). The evaluation uses discrete-event simulations with a logical clock, a logical-clock implementation (`freshgate`), a transparent proxy in front of three unmodified MCP host frameworks, and a small set of wall-clock measurements on one machine (E27, E35, E37, E38, E40, E44).
 
 ## Layout
 
@@ -26,7 +26,7 @@ embargate-artifact/
   LICENSE          MIT license (code)
   LICENSE-DATA     CC BY 4.0 notice (data)
   MANIFEST.csv     path, size, sha256 of every released file
-  E03/ ... E39/    one folder per run in the accounting table
+  E03/ ... E44/    one folder per run in the accounting table
   E04b/ E08/ E08d/ E08e/   input runs that listed runs read (see below)
 ```
 
@@ -71,6 +71,11 @@ Names follow the run-accounting table of the paper.
 | E37 | Wall-clock runs with a shared registry (main paper, Section V-E) | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml --phase p0`, then `--phase main`, `--phase aggregate` (reproduction sample: `--phase repro --out repro`) |
 | E38 | Round trips with concurrent calls (main paper, Section V-E) | after the E37 P0 phase has written `../E37/kappa_decision.json`: `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml --calibrate`, then `--smoke`, then `python -B run.py --config config.yaml` (`--repro`, `--aggregate-only`) |
 | E39 | Delta lists and TUF-style metadata (main paper, Section V-L) | `p0_39.py`, `run_l39.py`, `run_s39.py`, `run_o39.py`, `run_v39.py --mode vs|vo|vl`, `run_w39.py`, `analyse39.py`, each with `--config config.yaml --out out/<part>` (full command line in "Run notes"). They read byte copies of E14/E18/E26/E34/E36 files from `../ref/` and `../e036/` (paths in `config.yaml`) |
+| E40 | Round trips with registry queries and held calls (main paper, Section V-E) | Windows only: `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py check`, then `run.py smoke`, then `run.py main`; recompute the csv files from `main/blocks/*.json`: `python -B analyze.py --out main` |
+| E41 | Adopted recovery rules and proxy-process restarts (main paper, Section V-G) | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` (parts K and F; reads `../E18/impl/` and `../E34/`, see the run README); process restarts: `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B code/e041proc.py run --config P/config.yaml` |
+| E42 | Further gaps of the call-rate sweep (main paper, Section V-D) | `PYTHONIOENCODING=utf-8 python -B run.py --config config.yaml && python -B e042_analysis.py --run . --e017 ../E17 --manifest e042_manifest.json` (reads `../E04b/` and `../E17/`) |
+| E43 | Host timeouts (main paper, Section VI-C) | `PYTHONUTF8=1 ../E08/_env/venv/Scripts/python.exe -B run.py --config config.yaml` (regression only: `--regress-only`; reads `../E18/` and `../E14/config.yaml`) |
+| E44 | Signing and verification times (main paper, Section V-L) | `powershell -NoProfile -ExecutionPolicy Bypass -File go.ps1 main` (set the interpreter path in `go.ps1`, see the run README); re-analysis only: `python -B analyze.py --out main` |
 
 Input runs that are not in the accounting table but are read by listed runs:
 
@@ -109,7 +114,7 @@ _env/venv_lc/Scripts/python -m pip install -r env/requirements_lc.txt
 
 - The reference MCP servers for E08 are Node packages (`@modelcontextprotocol/server-filesystem` 2.1.0, `server-memory` 2.0.1, `server-everything` 2.1.0; Node v24). Install them with `npm ci` from `E08/env/package.json` and `package-lock.json` into `E08/_env/node`.
 - No run uses external services or the network (loopback only). No run needs a GPU.
-- Several later runs (E33 to E39) were run from a local copy of the run folders, with the venv recreated from the E08 records; their run notes give the local paths as `<home>/...`. E36 and E39 read byte copies of files of earlier runs from `../ref/` and `../e036/` (paths in their `config.yaml`); create these folders from the released run folders before a rerun.
+- Several later runs (E33 to E44) were run from a local copy of the run folders, with the venv recreated from the E08 records; their run notes give the local paths as `<home>/...`. E36 and E39 read byte copies of files of earlier runs from `../ref/` and `../e036/` (paths in their `config.yaml`); create these folders from the released run folders before a rerun. E41 also reads the E18 implementation results `../E18/impl/parts/direct__<cell>/results.csv` from the raw-log archive (see below).
 
 The scripts were run on Windows. On Linux or macOS replace `Scripts/python.exe` with `bin/python`. Set `PYTHONUTF8=1` (or `PYTHONIOENCODING=utf-8`), because some outputs contain Korean text.
 
@@ -122,9 +127,9 @@ Each run was rerun independently and compared with the released values; `재현.
 
 ## Raw logs
 
-Raw per-run logs are not in this repository. They are in the separate archive `embargate-rawlogs-v1.zip` (DOI to be added). It holds the `parts/` folders (compressed per-run event logs, `*.jsonl.gz`, and per-run records) of E08, E08d, E09b, E15, E18 (`impl/parts/`), E19, and E21, and a file list `rawlogs_MANIFEST.csv` (path, size, sha256). The archive was built before the folders were renamed and uses the internal folder names: after unzipping, move `P7-E008/parts` to `E08/parts`, `P7-E008d/parts` to `E08d/parts`, `P7-E009b/parts` to `E09b/parts`, `P7-E015/parts` to `E15/parts`, `P7-E018/impl/parts` to `E18/impl/parts`, `P7-E019/parts` to `E19/parts`, and `P7-E021/parts` to `E21/parts`. With these, `--aggregate-only` of these runs works, and E16 can read the E15 implementation logs.
+Raw per-run logs are not in this repository. They are in the separate archive `embargate-rawlogs-v1.zip` (DOI to be added). It holds the `parts/` folders (compressed per-run event logs, `*.jsonl.gz`, and per-run records) of E08, E08d, E09b, E15, E18 (`impl/parts/`), E19, and E21, and a file list `rawlogs_MANIFEST.csv` (path, size, sha256). The archive was built before the folders were renamed and uses the internal folder names: after unzipping, move `P7-E008/parts` to `E08/parts`, `P7-E008d/parts` to `E08d/parts`, `P7-E009b/parts` to `E09b/parts`, `P7-E015/parts` to `E15/parts`, `P7-E018/impl/parts` to `E18/impl/parts`, `P7-E019/parts` to `E19/parts`, and `P7-E021/parts` to `E21/parts`. With these, `--aggregate-only` of these runs works, E16 can read the E15 implementation logs, and E41 can read its E18 inputs.
 
-Not released: the per-run `parts/` folders of E33 and E37; the folders of the independent reruns (`repro/`, `repro_indep/`), including the reproduction samples of E37 and E38; the pickled work caches of E11b (`work/*.pkl`); interrupted or aborted attempts (the failed first attempt of E07 is included as `E07/failed_attempt1/`); and the virtual environments. A full rerun regenerates all logs. E34 includes its per-run records without event logs (`parts_no_logs.zip`).
+Not released: the per-run `parts/` folders of E33 and E37; the folders of the independent reruns (`repro/`, `repro_indep/`), including the reproduction samples of E37 and E38 (the `repro/` folders of E40 and E44 are included); the pickled work caches of E11b (`work/*.pkl`); the per-run folders of part P of E41 (`E41/P/parts/`); interrupted or aborted attempts (the failed first attempt of E07 is included as `E07/failed_attempt1/`); and the virtual environments. A full rerun regenerates all logs. E34 includes its per-run records without event logs (`parts_no_logs.zip`).
 
 ## Edits made for release
 

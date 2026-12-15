@@ -1,0 +1,95 @@
+2026-12-14 19:22:25 START P7-E040 repro python=3.10.11 plan={'client': '0x4', 'proxy': '0x10', 'server': '0x40', 'net': '0x100', 'runpy': '0xf000', 'tier': 'T1'}
+2026-12-14 19:22:25 sha256 35adcb2da4a3c29c6e6e7b63d6c5ceb9ca7bcf9a063f1f4ee0b975f6af2e4bb9 run.py
+2026-12-14 19:22:25 sha256 7608a895ec69b03a185e959a8f83332138d72892ec1c55eacfcc8cfce5c247fc analyze.py
+2026-12-14 19:22:25 sha256 858ceb8953f2b73d6d90ce4996b1b18563b3c999bc3942470026450d516d8af6 config.yaml
+2026-12-14 19:22:25 sha256 1a3ce6a6e969f94a504abcd24954c8559ce70d5d981cd72c25f26634cb00ff3b requirements.txt
+2026-12-14 19:22:25 sha256 f9095f8b867024c102964e1e1d2a7c80a67cb7099008a3c31d6f68d03926b09e env_capture.ps1
+2026-12-14 19:22:25 sha256 fdd30490955586a4ce241bc86ee9fb9ab7995e0c933ccc153f03c67e0b576806 RUN.md
+2026-12-14 19:22:25 sha256 5c100a7cc199b92d9d895696e747344607619f8c5bc5e988e5bd8aa32440e1fb origin_sha256.csv
+2026-12-14 19:22:25 sha256 9460b55cf4be602a11f5cdfb7163306a8a318528833c22aa87ea388ac48ea267 code/block.py
+2026-12-14 19:22:25 sha256 678d155349cd6aa21c81d6e87848b0eacc0ee849c71235616e6916a6559e6084 code/e035proxy.py
+2026-12-14 19:22:25 sha256 b7e5427602dd611d9b16586b2aa8528d3e2cf7259ad0b0644ed5d1fe065048ce code/e037net.py
+2026-12-14 19:22:25 sha256 1e4f72fc6700c31a7cb39cba980167d8139c6cdf6f4f8b11ab19e8fb06a5074b code/e037proxy.py
+2026-12-14 19:22:25 sha256 6962b680ecd1994ab93d4f71d8edd930f29f4577062d3faa9c557b96e73fc951 code/e037rt.py
+2026-12-14 19:22:25 sha256 8a52126b38078f0c222f89de2edbcef69cc770bc75aadd1714fe86d83dd4e67a code/e040block.py
+2026-12-14 19:22:25 sha256 72f5cd1aadd18fe145bdd6bb7611d6e9cb931dc1e49fcb2df381916507af5f92 code/e040net.py
+2026-12-14 19:22:25 sha256 701de0c05a80b0b8589499a069fb13c9d8b62b0aac6c98a72502f220bb1e7d42 code/e040proxy.py
+2026-12-14 19:22:25 sha256 a4693f0cf4281ba479629003d3de3cc50f5f6dc840aabd0fd89d78c23f6c798c code/pinrun.py
+2026-12-14 19:22:25 sha256 23adbed482852207ee2cdc9d14d527e25ff6d3139d4212faba2e0336cd3c890e code/freshgate/__init__.py
+2026-12-14 19:22:25 sha256 9b3457586b6e0f1cd435edbf1f1e8d56dc704ba24dd65bf098174f25d2f2aef8 code/freshgate/baselines.py
+2026-12-14 19:22:25 sha256 bbfa4ff718920d665c5be0a70800c6ce3f83481ee7f2b915937d430a45016a08 code/freshgate/canon.py
+2026-12-14 19:22:25 sha256 81cbb9b0cf9ef10fe37a2d5e7be4de9fd7935b2d8da71c18010d93b3ab24650b code/freshgate/catalog.py
+2026-12-14 19:22:25 sha256 87ee01b751f2ce1b75f528729a487639cb08eaaec5267d9c808be749a5b0415b code/freshgate/core.py
+2026-12-14 19:22:25 sha256 be42be8ac10777ae7a536fe8c7e05002266bf3d4c8cb632321581cfb5605e411 code/freshgate/crypto.py
+2026-12-14 19:22:25 sha256 ac2d6334d693c591b7eea1683acfed90cb372946f469a3b18cfbdbf3484b20ba code/freshgate/ctl.py
+2026-12-14 19:22:25 sha256 8edd1301d847cd28f6e65120ffafc16e3f8a053dc80f96ad25c0843a39e30000 code/freshgate/e015.py
+2026-12-14 19:22:25 sha256 6b9125d7acfed53834310dca2127ba1d766a5b085e628e68a3298263ebe35de5 code/freshgate/evlog.py
+2026-12-14 19:22:25 sha256 dd7cc1fec12abffdc46594c2123a78227fa4c5d09dc6a7c4a2d0e94028fdfa56 code/freshgate/harness.py
+2026-12-14 19:22:25 sha256 65f02d9061164ecf3f40b6e11e9a47d4bb9d2b59c1ec6bc696d888760eb1f68c code/freshgate/link.py
+2026-12-14 19:22:25 sha256 13ebd82bf70339a4c67ace750ba7d1e6483248f1e54e772ed225cb0fce948a95 code/freshgate/proxy.py
+2026-12-14 19:22:25 sha256 5e12dd080086487454d8c61a56abdcefa052a178a909bd8d52eae7bbe9455976 code/freshgate/registry.py
+2026-12-14 19:22:25 sha256 b9a1736724f48a080117fe5209c0d2d2ef615e4e6962e151aec81555e09fa70f code/freshgate/registry_proc.py
+2026-12-14 19:22:25 sha256 d1173fe817a29046bba2ff0fa393a370091e30384d6c6581687f2b87f02b7342 code/freshgate/sched.py
+2026-12-14 19:22:25 sha256 90781e7a261a9e3338a7da1f81f05ea1775eae715ae3501d8cdcc5305384e976 code/freshgate/script.py
+2026-12-14 19:22:25 sha256 5a28564b2cb0f9670adbab6e8e22fa3e7e68aafd11e9df41f00223e8d5174fb7 code/freshgate/servers.py
+2026-12-14 19:22:25 sha256 b4b53831cb61c33bbdc71d4a03f135b3ba8ae5610965a8ec62dafdf6a86c74a9 code/freshgate/session.py
+2026-12-14 19:22:25 sha256 c8bdbef4deba10ba3a551b277e25fa510e11b86e16ddba5403e72a60b8bd5be3 code/freshgate/synth_proc.py
+2026-12-14 19:22:25 sha256 3bfeeca95a811cdb21ebb25657b0bac46fa2921db1fc20a60141368b8aea5dd1 code/freshgate/tufrepo.py
+2026-12-14 19:22:25 sha256 f8a33904b177c51d5fd6a8a1661e16fc0739219ad892e74c5182f5b0f2b4207d manifest_sha256.csv
+2026-12-14 19:22:29 environment BEFORE recorded (rc=0)
+2026-12-14 19:22:47 block b00_PA0_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:23:06 block b01_PH0_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:23:49 block b02_PH10_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:26:02 block b03_PH50_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:28:13 block b04_PA50_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:28:23 block b05_D_a1 ok n=2000 call errors=0 verdicts=- queries=-
+2026-12-14 19:28:40 block b06_PG_a1 ok n=2000 call errors=0 verdicts={'ALLOW': 2000} queries=0
+2026-12-14 19:29:22 block b07_PA10_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:29:39 block b08_PT_a1 ok n=2000 call errors=0 verdicts={} queries=0
+2026-12-14 19:29:39 round 1 of 3 complete (7.2 min in this session)
+2026-12-14 19:29:56 block b09_PT_a1 ok n=2000 call errors=0 verdicts={} queries=0
+2026-12-14 19:30:13 block b10_PG_a1 ok n=2000 call errors=0 verdicts={'ALLOW': 2000} queries=0
+2026-12-14 19:30:31 block b11_PA0_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:30:50 block b12_PH0_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:31:34 block b13_PH10_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:33:46 block b14_PH50_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:35:57 block b15_PA50_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:36:07 block b16_D_a1 ok n=2000 call errors=0 verdicts=- queries=-
+2026-12-14 19:36:50 block b17_PA10_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:36:50 round 2 of 3 complete (14.3 min in this session)
+2026-12-14 19:37:33 block b18_PA10_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:37:50 block b19_PG_a1 ok n=2000 call errors=0 verdicts={'ALLOW': 2000} queries=0
+2026-12-14 19:38:09 block b20_PA0_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:40:21 block b21_PA50_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:41:03 block b22_PH10_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:41:13 block b23_D_a1 ok n=2000 call errors=0 verdicts=- queries=-
+2026-12-14 19:41:30 block b24_PT_a1 ok n=2000 call errors=0 verdicts={} queries=0
+2026-12-14 19:41:49 block b25_PH0_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:44:01 block b26_PH50_a1 ok n=2000 call errors=0 verdicts={'DEFER': 2000, 'ALLOW': 2000} queries=2000
+2026-12-14 19:44:01 round 3 of 3 complete (21.5 min in this session)
+2026-12-14 19:44:05 environment AFTER recorded (rc=0)
+2026-12-14 19:44:05 measurement status: done
+2026-12-14 19:44:05 aggregation (a few minutes)
+2026-12-14 19:44:18 aggregated variant valid
+2026-12-14 19:44:32 aggregated variant all
+2026-12-14 19:44:32 accounting planned = 27
+2026-12-14 19:44:32 accounting first_ok = 27
+2026-12-14 19:44:32 accounting first_failed = 0
+2026-12-14 19:44:32 accounting first_ok_with_call_errors = 0
+2026-12-14 19:44:32 accounting retries = 0
+2026-12-14 19:44:32 accounting missing_after_retry = 0
+2026-12-14 19:44:32 accounting excluded = 0
+2026-12-14 19:44:32 accounting not_run = 0
+2026-12-14 19:44:32 accounting invalid_timer_first = 1
+2026-12-14 19:44:32 accounting interrupted_attempts = 0
+2026-12-14 19:44:32 accounting ended_without_orchestrator = 0
+2026-12-14 19:44:32 accounting violations = 0
+2026-12-14 19:44:32 verdict valid H26: supported (p50: ci_lo=417.500 us, limit=162.710 us; p99: ci_lo=726.200 us, limit=251.640 us)
+2026-12-14 19:44:32 verdict valid H27: supported (r0 p50: ci_lo=-84.800 us, limit=216.380 us; r10 p50: ci_lo=-129.200 us, limit=1313.110 us; r50 p50: ci_lo=-84.600 us, limit=5368.510 us)
+2026-12-14 19:44:32 verdict all H26: supported (p50: ci_lo=417.500 us, limit=162.710 us; p99: ci_lo=729.500 us, limit=251.640 us)
+2026-12-14 19:44:32 verdict all H27: supported (r0 p50: ci_lo=-84.800 us, limit=216.380 us; r10 p50: ci_lo=-127.600 us, limit=1313.110 us; r50 p50: ci_lo=-122.700 us, limit=5368.510 us)
+2026-12-14 19:44:32 reproduction valid H26: main supported, repro supported, same=1
+2026-12-14 19:44:32 reproduction valid H27: main supported, repro supported, same=1
+2026-12-14 19:44:32 reproduction all H26: main supported, repro supported, same=1
+2026-12-14 19:44:32 reproduction all H27: main supported, repro supported, same=1
+2026-12-14 19:44:32 END repro done
